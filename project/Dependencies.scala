@@ -40,7 +40,7 @@ object Dependencies {
     val r2dbcPostgres       = "1.1.3.RELEASE"
     val fabric8             = "7.9.0"
     val decline             = "2.6.2"
-    val nimbusJoseJwt       = "10.10"
+    val nimbusJoseJwt       = "10.11"
 
     /**
      * Reads a view's declared statements, so the runtime can refuse one that writes or reads

@@ -708,3 +708,96 @@ class MergeGateSuite extends munit.FunSuite:
     heldFor(ran, "finding-not-fixed")
     assert(ran.out.contains("should fix, declined"), ran.out)
   }
+
+  // Marked read: the gate's check on a pull request, against a stand-in `gh` answering from files.
+
+  /**
+   * Runs `check --pull-request` as the gate's job does, with GitHub answering `labels` and
+   * `reviews`.
+   */
+  private def onPullRequest(
+      repo: Repo,
+      labels: Seq[String],
+      reviews: Seq[String],
+      args: String*
+  ): Ran =
+    val stub = Files.createDirectories(repo.dir.getParent.resolve("stub"))
+    Files.writeString(stub.resolve("labels"), labels.map(_ + "\n").mkString)
+    Files.writeString(stub.resolve("events"), if labels.nonEmpty then "a-person\n" else "")
+    Files.writeString(stub.resolve("reviews"), reviews.map(_ + "\n").mkString)
+    val gh = stub.resolve("gh")
+    Files.writeString(
+      gh,
+      """#!/bin/sh
+        |case "$*" in
+        |  *"/labels"*) cat "$GH_STUB/labels" ;;
+        |  *"/events"*) cat "$GH_STUB/events" ;;
+        |  *"/reviews"*) cat "$GH_STUB/reviews" ;;
+        |  *) echo "unexpected: $*" >&2; exit 1 ;;
+        |esac
+        |""".stripMargin
+    )
+    gh.toFile.setExecutable(true)
+    val event = stub.resolve("event.json")
+    Files.writeString(
+      event,
+      """{ "pull_request": { "number": 7, "user": { "login": "the-author" } },
+        |  "repository": { "full_name": "someone/thing", "default_branch": "main" } }
+        |""".stripMargin
+    )
+    repo.gateWith(
+      Map(
+        "GH_STUB"           -> stub.toString,
+        "PATH"              -> s"$stub:${System.getenv("PATH")}",
+        "GITHUB_EVENT_PATH" -> event.toString,
+        "GITHUB_BASE_REF"   -> "main"
+      ),
+      Seq("check", "--pull-request") ++ args*
+    )
+
+  private def review(login: String, state: String, association: String = "COLLABORATOR"): String =
+    s"""{"login":"$login","state":"$state","association":"$association"}"""
+
+  repoFixture.test(
+    "a held pull request a person marked read passes the gate's check with its reasons named"
+  ) { repo =>
+    gatedWithSigner(repo)
+    val byLabel = onPullRequest(repo, Seq("read-by-a-person"), Nil)
+    assert(byLabel.passed, byLabel.out)
+    assert(byLabel.out.contains("- not-signed-off: "), byLabel.out)
+    assert(byLabel.out.contains("marked read by a-person (label read-by-a-person)"), byLabel.out)
+
+    val byReview = onPullRequest(repo, Nil, Seq(review("a-reader", "APPROVED")))
+    assert(byReview.passed, byReview.out)
+    assert(byReview.out.contains("- not-signed-off: "), byReview.out)
+    assert(byReview.out.contains("marked read by a-reader (approving review)"), byReview.out)
+
+    val byAuthor = onPullRequest(repo, Nil, Seq(review("the-author", "APPROVED", "OWNER")))
+    assert(byAuthor.held, s"the author's own approval marked it read:\n${byAuthor.out}")
+
+    val withdrawn = onPullRequest(
+      repo,
+      Nil,
+      Seq(review("a-reader", "APPROVED"), review("a-reader", "CHANGES_REQUESTED"))
+    )
+    assert(withdrawn.held, s"a withdrawn approval marked it read:\n${withdrawn.out}")
+
+    val outsider = onPullRequest(repo, Nil, Seq(review("passer-by", "APPROVED", "NONE")))
+    assert(outsider.held, s"an outsider's approval marked it read:\n${outsider.out}")
+  }
+
+  repoFixture.test("a pull request marked read is still held on a checkout") { repo =>
+    gatedWithSigner(repo)
+    val onGitHub = onPullRequest(repo, Seq("read-by-a-person"), Nil)
+    assert(onGitHub.passed, onGitHub.out)
+    val onCheckout = repo.gate("check")
+    heldFor(onCheckout, "not-signed-off")
+    assert(!onCheckout.out.contains("marked read"), onCheckout.out)
+  }
+
+  repoFixture.test("a passing pull request asks GitHub nothing") { repo =>
+    ready(repo)
+    val ran = onPullRequest(repo, Nil, Nil)
+    assert(ran.passed, ran.out)
+    assert(!ran.out.contains("marked read"), ran.out)
+  }

@@ -566,6 +566,59 @@ def decide(j: Judged) -> list:
     return [Reason(rid, "; ".join(found[rid])) for rid, _, _ in REASONS if rid in found]
 
 
+READ_LABEL = "read-by-a-person"
+COLLABORATORS = {"OWNER", "MEMBER", "COLLABORATOR"}
+
+
+def gh_lines(*args: str) -> list:
+    try:
+        ran = subprocess.run(["gh", "api", "--paginate", *args], capture_output=True, text=True)
+    except FileNotFoundError:
+        raise Undecided("gh is not on PATH: the pull request's labels and reviews cannot be read")
+    if ran.returncode != 0:
+        raise Undecided(f"gh api {args[0]} failed: {ran.stderr.strip()}")
+    return [line for line in ran.stdout.splitlines() if line.strip()]
+
+
+def marked_read() -> Optional[str]:
+    """Who marked the pull request read, and how; None when nobody has. Reads, never writes.
+
+    Marked read is the label `read-by-a-person`, or an approval as the latest review of a
+    collaborator who is not the pull request's author.
+    """
+    event = os.environ.get("GITHUB_EVENT_PATH")
+    if not event or not os.path.isfile(event):
+        raise Undecided("--pull-request needs GITHUB_EVENT_PATH: it is for the gate's job on GitHub")
+    with open(event) as f:
+        payload = json.load(f)
+    pr = payload.get("pull_request") or {}
+    repo = (payload.get("repository") or {}).get("full_name")
+    number, author = pr.get("number"), (pr.get("user") or {}).get("login")
+    if not repo or not number:
+        raise Undecided("the event names no pull request")
+    labels = gh_lines(f"repos/{repo}/issues/{number}/labels", "--jq", ".[].name")
+    if READ_LABEL in labels:
+        events = gh_lines(
+            f"repos/{repo}/issues/{number}/events",
+            "--jq",
+            f'.[] | select(.event == "labeled" and .label.name == "{READ_LABEL}") | .actor.login',
+        )
+        return f"marked read by {events[-1] if events else 'a person'} (label {READ_LABEL})"
+    latest = {}
+    for line in gh_lines(
+        f"repos/{repo}/pulls/{number}/reviews",
+        "--jq",
+        ".[] | {login: .user.login, state: .state, association: .author_association}",
+    ):
+        review = json.loads(line)
+        if review["state"] in ("APPROVED", "CHANGES_REQUESTED", "DISMISSED"):
+            latest[review["login"]] = review
+    for login, review in latest.items():
+        if login != author and review["association"] in COLLABORATORS and review["state"] == "APPROVED":
+            return f"marked read by {login} (approving review)"
+    return None
+
+
 def check(args: argparse.Namespace) -> int:
     j = judge(args.head, args.base)
     lines = []
@@ -582,6 +635,12 @@ def check(args: argparse.Namespace) -> int:
     for r in reasons:
         lines.append(f"- {r.id}: {r.subject}")
         lines.append(f"  {'taken on' if REMOVES[r.id].startswith('a person') else 'removes it'}: {REMOVES[r.id]}")
+    if args.pull_request:
+        # Marking read changes nothing the tree decides: the reasons stand, and the build, which
+        # runs the gate on a checkout, still sees the change held and never asks for its merge.
+        who = marked_read()
+        if who:
+            return say(lines + [who], 0)
     return say(lines, 1)
 
 

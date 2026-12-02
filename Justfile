@@ -129,6 +129,10 @@ docs-serve:
 features:
     .github/features-check.sh
 
+# Every Quint model under models/, checked as its header says. Once: npm ci --prefix models.
+models:
+    python3 models/check.py
+
 # Whether this checkout's change may merge without a person: the answer its pull request will get.
 gate *ARGS:
     python3 .specify/extensions/design-build/scripts/gate.py check {{ARGS}}

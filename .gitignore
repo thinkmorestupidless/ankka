@@ -34,6 +34,8 @@ sdks/python/src/ankka/_proto/
 
 # TypeScript (the SDK under sdks/typescript)
 sdks/typescript/node_modules/
+models/node_modules/
+models/_apalache-out/
 sdks/typescript/src/_proto/
 sdks/typescript/dist/
 sdks/typescript/dist-pack/

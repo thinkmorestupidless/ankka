@@ -697,6 +697,25 @@ See [Personal data and erasure](../build/personal-data.md) and [Erasure on the p
 - **`docs init` edits no command file.** It prints the recipes to add to a `Justfile` and leaves the file
   as it is, and it does not turn GitHub Pages on, point a domain at it or publish the plugin it writes.
 
+## The gated merge policy
+
+- **The gate and the merge request work with GitHub only.** The gate's workflow runs on GitHub
+  Actions, a held pull request is marked read with a GitHub label or review, and the merge is asked
+  for through GitHub's own merge-when-ready. Another host keeps the `reviewed` policy.
+- **The build sets up none of GitHub's rules.** Making `gate` a required check, requiring branches to
+  be up to date, allowing merge-when-ready and protecting the default branch are a person's settings;
+  no merge queue is set up. Without them the build says so and leaves the pull request ready.
+- **A merge report gives each check's result, not each test's.** The result beside a scenario is that
+  of the check that ran its test; a check that failed for another test shows as failed for every
+  scenario it ran.
+- **The label `read-by-a-person` stands until a person removes it.** A commit pushed after the label
+  was added is passed by the gate's check as read. An approving review counts only for the commit it
+  approved.
+- **Only a pull request the build raised and asked to merge is a gated merge.** A pull request a person
+  raised, or one the gate held and a person merged, carries no label and gets no merge report. A person
+  who merges while the build's request stands cannot be told apart from GitHub merging it, and the
+  merge counts as gated.
+
 ## Upgrading to cross-project access
 
 - **A project named `machine` is refused.** A grantee is written `machine:<organization>/<name>`, so the

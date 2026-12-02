@@ -95,6 +95,8 @@ sbt -Dankka.template.tests=python 'cli/testOnly *PythonTemplateSuite'   # `ankka
 sbt 'agent/testOnly com.thinkmorestupidless.ankka.agent.CompactionSuite -- *transcript*'   # one case (munit glob)
 sbt compile                       # warning-free by construction: -Werror (compile only, not doc), -Wunused is on
 just features                     # speckit-bdd check: the living features, the glossary and the specs that name them
+just gate                         # the merge policy's gate on this checkout: passed, or held with every reason
+just sign-off                     # sign the current feature's design off, as a signer main declares (gated only)
 just docs                         # check every page, build the site
 just docs-sync                    # refresh included samples, generated tables and the rendered skill
 uv run --project tools/docs docs init   # set a repository's documentation up; ankka keeps neither
@@ -176,7 +178,9 @@ so a new module's suites run there unlisted; a module given its own runner must 
 filter (a file no job needs goes under `unchecked` with its reason) and every pattern matches some
 file. So a job that starts reading a new part of the tree needs its filter extended, and a new
 top-level directory fails CI until someone decides which job reads it. `main` merges only when every
-job passed on a head up to date with `main`; pushes to `main` are not built. A full run on demand is
+job passed on a head up to date with `main`; pushes to `main` are not built. The `gate` check is
+another workflow, `gate.yml`, run on every pull request and never skipped by `changes`: it decides
+whether a pull request may merge without a person under the gated merge policy (`.claude/rules/testing.md`). A full run on demand is
 `gh workflow run ci`.
 
 **The k3s suites run in `.github/workflows/cluster.yml`, nightly on `main` and on demand — never on a

@@ -1,0 +1,19 @@
+{
+  "merge-policy": "gated",
+  "protected-paths": [
+    ".github/**",
+    ".githooks/**",
+    "action/**",
+    "homebrew/**",
+    ".specify/extensions/design-build/**",
+    ".claude/skills/speckit-design/**",
+    ".claude/skills/speckit-build/**",
+    "kustomization/components/postgres/ddl/**"
+  ],
+  "signers": [
+    {
+      "name": "Trevor Burton-McCreadie",
+      "key": "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIAY0+RbKyHrz65fvppCxfzra0oGHtebF165SdoCRQAxf"
+    }
+  ]
+}

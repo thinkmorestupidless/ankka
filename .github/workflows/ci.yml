@@ -115,6 +115,10 @@ jobs:
               # `DesignAndBuildDocumentationSuite` hold to each other and to the page.
               - '.specify/extensions/design-build/**'
               - '.specify/extensions.yml'
+              # The gate's workflow, whose shape `MergeGateSuite` holds to its contract, and ankka's
+              # own merge policy, which it holds to the tree.
+              - '.github/workflows/gate.yml'
+              - '.specify/merge-policy.json'
               - '.claude/skills/**'
               # The design skill's source, whose rules for a project of several services
               # `ProjectsDocumentationSuite` holds to the scenarios.

@@ -64,7 +64,8 @@ class DesignAndBuildDocumentationSuite extends munit.FunSuite:
       "You are not asked about",
       "## Build it",
       "a pull request marked ready for review",
-      "It never merges",
+      "It never tags, publishes or deploys",
+      "](#how-the-pull-request-merges)",
       "## Two models",
       "the deeper-thinking model",
       "a cheaper one",
@@ -123,5 +124,71 @@ class DesignAndBuildDocumentationSuite extends munit.FunSuite:
     assert(
       unknown.isEmpty,
       s"the page names commands no skill is called: ${unknown.mkString(", ")}"
+    )
+  }
+
+  // The merge policies (feature 069).
+
+  /** The lines `gate.py reasons` prints: a reason's id and its sentence, tab-separated. */
+  private def reasons: List[(String, String)] =
+    val process = new ProcessBuilder(
+      "python3",
+      root.resolve(".specify/extensions/design-build/scripts/gate.py").toString,
+      "reasons"
+    ).redirectErrorStream(true).start()
+    val out = String(process.getInputStream.readAllBytes())
+    assertEquals(process.waitFor(), 0, out)
+    out.linesIterator.filter(_.nonEmpty).map(_.split("\t", 2)).map(a => a(0) -> a(1)).toList
+
+  test("the page says what the two merge policies are and what the developer does under each") {
+    says(
+      pagePath,
+      "## How the pull request merges",
+      "| `reviewed` |",
+      "| `gated` |",
+      "### The sign-off",
+      "who signed it off, when, and which design",
+      "under the signer's key",
+      "/speckit-design --from sign-off",
+      "### Reading the merge reports",
+      "gh pr list --state merged --label gated-merge"
+    )
+  }
+
+  test(
+    "the page says every reason a gated pull request is held and how protected paths are declared"
+  ) {
+    val text  = page(pagePath)
+    val found = reasons
+    assertEquals(found.size, 10, found.toString)
+    for (id, sentence) <- found do
+      assert(text.contains(s"- `$id`: $sentence"), s"the page does not list: $id: $sentence")
+    val gate   = text.substring(text.indexOf("### The gate"), text.indexOf("### Held for a person"))
+    val listed = "- `([a-z-]+)`: ".r.findAllMatchIn(gate).map(_.group(1)).toSet
+    assertEquals(listed, found.map(_._1).toSet, "the page's reasons are not the gate's")
+    says(
+      pagePath,
+      "\"protected-paths\"",
+      "\"signers\"",
+      "the label `read-by-a-person`",
+      "an approving review"
+    )
+  }
+
+  test("the page says what the host must require for the gated policy to take effect") {
+    says(
+      pagePath,
+      "the `gate` check among the checks the default branch requires",
+      "allow pull requests to merge when their checks pass"
+    )
+  }
+
+  test("the page says what the gated policy gives up") {
+    says(
+      pagePath,
+      "### What `gated` gives up",
+      "nobody has read the code",
+      "as trustworthy as the signer's key",
+      "a key that signs without its owner present does not show that a person signed"
     )
   }

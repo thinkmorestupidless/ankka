@@ -117,6 +117,24 @@ class ProjectTemplateSuite extends munit.FunSuite:
     assertEquals(read("CONTEXT-MAP.md"), ContextMap.render(map))
   }
 
+  test(
+    "1a. a project made from the template has the merge policy, stated as reviewed, and the gate"
+  ) {
+    val settings = read(".specify/merge-policy.json")
+    assert(settings.contains("\"merge-policy\": \"reviewed\""), settings)
+    assert(settings.contains("\"signers\": []"), settings)
+    assertEquals(
+      read(".github/workflows/gate.yml"),
+      Files.readString(CliReferenceSuite.repoRoot.resolve(".github/workflows/gate.yml")),
+      "the template's gate.yml is not ankka's"
+    )
+    val gate = project.resolve(".specify/extensions/design-build/scripts/gate.py")
+    assert(Files.isExecutable(gate), "gate.py is not executable")
+    val (code, out) = run("python3", gate.toString, "check")
+    // No origin/main to read the policy from: the gate says it cannot decide, and judges nothing.
+    assertEquals(code, 2, out)
+  }
+
   test("2. the tests of every service, and the tests that cross them, pass unchanged") {
     val (code, out) = sbt("test")
     assertEquals(code, 0, out.takeRight(4000))

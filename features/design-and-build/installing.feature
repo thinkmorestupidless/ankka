@@ -7,6 +7,13 @@ Feature: Installing design and build
     When a developer copies design and build into it and registers it
     Then the developer can start the design and the build there
     And what the repository had before is unchanged
+    And the repository states no merge policy
+
+  Scenario: a project made from the template has the merge policy, stated as reviewed, and the gate
+    Given a service made from the template
+    When a developer reads what the repository states
+    Then its merge policy is "reviewed"
+    And the gate can be run on a checkout of it
 
   Scenario: the bdd hooks fire inside the design's specify and clarify stages
     Given a repository with design and build and "bdd" installed

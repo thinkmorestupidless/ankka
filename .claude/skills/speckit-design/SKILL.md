@@ -67,6 +67,15 @@ Stop, having written nothing, and say why, when:
    Say the design needs an interactive Claude Code session and stop. Offer no way round it: a design
    whose decisions were defaulted is not a design.
 
+## The merge policy
+
+The repository's merge policy decides whether the design ends with a sign-off. It is read as the
+default branch states it, never as this branch does: `git fetch origin <default>` (a failure is not
+fatal), then `git show origin/<default>:.specify/merge-policy.json`, reading its `merge-policy`
+field. No file, or no field: `reviewed`. Any other value than `reviewed` or `gated`: say
+`"<value>" is not a merge policy`, and go on as `reviewed`. Under `reviewed` the `sign-off` stage
+does not run and nothing else in this procedure changes.
+
 ## The stages
 
 Run them in order, from `specify` or from the stage `--from` names. Each stage is the existing
@@ -81,10 +90,16 @@ inside it as they do when it is run alone.
 | `plan` | `spec.md` with no `[NEEDS CLARIFICATION]`; the checker green | `/speckit-plan` | `plan.md`, `research.md`, `data-model.md`, `contracts/`, `quickstart.md` |
 | `tasks` | `plan.md` | `/speckit-tasks` | `tasks.md` |
 | `analyze` | `tasks.md` | `/speckit-analyze`, then the remediation loop | edits to the spec, plan and tasks; a last report with nothing above low |
+| `sign-off` | `## Design finished` in `research.md`; the default branch stating `gated` | the sign-off question, then `gate.py sign-off` | `sign-off.json` and `sign-off.json.sig` in the feature directory |
 
 `--from` never rewrites what an earlier stage left. `--from specify` on a feature directory that
 already holds a spec is refused: edit the spec by hand, or resume at `clarify`. Without a
 description after it, it is asked for as when nothing is typed.
+
+`--from sign-off` runs that stage alone, and no earlier one, for a design that was not signed off
+or that changed after it was. Without `## Design finished` in `research.md` it is refused, naming
+`/speckit-design --from analyze`. Under `reviewed` it says the repository's merge policy asks for
+no sign-off, and ends.
 
 ### specify
 
@@ -134,6 +149,26 @@ is a question, not a guess.
    third round, stop anyway and show what remains, through AskUserQuestion: "proceed to build with
    these" or "stop here".
 
+### sign-off
+
+Under the gated merge policy only, after `## Design finished` is committed (The end, below). Print
+the paths of the feature's `spec.md`, `plan.md` and `tasks.md`, and the scenarios the spec names,
+one per line. Then ask through AskUserQuestion, header "Sign-off", with these two options:
+
+- **"Sign off"**: "Record, under your key, that this design is what you want built. Under the gated
+  merge policy this stands in place of reading the pull request."
+- **"Not now"**: "End the design without a sign-off. The pull request will be held for a person
+  until a signer signs off: `/speckit-design --from sign-off`."
+
+On "Sign off", run `python3 .specify/extensions/design-build/scripts/gate.py sign-off`. When it
+exits 0, commit `sign-off.json` and `sign-off.json.sig`: `docs(NNN): sign off the design`. When it
+exits otherwise, print what it said, commit nothing, and say the design is not signed off. On
+"Not now", record nothing.
+
+Only that script writes a sign-off, and only after the person's "Sign off": never write either file
+yourself, never pass a `--key` the person did not name, and never sign off in a session that cannot
+ask (Before anything runs, 4).
+
 ## Commits
 
 After each stage that wrote files, commit what it wrote, with a Conventional Commits header whose
@@ -155,11 +190,16 @@ Record that the design finished: append to the feature's `research.md` a section
 person proceeded with <n> findings above LOW`, listing them), and commit it: in the analyze commit
 when the last round changed files, alone (`docs(NNN): design finished`) when it changed nothing.
 The build refuses a task list without this section: it is how it knows the analysis ran to
-its end. A run stopped by "stop here" records nothing.
+its end. A run stopped by "stop here" records nothing. Write it only after `/speckit-analyze` has
+produced, in this run, the report that holds nothing above LOW; a round whose remediations were
+just applied has not been reported on yet.
+
+Under the gated merge policy the `sign-off` stage runs next.
 
 Then print, in this order: the feature directory; the task count (`0 of N`); the checker's result; the
 last analyze report's findings by severity; the decisions the person made in this run, one line
-each; then exactly:
+each; under the gated merge policy, `Signed off by <name> at <time>` or `Not signed off: the pull
+request will be held for a person`; then exactly:
 
 ```text
 The design is ready. Start the build with:

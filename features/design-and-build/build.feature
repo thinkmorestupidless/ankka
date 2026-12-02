@@ -116,6 +116,7 @@ Feature: The build
     And no stage runs
 
   Scenario: the build neither merges, tags, publishes nor deploys
-    Given the build is running
+    Given a repository whose merge policy is "reviewed"
+    And the build is running
     When the pull request is marked ready
     Then the build ends without merging, tagging, publishing or deploying

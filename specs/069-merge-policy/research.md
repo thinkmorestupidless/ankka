@@ -354,3 +354,24 @@ third round found nothing above LOW.
   and its `after_implement` hook. `programme` is not among them: its default branch has no
   `.specify/` at all. Left out by the person's choice: atlas-omnium, terraform-provider-akka,
   forecast-bench, tradingpit-design, ankka-experiment-proposals.
+- **T042, the checks and the gate's time** (2026-12-02). `MergeGateSuite`, `DesignAndBuildExtensionSuite`
+  and `DesignAndBuildDocumentationSuite`: 92 passed; `scalafmtAll scalafmtSbt` changed nothing;
+  `just features` 0 findings in 3502 scenarios and 70 specs; `just docs` 116 pages, no problems;
+  `ci-coverage.py` every tracked file claimed. `just gate` on this tree: 0.09 s (it stops at
+  `reviewed`, which `main` states today); the design digest it computes under `gated`: 0.17 s. On
+  the scratch repository the `gate` job took 6 to 11 s of runner time, most of it the two checkouts.
+  The plan's goal, under five seconds for the decision, holds.
+- **T043, each check broken once** (2026-12-02), and restored: `check` returning only the first
+  reason turned three `MergeGateSuite` cases red ("a change with several reasons is held with every
+  reason named" and the two that read the default branch's settings against a change's); a line
+  only the build's command file had turned "each command file's body is its skill's body" red; the
+  page without `base-not-default` turned "the page says every reason…" red; the template without
+  `gate.yml` turned `ProjectTemplateSuite` 1a red; a spec naming a scenario no feature has failed
+  `just features`.
+- **T044, what the person does by hand when this merges** (2026-12-02). The merged policy file
+  states `gated`, but the gate only decides once GitHub enforces it, and none of that is the build's
+  to set: (1) allow merge-when-ready on ankka (Settings, General, "Allow auto-merge"); (2) add `gate`
+  to the checks `main`'s branch rule requires; (3) create the label `read-by-a-person` (the build
+  creates `gated-merge` itself when it first asks). Until (1) and (2) the build ends every gated
+  pull request ready, saying which rule stands in the way. The scratch repository
+  `merge-policy-scratch` and its signer key are the person's to keep or delete.

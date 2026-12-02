@@ -156,9 +156,9 @@ and carries no service sample.
 
 ## Phase 10: Polish & cross-cutting
 
-- [ ] T042 Run `sbt scalafmtAll scalafmtSbt`, then `sbt 'testkit/testOnly *MergeGateSuite *DesignAndBuildExtensionSuite *DesignAndBuildDocumentationSuite'`, `just features` (0 findings), `just docs`, `python3 .github/ci-coverage.py`; all green; time `just gate` on this tree and record it in `research.md` (the plan's goal is under five seconds)
-- [ ] T043 Walk `specs/069-merge-policy/quickstart.md` sections 1 to 3 as written and break each suite once the way its entry says, recording in `research.md` that each went red and was restored
-- [ ] T044 Write in `research.md`, under `## Found during implementation`, what the person does by hand when this merges (allow merge-when-ready on ankka, add `gate` to the required checks, create the label `read-by-a-person`), and say the same in the pull request's "Left out" section; ask the person through AskUserQuestion whether the scratch repository is to be deleted by them or kept
+- [X] T042 Run `sbt scalafmtAll scalafmtSbt`, then `sbt 'testkit/testOnly *MergeGateSuite *DesignAndBuildExtensionSuite *DesignAndBuildDocumentationSuite'`, `just features` (0 findings), `just docs`, `python3 .github/ci-coverage.py`; all green; time `just gate` on this tree and record it in `research.md` (the plan's goal is under five seconds)
+- [X] T043 Walk `specs/069-merge-policy/quickstart.md` sections 1 to 3 as written and break each suite once the way its entry says, recording in `research.md` that each went red and was restored
+- [X] T044 Write in `research.md`, under `## Found during implementation`, what the person does by hand when this merges (allow merge-when-ready on ankka, add `gate` to the required checks, create the label `read-by-a-person`), and say the same in the pull request's "Left out" section; ask the person through AskUserQuestion whether the scratch repository is to be deleted by them or kept
 
 ---
 

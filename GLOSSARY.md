@@ -3170,6 +3170,48 @@ change's branch was cut from a branch whose own pull request is not merged.
 Something that runs before or after a stage because the repository registered it: the
 "bdd" hooks around "specify" and "clarify", the "review" hook after "implement".
 
+### merge policy
+*Proposed.* What a repository states about how a change's pull request reaches the default
+branch: "reviewed", where a person reads and merges every pull request, or "gated", where a pull
+request whose design is signed off is merged when its checks and the gate are green. A repository
+that states none is "reviewed". Avoid: merge flow, approval flow, merge mode.
+
+### sign-off
+*Proposed.* A named developer's recorded statement that a design is what they want built: who
+signed, when, and which design. Under the "gated" merge policy it stands in place of a person's
+review of the pull request. Only a person signs off. It is not an approval, which is a person's
+decision on an agent's tool call. Avoid: design approval, approval.
+
+### signed off
+*Proposed.* Of a design, or of the change it designs: it has a sign-off, and its spec, its plan,
+its contracts, the scenarios its spec names and its work items are as they were when it was signed.
+A work item marked done changes nothing that was signed.
+
+### gate
+*Proposed.* The check that decides, from the tree alone, whether a pull request under the "gated"
+merge policy may be merged without a person. It passes or it holds, and where it holds it names
+every reason. Avoid: guard, policy check.
+
+### held for a person
+*Proposed.* Of a pull request under the "gated" merge policy: the gate found a reason a person is
+needed, so a person reads it and merges it, as under "reviewed". The build never merges it. Avoid:
+escalated, blocked, rejected.
+
+### protected path
+*Proposed.* A part of a repository that its maintainers declare no change may touch without a
+person. The merge policy and the protected paths themselves are always protected. Avoid: sensitive
+path, restricted path.
+
+### gated merge
+*Proposed.* The merging by GitHub of a pull request the gate passed and no person reviewed.
+Avoid: auto-merge, automatic merge.
+
+### merge report
+*Proposed.* What the build writes on a pull request after its gated merge: the change, who signed
+off its design, the review's outcome, and for every scenario the spec names the test that ran it
+and its result. It is not a digest, which is the short value two descriptors share. Avoid: merge
+digest, landing report, summary.
+
 ## Projects of several services
 
 ### project template
@@ -3279,6 +3321,7 @@ repository.
 
 ## Everyday words
 
+nit, touches, touched, trustworthy,
 fits, optional, completeness, verbatim, exits, help, defect, cycle, met, recommends, consistency, consistent, invoice, invoices, invoiced, discount, stock, rendered, rendering, refreshed, signal, executable, absolute, trusted, generated, another, path, unbounded, CI, JSON, preceded, keywords, terminal
 vehicle, inspection, sale, persisted, persisting, reacts, validated, coordinated, takeover, adopted, merged, filters, abandoned,
 scripted, network, key, features, twelve, thirty, forty, per, week, weeks, weekly, Sunday, Sundays, clock, clocks, previous, past, remaining, titles, identifier, row, read, reads, reading, show, shows, shown, write, written, language, every, same, connected, whose, since, started, nothing, handle, handles, serve, serves, publish, publishes, source, outside, only,

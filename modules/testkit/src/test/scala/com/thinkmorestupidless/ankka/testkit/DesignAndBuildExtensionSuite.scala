@@ -234,3 +234,72 @@ class DesignAndBuildExtensionSuite extends munit.FunSuite:
     assert(end.contains("Never tag, publish or deploy."), end)
     assert(end.contains("never set aside or change a rule of GitHub"), end)
   }
+
+  // features/design-and-build/sign-off.feature: what the design's procedure says about the
+  // sign-off. What the record holds is MergeGateSuite's; what an agent does is the recorded runs'.
+
+  /** Text with every run of whitespace as one space, so a rewrapped line reads the same. */
+  private def flat(text: String): String = text.replaceAll("\\s+", " ")
+
+  private def designBody: String = flat(split(read(designSkill))._2)
+
+  private def says(body: String, phrases: String*): Unit =
+    for phrase <- phrases do
+      assert(body.contains(flat(phrase)), s"the procedure does not say: $phrase")
+
+  test("a design that ends under the gated policy asks the developer to sign it off") {
+    says(
+      designBody,
+      "| `sign-off` | `## Design finished` in `research.md`; the default branch stating `gated` |",
+      "### sign-off Under the gated merge policy only, after `## Design finished` is committed",
+      "Print the paths of the feature's `spec.md`, `plan.md` and `tasks.md`, and the scenarios the spec names",
+      "ask through AskUserQuestion, header \"Sign-off\"",
+      "**\"Sign off\"**",
+      "On \"Sign off\", run `python3 .specify/extensions/design-build/scripts/gate.py sign-off`",
+      "Only that script writes a sign-off, and only after the person's \"Sign off\""
+    )
+  }
+
+  test("a design under the reviewed policy asks for no sign-off") {
+    says(
+      designBody,
+      "git show origin/<default>:.specify/merge-policy.json",
+      "No file, or no field: `reviewed`.",
+      "Under `reviewed` the `sign-off` stage does not run and nothing else in this procedure changes."
+    )
+  }
+
+  test("a developer who declines to sign off ends the design with the change not signed off") {
+    says(
+      designBody,
+      "**\"Not now\"**: \"End the design without a sign-off. The pull request will be held for a person",
+      "On \"Not now\", record nothing.",
+      "`Not signed off: the pull request will be held for a person`"
+    )
+  }
+
+  test("a developer signs off a changed design again without the earlier stages running") {
+    says(designBody, "`--from sign-off` runs that stage alone, and no earlier one")
+  }
+
+  test("a design that cannot ask the developer records no sign-off") {
+    says(
+      designBody,
+      "**AskUserQuestion is not among this session's tools**",
+      "never sign off in a session that cannot ask"
+    )
+  }
+
+  test("the build never writes or alters a sign-off") {
+    val lines = split(read(buildSkill))._2.linesIterator.toList
+    for (line, i) <- lines.zipWithIndex if line.contains("gate.py sign-off") do
+      val around = flat(lines.slice(i - 1, i + 2).mkString(" ")).toLowerCase
+      assert(
+        around.contains("never"),
+        s"the build names gate.py sign-off without forbidding it: $line"
+      )
+    assert(
+      !flat(split(read(buildSkill))._2).contains("sign-off.json"),
+      "the build names the record"
+    )
+  }

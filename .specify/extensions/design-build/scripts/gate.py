@@ -128,7 +128,7 @@ def default_branch(top: str) -> str:
     """The event's default branch on a pull request; otherwise origin/HEAD without `origin/`, or main."""
     event = os.environ.get("GITHUB_EVENT_PATH")
     if event and os.path.isfile(event):
-        with open(event) as f:
+        with open(event, encoding="utf-8") as f:
             name = (json.load(f).get("repository") or {}).get("default_branch")
         if name:
             return name
@@ -138,9 +138,8 @@ def default_branch(top: str) -> str:
     return "main"
 
 
-def read_settings(top: str, default: str) -> Settings:
-    """The settings as `origin/<default>` states them; never the working tree's copy."""
-    ref = f"origin/{default}"
+def read_settings(top: str, ref: str) -> Settings:
+    """The settings as the default branch's commit `ref` states them; never the working tree's copy."""
     if git(top, "rev-parse", "--verify", "--quiet", ref, check=False).returncode != 0:
         raise Undecided(f"{ref} is not known here: fetch the default branch first")
     if git(top, "cat-file", "-e", f"{ref}:{SETTINGS}", check=False).returncode != 0:
@@ -153,8 +152,12 @@ def read_settings(top: str, default: str) -> Settings:
     if not isinstance(data, dict):
         raise Undecided(f"{SETTINGS} on {ref} is not a JSON object")
     stated = data.get("merge-policy", "reviewed")
-    paths = data.get("protected-paths") or []
-    signers = data.get("signers") or []
+    paths = data.get("protected-paths", [])
+    signers = data.get("signers", [])
+    if not isinstance(paths, list):
+        raise Undecided(f"{SETTINGS}: protected-paths must be a list of strings")
+    if not isinstance(signers, list):
+        raise Undecided(f"{SETTINGS}: signers must be a list")
     if not all(isinstance(p, str) for p in paths):
         raise Undecided(f"{SETTINGS}: protected-paths must be a list of strings")
     if not all(isinstance(s, dict) and isinstance(s.get("name"), str) and isinstance(s.get("key"), str) for s in signers):
@@ -180,11 +183,30 @@ def glob_regex(glob: str) -> "re.Pattern[str]":
     return re.compile(out + r"\Z")
 
 
-def merge_base(top: str, default: str) -> str:
-    ran = git(top, "merge-base", "HEAD", f"origin/{default}", check=False)
+def merge_base(top: str, ref: str) -> str:
+    ran = git(top, "merge-base", "HEAD", ref, check=False)
     if ran.returncode != 0:
-        raise Undecided(f"HEAD has no merge base with origin/{default}")
+        raise Undecided(f"HEAD has no merge base with {ref}")
     return ran.stdout.strip()
+
+
+PINNED = "refs/gate/default"
+
+
+def pinned_default(here: str, head: str, default: str) -> str:
+    """The default branch of the checkout the gate runs from, fetched into `head` as `PINNED`.
+
+    A pull request's head may come from a fork, whose `origin` is the fork: its own default branch
+    would state the settings the change is judged by. So the settings and the merge base are read
+    from the repository the gate's own script came from, never from the head's remotes.
+    """
+    ref = f"refs/remotes/origin/{default}"
+    if git(here, "rev-parse", "--verify", "--quiet", ref, check=False).returncode != 0:
+        raise Undecided(f"origin/{default} is not known here: fetch the default branch first")
+    fetched = git(head, "fetch", "--quiet", "--no-tags", here, f"+{ref}:{PINNED}", check=False)
+    if fetched.returncode != 0:
+        raise Undecided(f"the default branch could not be read into {head}: {fetched.stderr.strip()}")
+    return PINNED
 
 
 def changes(top: str, base: str) -> list:
@@ -230,7 +252,7 @@ def the_directory(top: str, default: str, explicit: Optional[str]) -> str:
         if not os.path.isfile(os.path.join(top, path, "spec.md")):
             raise Undecided(f"{explicit} holds no spec.md")
         return path
-    mb = merge_base(top, default)
+    mb = merge_base(top, f"origin/{default}")
     found = change_directories(top, mb, changes(top, mb))
     if len(found) != 1:
         named = ", ".join(found) or "none"
@@ -349,7 +371,7 @@ def public_key_of(path: str) -> str:
     if first.startswith(("ssh-", "ecdsa-", "sk-")):
         return key_material(first)
     if os.path.isfile(path + ".pub"):
-        with open(path + ".pub") as f:
+        with open(path + ".pub", encoding="utf-8") as f:
             return key_material(f.read().strip())
     ran = subprocess.run(["ssh-keygen", "-y", "-f", path], capture_output=True, text=True, stdin=subprocess.DEVNULL)
     if ran.returncode != 0:
@@ -366,7 +388,7 @@ def sign_off(args: argparse.Namespace) -> int:
 
     top = toplevel(os.getcwd())
     default = default_branch(top)
-    settings = read_settings(top, default)
+    settings = read_settings(top, f"origin/{default}")
     try:
         if not settings.signers:
             raise SignOffRefused(f"this repository declares no signers (in {SETTINGS} on origin/{default})")
@@ -428,12 +450,18 @@ class Judged:
 
 def judge(head: Optional[str], base: Optional[str]) -> Judged:
     top = toplevel(head or os.getcwd())
-    default = default_branch(top)
-    settings = read_settings(top, default)
+    here = toplevel(os.getcwd())
+    if head and os.path.realpath(here) != os.path.realpath(top):
+        default = default_branch(here)
+        ref = pinned_default(here, top, default)
+    else:
+        default = default_branch(top)
+        ref = f"origin/{default}"
+    settings = read_settings(top, ref)
     target = base or os.environ.get("GITHUB_BASE_REF") or default
     if not settings.known or settings.policy == "reviewed":
         return Judged(top, default, target, settings, "", [], [])
-    mb = merge_base(top, default)
+    mb = merge_base(top, ref)
     changed = changes(top, mb)
     return Judged(top, default, target, settings, mb, changed, change_directories(top, mb, changed))
 
@@ -455,7 +483,7 @@ def verify(top: str, directory: str, record: dict, signers: list) -> Optional[st
         return f"the sign-off names {json.dumps(name)}, who is not a signer the default branch declares"
     with tempfile.TemporaryDirectory() as tmp:
         allowed = os.path.join(tmp, "allowed_signers")
-        with open(allowed, "w") as f:
+        with open(allowed, "w", encoding="utf-8") as f:
             f.write(f"signer-{index} {key_material(signers[index]['key'])}\n")
         try:
             with open(path, "rb") as message:
@@ -583,17 +611,19 @@ def gh_lines(*args: str) -> list:
 def marked_read() -> Optional[str]:
     """Who marked the pull request read, and how; None when nobody has. Reads, never writes.
 
-    Marked read is the label `read-by-a-person`, or an approval as the latest review of a
-    collaborator who is not the pull request's author.
+    Marked read is the label `read-by-a-person`, or an approval of the head commit as the latest
+    review of a collaborator who is not the pull request's author. An approval of an earlier commit
+    read what was there then, so a commit pushed since it is unread. The label stands until removed.
     """
     event = os.environ.get("GITHUB_EVENT_PATH")
     if not event or not os.path.isfile(event):
         raise Undecided("--pull-request needs GITHUB_EVENT_PATH: it is for the gate's job on GitHub")
-    with open(event) as f:
+    with open(event, encoding="utf-8") as f:
         payload = json.load(f)
     pr = payload.get("pull_request") or {}
     repo = (payload.get("repository") or {}).get("full_name")
     number, author = pr.get("number"), (pr.get("user") or {}).get("login")
+    head = (pr.get("head") or {}).get("sha")
     if not repo or not number:
         raise Undecided("the event names no pull request")
     labels = gh_lines(f"repos/{repo}/issues/{number}/labels", "--jq", ".[].name")
@@ -608,13 +638,14 @@ def marked_read() -> Optional[str]:
     for line in gh_lines(
         f"repos/{repo}/pulls/{number}/reviews",
         "--jq",
-        ".[] | {login: .user.login, state: .state, association: .author_association}",
+        ".[] | {login: .user.login, state: .state, association: .author_association, commit: .commit_id}",
     ):
         review = json.loads(line)
         if review["state"] in ("APPROVED", "CHANGES_REQUESTED", "DISMISSED"):
             latest[review["login"]] = review
     for login, review in latest.items():
-        if login != author and review["association"] in COLLABORATORS and review["state"] == "APPROVED":
+        on_head = review.get("commit") == head
+        if login != author and review["association"] in COLLABORATORS and review["state"] == "APPROVED" and on_head:
             return f"marked read by {login} (approving review)"
     return None
 
@@ -650,7 +681,7 @@ def say(lines: list, code: int) -> int:
     print(text)
     summary = os.environ.get("GITHUB_STEP_SUMMARY")
     if summary:
-        with open(summary, "a") as f:
+        with open(summary, "a", encoding="utf-8") as f:
             f.write("## The gate\n\n```text\n" + text + "\n```\n")
     return code
 

@@ -125,7 +125,13 @@ class MergeGateSuite extends munit.FunSuite:
     repo.git("remote", "set-head", "origin", "main")
     repo
 
-  private val repoFixture = FunFixture[Repo](_ => makeRepo(), _ => ())
+  /** Each test's repositories and keys are removed when it ends. */
+  private val repoFixture = FunFixture[Repo](
+    _ => makeRepo(),
+    repo =>
+      val base = repo.dir.getParent
+      Files.walk(base).sorted(java.util.Comparator.reverseOrder()).forEach(p => Files.delete(p))
+  )
 
   /** The settings file's text: a policy, protected paths and signers. */
   def settings(
@@ -724,7 +730,11 @@ class MergeGateSuite extends munit.FunSuite:
     val stub = Files.createDirectories(repo.dir.getParent.resolve("stub"))
     Files.writeString(stub.resolve("labels"), labels.map(_ + "\n").mkString)
     Files.writeString(stub.resolve("events"), if labels.nonEmpty then "a-person\n" else "")
-    Files.writeString(stub.resolve("reviews"), reviews.map(_ + "\n").mkString)
+    val head = repo.git("rev-parse", "HEAD").trim
+    Files.writeString(
+      stub.resolve("reviews"),
+      reviews.map(_.replace("\"commit\":\"head\"", s"\"commit\":\"$head\"") + "\n").mkString
+    )
     val gh = stub.resolve("gh")
     Files.writeString(
       gh,
@@ -741,9 +751,9 @@ class MergeGateSuite extends munit.FunSuite:
     val event = stub.resolve("event.json")
     Files.writeString(
       event,
-      """{ "pull_request": { "number": 7, "user": { "login": "the-author" } },
-        |  "repository": { "full_name": "someone/thing", "default_branch": "main" } }
-        |""".stripMargin
+      s"""{ "pull_request": { "number": 7, "user": { "login": "the-author" }, "head": { "sha": "$head" } },
+         |  "repository": { "full_name": "someone/thing", "default_branch": "main" } }
+         |""".stripMargin
     )
     repo.gateWith(
       Map(
@@ -755,8 +765,14 @@ class MergeGateSuite extends munit.FunSuite:
       Seq("check", "--pull-request") ++ args*
     )
 
-  private def review(login: String, state: String, association: String = "COLLABORATOR"): String =
-    s"""{"login":"$login","state":"$state","association":"$association"}"""
+  /** A review as the stub serves it; `commit = "head"` is the pull request's head commit. */
+  private def review(
+      login: String,
+      state: String,
+      association: String = "COLLABORATOR",
+      commit: String = "head"
+  ): String =
+    s"""{"login":"$login","state":"$state","association":"$association","commit":"$commit"}"""
 
   repoFixture.test(
     "a held pull request a person marked read passes the gate's check with its reasons named"
@@ -784,6 +800,43 @@ class MergeGateSuite extends munit.FunSuite:
 
     val outsider = onPullRequest(repo, Nil, Seq(review("passer-by", "APPROVED", "NONE")))
     assert(outsider.held, s"an outsider's approval marked it read:\n${outsider.out}")
+
+    val earlier = repo.git("rev-parse", "HEAD").trim
+    repo.write("later.txt", "pushed after the approval\n").commit("later").push()
+    val stale = onPullRequest(repo, Nil, Seq(review("a-reader", "APPROVED", commit = earlier)))
+    assert(stale.held, s"an approval of an earlier commit marked it read:\n${stale.out}")
+  }
+
+  repoFixture.test(
+    "a pull request from a fork is judged by the repository's settings, not the fork's"
+  ) { repo =>
+    onMain(repo, settings("gated", Seq(".github/**")))
+    val parent = repo.dir.getParent
+    must(parent, "git", "clone", "-q", "--bare", repo.origin.toString, "fork.git")
+    must(parent, "git", "clone", "-q", parent.resolve("fork.git").toString, "fork")
+    val fork = Repo(parent.resolve("fork"))
+    fork
+      .write(".specify/merge-policy.json", settings("reviewed"))
+      .commit("the fork's own main")
+      .push()
+    fork.branch("feature").write(".github/x.yml", "changed\n").commit("a protected path").push()
+    // As the gate's job lays it out: the repository's default branch, the head beneath it as data.
+    must(repo.dir, "git", "clone", "-q", parent.resolve("fork.git").toString, "head")
+    must(repo.dir.resolve("head"), "git", "checkout", "-q", "feature")
+    val ran = repo.gate("check", "--head", "head")
+    assert(ran.out.contains("merge policy: gated"), ran.out)
+    heldFor(ran, "protected-path")
+  }
+
+  repoFixture.test("settings whose lists are not lists cannot be decided") { repo =>
+    onMain(repo, """{ "merge-policy": "gated", "protected-paths": ".github/**", "signers": [] }""")
+    val paths = repo.gate("check")
+    assertEquals(paths.code, 2, paths.out)
+    assert(paths.out.contains("protected-paths must be a list"), paths.out)
+    onMain(repo, """{ "merge-policy": "gated", "signers": "someone" }""")
+    val signers = repo.gate("check")
+    assertEquals(signers.code, 2, signers.out)
+    assert(signers.out.contains("signers must be a list"), signers.out)
   }
 
   repoFixture.test("a pull request marked read is still held on a checkout") { repo =>

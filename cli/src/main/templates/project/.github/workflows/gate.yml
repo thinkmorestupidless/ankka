@@ -4,7 +4,8 @@
 # the pull request's: a change cannot rewrite the check that judges it. The pull request's head is
 # checked out into `head/` as data only. Nothing under `head/` is executed, imported or sourced; the
 # script reads its files and runs git over them. The token is read-only, and the head's checkout
-# keeps no credentials.
+# keeps no credentials. The settings and the merge base are read from the default branch checked out
+# here, never from the head's own remotes, which for a fork are the fork's.
 #
 # An approving review does not start this workflow; a reviewer who approves runs the check again
 # (or adds the label `read-by-a-person`, which does start it).

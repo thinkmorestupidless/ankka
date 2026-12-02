@@ -81,3 +81,79 @@
 **Tests run:**
 - A scratch reproduction of the fork case against this branch's `gate.py`, with the output quoted above.
 - `MergeGateSuite`, `DesignAndBuild*Suite` and `ProjectTemplateSuite`: not run. Each needs an sbt compile of `testkit` or `cli`, which takes minutes, and `research.md` T042 records them green. No run of them can show the blocking finding, because no case exercises `--head` against another repository.
+
+## Second round
+
+# Review: fixes to the first round (ed1b30807...eddfb77cd)
+
+**Verdict:** Approve with comments. The two should-fix findings are spec-set drift, and fixing them is expected before merge.
+**What it does:** Under `--head`, the gate now reads the settings and the merge base from the default branch of the checkout it runs from, fetched into the head as `refs/gate/default`. An approval counts only on the head commit. Settings lists that are not lists cannot be decided. `Answered` under a blocking or should-fix finding holds the change. Text files are opened as UTF-8, and the page and limitations say how long the label and an approval count for.
+**Should it exist:** yes. It answers the first round's findings.
+**Read:** in full: the diff of `gate.py` (`judge`, `pinned_default`, `read_settings`, `merge_base`, `marked_read`, `default_branch`) with `findings` and `decide` around it, `.github/workflows/gate.yml` (byte-identical to the template's copy), and the `MergeGateSuite` diff with its workflow test (lines 860-886). Also the page and limitations hunks (the rendered copies under `marketplace/` and `ankka.g8/` carry identical hunks), and the `spec.md` and `contracts/gate.md` hunks. Outside the diff: `contracts/gate.md` in full, `data-model.md` reasons and its "Marked read" row, `features/design-and-build/gate.feature`, and `.claude/rules/testing.md`.
+**Size:** 17 files, +262 -51. About 160 lines are hand-written code (Python 89, Scala 72). The rest is prose, its rendered copies, and this review.
+
+### First-round resolutions
+
+- Blocking, a fork's settings: **holds.** In the workflow, the default branch is checked out at the top with `fetch-depth: 0`, so `refs/remotes/origin/<default>` exists there, and the head is a separate repository in `head/`. `judge` therefore takes the pinned branch (`here` differs from `top`). It takes the default branch's name from the event, and fetches `refs/remotes/origin/<default>` from the top checkout into `head/` as `refs/gate/default`. The settings (`read_settings(top, PINNED)`) and the merge base (`merge_base(top, PINNED)`) are both read against it. The first round's `fork-demo.sh` against this `gate.py` now prints `merge policy: gated` and holds for `no-change-directory`, `protected-path` and `settings-altered`. That is the same answer as the head judged against upstream's `main`. The fetch runs nothing from the pull request. `upload-pack` runs in the top checkout, which is trusted. `head/.git` (its config and hooks) is written by `actions/checkout`, not by the pull request, and has no credentials. No submodule is populated. The script already ran `git diff`, `merge-base` and `cat-file` in `head/` before this change, so the fetch adds no new surface. `MergeGateSuite`'s fork case lays the repositories out the way the job does, and would fail against the old script, which printed `merge policy: reviewed`. The local paths (no `--head`, and `sign-off`) still read the checkout's own `origin`, which is correct there.
+- Should fix, stale approval: **holds.** `marked_read` compares `commit_id` with the event's `pull_request.head.sha`, which is the commit the workflow checks out, and a missing `commit_id` counts as not read. The stale case can fail. The label standing through later pushes is the documented fallback the suggestion allowed, and it is now on the page and in `limitations.md`. `data-model.md` and the contract were not updated (see Should fix).
+- Should fix, string lists: **holds.** Both lists are type-checked before their elements, and there is a case for each. Note that `"signers": null` is now undecided, where `or []` used to accept it. That is stricter and consistent with exit 2.
+- Nit, `(alters)` in the contract: **holds.**
+- Nit, fixture teardown: **holds.** The fixture removes the whole per-test parent directory, which holds the repositories, the keys and the stub.
+- Nit, encodings and malformed payload: **holds in part.** Every text `open()` names `utf-8`, and a payload that is not JSON exits 2. A payload that is not UTF-8, or JSON that is not an object, still escapes as exit 1 (see Nits).
+- Question, `Answered` on a finding that needed a fix: **holds** in the script, a test of two rows, FR-015.7, the user story, the reason's sentence and the page. It does not hold in `gate.feature` or `data-model.md` (see Should fix).
+- Question, the auto-merge request standing across a catch-up push: **the answer holds.** The required `gate` check on an up-to-date head orders the merge after the gate's run, and that run is the same script over the same tree.
+- Thought, who may apply the label: **holds.** "What `gated` gives up" now says it.
+
+### Blocking
+
+None.
+
+### Should fix
+
+- `features/design-and-build/gate.feature:52-62` — issue (non-blocking): FR-015.7 now holds an `Answered` blocking or should-fix finding, but the living feature's outline is still "declined or left" with four rows. `MergeGateSuite.scala:578`, the test named after that outline, now runs six rows, `answered` among them. `specs/069-merge-policy/data-model.md:53` still gives reason 7 as "declined or left". `.claude/rules/testing.md` says the acceptance scenarios live in the features, so the feature now says less than the spec and the test.
+  Suggestion: rename the outline (and the test) to "declined, answered or left", add the two `answered` rows, and update `data-model.md` row 7 to the reason's new sentence.
+  Resolved: the scenario is "…declined, answered or left…" with six rows, the spec and the test name it, and `data-model.md` says the same, f74afffb8
+- `specs/069-merge-policy/contracts/gate.md:9-11, 82-85` and `specs/069-merge-policy/data-model.md:72` — issue (non-blocking): the contract still says the settings are `.specify/merge-policy.json` "as `origin/<default>` holds it", and marked read is "its latest review ... is an approval". Neither is what the script now does. Under `--head` in another checkout, the settings and the merge base come from the running checkout's default branch, fetched as `refs/gate/default`. An approval counts only on the head commit. The exit-2 table also omits the new undecided causes: the default branch cannot be fetched into the head, a list setting is not a list, and the event payload is not JSON.
+  Suggestion: state both rules in the contract's `check` and "Marked read" sections, extend the exit-2 row, and make `data-model.md`'s "Marked read" row say "an approval of the head commit".
+  Resolved: the contract says where the settings come from under `--head`, the approval of the head commit, the label standing and the new undecided cases; the data model's row follows, f74afffb8
+
+### Nits
+
+- `.specify/extensions/design-build/scripts/gate.py:200-212` — nitpick (non-blocking): the default-branch checkout's full history is now load-bearing, and no test holds it. With a shallow top checkout and a fork head that lacks upstream's tip, `git fetch` refuses the shallow update but exits 0, and the gate then says "refs/gate/default is not known here: fetch the default branch first". I reproduced this by cloning the base with `--depth 1` in a variant of `fork-demo.sh`. The gate exits 2 and fails safe, but the message points the wrong way. `MergeGateSuite`'s workflow test (`:864-876`) checks `persist-credentials: false` but not `fetch-depth: 0`.
+  Suggestion: after the fetch, verify `refs/gate/default` in `head` and raise `Undecided` naming a shallow default-branch checkout. Also add `fetch-depth: 0` (once per checkout) to the workflow test's required lines.
+  Resolved: a default branch that does not arrive in the head says the gate's own checkout must hold its full history, and the workflow test holds both checkouts to `fetch-depth: 0`, f74afffb8
+- `.specify/extensions/design-build/scripts/gate.py:131-135, 624-628` — nitpick (non-blocking): only `json.JSONDecodeError` is caught. A payload that is not UTF-8 raises `UnicodeDecodeError`, and a JSON array raises `AttributeError` on `.get`. Both still leave `main` as a traceback with exit 1, and no case covers a malformed payload. This fails safe, but it differs from the contract's exit table.
+  Suggestion: catch `ValueError` (which covers both decode errors), raise `Undecided` when the payload is not a `dict`, and add one case.
+  Resolved: any payload that is not JSON, not UTF-8 or not an object cannot be decided, with a case, f74afffb8
+- `features/design-and-build/gate.feature:120` — nitpick (non-blocking): the two new behaviours have tests but no scenario. One test is "a pull request from a fork is judged by the repository's settings, not the fork's". The other is the stale-approval case, which sits inside the marked-read test. Each states something a reader of the feature would want to see.
+  Suggestion: add the scenarios "a pull request from a fork is judged by the repository's settings, not the fork's" and "an approval of an earlier commit does not mark the pull request read", and name the stale case's test after the second.
+  Left: nit. The fork and the stale approval are held by tests named for them; a scenario each needs glossary words (fork, head commit) the design did not settle, which is a design change for a later feature.
+
+### Questions
+
+- `.specify/extensions/design-build/scripts/gate.py:209` — thought: the fetch into `head/` is safe today because no submodule in `head/` is populated, and `fetch.recurseSubmodules` defaults to on-demand. Passing `--no-recurse-submodules` would make "runs nothing from the pull request" independent of the runner's git configuration and version. No answer is needed beyond taking it or not.
+  Resolved: the fetch passes `--no-recurse-submodules`, f74afffb8
+
+### Praise
+
+- `.specify/extensions/design-build/scripts/gate.py:198-212` — praise: the fix follows the first round's suggestion and goes one better. Pinning the default branch into the judged repository under a ref of the gate's own (`refs/gate/default`) means every later git call reads one commit, with no second remote to mix up. The docstring says why.
+- `modules/testkit/src/test/scala/com/thinkmorestupidless/ankka/testkit/MergeGateSuite.scala` fork case — praise: it reproduces the job's layout (a bare fork, the fork's `main` stating `reviewed`, and the head cloned beneath the default branch's checkout). It asserts the policy line as well as the hold, so it is red against the old script for the right reason.
+
+### Checks applied
+
+**General checklist:**
+- Applied: Correctness, Error handling, Security (a `pull_request_target` workflow and a fetch run across a trust boundary), Tests, Documentation, and Commit and PR hygiene (4 commits, all Conventional with scope `069`, types matching their content; still no pull request).
+- Skipped: Data and migrations, Concurrency, Performance, Dependencies, and API and compatibility (nothing new beyond the gate's stricter answers, which only move "passed" to "held" or "cannot decide").
+
+**Language checklists:**
+- Python: exceptions and exit codes, subprocess argument lists, and encodings.
+- Scala (tests): fixtures and teardown, whether each new case can fail, and hermeticity.
+
+**Project rules read:** `CLAUDE.md` and `.claude/rules/testing.md`, which holds the merge policy's entry and the rule on living features.
+
+**REVIEW.md, "every sample in every language":** applied. The diff reaches no SDK and adds no sample. The page's changes are prose about the gate, and the limitations entry is about the policy, not a language. Nothing is owed.
+
+**Tests run:**
+- `sbt 'testkit/testOnly *MergeGateSuite'`: 37 passed, 0 failed. This was on the machine's JDK 27, since no JDK 21 is installed, but the suite drives a Python script and git.
+- `fork-demo.sh` against this `gate.py`: held, `merge policy: gated` (quoted above).
+- A shallow-base variant of it: exit 2, with the misleading message quoted in Nits.

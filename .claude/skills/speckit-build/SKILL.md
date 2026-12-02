@@ -48,6 +48,23 @@ ends the run instead, saying what it would have asked: nothing is decided in the
 from any earlier conversation is assumed: what the design decided is in those files, and what is not
 in them was not decided.
 
+## The merge policy
+
+At its start the build reads the repository's merge policy, as the default branch states it and
+never as this branch does: `git fetch origin <default>` (a failure is not fatal), then
+`git show origin/<default>:.specify/merge-policy.json`, reading its `merge-policy` field. The
+default branch's name is `git symbolic-ref --short refs/remotes/origin/HEAD` with `origin/` taken
+off, or `main` when there is no `origin/HEAD`. The working tree's copy of the file is never what is
+read.
+
+- No file, or no field: `reviewed`.
+- `reviewed`: everything below runs as written, and the sections marked "under the gated merge
+  policy" do not run.
+- `gated`: those sections run as well.
+- Any other value: say `"<value>" is not a merge policy`, and go on as `reviewed`.
+
+Keep the policy for the end, which says which one the build ran under.
+
 ## Before anything runs
 
 Stop, having changed nothing, and say why, when:
@@ -180,10 +197,13 @@ run stops: whether to raise another is the person's call.
 ## The end
 
 Print: the pull request's URL; whether it is ready, or a draft and why; the task count (`N of N`);
-the three review lines; and that the person's next step is to review, approve and merge.
+the three review lines; the merge policy the build ran under (`merge policy: reviewed`, or
+`gated`); and the person's next step: under `reviewed`, to review, approve and merge.
 
-Never merge, tag, publish or deploy, and never mark the pull request ready while a check is still
-running, or red without the evidence that it is a flake of the default branch.
+Never tag, publish or deploy. Never merge, except by asking GitHub to merge, under the gated merge
+policy, a pull request the gate passed; never set aside or change a rule of GitHub. Never mark the
+pull request ready while a check is still running, or, under `reviewed`, red without the evidence
+that it is a flake of the default branch.
 
 ## Repairing one stage
 

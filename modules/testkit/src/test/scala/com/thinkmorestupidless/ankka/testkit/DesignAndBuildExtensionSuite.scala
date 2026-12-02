@@ -146,6 +146,9 @@ class DesignAndBuildExtensionSuite extends munit.FunSuite:
         root.resolve(".claude/skills/speckit-build")
       )
         .flatMap(dir => Files.walk(dir).iterator.asScala.filter(Files.isRegularFile(_)))
+        // Python's bytecode cache beside the gate script is the machine's, as git and the
+        // template's packer both treat it.
+        .filterNot(_.toString.contains("__pycache__"))
         .filterNot(file => Set(designSkill, buildSkill).map(root.resolve).contains(file))
         .filter(file => Files.readString(file).linesIterator.exists(_.trim.startsWith("model:")))
     assert(
@@ -175,4 +178,59 @@ class DesignAndBuildExtensionSuite extends munit.FunSuite:
   test("each command file's body is its skill's body") {
     for (command, skill) <- Seq(designCommand -> designSkill, buildCommand -> buildSkill) do
       assertEquals(split(read(command))._2, split(read(skill))._2, s"$command and $skill differ")
+  }
+
+  // features/design-and-build/merge-policy.feature and build.feature: what the build's procedure
+  // says it does under each merge policy. What it does when run is the recorded runs' (quickstart §4).
+
+  private def buildBody: String = split(read(buildSkill))._2
+
+  /** The text of one `## ` section of a body, its heading excluded. */
+  private def section(body: String, heading: String): String =
+    val lines = body.linesIterator.toList
+    val start = lines.indexWhere(_ == s"## $heading")
+    assert(start >= 0, s"no section '## $heading'")
+    lines.drop(start + 1).takeWhile(!_.startsWith("## ")).mkString("\n")
+
+  test("a repository that states no merge policy is reviewed (the build)") {
+    val policy = section(buildBody, "The merge policy")
+    assert(policy.contains("No file, or no field: `reviewed`."), policy)
+  }
+
+  test(
+    "the merge policy is read as the default branch states it, not as the change states it (the build)"
+  ) {
+    val policy = section(buildBody, "The merge policy")
+    assert(policy.contains("git show origin/<default>:.specify/merge-policy.json"), policy)
+    assert(policy.contains("never as this branch does"), policy)
+    assert(policy.contains("The working tree's copy of the file is never what is\nread."), policy)
+  }
+
+  test("a merge policy the build does not know is said and treated as reviewed (the build)") {
+    val policy = section(buildBody, "The merge policy")
+    assert(policy.contains("is not a merge policy`, and go on as `reviewed`"), policy)
+  }
+
+  test("the build tells the developer which merge policy it ran under") {
+    val end = section(buildBody, "The end")
+    assert(end.contains("the merge policy the build ran under (`merge policy: reviewed`"), end)
+  }
+
+  test(
+    "under the reviewed policy the build ends with a pull request ready for review and never merges"
+  ) {
+    val policy = section(buildBody, "The merge policy")
+    assert(policy.contains("`reviewed`: everything below runs as written"), policy)
+    val end = section(buildBody, "The end")
+    assert(end.contains("under `reviewed`, to review, approve and merge"), end)
+    assert(
+      end.contains("Never merge, except by asking GitHub to merge, under the gated merge\npolicy"),
+      end
+    )
+  }
+
+  test("the build neither merges, tags, publishes nor deploys") {
+    val end = section(buildBody, "The end")
+    assert(end.contains("Never tag, publish or deploy."), end)
+    assert(end.contains("never set aside or change a rule of GitHub"), end)
   }

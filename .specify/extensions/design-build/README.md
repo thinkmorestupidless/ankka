@@ -12,8 +12,74 @@ A spec-kit extension of two commands that run the whole feature workflow:
   `/speckit-implement`, task by task, committed as it goes; the review before the pull request
   (`/speckit-review`, a reviewer with a fresh context); the draft pull request on the right base;
   the wait for every check to finish; and marks it ready when each is green, or red only as the
-  same job fails on the default branch, said in the pull request. It never merges, tags, publishes
-  or deploys. It refuses a task list whose design did not record that analyze finished.
+  same job fails on the default branch, said in the pull request. It never tags, publishes or
+  deploys, and merges only under the gated merge policy (below), by asking GitHub. It refuses a
+  task list whose design did not record that analyze finished.
+
+## The merge policy
+
+How a pull request the build raised reaches the default branch is the repository's merge policy,
+stated in `.specify/merge-policy.json`:
+
+```json
+{
+  "merge-policy": "gated",
+  "protected-paths": [".github/**", ".specify/extensions/design-build/**"],
+  "signers": [{ "name": "A Person", "key": "ssh-ed25519 AAAA…" }]
+}
+```
+
+- **`reviewed`**, and no file at all: the build ends with the pull request ready for review; a
+  person reads it and merges it. A value the extension does not know is said and treated as
+  `reviewed`.
+- **`gated`**: the design ends with a signer's sign-off, and the build asks GitHub to merge the pull
+  request itself when every check is green and the gate passes. What the gate holds stays with a
+  person.
+
+The file is read as the default branch states it, never as a branch does, so a change cannot loosen
+the rules that judge it. It lives outside this directory on purpose: copying the extension into a
+repository brings no settings, and the repository stays `reviewed` until it states otherwise.
+
+### The sign-off
+
+Under `gated`, `/speckit-design` ends by asking you to sign the design off. The record,
+`specs/NNN/sign-off.json`, holds who signed, when, and a digest of each part of the design (the
+spec, the plan, the contracts, the task list with its boxes unticked, and each scenario the spec
+names); `sign-off.json.sig` is an SSH signature over it, by a key the default branch declares under
+`signers`. A design changed after its sign-off is signed off again with `/speckit-design --from
+sign-off`.
+
+### The gate
+
+`scripts/gate.py` (Python 3.9 or later, the standard library, git and `ssh-keygen`) decides whether
+a change may merge without a person reading it:
+
+| Subcommand | Does |
+|---|---|
+| `check [--base <b>] [--head <dir>] [--pull-request]` | passes (exit 0), holds naming every reason (1), or cannot decide (2) |
+| `sign-off [--key <file>] [--dir <spec dir>]` | writes and signs the sign-off, as a declared signer |
+| `digest [--dir <spec dir>]` | prints each part of the design and the design's digest |
+| `reasons` | lists every reason the gate can hold a change for |
+
+A change is held when it has no sign-off, its design changed or its signature does not hold, a work
+item is not done, its review is missing or unfinished, a blocking or should-fix finding was not
+fixed, it touches a protected path or the settings file, or its pull request targets another
+branch. `just gate` and `just sign-off` run the first two.
+
+### The workflow
+
+`.github/workflows/gate.yml` runs the default branch's `gate.py` on every pull request, on
+`pull_request_target`, with the pull request's head checked out as data and nothing of it executed.
+Make its check, `gate`, required on the default branch, with branches required to be up to date
+and merge-when-ready allowed.
+
+### The two labels
+
+- **`gated-merge`**: the build applies it when it asks GitHub to merge. Every gated merge is listed
+  by `gh pr list --state merged --label gated-merge`, and each has a merge report as a comment.
+- **`read-by-a-person`**: a person applies it to a held pull request they have read (an approving
+  review by a collaborator other than the author counts too, once the check is run again). The
+  gate's check then passes on the pull request; the build still never merges it.
 
 ## Where you are asked
 
@@ -66,7 +132,10 @@ Copy, from the ankka repository, these to the same paths in your repository:
 .claude/skills/speckit-build/
 ```
 
-and add `design-build` under `installed:` in `.specify/extensions.yml`. It registers no hook.
+and add `design-build` under `installed:` in `.specify/extensions.yml`. It registers no hook. A copy
+changes nothing about how pull requests merge. For `gated`, also copy
+`.github/workflows/gate.yml`, write `.specify/merge-policy.json` and merge it, and require the
+`gate` check.
 
 Do not install it with `specify extension add`: spec-kit renders an extension's commands into
 skills with a fixed set of frontmatter keys, and the `model:` line is not one of them, so both

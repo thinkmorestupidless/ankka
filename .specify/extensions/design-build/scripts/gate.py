@@ -223,6 +223,196 @@ def change_directories(top: str, base: str, changed: list) -> list:
     return sorted(d for d in dirs if git(top, "cat-file", "-e", f"{base}:{d}", check=False).returncode != 0)
 
 
+def the_directory(top: str, default: str, explicit: Optional[str]) -> str:
+    """The change's directory: `--dir` when given, else the one directory under specs/ the change adds."""
+    if explicit:
+        path = os.path.relpath(os.path.abspath(explicit), top)
+        if not os.path.isfile(os.path.join(top, path, "spec.md")):
+            raise Undecided(f"{explicit} holds no spec.md")
+        return path
+    mb = merge_base(top, default)
+    found = change_directories(top, mb, changes(top, mb))
+    if len(found) != 1:
+        named = ", ".join(found) or "none"
+        raise Undecided(f"the change adds {len(found)} directories under specs/ ({named}): name one with --dir")
+    return found[0]
+
+
+# The parts of a design. A sign-off records each one's digest; the design is any change to them.
+
+REFERENCE = re.compile(r"^\s*-\s+(?:(added|changed|removed)\s+)?`([^`]+\.feature)`:\s*(.+?)\s*$")
+SCENARIO_LINE = re.compile(r"^\s*(?:Scenario Outline|Scenario Template|Scenario|Example):\s*(.*?)\s*$")
+BOUNDARY = re.compile(r"^\s*(?:Scenario Outline|Scenario Template|Scenario|Example|Background|Rule|Feature):|^\s*@")
+CHECKED = re.compile(r"^(\s*- )\[[xX]\]", re.MULTILINE)
+
+
+def sha256(data: bytes) -> str:
+    import hashlib
+
+    return "sha256:" + hashlib.sha256(data).hexdigest()
+
+
+def read_text(top: str, path: str) -> Optional[str]:
+    full = os.path.join(top, path)
+    if not os.path.isfile(full):
+        return None
+    with open(full, encoding="utf-8") as f:
+        return f.read()
+
+
+def named_scenarios(spec: str) -> list:
+    """The scenarios a spec names, as (feature file, scenario name); a `removed` one is not named."""
+    named = []
+    for line in spec.splitlines():
+        m = REFERENCE.match(line)
+        if m and m.group(1) != "removed":
+            named.append((m.group(2), m.group(3)))
+    return named
+
+
+def scenario_text(feature: str, name: str) -> Optional[str]:
+    """One scenario's text, from its line to the next scenario, with its file's Background."""
+    lines = feature.splitlines()
+
+    def block(start: int) -> list:
+        out = [lines[start]]
+        for line in lines[start + 1 :]:
+            if BOUNDARY.match(line):
+                break
+            out.append(line)
+        return out
+
+    background = []
+    for i, line in enumerate(lines):
+        if re.match(r"^\s*Background:", line):
+            background = block(i)
+            break
+    for i, line in enumerate(lines):
+        m = SCENARIO_LINE.match(line)
+        if m and m.group(1) == name:
+            return "\n".join(background + block(i)) + "\n"
+    return None
+
+
+def design_parts(top: str, directory: str) -> dict:
+    """Each part of the design and its digest; a part that should exist and does not is `missing`."""
+    parts = {}
+    for name in ("spec.md", "plan.md"):
+        text = read_text(top, f"{directory}/{name}")
+        parts[name] = sha256(text.encode()) if text is not None else "missing"
+    tasks = read_text(top, f"{directory}/tasks.md")
+    # Marking a work item done is the build's work, not a change to what was signed.
+    parts["tasks.md"] = sha256(CHECKED.sub(r"\1[ ]", tasks).encode()) if tasks is not None else "missing"
+    contracts = os.path.join(top, directory, "contracts")
+    if os.path.isdir(contracts):
+        for dirpath, _, files in os.walk(contracts):
+            for f in files:
+                full = os.path.join(dirpath, f)
+                with open(full, "rb") as fh:
+                    parts[os.path.relpath(full, os.path.join(top, directory))] = sha256(fh.read())
+    for feature_file, name in named_scenarios(read_text(top, f"{directory}/spec.md") or ""):
+        feature = read_text(top, feature_file)
+        text = scenario_text(feature, name) if feature is not None else None
+        parts[f"{feature_file}#{name}"] = sha256(text.encode()) if text is not None else "missing"
+    return dict(sorted(parts.items()))
+
+
+def design_digest(parts: dict) -> str:
+    return sha256("".join(f"{k}\t{v}\n" for k, v in sorted(parts.items())).encode())
+
+
+def digest(args: argparse.Namespace) -> int:
+    top = toplevel(os.getcwd())
+    directory = the_directory(top, default_branch(top), args.dir)
+    parts = design_parts(top, directory)
+    for k, v in parts.items():
+        print(f"{k} {v}")
+    print(f"design {design_digest(parts)}")
+    return 0
+
+
+# The sign-off: who signed, when, and which design, under a declared signer's key.
+
+NAMESPACE = "sign-off@design-build"
+RECORD = "sign-off.json"
+
+
+def key_material(line: str) -> str:
+    """An OpenSSH public key line without its comment: its type and its base64."""
+    return " ".join(line.split()[:2])
+
+
+def public_key_of(path: str) -> str:
+    """The public half of a key: the file itself when it is one, its `.pub`, or what ssh-keygen derives."""
+    with open(path, encoding="utf-8", errors="replace") as f:
+        first = f.readline().strip()
+    if first.startswith(("ssh-", "ecdsa-", "sk-")):
+        return key_material(first)
+    if os.path.isfile(path + ".pub"):
+        with open(path + ".pub") as f:
+            return key_material(f.read().strip())
+    ran = subprocess.run(["ssh-keygen", "-y", "-f", path], capture_output=True, text=True, stdin=subprocess.DEVNULL)
+    if ran.returncode != 0:
+        raise SignOffRefused(f"the public half of {path} cannot be read: {ran.stderr.strip()}")
+    return key_material(ran.stdout.strip())
+
+
+class SignOffRefused(Exception):
+    """No sign-off is recorded: exit 2, saying why."""
+
+
+def sign_off(args: argparse.Namespace) -> int:
+    import datetime
+
+    top = toplevel(os.getcwd())
+    default = default_branch(top)
+    settings = read_settings(top, default)
+    try:
+        if not settings.signers:
+            raise SignOffRefused(f"this repository declares no signers (in {SETTINGS} on origin/{default})")
+        key = args.key or git(top, "config", "--get", "user.signingkey", check=False).stdout.strip()
+        if not key:
+            raise SignOffRefused("no key: pass --key, or set git config user.signingkey")
+        if key.startswith("key::"):
+            raise SignOffRefused("user.signingkey is a literal key: pass the key's file with --key")
+        key = os.path.expanduser(key)
+        if not os.path.isfile(key):
+            raise SignOffRefused(f"the key {key} is not there")
+        public = public_key_of(key)
+        signer = next((s["name"] for s in settings.signers if key_material(s["key"]) == public), None)
+        if signer is None:
+            raise SignOffRefused(f"the key {key} is not a signer's: origin/{default} declares " + ", ".join(s["name"] for s in settings.signers))
+        directory = the_directory(top, default, args.dir)
+        parts = design_parts(top, directory)
+        record = {
+            "signer": signer,
+            "signed-at": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+            "design": {"digest": design_digest(parts), "parts": parts},
+        }
+        path = os.path.join(top, directory, RECORD)
+        for stale in (path, path + ".sig"):
+            if os.path.exists(stale):
+                os.remove(stale)
+        with open(path, "w", encoding="utf-8") as f:
+            f.write(json.dumps(record, indent=2, ensure_ascii=False) + "\n")
+        try:
+            ran = subprocess.run(["ssh-keygen", "-Y", "sign", "-n", NAMESPACE, "-f", key, path], capture_output=True, text=True)
+        except FileNotFoundError:
+            ran = None
+        if ran is None or ran.returncode != 0 or not os.path.isfile(path + ".sig"):
+            for written in (path, path + ".sig"):
+                if os.path.exists(written):
+                    os.remove(written)
+            raise SignOffRefused("the signature could not be made: " + (ran.stderr.strip() if ran else "ssh-keygen is not on PATH"))
+    except SignOffRefused as e:
+        print(f"no sign-off recorded: {e}", file=sys.stderr)
+        return 2
+    print(f"signed off by {signer} at {record['signed-at']}")
+    print(f"design {record['design']['digest']}")
+    print(f"recorded in {directory}/{RECORD} and {directory}/{RECORD}.sig; commit both")
+    return 0
+
+
 @dataclass
 class Judged:
     """What `decide` found: everything the reasons and `check` need to say it."""
@@ -309,8 +499,9 @@ def main(argv: list) -> int:
             return 0
         if args.command == "check":
             return check(args)
-        print(f"gate.py {args.command}: not implemented", file=sys.stderr)
-        return 2
+        if args.command == "digest":
+            return digest(args)
+        return sign_off(args)
     except Undecided as e:
         print(f"the gate cannot decide: {e}", file=sys.stderr)
         return 2

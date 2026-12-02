@@ -288,3 +288,161 @@ class MergeGateSuite extends munit.FunSuite:
       val ran = repo.gate("check")
       assertEquals(ran.code, 2, ran.out)
   }
+
+  // features/design-and-build/sign-off.feature: what the record holds and when one is made.
+
+  /** A gated repository with one declared signer, and a change on its branch. */
+  private def gatedWithSigner(repo: Repo, protectedPaths: Seq[String] = Nil): Key =
+    val key = repo.key("signer")
+    onMain(repo, settings("gated", protectedPaths, Seq("Some One" -> key)))
+    change(repo)
+    key
+
+  /** The design's digest, as `gate.py digest` prints it on its last line. */
+  private def designDigest(repo: Repo): String =
+    val ran = repo.gate("digest")
+    assert(ran.passed, ran.out)
+    val line = ran.out.linesIterator.find(_.startsWith("design ")).getOrElse(fail(ran.out))
+    line.stripPrefix("design ").trim
+
+  /** The design's digest as the sign-off recorded it. */
+  private def recordedDigest(repo: Repo): String =
+    val text = repo.read("specs/070-thing/sign-off.json")
+    "\"digest\"\\s*:\\s*\"([^\"]+)\"".r.findFirstMatchIn(text).getOrElse(fail(text)).group(1)
+
+  private def signOff(repo: Repo, key: Key): Ran =
+    repo.gate("sign-off", "--key", key.path.toString)
+
+  repoFixture.test("a sign-off records who signed, when, and the design they signed") { repo =>
+    val key = gatedWithSigner(repo)
+    val ran = signOff(repo, key)
+    assert(ran.passed, ran.out)
+    val record = repo.read("specs/070-thing/sign-off.json")
+    assert(record.contains("\"signer\": \"Some One\""), record)
+    assert(
+      "\"signed-at\": \"\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\dZ\"".r
+        .findFirstIn(record)
+        .isDefined,
+      record
+    )
+    for part <- Seq(
+        "spec.md",
+        "plan.md",
+        "tasks.md",
+        "contracts/a.md",
+        "features/things/things.feature#a thing is done"
+      )
+    do assert(record.contains(s"\"$part\""), s"$part is not a part of the design:\n$record")
+    assert(!record.contains("another thing is done"), "a scenario the spec does not name is a part")
+    assert(!record.contains("review.md"), "the review is a part of the design")
+    assertEquals(recordedDigest(repo), designDigest(repo))
+  }
+
+  repoFixture.test("a sign-off carries the signature of the developer who signed") { repo =>
+    val key = gatedWithSigner(repo)
+    assert(signOff(repo, key).passed)
+    val allowed = repo.dir.getParent.resolve("allowed")
+    Files.writeString(allowed, s"tester ${key.publicKey}\n")
+    val verified = run(
+      repo.dir,
+      Map.empty,
+      "sh",
+      "-c",
+      s"ssh-keygen -Y verify -f $allowed -I tester -n sign-off@design-build " +
+        "-s specs/070-thing/sign-off.json.sig < specs/070-thing/sign-off.json"
+    )
+    assert(verified.passed, verified.out)
+  }
+
+  repoFixture.test("a developer whose signature cannot be made records no sign-off") { repo =>
+    val signer   = repo.key("signer")
+    val stranger = repo.key("stranger")
+    val cases    = Seq(
+      ("no signers are declared", settings("gated"), signer.path.toString, "declares no signers"),
+      (
+        "a key that is no signer's",
+        settings("gated", Nil, Seq("Some One" -> signer)),
+        stranger.path.toString,
+        "is not a signer's"
+      ),
+      (
+        "a key that is not there",
+        settings("gated", Nil, Seq("Some One" -> signer)),
+        repo.dir.getParent.resolve("nowhere").toString,
+        "nowhere"
+      )
+    )
+    for (name, stated, keyPath, says) <- cases do
+      onMain(repo, stated)
+      change(repo, s"070-thing-${name.hashCode.abs}")
+      val ran = repo.gate("sign-off", "--key", keyPath)
+      assertEquals(ran.code, 2, s"$name:\n${ran.out}")
+      assert(ran.out.contains(says), s"$name:\n${ran.out}")
+      assert(!Files.exists(repo.dir.resolve("specs/070-thing/sign-off.json")), name)
+      assert(!Files.exists(repo.dir.resolve("specs/070-thing/sign-off.json.sig")), name)
+  }
+
+  repoFixture.test("a design that changed after its sign-off is no longer signed off") { repo =>
+    val key = gatedWithSigner(repo)
+    assert(signOff(repo, key).passed)
+    repo.commit("signed off")
+    val signed                             = recordedDigest(repo)
+    val parts: Seq[(String, Repo => Repo)] = Seq(
+      "the spec" -> (_.write(
+        "specs/070-thing/spec.md",
+        repo.read("specs/070-thing/spec.md") + "\nMore.\n"
+      )),
+      "the plan" -> (_.write("specs/070-thing/plan.md", "# Plan\n\nDo another thing.\n")),
+      "a contract the plan names" -> (_.write(
+        "specs/070-thing/contracts/a.md",
+        "# Contract\n\nAnother shape.\n"
+      )),
+      "a scenario the spec names" -> (_.write(
+        "features/things/things.feature",
+        feature.replace("Then it is done\n", "Then it is done twice\n")
+      )),
+      "the wording of a work item" -> (_.write(
+        "specs/070-thing/tasks.md",
+        repo.read("specs/070-thing/tasks.md").replace("first thing", "first things")
+      )),
+      "the number of work items" -> (_.write(
+        "specs/070-thing/tasks.md",
+        repo.read("specs/070-thing/tasks.md") + "- [ ] T003 Do a third thing in c.scala\n"
+      ))
+    )
+    for (part, edit) <- parts do
+      edit(repo)
+      assertNotEquals(designDigest(repo), signed, s"$part changed and the design did not")
+      repo.git("checkout", "--", ".")
+    assertEquals(designDigest(repo), signed, "the design moved with nothing changed")
+  }
+
+  repoFixture.test("a work item marked done does not change the design that was signed off") {
+    repo =>
+      val key = gatedWithSigner(repo)
+      repo.write(
+        "specs/070-thing/tasks.md",
+        "- [ ] T001 Do the first thing in a.scala\n- [ ] T002 Two\n"
+      )
+      assert(signOff(repo, key).passed)
+      val signed = recordedDigest(repo)
+      repo.write(
+        "specs/070-thing/tasks.md",
+        "- [X] T001 Do the first thing in a.scala\n- [x] T002 Two\n"
+      )
+      assertEquals(designDigest(repo), signed)
+  }
+
+  repoFixture.test("a scenario a feature file does not hold is a part that cannot match") { repo =>
+    gatedWithSigner(repo)
+    repo.write(
+      "specs/070-thing/spec.md",
+      repo.read("specs/070-thing/spec.md") +
+        "- added `features/things/things.feature`: a thing nobody wrote\n" +
+        "- removed `features/things/things.feature`: an old thing\n"
+    )
+    val ran = repo.gate("digest")
+    assert(ran.passed, ran.out)
+    assert(ran.out.contains("features/things/things.feature#a thing nobody wrote missing"), ran.out)
+    assert(!ran.out.contains("an old thing"), ran.out)
+  }

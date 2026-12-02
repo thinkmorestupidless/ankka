@@ -267,3 +267,11 @@ was first written before a second round had run; that round ran at the start of 
 FR-020 and FR-022 letting a held pull request marked read be asked to merge (high, aligned with R8
 and clarification 9) and "approval" used of the sign-off (medium), and both were applied. The
 third round found nothing above LOW.
+
+## Found during implementation
+
+- **T013, a principal with spaces** (2026-12-02). `ssh-keygen -Y verify` accepts a quoted principal
+  with spaces (OpenSSH 10.3), but an allowed-signers principal is a pattern: a signer named `*`
+  would match every key. The gate therefore writes each declared signer under a principal of its
+  own position, `signer-<n>` in the order the default branch lists them, and the name is read from
+  the settings, never from the allowed-signers file.

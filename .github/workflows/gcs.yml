@@ -41,4 +41,5 @@ jobs:
           java-version: "21"
           cache: sbt
       - uses: sbt/setup-sbt@v1
+      - uses: ./.github/actions/maven-central-mirror
       - run: sbt -Dankka.cluster.tests=off -Dankka.template.tests=off -Dankka.gcs.tests=on 'controlPlane/testOnly *GcsCompatibilitySuite'

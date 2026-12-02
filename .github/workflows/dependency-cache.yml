@@ -1,0 +1,48 @@
+# Keeps a copy of the build's dependencies in `main`'s cache, where every pull request and every tag
+# can read it.
+#
+# `ci` runs on pull requests only, and a cache saved by a pull request belongs to that pull request:
+# GitHub lets a run read its own branch's caches and the default branch's, nobody else's. With no
+# run on `main` there was no cache on `main`, so every new pull request and every release tag began
+# with an empty one and some twenty jobs each downloaded everything at once — which is what Maven
+# Central's per-address limit answers with HTTP 429 (see `.github/actions/maven-central-mirror`).
+#
+# The cache is `actions/setup-java`'s own (`cache: sbt`), under the key the jobs in `ci` and
+# `release` compute: a hash of the build's files, with no fallback to an older key. So this runs when
+# one of those files changes on `main`, resolves everything, and the action's post step saves it. A
+# pull request that changes no build file then restores it whole; one that does (a dependency
+# update) still starts cold, and the mirror is what it relies on.
+#
+# Linux only: the key carries the runner's platform, and the one macOS job in `ci` is the native
+# image, which starts cold either way.
+name: dependency-cache
+on:
+  push:
+    branches: [main]
+    paths:
+      - '**/*.sbt'
+      - '**/project/build.properties'
+      - '**/project/**.scala'
+      - '.github/workflows/dependency-cache.yml'
+      - '.github/actions/maven-central-mirror/**'
+  workflow_dispatch:
+concurrency:
+  group: dependency-cache
+  cancel-in-progress: true
+jobs:
+  warm:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0   # sbt-dynver derives the version from tags; a shallow clone sees none
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: "21"
+          cache: sbt
+      - uses: sbt/setup-sbt@v1
+      - uses: ./.github/actions/maven-central-mirror
+      # Every project's dependencies in every configuration, and the compiler bridge with them.
+      - run: sbt update

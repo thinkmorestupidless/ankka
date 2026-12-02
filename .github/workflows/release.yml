@@ -42,6 +42,7 @@ jobs:
           java-version: "21"
           cache: sbt
       - uses: sbt/setup-sbt@v1
+      - uses: ./.github/actions/maven-central-mirror
       # dynver appends a timestamp and -SNAPSHOT when the working tree is dirty, so a dirty tree
       # turns a tag into a snapshot and ci-release then takes the snapshot path. v0.1.0 published
       # 0.1.0+0-963a43e8+20260919-1005-SNAPSHOT that way. The cause was this build's own
@@ -159,6 +160,7 @@ jobs:
           java-version: "21"
           cache: sbt
       - uses: sbt/setup-sbt@v1
+      - uses: ./.github/actions/maven-central-mirror
       # The same clean-tree rule as the publish job: an image tagged with a -SNAPSHOT version is
       # not a release image, and the registry should never hold one under a release's name.
       - name: The version comes from a clean tree, or not at all
@@ -378,6 +380,7 @@ jobs:
           java-version: "21"
           cache: sbt
       - uses: sbt/setup-sbt@v1
+      - uses: ./.github/actions/maven-central-mirror
       - name: The version comes from a clean tree, or not at all
         run: |
           git update-index -q --refresh
@@ -437,6 +440,7 @@ jobs:
           cache: sbt
           github-token: ${{ github.token }}
       - uses: sbt/setup-sbt@v1
+      - uses: ./.github/actions/maven-central-mirror
       - name: The version comes from a clean tree, or not at all
         run: |
           git update-index -q --refresh
@@ -723,6 +727,7 @@ jobs:
           java-version: "21"
           cache: sbt
       - uses: sbt/setup-sbt@v1
+      - uses: ./.github/actions/maven-central-mirror
       - name: Is this version already on Maven Central?
         id: central
         run: |

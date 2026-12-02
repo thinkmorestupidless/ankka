@@ -63,6 +63,7 @@ jobs:
           java-version: "21"
           cache: sbt
       - uses: sbt/setup-sbt@v1
+      - uses: ./.github/actions/maven-central-mirror
       - uses: dtolnay/rust-toolchain@1.99.1  # as sdks/rust/rust-toolchain.toml pins it
         if: matrix.project == 'sidecar'
         with:

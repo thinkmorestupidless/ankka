@@ -441,6 +441,18 @@ decisions. A Pekko bump merged here is then mirrored across the family (`ankka-b
   new user saw. `Init.runWithoutNoise` now relays the child's stderr and drops lines starting
   `SLF4J:`; it relays byte by byte so a line with no newline (a prompt) is not held back. Stdin and
   stdout are still inherited.
+- **Maven Central answers a hosted runner with HTTP 429, and a retry makes it worse** (2026-12-02).
+  It limits requests per IP address and a GitHub runner shares its address with every other project.
+  Five pull requests and the v0.20.0 release each lost jobs to it before sbt had started (`could not
+  retrieve sbt 1.13.1`), and a job that hung on the same download ran to its timeout. Two things
+  keep the build off it. Every sbt job runs `.github/actions/maven-central-mirror` after
+  `sbt/setup-sbt`, which writes `~/.sbt/repositories` with Google's mirror first; Maven Central is
+  second under the name `maven-central-itself`, because sbt moves a repository named
+  `maven-central` (or `public`) to the front. And `dependency-cache.yml` resolves the build on a
+  push to `main` that changes a build file, so `main` holds the `cache: sbt` cache a pull request
+  and a tag can read; `setup-java`'s key has no fallback, so a pull request that changes
+  `Dependencies.scala` still starts cold and relies on the mirror alone. Gradle and Maven steps do
+  not go through the mirror.
 - **`actions/checkout` hijacks pushes to any other GitHub repository.** It persists the workflow's
   token as `http.https://github.com/.extraheader`, which matches *every* github.com URL and beats
   the `x-access-token:<token>@host` credentials written into a push URL. The release's template

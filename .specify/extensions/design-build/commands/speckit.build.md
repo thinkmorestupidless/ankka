@@ -223,8 +223,12 @@ These steps replace steps 3 to 5 above; step 1 and step 2 run as written.
      finish (`gh pr checks --watch`), and when it is not green go on as held. Then
      `gh pr merge --auto --squash`. Never `--admin`. A refusal: remove the label, leave the pull
      request ready, say which rule refused it in GitHub's own words, and end.
-4. **Waiting to merge.** Poll the pull request (`gh pr view --json state,mergeStateStatus`) every
-   minute, with no bound on the wait. Merged: go to the merge report. Behind the default branch:
+4. **Waiting to merge.** Poll the pull request (`gh pr view --json
+   state,mergeStateStatus,reviewDecision`) every minute, with no bound on the wait. Merged: go to
+   the merge report. A `reviewDecision` of `REVIEW_REQUIRED` or `CHANGES_REQUESTED`: GitHub
+   accepted the request but requires a person's review, which no wait brings; withdraw the request
+   (`gh pr merge --disable-auto`), remove the label, leave the pull request ready, say that
+   GitHub's rules require a person's approving review, and end. Behind the default branch:
    `git fetch origin <default>`, `git merge origin/<default>`, push, and go back to step 1 of
    "Watching the checks", then run the gate again. A conflict is never resolved by the build: on a
    conflict (abort the merge, `git merge --abort`), or checks that cannot be made green after

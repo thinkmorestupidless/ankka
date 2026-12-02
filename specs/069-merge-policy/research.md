@@ -283,3 +283,74 @@ third round found nothing above LOW.
   never as a bullet, so it is no finding. With these rules every review on disk reads as finished,
   and the two should-fix findings that were declined (061's and 065's) are named.
   `MergeGateSuite` reads every review under `specs/`.
+- **T025, the scratch repository** (2026-12-02). `thinkmorestupidless/merge-policy-scratch`,
+  private, from `ankka init --project --services orders,stock` with this branch's extension,
+  skills and `gate.yml`. `main` requires the `gate` check, branches up to date, admins included;
+  merge-when-ready allowed, squash only. One signer, "Scratch Signer", with a key made for it and
+  kept outside the repository. Two fixtures were merged by hand before the runs: the template's pin
+  of this branch's unpublished snapshot moved to 0.19.0 (#2), and the gated policy (#3). The runs
+  were driven by hand: each small designed change signed off with `gate.py sign-off`, then the
+  build skill's commands in order, as a script, from "Raising the pull request" to the merge
+  (the person's choice: a full `/speckit-build` per run tests an agent reading the skill, which
+  this does not).
+- **T026, does `pull_request_target` satisfy a required check** (2026-12-02). Yes: on #1 the job
+  `gate` from `pull_request_target` is the check the rule names; with it green and other checks red
+  the pull request was `UNSTABLE`, not `BLOCKED`, and `CLEAN` once those were green. The
+  alternative in R3 is not needed.
+- **T027 and T030, the recorded runs** (2026-12-02), on `merge-policy-scratch`:
+  - (a) #1, no policy on `main`: the gate says `merge policy: reviewed` and passes; the pull
+    request ends ready and `CLEAN`, never merged.
+  - (b) #4, gated and signed off: merged at 8919d48 with no review, labelled `gated-merge`.
+  - (c) #5, one spec line changed after the sign-off: held with `design-changed: changed since the
+    sign-off: spec.md`, the `gate` check red, reasons written under `## Held for a person`; signed
+    off again and the steps started again: merged at 1160744.
+  - (d) #6, a change to `.github/workflows/deploy.yml`: held with `protected-path`. Labelled
+    `read-by-a-person` by hand, the check went green, its log saying the reason and `marked read
+    by thinkmorestupidless (label read-by-a-person)`; the steps started again ran the gate on the
+    checkout, still held, and did not ask for the merge.
+  - (e) #8 and #7, two signed-off changes at once: #8 merged; #7, behind, was brought up to date
+    by merging `main` in and merged at 70bb936. Its first attempt found a defect (below).
+  - (f) #9, the gate's workflow disabled: no `gate` check appeared; the steps said the gate is not
+    among the checks and ended as `reviewed`, ready and `BLOCKED` by the missing required check.
+  - (g) #10 and #11. With merge-when-ready disallowed and nothing else blocking, `gh pr merge
+    --auto` on a pull request already mergeable merges it at once (#10): disallowing merge-when-ready
+    blocks nothing GitHub's rules allow, so the row as written in quickstart did not happen. The
+    scenario is about a required review, so it was run with one approving review required (#11):
+    with merge-when-ready disallowed, refused in GitHub's words ("Auto merge is not allowed for
+    this repository"), label removed, left ready; with it allowed, GitHub accepted the request and
+    held the pull request `BLOCKED` on `REVIEW_REQUIRED`, which the skill as first written would
+    have waited on for ever (below). Fixed, then left ready with the reason said.
+  - (h) the merge reports on #4 and #5. #5's evidence: `a counted thing is done` by
+    `ThingsFeaturesSuite` under `tests`, pass; `an ordered thing is recorded` by
+    `OrderedThingSuite` under `checks (orders, scala) / orders`, pass; `a thing nobody tested`, no
+    evidence found. No run produced a test whose check was skipped; that row is held only by the
+    skill's text and its test.
+  - (i) the steps started again after #7, #8 and #10 merged: each got its report, #4 and #5 were
+    left alone, `main` unchanged.
+  - (j) #6, merged by the person after it was held: no report, and `gh pr list --state merged
+    --label gated-merge` lists #4, #5, #7, #8 and #10 and not #6.
+- **Defects the runs found, fixed in the skill** (2026-12-02). (1) Applying `gated-merge` starts
+  the gate again (`labeled` is one of its triggers), and a merge asked for before that run reported
+  was refused: "Required status check "gate" is expected". The build now waits for the checks the
+  label starts. (2) A required review: GitHub accepts the merge request and waits; the build now
+  withdraws it, removes the label and says GitHub requires a person's approving review. (3) A job
+  a repository runs on push and on pull requests is listed twice by `gh pr checks`; the report
+  reads each check's pull request run.
+- **R10, telling a person's merge from the build's** (2026-12-02). It cannot be done when both are
+  one account: `gh pr merge --auto` on a mergeable pull request merges at once with no auto-merge
+  event, and `MergedEvent`'s actor is the same login. Asked; the person narrowed the edge case: a
+  merge while the build's request stands is a gated merge (clarification, FR-031, SC-006).
+- **Seen in passing, not this feature's**: GitHub once left a finished job's check `IN_PROGRESS` on
+  #4 for twenty minutes, so `gh pr checks --watch` never returned until the run was re-run; and the
+  project template's `ci.yml` fails its push run after a force-push, diffing from a `before`
+  commit the remote no longer has.
+- **T035, the family's pull requests** (2026-12-02), each a draft on `chore/merge-policy`, the
+  family and product repositories the person chose: ankka-affiliates#2, ankka-bus#1,
+  ankka-cloud-website#2, ankka-flow#24, ankka-for-plumbers-android#4, ankka-for-plumbers-ios#2,
+  ankka-for-plumbers#4, ankka-for-trades#3, ankka-games#2, ankka-papercast#1, ankka-predictions#11,
+  ankka-projects#3, ankka-reasoning#17, ankka-replication#4, ankka-satisfaction#9,
+  ankka-vendor#22, food-android#4, food-ios#4, village-food#11, voice#4, ankka-modules#49. Seven
+  that had only `bdd` (the plumbers three, trades, projects, reasoning, voice) also got `review`
+  and its `after_implement` hook. `programme` is not among them: its default branch has no
+  `.specify/` at all. Left out by the person's choice: atlas-omnium, terraform-provider-akka,
+  forecast-bench, tradingpit-design, ankka-experiment-proposals.

@@ -398,7 +398,8 @@ class DesignAndBuildExtensionSuite extends munit.FunSuite:
   ) {
     says(
       gatedSteps,
-      "A refusal: remove the label, leave the pull request ready, say which rule refused it in GitHub's own words, and end."
+      "A refusal: remove the label, leave the pull request ready, say which rule refused it in GitHub's own words, and end.",
+      "A `reviewDecision` of `REVIEW_REQUIRED` or `CHANGES_REQUESTED`: GitHub accepted the request but requires a person's review, which no wait brings; withdraw the request (`gh pr merge --disable-auto`), remove the label, leave the pull request ready"
     )
   }
 

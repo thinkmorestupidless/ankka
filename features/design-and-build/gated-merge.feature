@@ -66,7 +66,7 @@ Feature: The gated merge
 
   Scenario: a gated pull request that conflicts with the default branch is left ready and the developer told
     Given a pull request the build asked GitHub to merge
-    When the default branch moves and cannot be merged into the change's branch with every check green
+    When the default branch moves and cannot be merged into the change's branch without a conflict
     Then the pull request is marked ready and not merged
     And the developer is told the change's branch conflicts with the default branch
 

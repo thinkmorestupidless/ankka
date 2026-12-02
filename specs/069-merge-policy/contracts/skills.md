@@ -63,7 +63,7 @@ The working tree's copy of the file is never what is read.
        leave the pull request ready, say which rule in GitHub's words, end.
   4. **Waiting to merge**: poll the pull request. Merged: go to the report. Behind the default
      branch: fetch, merge `origin/<default>` into the branch, push, wait for the checks from step 1
-     of today's procedure, run the gate again. A conflict, or checks that cannot be made green
+     of today's procedure, run the gate again. A conflict is never resolved by the build; a conflict, or checks that cannot be made green
      after it: withdraw the request (`gh pr merge --disable-auto`), remove the label, leave it
      ready, say the branches conflict, end. No bound on the wait.
 - **The merge report**: `contracts/merge-report.md`. A failure to write it is said and changes

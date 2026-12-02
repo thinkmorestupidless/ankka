@@ -258,3 +258,7 @@ until it lands.
 - How an empty findings section is written in `review.md` ("None." or absent), from the reviews on
   disk.
 - R10's timeline question.
+
+## Design finished
+
+2026-12-02: analyze reported nothing above LOW.

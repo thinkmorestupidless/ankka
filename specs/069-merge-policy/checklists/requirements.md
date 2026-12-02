@@ -38,7 +38,3 @@
   as spec 061 does: they are the feature's subject, not a choice of implementation.
 - "Approval" and "digest" are glossary terms in other senses; the spec says "sign-off" and "merge
   report". The glossary entries are written by the `bdd` hook and settled at clarify.
-- Left for clarify: whether a sign-off must be a signed commit in ankka; whether a decision the
-  person answers during the build should count as a fresh sign-off (the spec says it holds the pull
-  request until they sign off again); ankka's own list of protected paths; the eight proposed
-  glossary terms.

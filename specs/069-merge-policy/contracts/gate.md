@@ -24,7 +24,7 @@ held for a person: 2 reasons
 - not-signed-off: specs/070-thing has no sign-off
   removes it: a signer signs off the design: /speckit-design --from sign-off
 - protected-path: .github/workflows/ci.yml (altered) is under .github/**
-  removes it: a person reads the pull request and marks it read
+  taken on: a person reads the pull request and marks it read
 ```
 
 or `merge policy: gated` / `passed`, or `merge policy: reviewed` / `passed` (nothing else read), or

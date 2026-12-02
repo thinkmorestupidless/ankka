@@ -42,7 +42,7 @@ signed off, signature missing / not verifying / not a declared signer's ──�
 
 The ten reasons, with the id `gate.py` prints and the page lists.
 
-| # | Id | Held when | What removes it |
+| # | Id | Held when | What removes it, or who takes it on |
 |---|---|---|---|
 | 1 | `no-change-directory` | the change adds no directory under `specs/`, or more than one | a person marks the pull request read |
 | 2 | `not-signed-off` | the change's directory has no `sign-off.json` | a signer signs off |

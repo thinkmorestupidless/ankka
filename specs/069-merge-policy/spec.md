@@ -375,15 +375,14 @@ said would happen. Run the documentation check and confirm the page passes.
   the second must first be brought up to date with the default branch and checked again. Where they
   do and the host does not bring it up to date itself, the second's build merges the default branch
   into its branch, pushes, and waits for the checks and the gate again.
-- The default branch cannot be merged into the change's branch cleanly. The build does not merge
-  the pull request and does not guess at what the two changes meant together beyond what it can
-  show still builds and passes: where it cannot, it leaves the pull request ready and tells the
-  person the branches conflict.
+- The default branch cannot be merged into the change's branch without a conflict. The build
+  resolves nothing: code it wrote to settle a conflict would be code no review read. It withdraws
+  its request to merge, leaves the pull request ready, and tells the person the branches conflict.
 - Bringing the branch up to date changes nothing the person signed and nothing the gate reads as
   the change: what the default branch already holds is not what the change touched.
 - The review settled every finding, and one blocking finding was declined with a reason the person
   gave during the build. It was still not fixed, so the pull request is held; the person who
-  declined it approves the pull request.
+  declined it marks the pull request read and merges it.
 - The merge happened but the session ended before the merge report. Typing the build again finds
   the merged pull request without a report and writes it.
 - A person merges a gated pull request by hand before the host does. It is their merge; no merge
@@ -456,7 +455,7 @@ said would happen. Run the documentation check and confirm the page passes.
   8. the change adds, alters, renames or removes a file under a protected path;
   9. the change alters the merge policy, the protected paths or the signers;
   10. the pull request targets a branch other than the default branch.
-- **FR-016**: A held gate MUST name every reason it found, each with what would remove it, and not
+- **FR-016**: A held gate MUST name every reason it found, each with what would remove it or how a person takes it on, and not
   stop at the first.
 - **FR-017**: Under `reviewed`, the gate MUST pass without reading the change.
 - **FR-018**: A repository MUST be able to declare its protected paths in the same place as its
@@ -499,8 +498,8 @@ said would happen. Run the documentation check and confirm the page passes.
   on; a merged one without a merge report gets its report.
 - **FR-028a**: While a gated pull request waits to merge and the host reports it behind the default
   branch, the build MUST merge the default branch into the change's branch, push, and wait for
-  every check and the gate again. When that merge conflicts and the build cannot resolve it with
-  every check green afterwards, it MUST leave the pull request ready and unmerged, say that the
+  every check and the gate again. When that merge conflicts, the build MUST NOT resolve the
+  conflict: it MUST withdraw its request to merge, leave the pull request ready and unmerged, say that the
   branches conflict, and end. The gate MUST judge a change by what it alters relative to the
   default branch, so that bringing a branch up to date adds no reason.
 - **FR-029**: After a gated merge the build MUST NOT tag, publish or deploy.
@@ -608,9 +607,10 @@ said would happen. Run the documentation check and confirm the page passes.
   uses is its own choice and the build works with either. A merge queue brings a pull request up
   to date itself; merge-when-ready does not, and GitHub offers no merge queue to a repository on a
   user account, which ankka is, so there the build keeps the branch up to date (FR-028a).
-- Turning a repository `gated` takes three things the build does not do: stating the policy, adding
-  the gate to the checks the default branch requires, and setting the host to allow a pull request
-  to merge when its checks pass without an approving review. The host's settings are changed by a
+- Turning a repository `gated` takes five things the build does not do: stating the policy,
+  declaring the signers, adding the gate to the checks the default branch requires, setting the
+  host to allow a pull request to merge when its checks pass without an approving review, and
+  making the label by which a held pull request is marked read. The host's settings are changed by a
   person with the rights to change them; for ankka that is done by hand when this feature merges.
 - The sign-off is asked through the same question mechanism as every design question (spec 061), so
   it keeps the design's turn and its model.

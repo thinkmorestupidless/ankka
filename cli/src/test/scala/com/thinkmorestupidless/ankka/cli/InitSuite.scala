@@ -48,6 +48,53 @@ class InitSuite extends munit.FunSuite:
     )
   }
 
+  private def relayed(text: String): String =
+    val out = new java.io.ByteArrayOutputStream
+    Init.relayWithoutNoise(new java.io.ByteArrayInputStream(text.getBytes("UTF-8")), out)
+    out.toString("UTF-8")
+
+  test("the logger lines `sbt new` opens with are dropped, and nothing else is") {
+    val slf4j =
+      """SLF4J: Failed to load class "org.slf4j.impl.StaticLoggerBinder".
+        |SLF4J: Defaulting to no-operation (NOP) logger implementation
+        |SLF4J: See http://www.slf4j.org/codes.html#StaticLoggerBinder for further details.
+        |""".stripMargin
+    assertEquals(relayed(slf4j), "")
+    assertEquals(relayed(slf4j + "[error] no such template\n"), "[error] no such template\n")
+    assertEquals(relayed("first\n" + slf4j + "last"), "first\nlast")
+    // only at the start of a line, and only the whole prefix
+    assertEquals(relayed("see SLF4J: the manual\n"), "see SLF4J: the manual\n")
+    assertEquals(relayed("SLF4\nSLF4J is a library\nSL"), "SLF4\nSLF4J is a library\nSL")
+    assertEquals(relayed("\n\nSLF4J: x\n\n"), "\n\n\n")
+    assertEquals(relayed(""), "")
+  }
+
+  test("a line that is not noise is passed on before its newline arrives") {
+    // A prompt ends in no newline: it must reach the terminal while the process still waits.
+    val in    = new java.io.PipedInputStream
+    val src   = new java.io.PipedOutputStream(in)
+    val out   = new java.io.ByteArrayOutputStream
+    val relay = Thread.ofVirtual().start(() => Init.relayWithoutNoise(in, out))
+    src.write("name [orders]: ".getBytes("UTF-8"))
+    src.flush()
+    val deadline = System.nanoTime() + 5_000_000_000L
+    while out.size() < 15 && System.nanoTime() < deadline do Thread.sleep(10)
+    assertEquals(out.toString("UTF-8"), "name [orders]: ")
+    src.close()
+    relay.join()
+  }
+
+  test("a process's error output loses the logger lines and keeps its order and its exit code") {
+    val out  = new java.io.ByteArrayOutputStream
+    val code = Init.runWithoutNoise(
+      Vector("sh", "-c", "echo 'SLF4J: Failed to load class' >&2; echo 'kept' >&2; exit 3"),
+      java.nio.file.Path.of("."),
+      out
+    )
+    assertEquals(code, 3)
+    assertEquals(out.toString("UTF-8"), "kept\n")
+  }
+
   test("an invalid name is refused with the service-name rule, before anything runs") {
     val problems =
       Init.problems(Init.Request("My Orders", directory = Files.createTempDirectory("init")))

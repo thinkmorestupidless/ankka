@@ -829,3 +829,32 @@ class MergeGateSuite extends munit.FunSuite:
       "gate.yml uses a path under head/"
     )
   }
+
+  // ankka's own merge policy: the file this repository states, as the gate reads it.
+
+  test("ankka states a merge policy the gate knows, and every protected path names something") {
+    val file = root.resolve(".specify/merge-policy.json")
+    assert(Files.isRegularFile(file), "ankka states no merge policy")
+    val text = Files.readString(file)
+    assert(!text.contains("@"), "the merge policy holds an address")
+    val ran = run(
+      root,
+      Map.empty,
+      "python3",
+      "-c",
+      """
+      |import json, re, subprocess, sys
+      |sys.path.insert(0, ".specify/extensions/design-build/scripts")
+      |import gate
+      |s = json.load(open(".specify/merge-policy.json"))
+      |assert s["merge-policy"] in gate.POLICIES, s["merge-policy"]
+      |assert s["signers"] and all(set(x) == {"name", "key"} for x in s["signers"]), s["signers"]
+      |tracked = subprocess.check_output(["git", "ls-files"], text=True).splitlines()
+      |for p in s["protected-paths"]:
+      |    r = gate.glob_regex(p)
+      |    assert any(r.match(f) for f in tracked), "matches nothing: " + p
+      |print("ok")
+      |""".stripMargin
+    )
+    assertEquals(ran.code, 0, ran.out)
+  }

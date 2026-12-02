@@ -8,7 +8,13 @@ runs `git` and `ssh-keygen`. Run from anywhere inside the repository.
 Decides whether the change may merge without a person.
 
 - The default branch is `origin/HEAD` with `origin/` taken off, else `main`. The settings are
-  `.specify/merge-policy.json` as `origin/<default>` holds it.
+  `.specify/merge-policy.json` as `origin/<default>` holds it. With `--head` naming another
+  repository's checkout (the gate's job), the default branch is that of the checkout the script runs
+  from: it is fetched into the head as `refs/gate/default`, and the settings and the merge base are
+  read from that ref, never from the head's own `origin`, which for a fork is the fork.
+- Cannot decide (exit 2), besides an unknown default branch: `protected-paths` or `signers` that is
+  not a list, an event payload that cannot be read, a default branch that cannot be fetched into the
+  head (a shallow checkout).
 - `--base`: the branch the change is to merge into; the default branch when absent; `GITHUB_BASE_REF`
   when set and `--base` is not.
 - `--head <dir>`: the checkout to judge, when it is not the one the script is in (the workflow
@@ -82,7 +88,8 @@ the page's list to this output.
 ## Marked read
 
 A held pull request is marked read when it carries the label `read-by-a-person`, or its latest
-review from some collaborator other than its author is an approval. The script reads; it never
+review from some collaborator other than its author is an approval of its head commit. The label
+stands until it is removed. The script reads; it never
 writes either.
 
 ## Justfile (ankka)

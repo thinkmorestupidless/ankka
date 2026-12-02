@@ -575,28 +575,29 @@ class MergeGateSuite extends munit.FunSuite:
     heldFor(repo.gate("check"), "review-missing")
   }
 
-  repoFixture.test("a blocking or should-fix finding that was declined or left holds the change") {
-    repo =>
-      ready(repo)
-      val path = "specs/070-thing/review.md"
-      val rows = Seq(
-        ("blocking", "declined", "Resolved: fixed, abc123", "Declined: not this time"),
-        ("blocking", "left", "Resolved: fixed, abc123", "Left: for later"),
-        ("should fix", "declined", "Resolved: fixed, abc124", "Declined: not this time"),
-        ("should fix", "left", "Resolved: fixed, abc124", "Left: for later"),
-        // An answer is how a question is settled; under a finding that needed a fix it is no fix.
-        ("blocking", "answered", "Resolved: fixed, abc123", "Answered: it is fine"),
-        ("should fix", "answered", "Resolved: fixed, abc124", "Answered: it is fine")
+  repoFixture.test(
+    "a blocking or should-fix finding that was declined, answered or left holds the change"
+  ) { repo =>
+    ready(repo)
+    val path = "specs/070-thing/review.md"
+    val rows = Seq(
+      ("blocking", "declined", "Resolved: fixed, abc123", "Declined: not this time"),
+      ("blocking", "left", "Resolved: fixed, abc123", "Left: for later"),
+      ("should fix", "declined", "Resolved: fixed, abc124", "Declined: not this time"),
+      ("should fix", "left", "Resolved: fixed, abc124", "Left: for later"),
+      // An answer is how a question is settled; under a finding that needed a fix it is no fix.
+      ("blocking", "answered", "Resolved: fixed, abc123", "Answered: it is fine"),
+      ("should fix", "answered", "Resolved: fixed, abc124", "Answered: it is fine")
+    )
+    for (kind, outcome, from, to) <- rows do
+      repo.write(path, review.replace(from, to))
+      val ran = repo.gate("check")
+      heldFor(ran, "finding-not-fixed")
+      assert(
+        ran.out.contains(s"a.scala:${if kind == "blocking" then 1 else 2}"),
+        s"$kind $outcome:\n${ran.out}"
       )
-      for (kind, outcome, from, to) <- rows do
-        repo.write(path, review.replace(from, to))
-        val ran = repo.gate("check")
-        heldFor(ran, "finding-not-fixed")
-        assert(
-          ran.out.contains(s"a.scala:${if kind == "blocking" then 1 else 2}"),
-          s"$kind $outcome:\n${ran.out}"
-        )
-        repo.git("checkout", "--", path)
+      repo.git("checkout", "--", path)
   }
 
   repoFixture.test("a change that touches a protected path is held") { repo =>
@@ -842,6 +843,16 @@ class MergeGateSuite extends munit.FunSuite:
     assert(signers.out.contains("signers must be a list"), signers.out)
   }
 
+  repoFixture.test("an event payload that cannot be read cannot be decided") { repo =>
+    gatedWithSigner(repo)
+    val event = repo.dir.getParent.resolve("bad-event.json")
+    for text <- Seq("{ not json", "[1, 2]") do
+      Files.writeString(event, text)
+      val ran = repo.gateWith(Map("GITHUB_EVENT_PATH" -> event.toString), "check", "--pull-request")
+      assertEquals(ran.code, 2, s"$text:\n${ran.out}")
+      assert(ran.out.contains("the event payload is not"), ran.out)
+  }
+
   repoFixture.test("a pull request marked read is still held on a checkout") { repo =>
     gatedWithSigner(repo)
     val onGitHub = onPullRequest(repo, Seq("read-by-a-person"), Nil)
@@ -862,6 +873,8 @@ class MergeGateSuite extends munit.FunSuite:
 
   test("the gate's workflow runs the default branch's script over the head as data") {
     val workflow = Files.readString(root.resolve(".github/workflows/gate.yml"))
+    // Both checkouts in full: the head is judged against the default branch fetched from the first.
+    assertEquals("fetch-depth: 0".r.findAllIn(workflow).size, 2, "a checkout is not in full")
     for line <- Seq(
         "pull_request_target:",
         "types: [opened, synchronize, reopened, edited, ready_for_review, labeled, unlabeled]",

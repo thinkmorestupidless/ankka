@@ -49,7 +49,7 @@ Feature: The gate
     Then the pull request is held for a person
     And the gate says the review is missing
 
-  Scenario Outline: a blocking or should-fix finding that was declined or left holds the change
+  Scenario Outline: a blocking or should-fix finding that was declined, answered or left holds the change
     Given a signed-off change whose review has a <kind> finding that was <outcome>
     When the gate runs on its pull request
     Then the pull request is held for a person
@@ -61,6 +61,8 @@ Feature: The gate
       | blocking   | left     |
       | should fix | declined |
       | should fix | left     |
+      | blocking   | answered |
+      | should fix | answered |
 
   Scenario: a nit that was declined and a question that was answered do not hold the change
     Given a signed-off change whose review has a nit that was declined and a question that was answered

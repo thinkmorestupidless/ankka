@@ -226,7 +226,7 @@ are named. Remove the reason and check the gate passes.
 - added `features/design-and-build/gate.feature`: a change whose design changed after its sign-off is held
 - added `features/design-and-build/gate.feature`: a change with a work item not done is held
 - added `features/design-and-build/gate.feature`: a change with no review is held
-- added `features/design-and-build/gate.feature`: a blocking or should-fix finding that was declined or left holds the change
+- added `features/design-and-build/gate.feature`: a blocking or should-fix finding that was declined, answered or left holds the change
 - added `features/design-and-build/gate.feature`: a nit that was declined and a question that was answered do not hold the change
 - added `features/design-and-build/gate.feature`: a change that touches a protected path is held
 - added `features/design-and-build/gate.feature`: a sign-off whose signature does not hold is held

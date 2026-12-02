@@ -50,7 +50,7 @@ The ten reasons, with the id `gate.py` prints and the page lists.
 | 4 | `signature` | no `.sig`, it does not verify, or its signer is not declared on the default branch | a declared signer signs off |
 | 5 | `work-item-not-done` | a work item is unchecked | the build finishes it |
 | 6 | `review-missing` | no `review.md`, or a finding with no resolution | the review runs to its end |
-| 7 | `finding-not-fixed` | a blocking or should-fix finding was declined or left | fixing it, or a person marks the pull request read |
+| 7 | `finding-not-fixed` | a blocking or should-fix finding was declined, answered or left | fixing it, or a person marks the pull request read |
 | 8 | `protected-path` | the change adds, alters, renames or removes a file a protected path matches | a person marks the pull request read |
 | 9 | `settings-altered` | the change touches `.specify/merge-policy.json` | a person marks the pull request read |
 | 10 | `base-not-default` | the base is not the default branch | the base's own pull request merges |
@@ -69,7 +69,7 @@ The ten reasons, with the id `gate.py` prints and the page lists.
 | Fact | Where | Written by |
 |---|---|---|
 | The gate's check | job `gate` of `gate.yml` on the pull request | the workflow, from the default branch |
-| Marked read | label `read-by-a-person`, or an approving review by a collaborator other than the author | a person, never the build |
+| Marked read | label `read-by-a-person`, or an approving review of the head commit by a collaborator other than the author | a person, never the build |
 | Asked to merge / gated merge | label `gated-merge`; GitHub's merge-when-ready request | the build |
 | Merge report | one comment on the merged pull request beginning `## Merge report` | the build, after the merge |
 

@@ -130,9 +130,12 @@ def default_branch(top: str) -> str:
     if event and os.path.isfile(event):
         try:
             with open(event, encoding="utf-8") as f:
-                name = (json.load(f).get("repository") or {}).get("default_branch")
-        except json.JSONDecodeError as e:
+                payload = json.load(f)
+        except ValueError as e:
             raise Undecided(f"the event payload is not JSON: {e}")
+        if not isinstance(payload, dict):
+            raise Undecided("the event payload is not a JSON object")
+        name = (payload.get("repository") or {}).get("default_branch")
         if name:
             return name
     ran = git(top, "symbolic-ref", "--short", "refs/remotes/origin/HEAD", check=False)
@@ -206,9 +209,12 @@ def pinned_default(here: str, head: str, default: str) -> str:
     ref = f"refs/remotes/origin/{default}"
     if git(here, "rev-parse", "--verify", "--quiet", ref, check=False).returncode != 0:
         raise Undecided(f"origin/{default} is not known here: fetch the default branch first")
-    fetched = git(head, "fetch", "--quiet", "--no-tags", here, f"+{ref}:{PINNED}", check=False)
+    fetched = git(head, "fetch", "--quiet", "--no-tags", "--no-recurse-submodules", here, f"+{ref}:{PINNED}", check=False)
     if fetched.returncode != 0:
-        raise Undecided(f"the default branch could not be read into {head}: {fetched.stderr.strip()}")
+        why = fetched.stderr.strip() or "the gate's own checkout must hold the default branch's full history"
+        raise Undecided(f"the default branch could not be read into {head}: {why}")
+    if git(head, "rev-parse", "--verify", "--quiet", PINNED, check=False).returncode != 0:
+        raise Undecided(f"the default branch could not be read into {head}: the gate's own checkout must hold its full history")
     return PINNED
 
 
@@ -624,8 +630,10 @@ def marked_read() -> Optional[str]:
     try:
         with open(event, encoding="utf-8") as f:
             payload = json.load(f)
-    except json.JSONDecodeError as e:
+    except ValueError as e:
         raise Undecided(f"the event payload is not JSON: {e}")
+    if not isinstance(payload, dict):
+        raise Undecided("the event payload is not a JSON object")
     pr = payload.get("pull_request") or {}
     repo = (payload.get("repository") or {}).get("full_name")
     number, author = pr.get("number"), (pr.get("user") or {}).get("login")

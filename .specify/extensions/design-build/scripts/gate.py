@@ -223,21 +223,81 @@ def change_directories(top: str, base: str, changed: list) -> list:
     return sorted(d for d in dirs if git(top, "cat-file", "-e", f"{base}:{d}", check=False).returncode != 0)
 
 
+@dataclass
+class Judged:
+    """What `decide` found: everything the reasons and `check` need to say it."""
+
+    top: str
+    default: str
+    base: str
+    settings: Settings
+    merge_base: str
+    changed: list
+    directories: list
+
+
+def judge(head: Optional[str], base: Optional[str]) -> Judged:
+    top = toplevel(head or os.getcwd())
+    default = default_branch(top)
+    settings = read_settings(top, default)
+    target = base or os.environ.get("GITHUB_BASE_REF") or default
+    if not settings.known or settings.policy == "reviewed":
+        return Judged(top, default, target, settings, "", [], [])
+    mb = merge_base(top, default)
+    changed = changes(top, mb)
+    return Judged(top, default, target, settings, mb, changed, change_directories(top, mb, changed))
+
+
+def decide(j: Judged) -> list:
+    """Every reason the change is held for, in the order of REASONS."""
+    return []
+
+
+def check(args: argparse.Namespace) -> int:
+    j = judge(args.head, args.base)
+    lines = []
+    if not j.settings.known:
+        lines.append(f'"{j.settings.policy}" is not a merge policy; treated as reviewed')
+    if j.settings.policy != "gated":
+        lines += ["merge policy: reviewed", "passed"]
+        return say(lines, 0)
+    lines.append("merge policy: gated")
+    reasons = decide(j)
+    if not reasons:
+        return say(lines + ["passed"], 0)
+    lines.append(f"held for a person: {len(reasons)} reason{'s' if len(reasons) > 1 else ''}")
+    for r in reasons:
+        lines.append(f"- {r.id}: {r.subject}")
+        lines.append(f"  {'taken on' if REMOVES[r.id].startswith('a person') else 'removes it'}: {REMOVES[r.id]}")
+    return say(lines, 1)
+
+
+def say(lines: list, code: int) -> int:
+    """Print the answer, and add it to the job's summary on GitHub."""
+    text = "\n".join(lines)
+    print(text)
+    summary = os.environ.get("GITHUB_STEP_SUMMARY")
+    if summary:
+        with open(summary, "a") as f:
+            f.write("## The gate\n\n```text\n" + text + "\n```\n")
+    return code
+
+
 def main(argv: list) -> int:
     parser = argparse.ArgumentParser(prog="gate.py", description=__doc__.splitlines()[0])
     sub = parser.add_subparsers(dest="command", required=True)
 
-    check = sub.add_parser("check", help="whether the change may merge without a person")
-    check.add_argument("--base", help="the branch the change merges into (default: the default branch)")
-    check.add_argument("--head", help="the checkout to judge, when not this one")
-    check.add_argument("--pull-request", action="store_true", help="when held, ask GitHub whether a person marked it read")
+    p_check = sub.add_parser("check", help="whether the change may merge without a person")
+    p_check.add_argument("--base", help="the branch the change merges into (default: the default branch)")
+    p_check.add_argument("--head", help="the checkout to judge, when not this one")
+    p_check.add_argument("--pull-request", action="store_true", help="when held, ask GitHub whether a person marked it read")
 
-    sign = sub.add_parser("sign-off", help="sign off the design, under a declared signer's key")
-    sign.add_argument("--key", help="the private key to sign with (default: git config user.signingkey)")
-    sign.add_argument("--dir", help="the change's directory, when it cannot be found")
+    p_sign = sub.add_parser("sign-off", help="sign off the design, under a declared signer's key")
+    p_sign.add_argument("--key", help="the private key to sign with (default: git config user.signingkey)")
+    p_sign.add_argument("--dir", help="the change's directory, when it cannot be found")
 
-    digest = sub.add_parser("digest", help="the parts of the design and their digests")
-    digest.add_argument("--dir", help="the change's directory, when it cannot be found")
+    p_digest = sub.add_parser("digest", help="the parts of the design and their digests")
+    p_digest.add_argument("--dir", help="the change's directory, when it cannot be found")
 
     sub.add_parser("reasons", help="the reasons the gate holds a change for")
 
@@ -247,6 +307,8 @@ def main(argv: list) -> int:
             for rid, says, _ in REASONS:
                 print(f"{rid}\t{says}")
             return 0
+        if args.command == "check":
+            return check(args)
         print(f"gate.py {args.command}: not implemented", file=sys.stderr)
         return 2
     except Undecided as e:

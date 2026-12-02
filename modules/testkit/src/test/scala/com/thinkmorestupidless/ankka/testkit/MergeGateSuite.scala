@@ -231,3 +231,60 @@ class MergeGateSuite extends munit.FunSuite:
     change(repo)
     assert(repo.read("specs/070-thing/tasks.md").contains("T002"))
   }
+
+  /** A change that has every reason a gated repository would hold it for. */
+  private def everyReason(repo: Repo): Repo =
+    change(repo)
+      .write("specs/070-thing/tasks.md", "- [ ] T001 Do the first thing in a.scala\n")
+      .delete("specs/070-thing/review.md")
+      .write(".github/workflows/ci.yml", "name: ci\n")
+      .write(".specify/merge-policy.json", settings("reviewed"))
+      .commit("everything a person would want to see")
+
+  // features/design-and-build/gate.feature
+
+  repoFixture.test("the gate passes a pull request under the reviewed policy without reading it") {
+    repo =>
+      onMain(repo, settings("reviewed", Seq(".github/**")))
+      everyReason(repo)
+      val ran = repo.gate("check")
+      assert(ran.passed, ran.out)
+      assert(ran.out.contains("merge policy: reviewed"), ran.out)
+      assert(!ran.out.contains("held"), ran.out)
+  }
+
+  repoFixture.test("a repository that states no merge policy is reviewed") { repo =>
+    everyReason(repo)
+    val ran = repo.gate("check")
+    assert(ran.passed, ran.out)
+    assert(ran.out.contains("merge policy: reviewed"), ran.out)
+  }
+
+  // features/design-and-build/merge-policy.feature
+
+  repoFixture.test("a merge policy the build does not know is said and treated as reviewed") {
+    repo =>
+      onMain(repo, settings("trunk"))
+      everyReason(repo)
+      val ran = repo.gate("check")
+      assert(ran.passed, ran.out)
+      assert(ran.out.contains("\"trunk\" is not a merge policy"), ran.out)
+      assert(ran.out.contains("merge policy: reviewed"), ran.out)
+  }
+
+  repoFixture.test(
+    "the merge policy is read as the default branch states it, not as the change states it"
+  ) { repo =>
+    onMain(repo, settings("reviewed"))
+    change(repo).write(".specify/merge-policy.json", settings("gated")).commit("turn gated")
+    val ran = repo.gate("check")
+    assert(ran.passed, ran.out)
+    assert(ran.out.contains("merge policy: reviewed"), ran.out)
+  }
+
+  repoFixture.test("the gate cannot decide without the default branch, and never passes then") {
+    repo =>
+      repo.git("update-ref", "-d", "refs/remotes/origin/main")
+      val ran = repo.gate("check")
+      assertEquals(ran.code, 2, ran.out)
+  }

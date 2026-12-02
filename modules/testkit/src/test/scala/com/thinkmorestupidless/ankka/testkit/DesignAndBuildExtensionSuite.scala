@@ -303,3 +303,148 @@ class DesignAndBuildExtensionSuite extends munit.FunSuite:
       "the build names the record"
     )
   }
+
+  // features/design-and-build/gated-merge.feature: what the build's procedure says under the gated
+  // policy. What GitHub does with it is the recorded runs' (research.md).
+
+  private def built: String = flat(split(read(buildSkill))._2)
+
+  private def gatedSteps: String =
+    built.substring(built.indexOf("### Under the gated merge policy"))
+
+  test(
+    "a repository that states the gated policy without the gate among its checks is told and treated as reviewed"
+  ) {
+    says(
+      gatedSteps,
+      "**The gate missing.** When the checks have appeared and none is named `gate`, say the gate is not among the checks",
+      "as under `reviewed`, to the end."
+    )
+  }
+
+  test("a signed-off change whose checks and gate are green merges without a person") {
+    says(
+      gatedSteps,
+      "**It passes and every check is green: asking.** `gh pr ready`",
+      "`gh pr edit --add-label gated-merge`",
+      "`gh pr merge --auto --squash`",
+      "**Merged**: `merged into <default> at <commit>`"
+    )
+  }
+
+  test(
+    "the build asks for the merge only after the review is finished and the pull request is raised"
+  ) {
+    val asking  = built.indexOf("gh pr merge --auto --squash")
+    val review  = built.indexOf("## Reviewing")
+    val raising = built.indexOf("## Raising the pull request")
+    assert(
+      review >= 0 && raising > review && asking > raising,
+      "the merge is asked for before the review or the pull request"
+    )
+    says(
+      built,
+      "| under the gated merge policy: an open pull request, its checks green, the gate passing, no merge asked for | asking |"
+    )
+  }
+
+  test("a gated pull request does not merge while a check is still running") {
+    says(gatedSteps, "These steps replace steps 3 to 5 above; step 1 and step 2 run as written.")
+    says(
+      built,
+      "**Wait for every check to finish**: `gh pr checks --watch`",
+      "3. **The gate's answer.** When every check has finished"
+    )
+  }
+
+  test(
+    "a gated pull request with a red check does not merge, whatever the default branch also fails"
+  ) {
+    says(
+      gatedSteps,
+      "A red check the default branch shares is shown in the body with its evidence, as in step 3, and is **not** excused: the merge is not asked for"
+    )
+  }
+
+  test("a red check the branch causes is fixed and the pull request then merges") {
+    says(
+      gatedSteps,
+      "Fix one the branch causes on the branch, as in step 3 above, and go back to step 1 there."
+    )
+  }
+
+  test(
+    "a host that requires a person's approval leaves the pull request ready and the developer told why"
+  ) {
+    says(
+      gatedSteps,
+      "A refusal: remove the label, leave the pull request ready, say which rule refused it in GitHub's own words, and end."
+    )
+  }
+
+  test("the build merges only by the host's own rules and bypasses none of them") {
+    says(gatedSteps, "Never `--admin`.")
+    says(built, "never set aside or change a rule of GitHub")
+    for line <- built.split("(?<=\\.) ") if line.contains("--admin") do
+      assert(line.contains("Never"), s"the build names --admin without forbidding it: $line")
+  }
+
+  test(
+    "a build cut short while a gated pull request waits to merge resumes there when started again"
+  ) {
+    says(
+      built,
+      "| under the gated merge policy: an open pull request whose merge the build asked for | waiting to merge |",
+      "one whose `autoMergeRequest` is set is waiting to merge",
+      "| a merged pull request labelled `gated-merge` with no merge report | reporting |"
+    )
+  }
+
+  test(
+    "a gated pull request that falls behind the default branch is brought up to date by the build"
+  ) {
+    says(
+      gatedSteps,
+      "Behind the default branch: `git fetch origin <default>`, `git merge origin/<default>`, push, and go back to step 1 of \"Watching the checks\", then run the gate again."
+    )
+  }
+
+  test(
+    "a gated pull request that conflicts with the default branch is left ready and the developer told"
+  ) {
+    says(
+      gatedSteps,
+      "A conflict is never resolved by the build",
+      "withdraw the request (`gh pr merge --disable-auto`), remove the label, leave the pull request ready, say the branches conflict, and end."
+    )
+  }
+
+  test("after a gated merge the build neither tags, publishes nor deploys") {
+    says(built, "Never tag, publish or deploy.")
+  }
+
+  test("a held pull request is marked ready with its reasons and the developer told") {
+    says(
+      gatedSteps,
+      "**It holds, or the `gate` check is red: held.** Mark the pull request ready (`gh pr ready`) when every other check is green.",
+      "Put the script's reasons in the body under `## Held for a person`.",
+      "Tell the person that reading it, marking it read and merging it are theirs"
+    )
+  }
+
+  test("the build never merges a held pull request") {
+    says(
+      gatedSteps,
+      "Never change anything in the branch to make the gate pass, never apply the label `read-by-a-person`, and never ask for the merge, whatever colour the check becomes."
+    )
+  }
+
+  test("a held pull request whose reason is removed merges on the next start of the build") {
+    says(
+      built,
+      "| under the gated merge policy: an open pull request, its checks finished, the gate holding | held |",
+      "remove a reason (a sign-off again) and start the build again"
+    )
+    // The state is read from the tree and GitHub each start, so the gate is asked again.
+    says(built, "The state is read from the tree every time the command starts, never remembered")
+  }

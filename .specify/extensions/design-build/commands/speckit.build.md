@@ -96,6 +96,11 @@ makes a run that was cut short resumable by typing the command again:
 | every task `[X]`, `review.md` with a finding not yet settled | reviewing | acting on the findings already reported |
 | every task `[X]`, the review finished, no pull request for this branch | raising | the pull request |
 | a pull request for this branch | watching | the checks, when it is open |
+| under the gated merge policy: an open pull request, its checks finished, the gate holding | held | mark it ready when the other checks are green, write the reasons, tell the person, end |
+| under the gated merge policy: an open pull request, its checks green, the gate passing, no merge asked for | asking | mark it ready, label it, ask GitHub to merge it |
+| under the gated merge policy: an open pull request whose merge the build asked for | waiting to merge | wait; bring it up to date when it falls behind |
+| a merged pull request labelled `gated-merge` with no merge report | reporting | write the merge report |
+| a merged pull request with a merge report, or merged without the label | done | report its URL and stop |
 
 A finding is a bullet under a `Blocking`, `Should fix`, `Nits` or `Questions` heading of
 `review.md`, in any round (a second round's report is appended under `## Second round` with the
@@ -111,10 +116,12 @@ answered (a blocking one it disagrees with is asked through AskUserQuestion), th
 written under it, the fixes and `review.md` are committed, and the one further round that section
 allows runs when a blocking finding was fixed. Never on to the pull request before.
 
-Whether a pull request exists: `gh pr view --json number,state,isDraft,url,baseRefName` on the
-branch, which fails when there is none. Only one whose `state` is `OPEN` is watched. A merged or
-closed one is reported, with its URL, and the run stops: whether to raise another is the person's
-call.
+Whether a pull request exists: `gh pr view --json number,state,isDraft,url,baseRefName,labels,autoMergeRequest`
+on the branch, which fails when there is none. Only one whose `state` is `OPEN` is watched; one
+whose `autoMergeRequest` is set is waiting to merge. A merged one labelled `gated-merge` whose
+comments hold none starting `## Merge report` is reported on (The merge report, below). Any other
+merged or closed one is reported, with its URL, and the run stops: whether to raise another is the
+person's call.
 
 ## Implementing
 
@@ -126,7 +133,10 @@ Stop for the person only on these, each asked through AskUserQuestion with optio
 implications where options exist:
 
 - **A decision the spec and the plan left open.** Record the answer in `research.md` under
-  `## Found during implementation`, then carry on from the same task.
+  `## Found during implementation`, then carry on from the same task. Under the gated merge policy,
+  record it in the spec's `## Clarifications` as well, and say that this changes the design that was
+  signed off, so the pull request will be held for a person until a signer signs it off again
+  (`/speckit-design --from sign-off`). Never ask for a sign-off, and never run `gate.py sign-off`.
 - **A change that would alter a contract** in the feature directory's `contracts/`. Ask before
   writing it.
 - **A task whose check cannot be made to pass.** Stop at that task, showing the failure and what was
@@ -188,11 +198,54 @@ A run cut short while watching is resumed by typing the command again: it finds 
 and watches its checks. A pull request that is merged or closed is reported, with its URL, and the
 run stops: whether to raise another is the person's call.
 
+### Under the gated merge policy
+
+These steps replace steps 3 to 5 above; step 1 and step 2 run as written.
+
+1. **The gate missing.** When the checks have appeared and none is named `gate`, say the gate is
+   not among the checks this repository's pull requests run, and follow the steps above from step 3,
+   as under `reviewed`, to the end.
+2. **A red check.** Fix one the branch causes on the branch, as in step 3 above, and go back to
+   step 1 there. A red check the default branch shares is shown in the body with its evidence, as
+   in step 3, and is **not** excused: the merge is not asked for, and the person is told which check
+   is red and that the merge is theirs. Mark the pull request ready only if every other check is
+   green, and end.
+3. **The gate's answer.** When every check has finished, run
+   `python3 .specify/extensions/design-build/scripts/gate.py check --base <base>` on the pushed head.
+   - **It holds, or the `gate` check is red: held.** Mark the pull request ready (`gh pr ready`) when
+     every other check is green. Put the script's reasons in the body under `## Held for a person`.
+     Tell the person that reading it, marking it read and merging it are theirs, and end. Never
+     change anything in the branch to make the gate pass, never apply the label
+     `read-by-a-person`, and never ask for the merge, whatever colour the check becomes.
+   - **It passes and every check is green: asking.** `gh pr ready`; make sure the label
+     `gated-merge` exists (`gh label create gated-merge` when it does not) and apply it
+     (`gh pr edit --add-label gated-merge`); then `gh pr merge --auto --squash`. Never `--admin`. A
+     refusal: remove the label, leave the pull request ready, say which rule refused it in GitHub's
+     own words, and end.
+4. **Waiting to merge.** Poll the pull request (`gh pr view --json state,mergeStateStatus`) every
+   minute, with no bound on the wait. Merged: go to the merge report. Behind the default branch:
+   `git fetch origin <default>`, `git merge origin/<default>`, push, and go back to step 1 of
+   "Watching the checks", then run the gate again. A conflict is never resolved by the build: on a
+   conflict (abort the merge, `git merge --abort`), or checks that cannot be made green after
+   bringing it up to date, withdraw the request (`gh pr merge --disable-auto`), remove the label,
+   leave the pull request ready, say the branches conflict, and end.
+
 ## The end
 
 Print: the pull request's URL; whether it is ready, or a draft and why; the task count (`N of N`);
 the three review lines; the merge policy the build ran under (`merge policy: reviewed`, or
 `gated`); and the person's next step: under `reviewed`, to review, approve and merge.
+
+Under the gated merge policy the run ends one of three ways, and says which:
+
+- **Merged**: `merged into <default> at <commit>`, with the pull request's URL and the merge
+  report's. Nothing is left for the person to do.
+- **Held for a person**: `held for a person`, with the gate's reasons. The person's next step is to
+  read the pull request and merge it, or to remove a reason (a sign-off again) and start the build
+  again.
+- **Ready, not merged**: `ready, not merged`, with why: a red check the default branch shares, a
+  rule of GitHub's that refused the merge, or a conflict. The person's next step is named by the
+  reason.
 
 Never tag, publish or deploy. Never merge, except by asking GitHub to merge, under the gated merge
 policy, a pull request the gate passed; never set aside or change a rule of GitHub. Never mark the

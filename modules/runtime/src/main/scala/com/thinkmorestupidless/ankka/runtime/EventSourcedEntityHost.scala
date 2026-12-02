@@ -652,9 +652,7 @@ private[ankka] object EventSourcedEntityHost:
         reported: EntityProtocol.Reported,
         lastSeq: Long
     ): Effect =
-      if c.mode(state) == Mode.Home && state.pendingHandover.contains(reported.installation) &&
-        reported.position >= lastSeq
-      then
+      if c.confirms(state, reported, lastSeq) then
         timers.cancel(HostReplication.HandoverTimer)
         PekkoEffect
           .persist[Journaled[E], Stored[S]](

@@ -48,6 +48,17 @@ skill's `model:` lasts the turn: the design asks only through AskUserQuestion, w
 and refuses a session without it (a headless `claude -p`), where it would otherwise decide for the
 person.
 
+**The merge policy's gate is a script, held by `MergeGateSuite`** (2026-12-02, feature 069).
+`.specify/extensions/design-build/scripts/gate.py` (Python, standard library, git and `ssh-keygen`)
+decides whether a pull request may merge without a person under `gated`; the suite drives it against
+throwaway repositories with a bare `origin`, a key made per test and a stand-in `gh` on `PATH`, one
+test per reason and every review under `specs/` read as finished. The settings
+(`.specify/merge-policy.json`) and the script are read from the default branch, never the change:
+`.github/workflows/gate.yml` runs on `pull_request_target`, checks the head out into `head/` as data
+and runs `main`'s script over it, so a change to either is judged by the old one and is itself a
+protected path. Applying the label `gated-merge` starts the gate again (`labeled` is a trigger): a
+merge asked for before that run reports is refused.
+
 ## Log capture
 
 **Every suite that can see `testkit` mixes in `LogCapturing`** (testkit's own tests, the control

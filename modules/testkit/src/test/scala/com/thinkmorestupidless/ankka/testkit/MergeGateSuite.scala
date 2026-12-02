@@ -801,3 +801,31 @@ class MergeGateSuite extends munit.FunSuite:
     assert(ran.passed, ran.out)
     assert(!ran.out.contains("marked read"), ran.out)
   }
+
+  // The gate's workflow: the default branch's script, the head as data, a read-only token.
+
+  test("the gate's workflow runs the default branch's script over the head as data") {
+    val workflow = Files.readString(root.resolve(".github/workflows/gate.yml"))
+    for line <- Seq(
+        "pull_request_target:",
+        "types: [opened, synchronize, reopened, edited, ready_for_review, labeled, unlabeled]",
+        "contents: read",
+        "pull-requests: read",
+        "ref: ${{ github.event.repository.default_branch }}",
+        "ref: ${{ github.event.pull_request.head.sha }}",
+        "path: head",
+        "persist-credentials: false",
+        "run: python3 .specify/extensions/design-build/scripts/gate.py check --head head --pull-request"
+      )
+    do assert(workflow.contains(line), s"gate.yml lacks: $line")
+    assert(
+      !workflow.contains(": write") && !workflow.contains("write-all"),
+      "gate.yml asks for a write permission"
+    )
+    val runs = workflow.linesIterator.map(_.trim).filter(_.startsWith("run:")).toList
+    assertEquals(runs.size, 1, s"gate.yml runs more than the gate: $runs")
+    assert(
+      !workflow.linesIterator.exists(l => l.contains("head/") && !l.trim.startsWith("#")),
+      "gate.yml uses a path under head/"
+    )
+  }

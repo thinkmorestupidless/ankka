@@ -115,6 +115,8 @@ jobs:
               # `DesignAndBuildDocumentationSuite` hold to each other and to the page.
               - '.specify/extensions/design-build/**'
               - '.specify/extensions.yml'
+              # The gate's workflow, whose shape `MergeGateSuite` holds to its contract.
+              - '.github/workflows/gate.yml'
               - '.claude/skills/**'
               # The design skill's source, whose rules for a project of several services
               # `ProjectsDocumentationSuite` holds to the scenarios.

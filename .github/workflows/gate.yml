@@ -1,0 +1,41 @@
+# The gate: whether a pull request may merge without a person reading it, under the merge policy.
+#
+# It runs on `pull_request_target`, so the workflow and the script are the default branch's, never
+# the pull request's: a change cannot rewrite the check that judges it. The pull request's head is
+# checked out into `head/` as data only. Nothing under `head/` is executed, imported or sourced; the
+# script reads its files and runs git over them. The token is read-only, and the head's checkout
+# keeps no credentials.
+#
+# An approving review does not start this workflow; a reviewer who approves runs the check again
+# (or adds the label `read-by-a-person`, which does start it).
+name: gate
+
+on:
+  pull_request_target:
+    types: [opened, synchronize, reopened, edited, ready_for_review, labeled, unlabeled]
+
+permissions:
+  contents: read
+  pull-requests: read
+
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the default branch
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          fetch-depth: 0
+      - name: Check out the pull request's head, as data
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ github.event.pull_request.head.repo.full_name }}
+          ref: ${{ github.event.pull_request.head.sha }}
+          path: head
+          fetch-depth: 0
+          persist-credentials: false
+      - name: The gate
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 .specify/extensions/design-build/scripts/gate.py check --head head --pull-request

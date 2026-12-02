@@ -56,6 +56,20 @@ Feature: The gated merge
     Then the build waits for the pull request to merge
     And no work item, review or pull request is made again
 
+  Scenario: a gated pull request that falls behind the default branch is brought up to date by the build
+    Given a pull request the build asked GitHub to merge
+    And GitHub requires a pull request to hold everything the default branch holds
+    When another pull request is merged into the default branch first
+    Then the build merges the default branch into the change's branch
+    And the pull request is merged once every check is green and the gate passes
+    And the design is still signed off
+
+  Scenario: a gated pull request that conflicts with the default branch is left ready and the developer told
+    Given a pull request the build asked GitHub to merge
+    When the default branch moves and cannot be merged into the change's branch with every check green
+    Then the pull request is marked ready and not merged
+    And the developer is told the change's branch conflicts with the default branch
+
   Scenario: after a gated merge the build neither tags, publishes nor deploys
     Given a gated merge
     When the build ends

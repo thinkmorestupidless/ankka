@@ -22,12 +22,18 @@ Feature: The merge report
   Scenario: the merge report gives the evidence for every scenario the spec names
     Given a gated merge of a change whose spec names scenarios
     When a developer reads its merge report
-    Then every scenario the spec names is listed with the test that ran it and the test's result
+    Then every scenario the spec names is listed with the test that runs it and the result of the check that ran that test
 
   Scenario: a scenario with no evidence is listed as having none
-    Given a gated merge of a change whose spec names a scenario that no test ran
+    Given a gated merge of a change whose spec names a scenario that no test runs
     When a developer reads its merge report
     Then that scenario is listed as having no evidence
+
+  Scenario: a scenario whose test no check ran is listed as not run
+    Given a gated merge of a change whose spec names a scenario whose test no check on the pull request ran
+    When a developer reads its merge report
+    Then that scenario is listed with the test that runs it
+    And the merge report says the test was not run on the pull request
 
   Scenario: every gated merge can be listed with one question to the host
     Given a repository with gated merges and pull requests a person merged

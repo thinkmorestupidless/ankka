@@ -16,6 +16,19 @@ Feature: The sign-off
     Then the change's directory holds a sign-off
     And the sign-off names the developer, the time and the design that was signed
 
+  Scenario: a sign-off carries the signature of the developer who signed
+    Given a design the developer is asked to sign off
+    And the developer is a signer of the repository
+    When the developer signs off
+    Then the sign-off carries the developer's signature over who signed, when and the design
+    And the signature verifies as that signer's
+
+  Scenario: a developer whose signature cannot be made records no sign-off
+    Given a design the developer is asked to sign off
+    When the developer signs off and their signature cannot be made
+    Then no sign-off is recorded
+    And the developer is told why, and that they can sign off later
+
   Scenario: a developer who declines to sign off ends the design with the change not signed off
     Given a design the developer is asked to sign off
     When the developer declines

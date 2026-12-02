@@ -18,6 +18,25 @@ Feature: The gate
     Then the pull request is held for a person
     And the gate says the design differs from the one signed off
 
+  Scenario Outline: a sign-off whose signature does not hold is held
+    Given a change whose sign-off <has a signature that does not hold>
+    When the gate runs on its pull request
+    Then the pull request is held for a person
+    And the gate says the sign-off's signature does not hold, and why
+
+    Examples:
+      | has a signature that does not hold                         |
+      | carries no signature                                       |
+      | carries a signature that does not verify                   |
+      | carries the signature of a person who is not a signer      |
+
+  Scenario: the gate reads the signers as the default branch states them
+    Given a repository whose default branch declares its signers
+    And a change that adds a signer and whose sign-off carries that person's signature
+    When the gate runs on its pull request
+    Then the pull request is held for a person
+    And the gate says the sign-off's signature does not hold, and why
+
   Scenario: a change with a work item not done is held
     Given a signed-off change whose work list has a work item not done
     When the gate runs on its pull request
@@ -63,7 +82,7 @@ Feature: The gate
       | renames |
       | removes |
 
-  Scenario Outline: a change that alters the merge policy or the protected paths is held
+  Scenario Outline: a change that alters the merge policy, the protected paths or the signers is held
     Given a signed-off change that alters <what the repository states>
     When the gate runs on its pull request
     Then the pull request is held for a person
@@ -73,6 +92,7 @@ Feature: The gate
       | what the repository states |
       | the merge policy           |
       | the protected paths        |
+      | the signers                |
 
   Scenario: a pull request that targets a branch other than the default branch is held
     Given a signed-off change whose pull request has another change's branch as its base

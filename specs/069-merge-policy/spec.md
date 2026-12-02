@@ -57,6 +57,26 @@ This spec says **sign-off** and **merge report**.
 - Q: Which merge policy does the ankka repository itself take when this merges? → A: `gated`, in
   the same pull request, with its protected paths declared, and the family's conventions changed
   from the person approving and merging to the person signing off the design.
+- Q: How far must the gate trust that the named person, and not the build's agent, wrote the
+  sign-off? → A: A verified signature. A sign-off carries a cryptographic signature the gate
+  verifies against the signers the repository declares; a sign-off with no signature, one that does
+  not verify, or one by anyone else holds the pull request.
+- Q: Do the eight proposed glossary terms stand? → A: All accepted as written, and with them
+  "signer" and "signature", which the answer above added.
+- Q: The build records a person's answer to a decision the design left open, which changes the
+  signed design. What happens to the sign-off? → A: The pull request is held until the person signs
+  off again. The build never asks for, writes or renews a sign-off.
+- Q: Which of ankka's paths are protected when it turns `gated`? → A: Its checks and release
+  channels (`.github/`, `action/`, `homebrew/`, `.githooks/`), the `design-build` extension with its
+  gate and skills, and the schema's canonical copy (`kustomization/components/postgres/ddl/`). Not
+  the wire protocol.
+- Q: How precise must a scenario's evidence in the merge report be? → A: The test that runs it,
+  found from the tree, and the result of the check that ran that test on the pull request. Not each
+  test's own result; a test no check on the pull request ran is said not to have been run.
+- Q: The default branch moves while a gated pull request waits to merge, and the host requires it
+  to be up to date. Who updates it? → A: The build. While it waits it merges the default branch
+  into the change's branch, pushes, and waits for the checks and the gate again. A conflict it
+  cannot merge cleanly ends the build with the pull request left ready and the person told.
 
 ## User Scenarios & Testing *(mandatory)*
 
@@ -93,7 +113,9 @@ In a `gated` repository the design ends with one more question. When the analysi
 end, the design shows the person what it produced (the spec, the plan, the work list and the
 scenarios the spec names) and asks them to sign it off. Their sign-off is recorded in the change's
 directory: who signed, when, and exactly which design they signed, so that any later change to it
-can be told. The person may decline, and the design still ends; the change is simply not signed
+can be told, under a signature made with their own key. The repository declares its signers, each
+with the key their signatures are checked against, and a sign-off counts only when its signature
+verifies as one of theirs. The person may decline, and the design still ends; the change is simply not signed
 off, and its pull request will be held for a person. A person can sign off later, or sign off again
 after the design changed, without running the rest of the design again. Only a person signs off:
 the design never signs for them, a session that cannot ask them records nothing, and the build
@@ -120,6 +142,8 @@ that it does. Run the design in a `reviewed` repository and check that the quest
 - added `features/design-and-build/sign-off.feature`: a developer signs off a changed design again without the earlier stages running
 - added `features/design-and-build/sign-off.feature`: a design that cannot ask the developer records no sign-off
 - added `features/design-and-build/sign-off.feature`: the build never writes or alters a sign-off
+- added `features/design-and-build/sign-off.feature`: a sign-off carries the signature of the developer who signed
+- added `features/design-and-build/sign-off.feature`: a developer whose signature cannot be made records no sign-off
 
 ---
 
@@ -154,6 +178,8 @@ and check that the pull request is left ready, unmerged, with the reason said.
 - added `features/design-and-build/gated-merge.feature`: a host that requires a person's approval leaves the pull request ready and the developer told why
 - added `features/design-and-build/gated-merge.feature`: the build merges only by the host's own rules and bypasses none of them
 - added `features/design-and-build/gated-merge.feature`: a build cut short while a gated pull request waits to merge resumes there when started again
+- added `features/design-and-build/gated-merge.feature`: a gated pull request that falls behind the default branch is brought up to date by the build
+- added `features/design-and-build/gated-merge.feature`: a gated pull request that conflicts with the default branch is left ready and the developer told
 - added `features/design-and-build/gated-merge.feature`: after a gated merge the build neither tags, publishes nor deploys
 
 ---
@@ -161,10 +187,11 @@ and check that the pull request is left ready, unmerged, with the reason said.
 ### User Story 4 - A pull request held for a person (Priority: P1)
 
 Some changes need a person however the repository is set. The gate holds a pull request, and says
-every reason it found, when: the design is not signed off, or changed after it was; a work item is
+every reason it found, when: the design is not signed off, or changed after it was; the sign-off's
+signature is missing, does not verify, or is not a declared signer's; a work item is
 not done; a review finding that mattered was declined or left rather than fixed; the change touches
-a protected path the repository declares; the change alters the merge policy or the protected paths
-themselves; the pull request targets a branch other than the default branch; or the review is
+a protected path the repository declares; the change alters the merge policy, the protected paths
+or the signers themselves; the pull request targets a branch other than the default branch; or the review is
 missing. A held pull request is not a failure. It is marked ready when its other checks are green,
 its reasons are written in it, the person is told, and from there it is a reviewed pull request: a
 person reads it, approves it and merges it. A held pull request is never merged by the build, and
@@ -191,7 +218,9 @@ are named. Remove the reason and check the gate passes.
 - added `features/design-and-build/gate.feature`: a blocking or should-fix finding that was declined or left holds the change
 - added `features/design-and-build/gate.feature`: a nit that was declined and a question that was answered do not hold the change
 - added `features/design-and-build/gate.feature`: a change that touches a protected path is held
-- added `features/design-and-build/gate.feature`: a change that alters the merge policy or the protected paths is held
+- added `features/design-and-build/gate.feature`: a sign-off whose signature does not hold is held
+- added `features/design-and-build/gate.feature`: the gate reads the signers as the default branch states them
+- added `features/design-and-build/gate.feature`: a change that alters the merge policy, the protected paths or the signers is held
 - added `features/design-and-build/gate.feature`: a pull request that targets a branch other than the default branch is held
 - added `features/design-and-build/gate.feature`: a change with several reasons is held with every reason named
 - added `features/design-and-build/gate.feature`: the gate reads the protected paths as the default branch states them
@@ -209,7 +238,7 @@ are named. Remove the reason and check the gate passes.
 After a gated merge the person has not read the code, so the build tells them what landed. It writes
 a merge report on the merged pull request: the change and its spec, who signed off the design and
 when, the commit on the default branch, the review's outcome, the checks that were green, and for
-every scenario the spec names, the evidence that it holds: the test that ran it and its result. A
+every scenario the spec names, the evidence that it holds: the test that runs it and the result of the check that ran that test. A
 scenario for which the build can find no such evidence is listed as having none, in plain words,
 rather than left out. Every gated merge is marked so that one question to the host lists them all,
 and the person reads them when they choose. The report never holds anything: it is written after the
@@ -229,6 +258,7 @@ the gated merges of the repository with one query and check both are in it.
 - added `features/design-and-build/merge-report.feature`: the merge report names the change, who signed off its design, the commit and the review's outcome
 - added `features/design-and-build/merge-report.feature`: the merge report gives the evidence for every scenario the spec names
 - added `features/design-and-build/merge-report.feature`: a scenario with no evidence is listed as having none
+- added `features/design-and-build/merge-report.feature`: a scenario whose test no check ran is listed as not run
 - added `features/design-and-build/merge-report.feature`: every gated merge can be listed with one question to the host
 - added `features/design-and-build/merge-report.feature`: a merge report that cannot be written is said and undoes nothing
 - added `features/design-and-build/merge-report.feature`: a build started again after a gated merge with no merge report writes it
@@ -273,7 +303,8 @@ that presents design and build says what the two merge policies are, what the pe
 each, what a sign-off is and what it stands for, every reason a gated pull request is held, how a
 repository declares its protected paths, what its host must be set to for `gated` to take effect,
 and where to read the merge reports. It says plainly what `gated` gives up: nobody has read the
-code, and the sign-off is as trustworthy as the repository's record of who committed it.
+code, and the sign-off is as trustworthy as the signer's key: a key that signs without its owner
+present can be used by anything that runs as them.
 
 **Why this priority**: The setting is useless to a team that does not know it exists, but nothing
 else waits on the page.
@@ -318,6 +349,14 @@ said would happen. Run the documentation check and confirm the page passes.
   whether to run it again or merge it themselves.
 - The pull request targets an unmerged feature branch. The gate holds it: a gated merge lands on
   the default branch or not at all.
+- The repository states `gated` and declares no signers. No sign-off can verify, so every pull
+  request is held; the design says so when it would ask for the sign-off, and the gate's reason
+  says so.
+- A signer's key is replaced or the signer is removed after they signed. The gate reads the signers
+  as the default branch states them now, so the earlier sign-off no longer verifies and the pull
+  request is held until a declared signer signs off.
+- The person agrees to sign off but their key is not available to the session. No sign-off is
+  recorded and the person is told why; they sign off later, from the sign-off alone.
 - The repository declares no protected paths. Nothing is protected but the merge policy and the
   protected paths themselves, which always are.
 - A protected path is renamed or deleted by the change. The change touched it, and is held.
@@ -325,8 +364,15 @@ said would happen. Run the documentation check and confirm the page passes.
   person's own branch with no change's directory. It has no sign-off and no review on record, so
   the gate holds it and a person merges it as they would have.
 - Two gated pull requests are green at once. Each merges by the host's rules, which decide whether
-  the second must first be brought up to date with the default branch and checked again; the build
-  waits for that as it waits for any check.
+  the second must first be brought up to date with the default branch and checked again. Where they
+  do and the host does not bring it up to date itself, the second's build merges the default branch
+  into its branch, pushes, and waits for the checks and the gate again.
+- The default branch cannot be merged into the change's branch cleanly. The build does not merge
+  the pull request and does not guess at what the two changes meant together beyond what it can
+  show still builds and passes: where it cannot, it leaves the pull request ready and tells the
+  person the branches conflict.
+- Bringing the branch up to date changes nothing the person signed and nothing the gate reads as
+  the change: what the default branch already holds is not what the change touched.
 - The review settled every finding, and one blocking finding was declined with a reason the person
   gave during the build. It was still not fixed, so the pull request is held; the person who
   declined it approves the pull request.
@@ -357,7 +403,8 @@ said would happen. Run the documentation check and confirm the page passes.
 - **FR-004**: A stated merge policy that is neither value MUST NOT be interpreted: the build and the
   gate MUST say what was stated, say that it is not a merge policy, and behave as `reviewed`.
 - **FR-005**: The build and the gate MUST read the merge policy and the protected paths as the
-  default branch states them, never as the change under build states them.
+  default branch states them, never as the change under build states them. The gate MUST read the
+  signers the same way.
 - **FR-006**: The build MUST say at its end which merge policy it ran under.
 
 **The sign-off**
@@ -368,6 +415,10 @@ said would happen. Run the documentation check and confirm the page passes.
   and which design was signed, precisely enough that any later change to the spec, the plan, the
   work list's items, the contracts or the scenarios the spec names can be told from the record
   alone.
+- **FR-008a**: A sign-off MUST carry a cryptographic signature, made with the signing person's own
+  key, over who signed, when and which design. A repository MUST be able to declare its signers in
+  the same place as its merge policy, each with the key their signatures are verified against. A
+  sign-off that cannot be signed MUST NOT be recorded, and the person MUST be told why.
 - **FR-009**: Marking a work item done MUST NOT count as a change to the signed design. Adding,
   removing or rewording a work item MUST.
 - **FR-010**: A person who declines to sign off MUST end the design as it ends today, with the
@@ -375,8 +426,9 @@ said would happen. Run the documentation check and confirm the page passes.
 - **FR-011**: A person MUST be able to sign off a design, or sign off again after it changed,
   without any earlier stage of the design running again.
 - **FR-012**: Only a person's answer MUST produce a sign-off. The design MUST NOT sign off in a
-  session where it cannot ask; the build MUST NOT write, alter or remove a sign-off under any
-  policy.
+  session where it cannot ask; the build MUST NOT ask for, write, alter or remove a sign-off under any
+  policy. A decision the build records in the spec or the plan changes the design, and its pull
+  request is held until the person signs off again through the design.
 - **FR-013**: Under `reviewed`, the design MUST NOT ask for a sign-off.
 
 **The gate**
@@ -388,18 +440,20 @@ said would happen. Run the documentation check and confirm the page passes.
   1. the change has no change's directory, or more than one;
   2. the design has no sign-off;
   3. the design differs from the one signed off;
-  4. a work item is not done;
-  5. the review is missing, or a finding has no resolution;
-  6. a blocking or should-fix finding was declined or left rather than fixed;
-  7. the change adds, alters, renames or removes a file under a protected path;
-  8. the change alters the merge policy or the protected paths;
-  9. the pull request targets a branch other than the default branch.
+  4. the sign-off's signature is missing, does not verify, or is not that of a signer the
+     repository declares;
+  5. a work item is not done;
+  6. the review is missing, or a finding has no resolution;
+  7. a blocking or should-fix finding was declined or left rather than fixed;
+  8. the change adds, alters, renames or removes a file under a protected path;
+  9. the change alters the merge policy, the protected paths or the signers;
+  10. the pull request targets a branch other than the default branch.
 - **FR-016**: A held gate MUST name every reason it found, each with what would remove it, and not
   stop at the first.
 - **FR-017**: Under `reviewed`, the gate MUST pass without reading the change.
 - **FR-018**: A repository MUST be able to declare its protected paths in the same place as its
-  merge policy, as patterns over the repository's files. The merge policy and the protected paths
-  MUST be protected in every repository without being declared.
+  merge policy, as patterns over the repository's files. The merge policy, the protected paths and
+  the signers MUST be protected in every repository without being declared.
 - **FR-019**: A developer MUST be able to run the gate on a checkout with one command and get the
   answer the pull request would get.
 - **FR-020**: The gate MUST NOT be something the build's run can satisfy by assertion: its answer
@@ -429,6 +483,12 @@ said would happen. Run the documentation check and confirm the page passes.
   fixed bound, and a build started again MUST resume from what the tree and the host say: a held
   pull request whose reasons are gone is asked to merge; a pull request waiting to merge is waited
   on; a merged one without a merge report gets its report.
+- **FR-028a**: While a gated pull request waits to merge and the host reports it behind the default
+  branch, the build MUST merge the default branch into the change's branch, push, and wait for
+  every check and the gate again. When that merge conflicts and the build cannot resolve it with
+  every check green afterwards, it MUST leave the pull request ready and unmerged, say that the
+  branches conflict, and end. The gate MUST judge a change by what it alters relative to the
+  default branch, so that bringing a branch up to date adds no reason.
 - **FR-029**: After a gated merge the build MUST NOT tag, publish or deploy.
 
 **The merge report**
@@ -436,7 +496,7 @@ said would happen. Run the documentation check and confirm the page passes.
 - **FR-030**: After a gated merge the build MUST write a merge report on the merged pull request
   holding: the change and its spec; who signed off the design and when; the commit on the default
   branch; the review's outcome; the checks and their results; and for every scenario the spec
-  names, the test that ran it and its result, or the words that no evidence was found.
+  names, the test that runs it and the result of the check that ran that test on the pull request, or the words that no evidence was found.
 - **FR-031**: Every gated merge MUST be marked on the host so that all of a repository's gated
   merges can be listed with one question, and a pull request merged by a person MUST NOT be so
   marked or given a merge report.
@@ -453,7 +513,8 @@ said would happen. Run the documentation check and confirm the page passes.
   `reviewed`. Nothing else in a sibling repository MUST change.
 - **FR-035**: A project made from the template MUST have the changed extension, the merge policy
   stated as `reviewed`, and the gate ready to be added to its checks.
-- **FR-036**: The ankka repository MUST state `gated` in this feature, declare its protected paths,
+- **FR-036**: The ankka repository MUST state `gated` in this feature, declare its protected paths
+  and its signers,
   and run the gate on its pull requests; the family's conventions document MUST say that the person
   signs off the design, reads the merge reports, and approves and merges what is held.
 
@@ -461,10 +522,11 @@ said would happen. Run the documentation check and confirm the page passes.
 
 - **FR-037**: The page that presents design and build MUST say what the two merge policies are and
   what the person does under each; what a sign-off records and stands for; every reason the gate
-  holds a pull request; how protected paths are declared; what the host must require and allow for
+  holds a pull request; how protected paths and signers are declared; what the host must require and allow for
   `gated` to take effect; and where the merge reports are read.
 - **FR-038**: The page MUST say what `gated` gives up: that nobody has read the code, and that a
-  sign-off is as trustworthy as the repository's record of who made a commit.
+  sign-off is as trustworthy as the signer's key, which proves a person was there only when the key
+  cannot sign without them.
 - **FR-039**: The page MUST pass the documentation check, and the reasons it lists MUST be held to
   the gate's own list so that one cannot change without the other.
 
@@ -478,6 +540,8 @@ said would happen. Run the documentation check and confirm the page passes.
 - **Sign-off**: a named person's recorded statement that a design is what they want built; names
   the person, the time and the design; stands as the approval of a gated merge.
 - **Signed off**: of a design: it has a sign-off and has not changed since.
+- **Signer**: a person the repository declares may sign off designs, with the key their signatures
+  are verified against.
 - **Gate**: the check that decides, from the tree alone, whether a pull request may merge without a
   person.
 - **Held**: of a pull request under `gated`: the gate found a reason a person is needed; from then
@@ -489,8 +553,9 @@ said would happen. Run the documentation check and confirm the page passes.
   approval.
 - **Merge report**: what the build writes on a merged pull request after a gated merge: what landed,
   who signed off, and the evidence for each scenario.
-- **Evidence**: of a scenario: the test that ran it and its result in the checks the pull request
-  merged on.
+- **Evidence**: of a scenario: the test that runs it, and the result of the check that ran that
+  test on the pull request that merged. A scenario whose test no check on the pull request ran has
+  a test named and is said not to have been run.
 
 ## Success Criteria *(mandatory)*
 
@@ -500,11 +565,11 @@ said would happen. Run the documentation check and confirm the page passes.
   command to the default branch with zero actions by a person and zero approving reviews.
 - **SC-002**: In a repository that states nothing, a build before this feature and a build after it
   leave the same pull request in the same state, and ask the same questions.
-- **SC-003**: For each of the nine reasons, a change that has that reason alone is held every time,
+- **SC-003**: For each of the ten reasons, a change that has that reason alone is held every time,
   with the reason named, on the checkout and on the pull request alike; no change with a reason
   merges without a person.
-- **SC-004**: A change cannot pass a gate it loosened: altering the merge policy or the protected
-  paths in a pull request holds that pull request every time.
+- **SC-004**: A change cannot pass a gate it loosened: altering the merge policy, the protected
+  paths or the signers in a pull request holds that pull request every time.
 - **SC-005**: For any gated merge, a person who was not there can say, from the merged pull request
   alone and in under two minutes, who approved the design, what was built, and what evidence each
   scenario has.
@@ -524,16 +589,20 @@ said would happen. Run the documentation check and confirm the page passes.
 
 - The host is GitHub in every family repository. "The host's own means of merging once its
   requirements are met" is its merge-when-ready setting or its merge queue; which one a repository
-  uses is its own choice and the build works with either.
+  uses is its own choice and the build works with either. A merge queue brings a pull request up
+  to date itself; merge-when-ready does not, and GitHub offers no merge queue to a repository on a
+  user account, which ankka is, so there the build keeps the branch up to date (FR-028a).
 - Turning a repository `gated` takes three things the build does not do: stating the policy, adding
   the gate to the checks the default branch requires, and setting the host to allow a pull request
   to merge when its checks pass without an approving review. The host's settings are changed by a
   person with the rights to change them; for ankka that is done by hand when this feature merges.
 - The sign-off is asked through the same question mechanism as every design question (spec 061), so
   it keeps the design's turn and its model.
-- The person who signs is named as the repository's commit identity names them. The record is as
-  trustworthy as that identity: a repository that needs more requires signed commits, which is the
-  repository's rule and not this feature's.
+- The person who signs is one of the repository's declared signers, and the gate verifies their
+  signature with nothing but the tree and the signers the default branch declares. The record is as
+  trustworthy as the signer's key: one that signs only with its owner present proves a person
+  signed; one any process running as them can use does not, and the documentation says so. How the
+  signature is made and carried is the plan's to choose.
 - A design is "the one signed off" when the spec, the plan, the work list's items, the contracts and
   the scenarios the spec names are as they were at the sign-off. Research notes are not part of it,
   except that a decision recorded during the build is recorded in the spec or the plan as well, and
@@ -545,7 +614,10 @@ said would happen. Run the documentation check and confirm the page passes.
   their behalf.
 - Evidence for a scenario is found the way the repository already ties scenarios to tests: a suite
   that runs the feature file, or a test named after the scenario. A repository with neither gets a
-  report that says no evidence was found for each scenario, which is true.
+  report that says no evidence was found for each scenario, which is true. The result beside a test
+  is its check's, not the test's own: the report says a check that runs the test was green, and
+  says so in those words. A check that was skipped, or a suite only a scheduled run reaches, ran
+  nothing, and the report says the test was not run on the pull request.
 - The merge report is written by the build's run, which waits for the merge. Nothing on the host
   writes it, so a merge whose build was never started again has no report until it is.
 - A pull request the build did not raise is held under `gated`. Letting dependency updates or other
@@ -553,9 +625,11 @@ said would happen. Run the documentation check and confirm the page passes.
 - The sibling repositories are the checkouts beside ankka; each receives a branch and a draft pull
   request, left for its maintainer, stating no policy. ankka-modules belongs to another company's
   brain and is given its copy the same way.
-- ankka's protected paths are proposed in the plan from what its rules already call dangerous to
-  change unread: the schema's canonical copy, the workflows and their coverage map, the release
-  channels, and the extension's own gate.
+- ankka's protected paths are what its rules already call dangerous to change unread: the
+  workflows, their coverage map and the commit hooks (`.github/`, `.githooks/`), the release
+  channels edited by hand (`action/`, `homebrew/`), the `design-build` extension with its gate and
+  its skills, and the schema's canonical copy (`kustomization/components/postgres/ddl/`). The wire
+  protocol is not among them. The plan writes the exact patterns.
 - The conventions document is in the family brain, a sibling checkout, and is changed in the same
   piece of work.
 

@@ -42,6 +42,7 @@ Feature: The documentation of design and build
     Then the documentation lists every reason the gate holds a pull request for a person
     And the reasons the documentation lists are the reasons the gate has
     And the documentation says how a repository declares its protected paths
+    And the documentation says how a repository declares its signers
 
   Scenario: the page says what the host must require for the gated policy to take effect
     Given the published documentation
@@ -53,4 +54,5 @@ Feature: The documentation of design and build
     Given the published documentation
     When a reader reads about the "gated" merge policy
     Then the documentation says that nobody has read the code of a gated merge
-    And the documentation says a sign-off is as trustworthy as the repository's record of who made a commit
+    And the documentation says a sign-off is as trustworthy as the signer's key
+    And the documentation says a key that signs without its owner present does not show a person signed

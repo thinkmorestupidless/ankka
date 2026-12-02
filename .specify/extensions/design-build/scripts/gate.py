@@ -438,9 +438,132 @@ def judge(head: Optional[str], base: Optional[str]) -> Judged:
     return Judged(top, default, target, settings, mb, changed, change_directories(top, mb, changed))
 
 
+def verify(top: str, directory: str, record: dict, signers: list) -> Optional[str]:
+    """Why the sign-off's signature does not hold, or None when it does.
+
+    Each declared signer is written under a principal of its position, `signer-<n>`: a principal is
+    a pattern, and a name such as `*` would otherwise match every key.
+    """
+    import tempfile
+
+    path = os.path.join(top, directory, RECORD)
+    if not os.path.isfile(path + ".sig"):
+        return f"{directory}/{RECORD} carries no signature"
+    name = record.get("signer")
+    index = next((i for i, s in enumerate(signers) if s["name"] == name), None)
+    if index is None:
+        return f"the sign-off names {json.dumps(name)}, who is not a signer the default branch declares"
+    with tempfile.TemporaryDirectory() as tmp:
+        allowed = os.path.join(tmp, "allowed_signers")
+        with open(allowed, "w") as f:
+            f.write(f"signer-{index} {key_material(signers[index]['key'])}\n")
+        try:
+            with open(path, "rb") as message:
+                ran = subprocess.run(
+                    ["ssh-keygen", "-Y", "verify", "-f", allowed, "-I", f"signer-{index}", "-n", NAMESPACE, "-s", path + ".sig"],
+                    stdin=message,
+                    capture_output=True,
+                    text=True,
+                )
+        except FileNotFoundError:
+            raise Undecided("ssh-keygen is not on PATH")
+    if ran.returncode != 0:
+        return f"the signature on {directory}/{RECORD} does not verify as {name}'s"
+    return None
+
+
+FINDING_KINDS = {"blocking", "should fix", "nits", "questions"}
+# A resolution line, plain or as a nested bullet: `Resolved: …`, `  - Declined: …`, and the split
+# form `Resolved for one part: … Declined for another: …`. The worst outcome a line names stands.
+RESOLUTION_LINE = re.compile(r"^\s*(?:-\s+)?(Resolved|Declined|Answered|Left)\b[^:\n]*:")
+OUTCOME = re.compile(r"\b(Resolved|Declined|Answered|Left)(?: for [^:\n]+)?:")
+WORST_FIRST = ("Left", "Declined", "Answered", "Resolved")
+
+
+def findings(review: str) -> list:
+    """Each finding of a review as (kind, first line, resolution or None), in every round.
+
+    A finding is a top-level bullet under a Blocking, Should fix, Nits or Questions heading; its
+    resolution is the first line under it that starts Resolved:, Declined:, Answered: or Left:.
+    """
+    found, kind, current = [], None, None
+    for line in review.splitlines():
+        if line.startswith("#"):
+            heading = line.lstrip("#").strip().lower()
+            kind = heading if heading in FINDING_KINDS else None
+            current = None
+        elif kind and line.startswith("- "):
+            current = [kind, line[2:].strip(), None]
+            found.append(current)
+        elif current is not None and current[2] is None and RESOLUTION_LINE.match(line):
+            named = set(OUTCOME.findall(line))
+            current[2] = next(o for o in WORST_FIRST if o in named)
+    return [tuple(f) for f in found]
+
+
+UNDONE = re.compile(r"^\s*- \[ \]\s+(\S+)", re.MULTILINE)
+
+
+def short(text: str, n: int = 100) -> str:
+    return text if len(text) <= n else text[: n - 1] + "…"
+
+
 def decide(j: Judged) -> list:
-    """Every reason the change is held for, in the order of REASONS."""
-    return []
+    """Every reason the change is held for, in the order of REASONS; one entry per reason."""
+    found = {}
+
+    def hold(rid: str, subject: str) -> None:
+        found.setdefault(rid, []).append(subject)
+
+    if len(j.directories) != 1:
+        named = ", ".join(j.directories)
+        hold("no-change-directory", f"the change adds {len(j.directories)} directories under specs/" + (f" ({named})" if named else ""))
+    else:
+        d = j.directories[0]
+        text = read_text(j.top, f"{d}/{RECORD}")
+        if text is None:
+            hold("not-signed-off", f"{d} has no sign-off")
+        else:
+            try:
+                record = json.loads(text)
+                recorded = record["design"]["parts"]
+                if not isinstance(recorded, dict):
+                    raise ValueError
+            except (ValueError, KeyError, TypeError):
+                record, recorded = None, None
+                hold("signature", f"{d}/{RECORD} is not a sign-off the gate can read")
+            if record is not None:
+                now = design_parts(j.top, d)
+                differ = sorted(k for k in set(now) | set(recorded) if now.get(k) != recorded.get(k))
+                if differ:
+                    hold("design-changed", "changed since the sign-off: " + ", ".join(differ))
+                why = verify(j.top, d, record, j.settings.signers)
+                if why:
+                    hold("signature", why)
+        tasks = read_text(j.top, f"{d}/tasks.md")
+        if tasks is None:
+            hold("work-item-not-done", f"{d} holds no tasks.md")
+        else:
+            for item in UNDONE.findall(tasks):
+                hold("work-item-not-done", f"{item} is not done")
+        review = read_text(j.top, f"{d}/review.md")
+        if review is None:
+            hold("review-missing", f"{d} holds no review.md")
+        else:
+            for kind, first, resolution in findings(review):
+                if resolution is None:
+                    hold("review-missing", f"no resolution: {short(first)}")
+                elif kind in ("blocking", "should fix") and resolution in ("Declined", "Left"):
+                    hold("finding-not-fixed", f"{kind}, {resolution.lower()}: {short(first)}")
+    for c in j.changed:
+        for pattern in j.settings.protected_paths:
+            if glob_regex(pattern).match(c.path):
+                hold("protected-path", f"{c.path} ({c.how}) is under {pattern}")
+        if c.path == SETTINGS:
+            hold("settings-altered", f"{SETTINGS} ({c.how})")
+    if j.base != j.default:
+        hold("base-not-default", f"the base is {j.base}, not {j.default}")
+    return [Reason(rid, "; ".join(found[rid])) for rid, _, _ in REASONS if rid in found]
 
 
 def check(args: argparse.Namespace) -> int:

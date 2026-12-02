@@ -275,3 +275,11 @@ third round found nothing above LOW.
   would match every key. The gate therefore writes each declared signer under a principal of its
   own position, `signer-<n>` in the order the default branch lists them, and the name is read from
   the settings, never from the allowed-signers file.
+- **T018, how a review records its resolutions** (2026-12-02). Read from the nine reviews under
+  `specs/`: a resolution is a plain line (`  Resolved: …`, 061 to 065) or a nested bullet
+  (`  - Resolved: …`, 042, 066 to 068), and one finding in 065 is split (`Resolved for TypeScript: …
+  Declined for Rust: …`). The gate reads all three, and a line that names several outcomes counts as
+  its worst (left, then declined, answered, resolved). An empty section is written `None.` as prose,
+  never as a bullet, so it is no finding. With these rules every review on disk reads as finished,
+  and the two should-fix findings that were declined (061's and 065's) are named.
+  `MergeGateSuite` reads every review under `specs/`.

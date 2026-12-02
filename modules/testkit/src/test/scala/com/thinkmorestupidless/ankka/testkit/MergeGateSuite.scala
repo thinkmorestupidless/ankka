@@ -446,3 +446,265 @@ class MergeGateSuite extends munit.FunSuite:
     assert(ran.out.contains("features/things/things.feature#a thing nobody wrote missing"), ran.out)
     assert(!ran.out.contains("an old thing"), ran.out)
   }
+
+  // features/design-and-build/gate.feature, under the gated policy: each reason alone, then together.
+
+  /**
+   * A gated repository whose change is signed off, done and reviewed: the gate passes it.
+   * `guarded/` holds a file on the default branch, for the protected-path cases.
+   */
+  private def ready(repo: Repo, protectedPaths: Seq[String] = Nil): Key =
+    repo.write("guarded/a.txt", "guarded\n").commit("a guarded file").push()
+    val key    = gatedWithSigner(repo, protectedPaths)
+    val signed = signOff(repo, key)
+    assert(signed.passed, signed.out)
+    repo.commit("signed off")
+    key
+
+  private def heldFor(ran: Ran, ids: String*): Unit =
+    assert(ran.held, s"not held:\n${ran.out}")
+    for id <- ids do assert(ran.out.contains(s"- $id: "), s"$id not named:\n${ran.out}")
+
+  repoFixture.test(
+    "a nit that was declined and a question that was answered do not hold the change"
+  ) { repo =>
+    ready(repo)
+    val ran = repo.gate("check")
+    assert(ran.passed, ran.out)
+    assert(ran.out.contains("merge policy: gated"), ran.out)
+  }
+
+  repoFixture.test("a change with no sign-off is held") { repo =>
+    gatedWithSigner(repo)
+    heldFor(repo.gate("check"), "not-signed-off")
+  }
+
+  repoFixture.test("a change whose design changed after its sign-off is held") { repo =>
+    ready(repo)
+    repo.write("specs/070-thing/plan.md", "# Plan\n\nDo another thing.\n").commit("plan changed")
+    val ran = repo.gate("check")
+    heldFor(ran, "design-changed")
+    assert(ran.out.contains("plan.md"), ran.out)
+  }
+
+  repoFixture.test("a sign-off whose signature does not hold is held") { repo =>
+    ready(repo)
+    val stranger                         = repo.key("stranger")
+    val record                           = "specs/070-thing/sign-off.json"
+    val rows: Seq[(String, Repo => Any)] = Seq(
+      "carries no signature"                     -> (_.delete(s"$record.sig")),
+      "carries a signature that does not verify" -> (r =>
+        r.write(
+          record,
+          r.read(record).replaceFirst("\"signed-at\": \"\\d{4}", "\"signed-at\": \"1999")
+        )
+      ),
+      "carries the signature of a person who is not a signer" -> { r =>
+        r.delete(s"$record.sig")
+        must(
+          r.dir,
+          "ssh-keygen",
+          "-Y",
+          "sign",
+          "-n",
+          "sign-off@design-build",
+          "-f",
+          stranger.path.toString,
+          record
+        )
+      }
+    )
+    for (row, edit) <- rows do
+      edit(repo)
+      val ran = repo.gate("check")
+      heldFor(ran, "signature")
+      assert(!ran.out.contains("- design-changed: "), s"$row:\n${ran.out}")
+      repo.git("checkout", "--", ".")
+      repo.git("clean", "-fdq")
+  }
+
+  repoFixture.test("the gate reads the signers as the default branch states them") { repo =>
+    ready(repo)
+    val stranger = repo.key("stranger")
+    val record   = "specs/070-thing/sign-off.json"
+    repo.write(".specify/merge-policy.json", settings("gated", Nil, Seq("Stranger" -> stranger)))
+    repo
+      .write(record, repo.read(record).replace("\"Some One\"", "\"Stranger\""))
+      .delete(s"$record.sig")
+    must(
+      repo.dir,
+      "ssh-keygen",
+      "-Y",
+      "sign",
+      "-n",
+      "sign-off@design-build",
+      "-f",
+      stranger.path.toString,
+      record
+    )
+    repo.commit("a signer of my own")
+    heldFor(repo.gate("check"), "signature", "settings-altered")
+  }
+
+  repoFixture.test("a change with a work item not done is held") { repo =>
+    ready(repo)
+    val tasks = "specs/070-thing/tasks.md"
+    repo.write(tasks, repo.read(tasks).replace("- [X] T002", "- [ ] T002")).commit("T002 undone")
+    val ran = repo.gate("check")
+    heldFor(ran, "work-item-not-done")
+    assert(ran.out.contains("T002"), ran.out)
+    assert(!ran.out.contains("- design-changed: "), ran.out)
+  }
+
+  repoFixture.test("a change with no review is held") { repo =>
+    ready(repo)
+    repo.delete("specs/070-thing/review.md").commit("no review")
+    heldFor(repo.gate("check"), "review-missing")
+  }
+
+  repoFixture.test("a finding with no resolution is held as an unfinished review") { repo =>
+    ready(repo)
+    val path = "specs/070-thing/review.md"
+    repo.write(path, repo.read(path).replace("  Answered: because\n", "")).commit("unanswered")
+    heldFor(repo.gate("check"), "review-missing")
+  }
+
+  repoFixture.test("a blocking or should-fix finding that was declined or left holds the change") {
+    repo =>
+      ready(repo)
+      val path = "specs/070-thing/review.md"
+      val rows = Seq(
+        ("blocking", "declined", "Resolved: fixed, abc123", "Declined: not this time"),
+        ("blocking", "left", "Resolved: fixed, abc123", "Left: for later"),
+        ("should fix", "declined", "Resolved: fixed, abc124", "Declined: not this time"),
+        ("should fix", "left", "Resolved: fixed, abc124", "Left: for later")
+      )
+      for (kind, outcome, from, to) <- rows do
+        repo.write(path, review.replace(from, to))
+        val ran = repo.gate("check")
+        heldFor(ran, "finding-not-fixed")
+        assert(
+          ran.out.contains(s"a.scala:${if kind == "blocking" then 1 else 2}"),
+          s"$kind $outcome:\n${ran.out}"
+        )
+        repo.git("checkout", "--", path)
+  }
+
+  repoFixture.test("a change that touches a protected path is held") { repo =>
+    ready(repo, Seq("guarded/**"))
+    val rows: Seq[(String, Repo => Repo)] = Seq(
+      "adds"    -> (_.write("guarded/b.txt", "new\n")),
+      "alters"  -> (_.write("guarded/a.txt", "changed\n")),
+      "renames" -> (r => { r.git("mv", "guarded/a.txt", "elsewhere.txt"); r }),
+      "removes" -> (_.delete("guarded/a.txt"))
+    )
+    for (how, edit) <- rows do
+      edit(repo).commit(s"$how guarded")
+      val ran = repo.gate("check")
+      heldFor(ran, "protected-path")
+      assert(ran.out.contains("guarded/**"), s"$how:\n${ran.out}")
+      assert(ran.out.contains(s"($how)"), s"$how:\n${ran.out}")
+      repo.git("reset", "-q", "--hard", "HEAD~1")
+  }
+
+  repoFixture.test(
+    "a change that alters the merge policy, the protected paths or the signers is held"
+  ) { repo =>
+    val key  = ready(repo, Seq("guarded/**"))
+    val rows = Seq(
+      "the merge policy"    -> settings("reviewed", Seq("guarded/**"), Seq("Some One" -> key)),
+      "the protected paths" -> settings("gated", Nil, Seq("Some One" -> key)),
+      "the signers" -> settings("gated", Seq("guarded/**"), Seq("Some One" -> key, "Two" -> key))
+    )
+    for (what, text) <- rows do
+      repo.write(".specify/merge-policy.json", text).commit(s"alter $what")
+      val ran = repo.gate("check")
+      heldFor(ran, "settings-altered")
+      assert(ran.out.contains("merge policy: gated"), s"$what:\n${ran.out}")
+      repo.git("reset", "-q", "--hard", "HEAD~1")
+  }
+
+  repoFixture.test("a pull request that targets a branch other than the default branch is held") {
+    repo =>
+      ready(repo)
+      heldFor(repo.gate("check", "--base", "069-another-thing"), "base-not-default")
+  }
+
+  repoFixture.test("a change with several reasons is held with every reason named") { repo =>
+    repo.write("guarded/a.txt", "guarded\n").commit("a guarded file").push()
+    gatedWithSigner(repo, Seq("guarded/**"))
+    repo.write("guarded/a.txt", "changed\n").commit("guarded too")
+    val ran = repo.gate("check")
+    heldFor(ran, "not-signed-off", "protected-path")
+    assert(ran.out.contains("held for a person: 2 reasons"), ran.out)
+    assertEquals(
+      ran.out.linesIterator.count(l =>
+        l.startsWith("  removes it: ") || l.startsWith("  taken on: ")
+      ),
+      2,
+      ran.out
+    )
+  }
+
+  repoFixture.test("the gate reads the protected paths as the default branch states them") { repo =>
+    val key = ready(repo, Seq("guarded/**"))
+    repo
+      .write(".specify/merge-policy.json", settings("gated", Nil, Seq("Some One" -> key)))
+      .write("guarded/a.txt", "changed\n")
+      .commit("unguard and change")
+    heldFor(repo.gate("check"), "protected-path", "settings-altered")
+  }
+
+  repoFixture.test("the gate gives the same answer on a checkout as on the pull request") { repo =>
+    ready(repo)
+    repo.write("specs/070-thing/plan.md", "# Plan\n\nUncommitted.\n")
+    val uncommitted = repo.gate("check")
+    heldFor(uncommitted, "design-changed")
+    repo.commit("committed")
+    val committed = repo.gate("check")
+    assertEquals(committed.code, uncommitted.code)
+    assertEquals(committed.out, uncommitted.out)
+  }
+
+  repoFixture.test("a pull request with no change's directory is held under the gated policy") {
+    repo =>
+      val key = repo.key("signer")
+      onMain(repo, settings("gated", Nil, Seq("Some One" -> key)))
+      repo.branch("dependabot").write("src/a.scala", "object A // bumped\n").commit("bump")
+      val ran = repo.gate("check")
+      heldFor(ran, "no-change-directory")
+      assert(!ran.out.contains("- not-signed-off: "), ran.out)
+  }
+
+  repoFixture.test("the gate reads every review the build has written") { repo =>
+    ready(repo)
+    val reviews =
+      Files
+        .list(root.resolve("specs"))
+        .iterator
+        .asScala
+        .map(_.resolve("review.md"))
+        .filter(Files.isRegularFile(_))
+        .toList
+    assert(reviews.size >= 9, s"only ${reviews.size} reviews under specs/")
+    for real <- reviews do
+      repo.write("specs/070-thing/review.md", Files.readString(real))
+      val ran = repo.gate("check")
+      assert(!ran.out.contains("- review-missing: "), s"$real reads as unfinished:\n${ran.out}")
+    repo.git("checkout", "--", "specs/070-thing/review.md")
+  }
+
+  repoFixture.test("a finding resolved in part and declined in part holds the change") { repo =>
+    ready(repo)
+    val path = "specs/070-thing/review.md"
+    repo.write(
+      path,
+      review.replace(
+        "  Resolved: fixed, abc124",
+        "  - Resolved for one half: fixed, abc124. Declined for the other: later"
+      )
+    )
+    val ran = repo.gate("check")
+    heldFor(ran, "finding-not-fixed")
+    assert(ran.out.contains("should fix, declined"), ran.out)
+  }

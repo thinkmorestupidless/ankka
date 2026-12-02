@@ -43,6 +43,7 @@ Feature: The documentation of design and build
     And the reasons the documentation lists are the reasons the gate has
     And the documentation says how a repository declares its protected paths
     And the documentation says how a repository declares its signers
+    And the documentation says how a person marks a held pull request read
 
   Scenario: the page says what the host must require for the gated policy to take effect
     Given the published documentation

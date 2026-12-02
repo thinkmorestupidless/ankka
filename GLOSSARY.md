@@ -3203,8 +3203,14 @@ every reason. Avoid: guard, policy check.
 
 ### held for a person
 Of a pull request under the "gated" merge policy: the gate found a reason a person is
-needed, so a person reads it and merges it, as under "reviewed". The build never merges it. Avoid:
+needed, so a person reads it, marks it read and merges it. The build never merges it. Avoid:
 escalated, blocked, rejected.
+
+### marked read
+Of a pull request held for a person: a person has said on GitHub that they read it and take it on,
+by a review that accepts it from someone other than its author, or by a label they apply. The
+gate's check then passes on it, still naming every reason. The build never marks a pull request
+read.
 
 ### protected path
 A part of a repository that its maintainers declare no change may touch without a

@@ -1,0 +1,260 @@
+# Research: Merge policy
+
+Decisions the plan rests on. Each says what was chosen, why, and what was set aside.
+
+## R1. Where the merge policy, the protected paths and the signers are stated
+
+**Decision**: one file, `.specify/merge-policy.json`, outside the extension's directory:
+
+```json
+{
+  "merge-policy": "gated",
+  "protected-paths": [".github/**", "kustomization/components/postgres/ddl/**"],
+  "signers": [{ "name": "A Person", "key": "ssh-ed25519 AAAA..." }]
+}
+```
+
+A repository without the file states nothing and is `reviewed`. The file itself is always
+protected, which covers the policy, the paths and the signers in one rule (FR-018, reason 9).
+
+**Rationale**: the extension's directory is copied whole from ankka into every sibling and packed
+whole into the project template (`build.sbt`, `specKit`), so a setting inside it would carry ankka's
+`gated` everywhere. JSON because the gate reads it with Python's standard library alone; YAML would
+need a dependency on every runner and machine. `.specify/feature.json` is the precedent.
+
+**Alternatives**: a key in `.specify/extensions.yml` (spec-kit rewrites that file on `extension
+add`); `.specify/extensions/design-build/design-build-config.yml` as `bdd` does (copied with the
+extension, see above); branch protection as the source of truth (not in the repository, not changed
+by a commit, FR-001).
+
+## R2. What the gate is
+
+**Decision**: one Python 3 script with no dependency outside the standard library,
+`.specify/extensions/design-build/scripts/gate.py`, with the subcommands of `contracts/gate.md`:
+`check`, `sign-off`, `digest`, `reasons`. It shells out to `git` and `ssh-keygen` only. ankka's
+`Justfile` gains `gate` and `sign-off`, one line each.
+
+**Rationale**: FR-014 wants no model and the same answer everywhere; FR-019 wants one command on a
+checkout; FR-033 puts it in the extension so it travels by copy and in the template. Python 3, git
+and OpenSSH are on every GitHub runner and every developer's machine the family uses; the
+repository already keeps `.github/ci-coverage.py` and `.github/cluster-suites.py` in the same
+style. Bash was set aside for the JSON, the globs and the Gherkin slicing; Scala for needing sbt on
+the runner and not travelling to non-JVM siblings.
+
+## R3. Read from the default branch, run from the default branch
+
+**Decision**: `gate.py` reads `.specify/merge-policy.json` with `git show
+origin/<default>:.specify/merge-policy.json`, never from the working tree (FR-005). On the pull
+request the workflow that runs it is triggered by `pull_request_target`, checks out the default
+branch's copy of the script, and reads the pull request's head as data (a second checkout, never
+executed). The change is `git diff --name-status -M <merge-base of head and origin/default>` plus,
+on a checkout, the uncommitted and untracked files; a rename counts under both names.
+
+**Rationale**: a change cannot loosen the gate it passes through (SC-004) only if neither the
+settings nor the judge come from the change. `pull_request_target` is the one trigger whose workflow
+file and token come from the base. Diffing against the merge base makes bringing a branch up to date
+add no reason (FR-028a).
+
+**Residual risk, said in the page (FR-038)**: a change that adds a workflow posting its own status
+named `gate` could show a green beside the real red. ankka and the template declare `.github/**`
+protected, so the real gate holds such a change and the build, which also runs the gate itself
+(R8), does not ask for the merge; a repository that removes that protected path gives this up.
+
+**Alternatives**: `pull_request` (the change's own copy of the workflow and script judges it);
+reading the settings from the merge commit (same flaw).
+
+## R4. The sign-off record and the design's digest
+
+**Decision**: two files in the change's directory, written only by `gate.py sign-off`:
+
+- `sign-off.json`: `signer`, `signed-at` (UTC, seconds), and `design`: one SHA-256 per part and one
+  over all of them. The parts are `spec.md`, `plan.md`, every file under `contracts/`, `tasks.md`
+  with every checkbox read as unchecked, and each scenario the spec names (its text from its
+  `Scenario` line to the next, its feature's `Background` with it), keyed
+  `<feature file>#<scenario name>`.
+- `sign-off.json.sig`: an OpenSSH signature over the bytes of `sign-off.json`, namespace
+  `sign-off@design-build`.
+
+The gate recomputes the parts from the tree, names each part that differs (reason 3), and verifies
+the signature (R5). `research.md`, `data-model.md`, `quickstart.md`, `review.md` and the checklists
+are not parts.
+
+**Rationale**: FR-008 and FR-009 to the letter; per-part digests let the reason say what changed and
+what would remove it (FR-016). A file, not a commit property, because the gate decides from the
+tree (FR-014) and a squash, a rebase or a branch update would otherwise lose or change it.
+
+**Alternatives**: a signed commit (lost on rebase; needs history, not the tree; the agent's commits
+are signed by the same key on a machine that signs every commit); one digest of the whole directory
+(marking a work item done would break it; cannot say what changed).
+
+## R5. The signature
+
+**Decision**: OpenSSH signatures. `gate.py sign-off` signs with `ssh-keygen -Y sign -n
+sign-off@design-build -f <key>`, the key being `--key`, else `git config user.signingkey`. It first
+finds which declared signer holds that public key and refuses, recording nothing, when none does,
+when no signers are declared, or when the signing fails (FR-008a). The gate verifies with
+`ssh-keygen -Y verify` against an allowed-signers file it writes from the default branch's
+`signers`, the principal being the signer's `name`.
+
+**Rationale**: SSH keys are what the family's developers already sign commits with, `ssh-keygen` is
+everywhere git is, and verification needs nothing but the public keys in the settings file. A key
+held in an agent that asks for a touch or a passphrase proves a person was there; one that does not
+proves only that something running as them signed. The page says so (FR-038); the choice of key is
+the signer's.
+
+**Alternatives**: GPG (not installed everywhere, keyrings); Sigstore (needs the network and an
+identity provider; not "from the tree alone"); minisign (another tool to install).
+
+## R6. What the gate reads of the work list and the review
+
+**Decision**: a work item is a line of `tasks.md` matching `- [ ]`, `- [x]` or `- [X]` followed by
+an id; one with `[ ]` is not done (reason 5). The review is `review.md` in the change's directory,
+read as the build already reads it: a finding is a top-level bullet under a `Blocking`, `Should
+fix`, `Nits` or `Questions` heading in any round; its resolution is the first line under it
+starting `Resolved:`, `Declined:`, `Answered:` or `Left:`. No `review.md`, or a finding with no
+resolution, is reason 6; a `Blocking` or `Should fix` finding whose resolution is `Declined:` or
+`Left:` is reason 7.
+
+**Rationale**: the format is the `review` extension's and the build's already (spec 061); the gate
+adds no format and changes neither (FR-033). `MergeGateSuite` runs the gate over
+`specs/061-design-and-build/review.md` as a real sample.
+
+## R7. The change's directory
+
+**Decision**: the directory under `specs/` that the change adds: one with no file at the merge
+base. None, or more than one, is reason 1. A change that only edits earlier specs has none.
+
+**Rationale**: a change routinely edits other specs (a `*Superseded:*` note), so "touched" would
+find several; `.specify/feature.json` is a per-checkout pointer the change could aim anywhere.
+
+## R8. How the gate's answer reaches GitHub and the build
+
+**Decision**: a workflow, `.github/workflows/gate.yml`, with one job named `gate`, on
+`pull_request_target` (opened, synchronize, reopened, edited, ready_for_review, labeled,
+unlabeled). It runs `gate.py check --pull-request`, which decides from the tree and then, only when
+it holds, asks GitHub whether a person marked the pull request read: the label `read-by-a-person`,
+or an approving review from a collaborator who is not the author. Held and not marked read exits 1;
+passed, or held and marked read, exits 0; the reasons go to the job summary either way. A review
+does not start the workflow, so a reviewer runs the check again after approving; the label does.
+
+The build never trusts the check's colour alone: it runs `gate.py check --base <base>` on the pushed
+head as well, and asks for the merge only when that passes and the `gate` check is green. Either
+one holding is a hold. The reasons it writes in the pull request are the script's.
+
+**Rationale**: FR-020 and FR-020a. The check is the judge for the host; the local run is how the
+build tells "passed" from "held, marked read", which the check shows alike, and where it gets the
+reasons. Two sources can only add holds.
+
+**Alternatives**: `pull_request_review` as a trigger (its workflow is the change's own copy);
+a commit status with a description (the build would parse prose); the gate not required (declined
+by the person, clarification 9).
+
+## R9. Asking for the merge, waiting, and staying up to date
+
+**Decision**: `gh pr ready`, then `gh pr merge --auto --squash` (the repository's allowed method
+when squash is not allowed), never `--admin`. Then wait, polling `gh pr view --json
+state,mergeStateStatus,mergeCommit`: `MERGED` ends the wait; `BEHIND` makes the build `git fetch`,
+merge `origin/<default>` into the branch, push, and wait for every check again; `DIRTY`, or a merge
+it cannot make with every check green afterwards, ends the build with the pull request ready and
+the person told (FR-028a). A refusal from `gh pr merge` (auto-merge not allowed on the repository,
+a required review) is reported in GitHub's words (FR-026).
+
+**Rationale**: `--auto` is GitHub's own means of merging once requirements are met, and merges at
+once when they already are. ankka is on a user account, which has no merge queue, and requires
+branches to be up to date (clarification 8).
+
+## R10. Marking a gated merge, and the merge report
+
+**Decision**: when the build asks for the merge it applies the label `gated-merge` (creating it when
+the repository lacks it). After the merge it writes the merge report as one comment on the pull
+request, beginning `## Merge report`, in the shape of `contracts/merge-report.md`. All gated merges:
+`gh pr list --state merged --label gated-merge`. A held pull request never gets the label; the build
+removes it when a wait ends without a merge. A build started again finds a merged pull request with
+the label and no comment beginning `## Merge report`, and writes it (FR-028).
+
+**Rationale**: a label is the one mark GitHub lists by with one query (FR-031); a comment is on the
+record of what landed and can be written after the merge (FR-030, FR-032).
+
+**Verify at implementation**: whether a person pressing merge while the build's request stands is
+told apart in the pull request's timeline (`auto_merge_enabled` followed by `merged` with a
+different actor is not available when both are one login). Where it cannot be told apart, the
+report is written, and the spec's edge case is narrowed to pull requests the build did not ask to
+merge. Raise it with the person if so.
+
+## R11. Evidence
+
+**Decision**: for each scenario the spec names, the build looks in the tree for (a) a suite that
+runs its feature file (`GherkinSuite` or the repository's equivalent naming the file or its
+directory), else (b) a test whose name is the scenario's. It then names the check that runs that
+test, from the workflow that calls it, and gives that check's conclusion from `gh pr checks` on the
+merged head. No test: "no evidence". A test whose check was skipped or does not run on pull
+requests: "not run on this pull request". The report says the result is the check's.
+
+**Rationale**: clarification 7. Finding tests is reading, which the build's model does; nothing new
+is asked of any repository's checks.
+
+## R12. The design's sign-off stage
+
+**Decision**: `/speckit-design` gains a last stage, `sign-off`, that runs only when the default
+branch states `gated`. After `## Design finished` is committed it prints the paths of the spec, the
+plan and the work list and the scenarios the spec names, and asks through AskUserQuestion: "Sign
+off" or "Not now". "Sign off" runs `gate.py sign-off` and commits the two files
+(`docs(NNN): sign off the design`); a refusal from the script is printed and nothing is committed.
+"Not now" ends the design, saying the pull request will be held. `--from sign-off` runs this stage
+alone and needs `## Design finished`. A session without AskUserQuestion is refused as every design
+is. Under `reviewed` the stage does not exist: not a word of the run changes (FR-003, FR-013).
+
+## R13. The build under each policy
+
+**Decision**: the build reads the policy once, at its start, from the default branch, and prints it
+at its end (FR-006). Under `reviewed`, and under an unknown value (said, FR-004), every word of
+today's procedure stands. Under `gated`: decisions found during implementation are written to the
+spec's `## Clarifications` as well as `research.md` (so the design changes and the gate holds,
+clarification 5); a red check the default branch shares is shown and not excused (FR-024); when the
+checks have appeared and none is named `gate`, the build says the gate is missing and goes on as
+`reviewed` (FR-027); the state table gains "asked to merge" and "merged, no merge report".
+
+## R14. Proof
+
+**Decision**: three layers, cheapest first.
+
+1. `MergeGateSuite` (munit, `testkit`'s tests): each scenario of `gate.feature` and the file-fact
+   scenarios of `sign-off.feature`, each a test named after it, run against throwaway git
+   repositories with a bare `origin` and a key made by `ssh-keygen` in the test. It skips nothing:
+   a missing `python3`, `git` or `ssh-keygen` fails it.
+2. `DesignAndBuildExtensionSuite` and `DesignAndBuildDocumentationSuite`, extended: the file facts
+   of the two skills, the template's settings file and workflow, the page's four scenarios, and the
+   page's list of reasons held to `gate.py reasons` (FR-039).
+3. Recorded runs in a scratch repository made from the project template, with the gate required and
+   merge-when-ready allowed: a gated merge, each way a pull request is held and marked read, a
+   branch brought up to date, and the merge report. Recorded in this file under `## Found during
+   implementation`, as spec 061's were. What a coding agent does is not a file; these runs are the
+   proof of `merge-policy.feature`, `gated-merge.feature`, `merge-report.feature` and the asking
+   scenarios of `sign-off.feature`.
+
+## R15. Installing it everywhere
+
+**Decision**: ankka: the script, the workflow, `.specify/merge-policy.json` stating `gated` with the
+protected paths of clarification 6 and the maintainer as its one signer, the two Justfile recipes.
+The project template: the extension arrives through `specKit` in `build.sbt` unchanged; new in
+`cli/src/main/templates/project/` are `.specify/merge-policy.json` stating `reviewed` with
+`.github/**`, `.specify/extensions/design-build/**` and `.claude/skills/speckit-*/**` protected and
+no signers, and `.github/workflows/gate.yml`. Siblings: the extension directory and the two skills
+copied on a branch and a draft pull request each, no settings file, no workflow (FR-034). The
+family's conventions: `../ankka-brain/conventions.md`.
+
+ankka's host settings (allow merge-when-ready, require `gate`) are the person's, by hand, when this
+merges; this change's own pull request is `reviewed`, because the default branch states nothing
+until it lands.
+
+## Verify at implementation
+
+- A `pull_request_target` job's check counts towards a required check named `gate` on the pull
+  request's head. If it does not, stop and ask: the alternative is `pull_request` with the script
+  taken from the default branch by a second checkout.
+- `ssh-keygen -Y verify` with a principal containing spaces; fall back to a principal derived from
+  the name.
+- `.github/ci-coverage.py` claims `.specify/merge-policy.json`, the script and `gate.yml`.
+- How an empty findings section is written in `review.md` ("None." or absent), from the reviews on
+  disk.
+- R10's timeline question.

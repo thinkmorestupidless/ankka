@@ -80,7 +80,7 @@ Feature: The gated merge
     When every other check on it is green
     Then the build marks the pull request ready
     And the pull request says every reason the gate gave
-    And the developer is told that reviewing and merging it are theirs
+    And the developer is told that reading it, marking it read and merging it are theirs
 
   Scenario: the build never merges a held pull request
     Given the build has raised a pull request the gate holds

@@ -117,6 +117,18 @@ Feature: The gate
     When a developer runs the gate on a checkout of the change's branch
     Then the gate holds it there for the same reasons
 
+  Scenario: a held pull request a person marked read passes the gate's check with its reasons named
+    Given a pull request held for a person
+    When a person marks it read
+    Then the gate's check on the pull request passes
+    And the gate still names every reason it found
+    And the build does not merge it
+
+  Scenario: a pull request marked read is still held on a checkout
+    Given a pull request held for a person that a person marked read
+    When a developer runs the gate on a checkout of the change's branch
+    Then the gate holds it there for the same reasons
+
   Scenario: the gate passes a pull request under the reviewed policy without reading it
     Given a repository whose merge policy is "reviewed"
     When the gate runs on a pull request

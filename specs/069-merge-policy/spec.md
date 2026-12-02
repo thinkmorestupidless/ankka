@@ -77,6 +77,11 @@ This spec says **sign-off** and **merge report**.
   to be up to date. Who updates it? → A: The build. While it waits it merges the default branch
   into the change's branch, pushes, and waits for the checks and the gate again. A conflict it
   cannot merge cleanly ends the build with the pull request left ready and the person told.
+- Q: The gate is a required check, so a held pull request cannot be merged while it is red. How
+  does a person take a held pull request on? → A: They mark it read on GitHub: a review that accepts
+  it where someone other than its author can give one, otherwise a label they apply. The gate's
+  check then passes on that pull request, still naming every reason, and the person merges it. The
+  build never marks a pull request read. (Asked during the plan.)
 
 ## User Scenarios & Testing *(mandatory)*
 
@@ -194,7 +199,8 @@ a protected path the repository declares; the change alters the merge policy, th
 or the signers themselves; the pull request targets a branch other than the default branch; or the review is
 missing. A held pull request is not a failure. It is marked ready when its other checks are green,
 its reasons are written in it, the person is told, and from there it is a reviewed pull request: a
-person reads it, approves it and merges it. A held pull request is never merged by the build, and
+person reads it, marks it read on GitHub, which lets the gate's check pass on it with its reasons
+still named, and merges it. A held pull request is never merged by the build, and
 the build does not argue with the gate or work around it. When the reason is one the person can
 remove, such as signing off the changed design, the next run of the gate sees it removed.
 
@@ -227,6 +233,8 @@ are named. Remove the reason and check the gate passes.
 - added `features/design-and-build/gate.feature`: the gate gives the same answer on a checkout as on the pull request
 - added `features/design-and-build/gate.feature`: the gate passes a pull request under the reviewed policy without reading it
 - added `features/design-and-build/gate.feature`: a pull request with no change's directory is held under the gated policy
+- added `features/design-and-build/gate.feature`: a held pull request a person marked read passes the gate's check with its reasons named
+- added `features/design-and-build/gate.feature`: a pull request marked read is still held on a checkout
 - added `features/design-and-build/gated-merge.feature`: a held pull request is marked ready with its reasons and the developer told
 - added `features/design-and-build/gated-merge.feature`: the build never merges a held pull request
 - added `features/design-and-build/gated-merge.feature`: a held pull request whose reason is removed merges on the next start of the build
@@ -273,7 +281,7 @@ gets the changed extension, the gate and the setting, and stays `reviewed` until
 says otherwise: nothing about how its pull requests merge changes by receiving it. A project made
 from the template gets the same. The ankka repository itself becomes `gated` in this feature, with
 its protected paths declared, and the family's conventions say so: the person signs off the design
-and reads the merge report, and approves and merges only what is held.
+and reads the merge report, and marks read and merges only what is held.
 
 **Why this priority**: The family is several repositories and the feature is for teams who build on
 ankka, not for ankka alone; but a repository that never receives it loses nothing.
@@ -342,7 +350,7 @@ said would happen. Run the documentation check and confirm the page passes.
 - The person signs off, then the repository turns `reviewed`. The sign-off stays in the change's
   directory as a record and decides nothing.
 - The repository turns `gated` while a change designed under `reviewed` is being built. It has no
-  sign-off, so its pull request is held; the person signs off, or approves and merges it themselves.
+  sign-off, so its pull request is held; the person signs off, or marks it read and merges it themselves.
 - A check is red for a reason the default branch shares. Under `reviewed` the build shows the
   evidence and marks the pull request ready, as today. Under `gated` the pull request does not
   merge on a red check: the build says which check, shows the evidence, and the person decides
@@ -461,6 +469,12 @@ said would happen. Run the documentation check and confirm the page passes.
 
 **The gated merge**
 
+- **FR-020a**: The gate's check on a pull request MUST fail while the gate holds it and no person
+  has marked it read, and MUST pass, still naming every reason, once a person has: by a review that
+  accepts it from someone other than its author, or by the label the repository's documentation
+  names. Marking read changes nothing the gate decides from the tree: on a checkout the change is
+  still held. The build MUST NOT mark a pull request read, and MUST NOT ask the host to merge a
+  pull request the gate holds, marked read or not.
 - **FR-021**: Under `gated`, the build MUST run every stage it runs under `reviewed`, in the same
   order, up to and including the pull request raised as a draft and its checks watched.
 - **FR-022**: When every check on a gated pull request has finished green, the gate among them, the
@@ -472,8 +486,8 @@ said would happen. Run the documentation check and confirm the page passes.
   the default branch also fails MUST NOT be excused under `gated`: the build MUST show the evidence
   and leave the pull request unmerged for the person.
 - **FR-025**: When the gate holds, the build MUST mark the pull request ready once its other checks
-  are green, write the gate's reasons in the pull request, tell the person that review, approval
-  and merge are theirs, and end. It MUST NOT merge a held pull request and MUST NOT alter the change
+  are green, write the gate's reasons in the pull request, tell the person that reading it, marking it read
+  and merging it are theirs, and end. It MUST NOT merge a held pull request and MUST NOT alter the change
   for the purpose of passing the gate.
 - **FR-026**: When the host refuses the merge because its rules ask for something the build cannot
   give, the build MUST leave the pull request ready, say which rule, and end.
@@ -516,7 +530,7 @@ said would happen. Run the documentation check and confirm the page passes.
 - **FR-036**: The ankka repository MUST state `gated` in this feature, declare its protected paths
   and its signers,
   and run the gate on its pull requests; the family's conventions document MUST say that the person
-  signs off the design, reads the merge reports, and approves and merges what is held.
+  signs off the design, reads the merge reports, and marks read and merges what is held.
 
 **The documentation**
 
@@ -545,8 +559,10 @@ said would happen. Run the documentation check and confirm the page passes.
 - **Gate**: the check that decides, from the tree alone, whether a pull request may merge without a
   person.
 - **Held**: of a pull request under `gated`: the gate found a reason a person is needed; from then
-  on a person approves and merges it.
+  on a person marks it read and merges it.
 - **Reason**: one of the things the gate holds a pull request for.
+- **Marked read**: of a held pull request: a person has said on GitHub that they read it and take
+  it on, by a review that accepts it or by a label; the gate's check then passes on it.
 - **Protected path**: a part of the repository its maintainers declare no change may touch without
   a person.
 - **Gated merge**: a merge the host made of a pull request the gate passed, with no person's
@@ -575,8 +591,8 @@ said would happen. Run the documentation check and confirm the page passes.
   scenario has.
 - **SC-006**: All gated merges of a repository in a given period are listed by one query, with none
   missing and none included that a person merged.
-- **SC-007**: A held pull request costs the person nothing they do not do today: it is ready, its
-  reasons are written in it, and they approve and merge it as under `reviewed`.
+- **SC-007**: A held pull request costs the person one action more than today: it is ready, its
+  reasons are written in it, and they mark it read and merge it.
 - **SC-008**: Every family repository with spec-kit has the changed extension, and the way its pull
   requests merge is unchanged until its maintainer states `gated`.
 - **SC-009**: The ankka repository's next feature after this one reaches the default branch by a

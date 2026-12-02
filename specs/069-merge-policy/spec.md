@@ -83,6 +83,10 @@ This spec says **sign-off** and **merge report**.
   it where someone other than its author can give one, otherwise a label they apply. The gate's
   check then passes on that pull request, still naming every reason, and the person merges it. The
   build never marks a pull request read. (Asked during the plan.)
+- Q: A person who merges a pull request while the build's request to merge it stands cannot be told
+  apart from the host merging it (one account, one merge event). Which is it? → A: A gated merge,
+  reported and listed as one; only a pull request the build never asked to merge is a person's.
+  (Asked during the build, from the scratch repository's runs.)
 
 ## User Scenarios & Testing *(mandatory)*
 
@@ -386,8 +390,11 @@ said would happen. Run the documentation check and confirm the page passes.
   declined it marks the pull request read and merges it.
 - The merge happened but the session ended before the merge report. Typing the build again finds
   the merged pull request without a report and writes it.
-- A person merges a gated pull request by hand before the host does. It is their merge; no merge
-  report is written and it is not listed among the gated merges.
+- A person merges a gated pull request by hand while the build's request to merge it stands. The
+  host records one merge by one account either way, so the two cannot be told apart: it is reported
+  and listed as a gated merge. A pull request the build never asked to merge (one held for a
+  person) is the person's merge: no merge report is written and it is not listed among the gated
+  merges.
 - The gate is run on a checkout with uncommitted changes to the design. It reads the tree as it is
   and says the design differs from the one signed off.
 - The person who signs off is not the person who started the build. The record names who signed;
@@ -516,8 +523,8 @@ said would happen. Run the documentation check and confirm the page passes.
   names, the test that runs it and the result of the check that ran that test on the pull request,
   or the words that no evidence was found.
 - **FR-031**: Every gated merge MUST be marked on the host so that all of a repository's gated
-  merges can be listed with one question, and a pull request merged by a person MUST NOT be so
-  marked or given a merge report.
+  merges can be listed with one question, and a pull request the build did not ask to merge MUST
+  NOT be so marked or given a merge report.
 - **FR-032**: Nothing MUST wait on the merge report. A report that cannot be written MUST be said to
   the person and MUST NOT undo, hold or mark as failed anything that merged.
 
@@ -594,7 +601,7 @@ said would happen. Run the documentation check and confirm the page passes.
   alone and in under two minutes, who approved the design, what was built, and what evidence each
   scenario has.
 - **SC-006**: All gated merges of a repository in a given period are listed by one query, with none
-  missing and none included that a person merged.
+  missing and none included that the build did not ask to merge.
 - **SC-007**: A held pull request costs the person one action more than today: it is ready, its
   reasons are written in it, and they mark it read and merge it.
 - **SC-008**: Every family repository with spec-kit has the changed extension, and the way its pull

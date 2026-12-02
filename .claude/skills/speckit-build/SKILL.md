@@ -225,9 +225,10 @@ These steps replace steps 3 to 5 above; step 1 and step 2 run as written.
      `read-by-a-person`, and never ask for the merge, whatever colour the check becomes.
    - **It passes and every check is green: asking.** `gh pr ready`; make sure the label
      `gated-merge` exists (`gh label create gated-merge` when it does not) and apply it
-     (`gh pr edit --add-label gated-merge`); then `gh pr merge --auto --squash`. Never `--admin`. A
-     refusal: remove the label, leave the pull request ready, say which rule refused it in GitHub's
-     own words, and end.
+     (`gh pr edit --add-label gated-merge`). Labelling starts the gate's check again: wait for it to
+     finish (`gh pr checks --watch`), and when it is not green go on as held. Then
+     `gh pr merge --auto --squash`. Never `--admin`. A refusal: remove the label, leave the pull
+     request ready, say which rule refused it in GitHub's own words, and end.
 4. **Waiting to merge.** Poll the pull request (`gh pr view --json state,mergeStateStatus`) every
    minute, with no bound on the wait. Merged: go to the merge report. Behind the default branch:
    `git fetch origin <default>`, `git merge origin/<default>`, push, and go back to step 1 of
@@ -239,8 +240,10 @@ These steps replace steps 3 to 5 above; step 1 and step 2 run as written.
 ## The merge report
 
 Under the gated merge policy only, after GitHub merged a pull request on the build's request: the
-pull request carries `gated-merge` and was merged while the build's request stood. A pull request a
-person merged, or one without the label, gets none.
+pull request carries `gated-merge` and was merged while the build's request stood. A person who
+merged it while the request stood cannot be told apart from GitHub merging it, so that is a gated
+merge too. A pull request the build did not ask to merge (one held for a person, merged by them),
+or one without the label, gets none.
 
 Write one comment on the merged pull request with `gh pr comment --body-file <file>`, the file in a
 scratch location. Its first line is exactly `## Merge report`; a build started again finds a
@@ -274,7 +277,9 @@ Where each field is read from:
 - The commit: `gh pr view --json mergeCommit`. The signer, the time and the digest: `sign-off.json`
   at that commit. The verdict line and the counts: `review.md` (a finding is fixed when its
   resolution is `Resolved:`, declined when `Declined:` or `Left:`, answered when `Answered:`). The
-  checks: `gh pr checks` on the merged head.
+  checks: `gh pr checks` on the merged head, each by its run for the pull request (`event`
+  `pull_request` or `pull_request_target`); a job a repository also runs on push is listed twice,
+  and its push run judged nothing.
 - **Evidence**: one row for every scenario the spec names with `added`, `changed` or no marker; none
   is left out. For each, look in the tree for a suite that runs its feature file (a `GherkinSuite`
   or the repository's equivalent, naming the file or its directory), else a test whose name is the

@@ -536,5 +536,8 @@ class DesignAndBuildExtensionSuite extends munit.FunSuite:
   }
 
   test("a pull request a person merged gets no merge report") {
-    says(report, "A pull request a person merged, or one without the label, gets none.")
+    says(
+      report,
+      "A pull request the build did not ask to merge (one held for a person, merged by them), or one without the label, gets none."
+    )
   }

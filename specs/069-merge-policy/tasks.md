@@ -24,9 +24,9 @@ and carries no service sample.
 
 **Purpose**: the script's skeleton and its two recipes, so every later task has a place to write to
 
-- [ ] T001 Create `.specify/extensions/design-build/scripts/gate.py`: Python 3.9+, standard library only, executable, an `argparse` entry with the subcommands `check`, `sign-off`, `digest` and `reasons` and the flags `contracts/gate.md` gives each; every subcommand prints "not implemented" and exits 2
-- [ ] T002 [P] Add the `gate` and `sign-off` recipes to `Justfile` exactly as `contracts/gate.md` gives them, each with a one-line comment above it
-- [ ] T003 [P] In `.specify/extensions/design-build/extension.yml` set `version: "0.2.0"`, add `python3` and `ssh-keygen` under `requires.tools` (both `required: true`), and extend `description` with one sentence: the merge policy, the gate and the sign-off
+- [X] T001 Create `.specify/extensions/design-build/scripts/gate.py`: Python 3.9+, standard library only, executable, an `argparse` entry with the subcommands `check`, `sign-off`, `digest` and `reasons` and the flags `contracts/gate.md` gives each; every subcommand prints "not implemented" and exits 2
+- [X] T002 [P] Add the `gate` and `sign-off` recipes to `Justfile` exactly as `contracts/gate.md` gives them, each with a one-line comment above it
+- [X] T003 [P] In `.specify/extensions/design-build/extension.yml` set `version: "0.2.0"`, add `python3` and `ssh-keygen` under `requires.tools` (both `required: true`), and extend `description` with one sentence: the merge policy, the gate and the sign-off
 
 ---
 

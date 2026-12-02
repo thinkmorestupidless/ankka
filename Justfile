@@ -129,6 +129,14 @@ docs-serve:
 features:
     .github/features-check.sh
 
+# Whether this checkout's change may merge without a person: the answer its pull request will get.
+gate *ARGS:
+    python3 .specify/extensions/design-build/scripts/gate.py check {{ARGS}}
+
+# Sign off the design of the change at hand, under a declared signer's key.
+sign-off *ARGS:
+    python3 .specify/extensions/design-build/scripts/gate.py sign-off {{ARGS}}
+
 # The documentation tool's own tests, against a repository that is not ankka.
 docs-test:
     uv run --project tools/docs pytest tools/docs

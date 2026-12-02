@@ -23,7 +23,7 @@ merge policy: gated
 held for a person: 2 reasons
 - not-signed-off: specs/070-thing has no sign-off
   removes it: a signer signs off the design: /speckit-design --from sign-off
-- protected-path: .github/workflows/ci.yml (altered) is under .github/**
+- protected-path: .github/workflows/ci.yml (alters) is under .github/**
   taken on: a person reads the pull request and marks it read
 ```
 

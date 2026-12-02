@@ -132,8 +132,10 @@ either `passed` or each reason with what removes it.
 A held pull request is marked ready for review with the gate's reasons in its description, under
 `## Held for a person`, and the build tells you that reading and merging it are yours. It never
 merges a held pull request. Once you have read it, mark it read: add the label `read-by-a-person`,
-or give an approving review (as a collaborator who did not write it) and run the `gate` check again.
-The check then passes, still naming the reasons, and you merge it.
+or give an approving review of its latest commit (as a collaborator who did not write it) and run
+the `gate` check again. The check then passes, still naming the reasons, and you merge it. A commit
+pushed after an approval is unread, and the approval no longer counts; the label stands until it is
+removed, so remove it when the pull request changes after you read it.
 
 ### Turning a repository `gated`
 

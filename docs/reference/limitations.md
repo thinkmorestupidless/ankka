@@ -712,6 +712,9 @@ See [Personal data and erasure](../build/personal-data.md) and [Erasure on the p
 - **A merge report gives each check's result, not each test's.** The result beside a scenario is that
   of the check that ran its test; a check that failed for another test shows as failed for every
   scenario it ran.
+- **The label `read-by-a-person` stands until a person removes it.** A commit pushed after the label
+  was added is passed by the gate's check as read. An approving review counts only for the commit it
+  approved.
 - **Only a pull request the build raised and asked to merge is a gated merge.** A pull request a person
   raised, or one the gate held and a person merged, carries no label and gets no merge report. A person
   who merges while the build's request stands cannot be told apart from GitHub merging it, and the

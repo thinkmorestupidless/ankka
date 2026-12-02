@@ -261,4 +261,9 @@ until it lands.
 
 ## Design finished
 
-2026-12-02: analyze reported nothing above LOW.
+2026-12-02: analyze reported nothing above LOW, in its third round. The first round's seven
+findings were applied (one high: a merge conflict is never resolved by the build). This section
+was first written before a second round had run; that round ran at the start of the build, found
+FR-020 and FR-022 letting a held pull request marked read be asked to merge (high, aligned with R8
+and clarification 9) and "approval" used of the sign-off (medium), and both were applied. The
+third round found nothing above LOW.

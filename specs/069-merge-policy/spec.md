@@ -32,7 +32,8 @@ to be good, and it is the record of what landed and why. This feature keeps all 
 the person's part a choice of the repository.
 
 A repository states its **merge policy**. Under `reviewed`, the default, nothing changes. Under
-`gated`, the person signs off the design, by name, and that sign-off is the approval of the merge;
+`gated`, the person signs off the design, by name, and that sign-off stands in place of reading
+the pull request;
 the build raises the pull request as it does today, a required check called the gate decides from
 the tree whether the pull request may merge without a person, and when the gate and every other
 check pass, the pull request merges itself. When the gate finds a reason a person is needed, the
@@ -455,16 +456,18 @@ said would happen. Run the documentation check and confirm the page passes.
   8. the change adds, alters, renames or removes a file under a protected path;
   9. the change alters the merge policy, the protected paths or the signers;
   10. the pull request targets a branch other than the default branch.
-- **FR-016**: A held gate MUST name every reason it found, each with what would remove it or how a person takes it on, and not
-  stop at the first.
+- **FR-016**: A held gate MUST name every reason it found, each with what would remove it or how a
+  person takes it on, and not stop at the first.
 - **FR-017**: Under `reviewed`, the gate MUST pass without reading the change.
 - **FR-018**: A repository MUST be able to declare its protected paths in the same place as its
   merge policy, as patterns over the repository's files. The merge policy, the protected paths and
   the signers MUST be protected in every repository without being declared.
 - **FR-019**: A developer MUST be able to run the gate on a checkout with one command and get the
   answer the pull request would get.
-- **FR-020**: The gate MUST NOT be something the build's run can satisfy by assertion: its answer
-  MUST come from the check run on the pull request, and the build MUST treat that answer as final.
+- **FR-020**: The gate MUST NOT be something the build's run can satisfy by assertion: the build
+  MUST NOT ask for a merge unless the check run on the pull request passed and the gate, run by the
+  build on the same head, passed without the pull request being marked read. Either one holding is
+  a hold; nothing the build runs can turn a held check into a pass.
 
 **The gated merge**
 
@@ -476,18 +479,19 @@ said would happen. Run the documentation check and confirm the page passes.
   pull request the gate holds, marked read or not.
 - **FR-021**: Under `gated`, the build MUST run every stage it runs under `reviewed`, in the same
   order, up to and including the pull request raised as a draft and its checks watched.
-- **FR-022**: When every check on a gated pull request has finished green, the gate among them, the
-  build MUST mark the pull request ready and ask the host to merge it by the host's own means of
-  merging a pull request once its requirements are met.
+- **FR-022**: When every check on a gated pull request has finished green, the gate among them, and
+  the gate passed without the pull request being marked read (FR-020), the build MUST mark the pull
+  request ready and ask the host to merge it by the host's own means of merging a pull request once
+  its requirements are met.
 - **FR-023**: The build MUST NOT merge by any means that sets aside a rule of the host, and MUST NOT
   change the host's rules.
 - **FR-024**: A gated pull request MUST NOT be merged while any check is pending or red. A red check
   the default branch also fails MUST NOT be excused under `gated`: the build MUST show the evidence
   and leave the pull request unmerged for the person.
 - **FR-025**: When the gate holds, the build MUST mark the pull request ready once its other checks
-  are green, write the gate's reasons in the pull request, tell the person that reading it, marking it read
-  and merging it are theirs, and end. It MUST NOT merge a held pull request and MUST NOT alter the change
-  for the purpose of passing the gate.
+  are green, write the gate's reasons in the pull request, tell the person that reading it,
+  marking it read and merging it are theirs, and end. It MUST NOT merge a held pull request and
+  MUST NOT alter the change for the purpose of passing the gate.
 - **FR-026**: When the host refuses the merge because its rules ask for something the build cannot
   give, the build MUST leave the pull request ready, say which rule, and end.
 - **FR-027**: When the repository states `gated` and the gate is not among the checks its pull
@@ -499,8 +503,8 @@ said would happen. Run the documentation check and confirm the page passes.
 - **FR-028a**: While a gated pull request waits to merge and the host reports it behind the default
   branch, the build MUST merge the default branch into the change's branch, push, and wait for
   every check and the gate again. When that merge conflicts, the build MUST NOT resolve the
-  conflict: it MUST withdraw its request to merge, leave the pull request ready and unmerged, say that the
-  branches conflict, and end. The gate MUST judge a change by what it alters relative to the
+  conflict: it MUST withdraw its request to merge, leave the pull request ready and unmerged, say
+  that the branches conflict, and end. The gate MUST judge a change by what it alters relative to the
   default branch, so that bringing a branch up to date adds no reason.
 - **FR-029**: After a gated merge the build MUST NOT tag, publish or deploy.
 
@@ -509,7 +513,8 @@ said would happen. Run the documentation check and confirm the page passes.
 - **FR-030**: After a gated merge the build MUST write a merge report on the merged pull request
   holding: the change and its spec; who signed off the design and when; the commit on the default
   branch; the review's outcome; the checks and their results; and for every scenario the spec
-  names, the test that runs it and the result of the check that ran that test on the pull request, or the words that no evidence was found.
+  names, the test that runs it and the result of the check that ran that test on the pull request,
+  or the words that no evidence was found.
 - **FR-031**: Every gated merge MUST be marked on the host so that all of a repository's gated
   merges can be listed with one question, and a pull request merged by a person MUST NOT be so
   marked or given a merge report.
@@ -551,7 +556,7 @@ said would happen. Run the documentation check and confirm the page passes.
 - **Gated**: the merge policy under which a pull request whose design is signed off merges when its
   checks and the gate are green, and is held for a person otherwise.
 - **Sign-off**: a named person's recorded statement that a design is what they want built; names
-  the person, the time and the design; stands as the approval of a gated merge.
+  the person, the time and the design; stands in place of a person's review of a gated merge.
 - **Signed off**: of a design: it has a sign-off and has not changed since.
 - **Signer**: a person the repository declares may sign off designs, with the key their signatures
   are verified against.

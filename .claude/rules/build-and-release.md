@@ -436,6 +436,11 @@ decisions. A Pekko bump merged here is then mirrored across the family (`ankka-b
   as `Unknown argument`, for every template. The Scala template suite did not run in CI then, so the
   first sign was a laptop with the sbt 2 launcher; the `template-scala` job now runs it under both
   launcher lines. `Init.command` builds the arguments; `InitSuite` refuses one that holds a space.
+- **`sbt new` opens with three `SLF4J:` lines on stderr, whatever the template** (2026-12-02): Giter8
+  carries an SLF4J API and no logger. `ankka init` used `inheritIO()`, so they were the first thing a
+  new user saw. `Init.runWithoutNoise` now relays the child's stderr and drops lines starting
+  `SLF4J:`; it relays byte by byte so a line with no newline (a prompt) is not held back. Stdin and
+  stdout are still inherited.
 - **`actions/checkout` hijacks pushes to any other GitHub repository.** It persists the workflow's
   token as `http.https://github.com/.extraheader`, which matches *every* github.com URL and beats
   the `x-access-token:<token>@host` credentials written into a push URL. The release's template

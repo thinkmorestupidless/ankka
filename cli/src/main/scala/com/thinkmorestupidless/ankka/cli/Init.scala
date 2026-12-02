@@ -122,13 +122,66 @@ object Init:
       .split(java.io.File.pathSeparator)
       .exists(dir => Files.isExecutable(Path.of(dir).resolve("sbt")))
 
+  /**
+   * What `sbt new` writes that says nothing about the template or its expansion: Giter8 brings an
+   * SLF4J API and no logger, so every run opens with three `SLF4J:` lines about a class it failed
+   * to load, and a first-time user reads them as a failed `ankka init`.
+   */
+  val NoisePrefix: String = "SLF4J:"
+
+  /**
+   * Copies `from` to `to` without the lines that start with `NoisePrefix`.
+   *
+   * Byte by byte, not line by line: a line is held back only while it could still be noise — its
+   * first few bytes — and from the first byte that differs everything is passed straight through,
+   * so a prompt or a progress line that ends in no newline still appears when it is written.
+   */
+  def relayWithoutNoise(from: java.io.InputStream, to: java.io.OutputStream): Unit =
+    val prefix  = NoisePrefix.getBytes(java.nio.charset.StandardCharsets.US_ASCII)
+    var matched = 0 // bytes of the prefix seen at the start of this line, while undecided
+    var state   = 0 // 0 undecided, at a line's start; 1 passing the line through; 2 dropping it
+    var byte    = from.read()
+    while byte != -1 do
+      state match
+        case 0 if byte == prefix(matched) =>
+          matched += 1
+          if matched == prefix.length then
+            matched = 0
+            state = 2
+        case 0 =>
+          to.write(prefix, 0, matched)
+          to.write(byte)
+          matched = 0
+          state = if byte == '\n' then 0 else 1
+        case 1 =>
+          to.write(byte)
+          if byte == '\n' then state = 0
+        case _ =>
+          if byte == '\n' then state = 0
+      if matched == 0 && from.available() == 0 then to.flush()
+      byte = from.read()
+    to.write(prefix, 0, matched)
+    to.flush()
+
   /** Runs the expansion; the exit code is `sbt new`'s. */
   def run(
       request: Request,
       version: String = com.thinkmorestupidless.ankka.core.BuildInfo.version
   ): Int =
-    val process = new ProcessBuilder(command(request, version)*)
-      .directory(request.directory.toFile)
-      .inheritIO()
+    runWithoutNoise(command(request, version), request.directory, System.err)
+
+  /**
+   * Runs a command with this process's input and output, and its error output through
+   * `relayWithoutNoise`. The relay is finished before the exit code is returned, so nothing the
+   * command wrote arrives after what the caller prints next.
+   */
+  def runWithoutNoise(command: Vector[String], directory: Path, err: java.io.OutputStream): Int =
+    val process = new ProcessBuilder(command*)
+      .directory(directory.toFile)
+      .redirectInput(ProcessBuilder.Redirect.INHERIT)
+      .redirectOutput(ProcessBuilder.Redirect.INHERIT)
       .start()
-    process.waitFor()
+    val relay = Thread.ofVirtual().start(() => relayWithoutNoise(process.getErrorStream, err))
+    val code  = process.waitFor()
+    relay.join()
+    code

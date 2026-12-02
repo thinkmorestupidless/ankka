@@ -31,6 +31,7 @@ yourself** — a plan made before any matching file is opened has not seen it ye
 | `build-and-release.md` | sbt build traps, templates (`ankka.g8`, `ankka init`), every publishing channel, compatibility |
 | `docs.md` | the `docs/` tree, `tools/docs`, generated reference, skills, marketplace |
 | `testing.md` | living features (speckit-bdd), `LogCapturing`, long suites |
+| `models.md` | Quint models of protocols: when a plan needs one, how one is written, how it is kept in step with the code |
 
 When you learn a trap worth keeping, add it to the rule file for its area, not here. Only a rule that
 bites anywhere in the tree belongs in this file.
@@ -95,6 +96,8 @@ sbt -Dankka.template.tests=python 'cli/testOnly *PythonTemplateSuite'   # `ankka
 sbt 'agent/testOnly com.thinkmorestupidless.ankka.agent.CompactionSuite -- *transcript*'   # one case (munit glob)
 sbt compile                       # warning-free by construction: -Werror (compile only, not doc), -Wunused is on
 just features                     # speckit-bdd check: the living features, the glossary and the specs that name them
+just models                       # every Quint model under models/, and that the code each mirrors is unchanged
+                                   # (once: npm ci --prefix models; needs Node and a JDK)
 just gate                         # the merge policy's gate on this checkout: passed, or held with every reason
 just sign-off                     # sign the current feature's design off, as a signer main declares (gated only)
 just docs                         # check every page, build the site
@@ -353,6 +356,13 @@ filter that matched nothing and reported green, the overlay suite that found a s
 the `eventually` satisfied by a stale row. The cheapest proof a check can fail is to break the
 behaviour once and watch it go red. When a spec-kit feature is implemented, each acceptance scenario
 should end up as a test that fails without the feature (living features: `testing.md`).
+
+**Where several parties act on shared state with delay between them, a plan carries a model**
+(`models/`, `.claude/rules/models.md`): the orders nobody wrote a scenario for are searched before
+tasks are written. The code a model describes is marked `// model:start` … `// model:end`, and a
+change inside those markers fails the pull request until the model has been read beside it. Read
+`models.md` before changing marked code and before planning anything with a handover, a reconcile
+pass, a rolling update or a message between installations in it.
 
 ## Traps that bite anywhere
 

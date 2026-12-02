@@ -26,3 +26,11 @@ A model has state (`var`), actions that change it, and properties that must hold
 state. Each action's comment names the function in the runtime it stands for, and each property
 names the scenario or suite that holds the running code to it. A counterexample is a list of states;
 `npx --prefix models quint run <file> --main <module> --invariant <name>` prints one.
+
+## Keeping one in step
+
+The code an action stands for is marked `// model:start <region>` … `// model:end <region>`, and the
+model's header records a digest of it. `python3 models/check.py --mirrors` runs on every pull request
+and fails when marked code changed: read the model beside the change, change the model if what the
+code does changed, and only then record the new digest with `python3 models/check.py --record`.
+`.claude/rules/models.md` has the rules, and says when a plan needs a model at all.

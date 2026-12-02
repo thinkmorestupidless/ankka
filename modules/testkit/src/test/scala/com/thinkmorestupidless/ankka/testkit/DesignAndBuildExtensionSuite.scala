@@ -71,6 +71,23 @@ class DesignAndBuildExtensionSuite extends munit.FunSuite:
     assertEquals(field(buildSkill, "name"), Some("speckit-build"))
     for prerequisite <- Seq("bdd", "review") do
       assert(installed.contains(prerequisite), s"$prerequisite is not installed beside it")
+    assert(
+      Files.isRegularFile(root.resolve(s"$extensionDir/scripts/gate.py")),
+      "the extension carries no gate"
+    )
+  }
+
+  test("a repository given the merge policy stays reviewed until it states otherwise") {
+    // A copy of the extension brings no settings: the file lives at `.specify/merge-policy.json`,
+    // outside the extension's directory, so a repository that copies the directory states nothing.
+    val settings = Files
+      .walk(root.resolve(extensionDir))
+      .iterator
+      .asScala
+      .filter(p => p.getFileName.toString == "merge-policy.json")
+      .toList
+    assertEquals(settings, Nil, "the extension carries a settings file")
+    says(built, "No file, or no field: `reviewed`.")
   }
 
   test("the design runs specify and clarify, whose bdd hooks are registered") {

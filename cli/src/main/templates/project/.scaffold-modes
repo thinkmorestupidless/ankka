@@ -1,3 +1,4 @@
 # How ankka init writes these files; every other file is text with its tokens filled.
 scripts/changed-services.sh  exec
 scripts/service-language.sh  exec
+.specify/extensions/design-build/scripts/gate.py  exec

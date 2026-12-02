@@ -1,0 +1,9 @@
+{
+  "merge-policy": "reviewed",
+  "protected-paths": [
+    ".github/**",
+    ".specify/extensions/design-build/**",
+    ".claude/skills/speckit-*/**"
+  ],
+  "signers": []
+}

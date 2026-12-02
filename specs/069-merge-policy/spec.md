@@ -199,7 +199,7 @@ and check that the pull request is left ready, unmerged, with the reason said.
 Some changes need a person however the repository is set. The gate holds a pull request, and says
 every reason it found, when: the design is not signed off, or changed after it was; the sign-off's
 signature is missing, does not verify, or is not a declared signer's; a work item is
-not done; a review finding that mattered was declined or left rather than fixed; the change touches
+not done; a review finding that mattered was declined, answered or left rather than fixed; the change touches
 a protected path the repository declares; the change alters the merge policy, the protected paths
 or the signers themselves; the pull request targets a branch other than the default branch; or the review is
 missing. A held pull request is not a failure. It is marked ready when its other checks are green,
@@ -459,7 +459,7 @@ said would happen. Run the documentation check and confirm the page passes.
      repository declares;
   5. a work item is not done;
   6. the review is missing, or a finding has no resolution;
-  7. a blocking or should-fix finding was declined or left rather than fixed;
+  7. a blocking or should-fix finding was declined, answered or left rather than fixed;
   8. the change adds, alters, renames or removes a file under a protected path;
   9. the change alters the merge policy, the protected paths or the signers;
   10. the pull request targets a branch other than the default branch.

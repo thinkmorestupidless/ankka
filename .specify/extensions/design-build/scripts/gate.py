@@ -61,7 +61,7 @@ REASONS = [
     ),
     (
         "finding-not-fixed",
-        "a blocking or should-fix finding was declined or left rather than fixed",
+        "a blocking or should-fix finding was declined, answered or left rather than fixed",
         "the finding is fixed, or a person reads the pull request and marks it read",
     ),
     (
@@ -128,8 +128,11 @@ def default_branch(top: str) -> str:
     """The event's default branch on a pull request; otherwise origin/HEAD without `origin/`, or main."""
     event = os.environ.get("GITHUB_EVENT_PATH")
     if event and os.path.isfile(event):
-        with open(event, encoding="utf-8") as f:
-            name = (json.load(f).get("repository") or {}).get("default_branch")
+        try:
+            with open(event, encoding="utf-8") as f:
+                name = (json.load(f).get("repository") or {}).get("default_branch")
+        except json.JSONDecodeError as e:
+            raise Undecided(f"the event payload is not JSON: {e}")
         if name:
             return name
     ran = git(top, "symbolic-ref", "--short", "refs/remotes/origin/HEAD", check=False)
@@ -581,7 +584,7 @@ def decide(j: Judged) -> list:
             for kind, first, resolution in findings(review):
                 if resolution is None:
                     hold("review-missing", f"no resolution: {short(first)}")
-                elif kind in ("blocking", "should fix") and resolution in ("Declined", "Left"):
+                elif kind in ("blocking", "should fix") and resolution in ("Declined", "Answered", "Left"):
                     hold("finding-not-fixed", f"{kind}, {resolution.lower()}: {short(first)}")
     for c in j.changed:
         for pattern in j.settings.protected_paths:
@@ -618,8 +621,11 @@ def marked_read() -> Optional[str]:
     event = os.environ.get("GITHUB_EVENT_PATH")
     if not event or not os.path.isfile(event):
         raise Undecided("--pull-request needs GITHUB_EVENT_PATH: it is for the gate's job on GitHub")
-    with open(event, encoding="utf-8") as f:
-        payload = json.load(f)
+    try:
+        with open(event, encoding="utf-8") as f:
+            payload = json.load(f)
+    except json.JSONDecodeError as e:
+        raise Undecided(f"the event payload is not JSON: {e}")
     pr = payload.get("pull_request") or {}
     repo = (payload.get("repository") or {}).get("full_name")
     number, author = pr.get("number"), (pr.get("user") or {}).get("login")

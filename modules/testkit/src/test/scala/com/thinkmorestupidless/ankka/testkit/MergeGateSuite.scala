@@ -583,7 +583,10 @@ class MergeGateSuite extends munit.FunSuite:
         ("blocking", "declined", "Resolved: fixed, abc123", "Declined: not this time"),
         ("blocking", "left", "Resolved: fixed, abc123", "Left: for later"),
         ("should fix", "declined", "Resolved: fixed, abc124", "Declined: not this time"),
-        ("should fix", "left", "Resolved: fixed, abc124", "Left: for later")
+        ("should fix", "left", "Resolved: fixed, abc124", "Left: for later"),
+        // An answer is how a question is settled; under a finding that needed a fix it is no fix.
+        ("blocking", "answered", "Resolved: fixed, abc123", "Answered: it is fine"),
+        ("should fix", "answered", "Resolved: fixed, abc124", "Answered: it is fine")
       )
       for (kind, outcome, from, to) <- rows do
         repo.write(path, review.replace(from, to))

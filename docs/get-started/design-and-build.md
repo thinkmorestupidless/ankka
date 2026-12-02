@@ -122,7 +122,7 @@ person reading it. It names every reason it holds a pull request for:
 - `signature`: the sign-off's signature is missing, does not verify, or is not a declared signer's
 - `work-item-not-done`: a work item is not done
 - `review-missing`: the review is missing, or a finding has no resolution
-- `finding-not-fixed`: a blocking or should-fix finding was declined or left rather than fixed
+- `finding-not-fixed`: a blocking or should-fix finding was declined, answered or left rather than fixed
 - `protected-path`: the change adds, alters, renames or removes a file under a protected path
 - `settings-altered`: the change alters the merge policy, the protected paths or the signers
 - `base-not-default`: the pull request targets a branch other than the default branch
@@ -179,7 +179,9 @@ test says so. Every gated merge of a repository is listed by
 
 Under `gated`, nobody has read the code of a gated merge: the sign-off, the work list, the review,
 the checks and the gate stand in for that reading. A sign-off is as trustworthy as the signer's key,
-and a key that signs without its owner present does not show that a person signed. A repository that
+and a key that signs without its owner present does not show that a person signed. The label
+`read-by-a-person` counts whoever applies it, so an agent working as a person's own GitHub account
+could apply it; the build never does. A repository that
 stops protecting its workflows and the gate lets a change supply its own checks.
 
 ## Two models

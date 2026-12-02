@@ -298,9 +298,12 @@ class DesignAndBuildExtensionSuite extends munit.FunSuite:
         around.contains("never"),
         s"the build names gate.py sign-off without forbidding it: $line"
       )
+    // The build reads the record at the merge commit, for the merge report, and names it nowhere else.
+    val body  = flat(split(read(buildSkill))._2)
+    val named = "sign-off\\.json".r.findAllMatchIn(body).map(m => body.substring(m.start)).toList
     assert(
-      !flat(split(read(buildSkill))._2).contains("sign-off.json"),
-      "the build names the record"
+      named.forall(_.startsWith("sign-off.json` at that commit")),
+      s"the build names the record other than to read it: ${named.map(_.take(40))}"
     )
   }
 
@@ -447,4 +450,74 @@ class DesignAndBuildExtensionSuite extends munit.FunSuite:
     )
     // The state is read from the tree and GitHub each start, so the gate is asked again.
     says(built, "The state is read from the tree every time the command starts, never remembered")
+  }
+
+  // features/design-and-build/merge-report.feature: what the build's procedure says about the report.
+
+  private def report: String =
+    val from = built.indexOf("## The merge report")
+    built.substring(from, built.indexOf("## The end", from))
+
+  test("a gated merge is followed by a merge report on its pull request") {
+    says(
+      report,
+      "after GitHub merged a pull request on the build's request: the pull request carries `gated-merge`",
+      "`gh pr comment --body-file <file>`",
+      "Its first line is exactly `## Merge report`"
+    )
+  }
+
+  test(
+    "the merge report names the change, who signed off its design, the commit and the review's outcome"
+  ) {
+    says(
+      report,
+      "**Change**: <the feature directory's name>",
+      "**Merged**: <the commit on the default branch>",
+      "**Signed off**: <signer> at <signed-at>, design <first 12 characters of the digest>",
+      "**Review**: <the review's verdict line>; <n> findings",
+      "| <every check on the merged head> | <its conclusion> |"
+    )
+  }
+
+  test("the merge report gives the evidence for every scenario the spec names") {
+    says(
+      report,
+      "one row for every scenario the spec names with `added`, `changed` or no marker; none is left out",
+      "The result beside a test is its check's, not the test's own."
+    )
+  }
+
+  test("a scenario with no evidence is listed as having none") {
+    says(report, "No test found: `no evidence found`")
+  }
+
+  test("a scenario whose test no check ran is listed as not run") {
+    says(
+      report,
+      "A test whose check was skipped, or does not run on pull requests: `not run on this pull request`"
+    )
+  }
+
+  test("every gated merge can be listed with one question to the host") {
+    says(report, "`gh pr list --state merged --label gated-merge`")
+  }
+
+  test("a merge report that cannot be written is said and undoes nothing") {
+    says(
+      report,
+      "is said, with why, and changes nothing: the merge stands, and nothing is undone or reverted"
+    )
+  }
+
+  test("a build started again after a gated merge with no merge report writes it") {
+    says(report, "writes the report and does nothing else")
+    says(
+      built,
+      "| a merged pull request labelled `gated-merge` with no merge report | reporting | write the merge report |"
+    )
+  }
+
+  test("a pull request a person merged gets no merge report") {
+    says(report, "A pull request a person merged, or one without the label, gets none.")
   }

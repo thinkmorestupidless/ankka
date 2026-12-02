@@ -230,6 +230,59 @@ These steps replace steps 3 to 5 above; step 1 and step 2 run as written.
    bringing it up to date, withdraw the request (`gh pr merge --disable-auto`), remove the label,
    leave the pull request ready, say the branches conflict, and end.
 
+## The merge report
+
+Under the gated merge policy only, after GitHub merged a pull request on the build's request: the
+pull request carries `gated-merge` and was merged while the build's request stood. A pull request a
+person merged, or one without the label, gets none.
+
+Write one comment on the merged pull request with `gh pr comment --body-file <file>`, the file in a
+scratch location. Its first line is exactly `## Merge report`; a build started again finds a
+report by that line.
+
+```markdown
+## Merge report
+
+**Change**: <the feature directory's name>, [spec](<link to its spec.md at the merge commit>)
+**Merged**: <the commit on the default branch>, by GitHub under the gated merge policy
+**Signed off**: <signer> at <signed-at>, design <first 12 characters of the digest>
+**Review**: <the review's verdict line>; <n> findings: <n> fixed, <n> declined, <n> answered
+
+### Checks
+
+| Check | Result |
+|---|---|
+| <every check on the merged head> | <its conclusion> |
+
+### Evidence
+
+The result beside a test is its check's, not the test's own.
+
+| Scenario | Test | Check | Result |
+|---|---|---|---|
+| `<feature file>`: <scenario> | <test> | <check> | <the check's conclusion> |
+```
+
+Where each field is read from:
+
+- The commit: `gh pr view --json mergeCommit`. The signer, the time and the digest: `sign-off.json`
+  at that commit. The verdict line and the counts: `review.md` (a finding is fixed when its
+  resolution is `Resolved:`, declined when `Declined:` or `Left:`, answered when `Answered:`). The
+  checks: `gh pr checks` on the merged head.
+- **Evidence**: one row for every scenario the spec names with `added`, `changed` or no marker; none
+  is left out. For each, look in the tree for a suite that runs its feature file (a `GherkinSuite`
+  or the repository's equivalent, naming the file or its directory), else a test whose name is the
+  scenario's. Name the check that runs that test, from the workflow that calls it, and give that
+  check's conclusion. A test whose check was skipped, or does not run on pull requests: `not run on
+  this pull request`. No test found: `no evidence found`, with the other cells empty.
+
+All gated merges of a repository are listed by `gh pr list --state merged --label gated-merge`.
+
+A report that cannot be written (the comment refused, a file not readable at the merge commit) is
+said, with why, and changes nothing: the merge stands, and nothing is undone or reverted. A build
+started again on a merged pull request labelled `gated-merge` with no comment starting
+`## Merge report` writes the report and does nothing else.
+
 ## The end
 
 Print: the pull request's URL; whether it is ready, or a draft and why; the task count (`N of N`);

@@ -68,6 +68,7 @@ jobs:
             workflow: &workflow
               - '.github/workflows/ci.yml'
               - '.github/ci-coverage.py'
+              - '.github/actions/maven-central-mirror/**'   # every sbt job resolves through it
             # Everything that goes into `sbt compile test`, and everything a suite reads back out of
             # the tree. The sidecar image the SDK jobs build is a subset of the same inputs.
             scala-build: &scala-build
@@ -315,6 +316,7 @@ jobs:
               - '.github/cluster-suites.py'
               - '.github/cluster-sampler.py'   # cluster.yml's resource sampler
               - '.github/workflows/gcs.yml'   # GcsCompatibilitySuite against a real bucket, nightly and on demand
+              - '.github/workflows/dependency-cache.yml'   # warms main's dependency cache on a push to main; runs no test
               - '.github/workflows/scala-steward.yml'   # weekly and on demand; its pull requests run the jobs here
               - '.scala-steward.conf'
               - '.git-blame-ignore-revs'          # read by git blame and GitHub's blame view, never built
@@ -371,6 +373,7 @@ jobs:
           java-version: "21"
           cache: sbt
       - uses: sbt/setup-sbt@v1
+      - uses: ./.github/actions/maven-central-mirror
       # The local console's rules for reading a topology are JavaScript, and `ConsoleTopologyJsSuite`
       # runs them under Node; with `CI` set it fails, rather than skips, when there is no Node.
       - uses: actions/setup-node@v7
@@ -424,6 +427,7 @@ jobs:
       - uses: sbt/setup-sbt@v1
         with:
           sbt-runner-version: ${{ matrix.sbt-runner }}
+      - uses: ./.github/actions/maven-central-mirror
       - run: sbt --script-version
       - run: sbt -Dankka.cluster.tests=off -Dankka.template.tests=scala 'cli/testOnly com.thinkmorestupidless.ankka.cli.TemplateSuite'
 
@@ -445,6 +449,7 @@ jobs:
           java-version: "21"
           cache: sbt
       - uses: sbt/setup-sbt@v1
+      - uses: ./.github/actions/maven-central-mirror
       - run: sbt -Dankka.cluster.tests=off -Dankka.template.tests=java 'cli/testOnly *JavaTemplateSuite'
 
   # The project template, rendered by `ankka init --project` into a directory outside this build: its
@@ -466,6 +471,7 @@ jobs:
           java-version: "21"
           cache: sbt
       - uses: sbt/setup-sbt@v1
+      - uses: ./.github/actions/maven-central-mirror
       - run: sbt -Dankka.cluster.tests=off -Dankka.template.tests=project 'cli/testOnly *ProjectTemplateSuite'
 
   # `ankka local up` against the runner's Docker (feature 066): a project of two stand-in services
@@ -486,6 +492,7 @@ jobs:
           java-version: "21"
           cache: sbt
       - uses: sbt/setup-sbt@v1
+      - uses: ./.github/actions/maven-central-mirror
       - run: sbt sidecar/Docker/publishLocal proxy/Docker/publishLocal
       - run: sbt -Dankka.cluster.tests=off -Dankka.template.tests=off -Dankka.local.tests=on 'cli/testOnly *LocalUpSuite'
 
@@ -506,6 +513,7 @@ jobs:
           java-version: "21"
           cache: sbt
       - uses: sbt/setup-sbt@v1
+      - uses: ./.github/actions/maven-central-mirror
       - uses: actions/cache@v6
         with:
           path: |
@@ -564,6 +572,7 @@ jobs:
           cache: sbt
           github-token: ${{ github.token }}
       - uses: sbt/setup-sbt@v1
+      - uses: ./.github/actions/maven-central-mirror
       - run: sbt cli/GraalVMNativeImage/packageBin
       # A native image builds successfully with a resource missing; this asks the binary for each one.
       - run: cli/native-smoke.sh cli/target/graalvm-native-image/ankka
@@ -637,6 +646,7 @@ jobs:
           java-version: "21"
           cache: sbt
       - uses: sbt/setup-sbt@v1
+      - uses: ./.github/actions/maven-central-mirror
       - uses: astral-sh/setup-uv@v10.4.0
         with:
           python-version: "3.12"
@@ -693,6 +703,7 @@ jobs:
           cache: sbt
       - uses: sbt/setup-sbt@v1
         if: matrix.node == 24
+      - uses: ./.github/actions/maven-central-mirror
       - uses: actions/setup-node@v7
         with:
           node-version: ${{ matrix.node }}
@@ -766,6 +777,7 @@ jobs:
           cache: sbt
       - uses: sbt/setup-sbt@v1
         if: matrix.go == '1.27'
+      - uses: ./.github/actions/maven-central-mirror
       - uses: actions/setup-go@v7
         with:
           go-version: ${{ matrix.go }}
@@ -820,6 +832,7 @@ jobs:
           java-version: "21"
           cache: sbt
       - uses: sbt/setup-sbt@v1
+      - uses: ./.github/actions/maven-central-mirror
       - uses: actions/setup-node@v7
         with:
           node-version: "24"
@@ -856,6 +869,7 @@ jobs:
           java-version: "21"
           cache: sbt
       - uses: sbt/setup-sbt@v1
+      - uses: ./.github/actions/maven-central-mirror
       - uses: dtolnay/rust-toolchain@1.99.1  # as sdks/rust/rust-toolchain.toml pins it
         with:
           targets: wasm32-unknown-unknown

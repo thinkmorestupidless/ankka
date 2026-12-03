@@ -1,0 +1,23 @@
+# Maven Central limits requests per IP address, and a hosted runner shares its address with every
+# other project on GitHub: on 2026-12-02 five pull requests and a release lost jobs to HTTP 429
+# before sbt had compiled a line (`could not retrieve sbt 1.13.1`). This puts Google's mirror of
+# Maven Central in front of it for sbt: the launcher (sbt itself, its Scala), the build's plugins
+# and every project's dependencies, in this build and in any project a suite expands and builds
+# under the same home directory.
+#
+# Maven Central stays second, under a name of its own, for what the mirror does not have yet — the
+# release's own artifacts, minutes after they are published. The name matters: sbt moves a
+# repository it recognises as Maven Central (`maven-central` in this file, `public` in a build) to
+# the front of the list, which would put the limit back in front of the mirror.
+#
+# After `actions/setup-java` with `cache: sbt`, which restores `~/.sbt` and would put an older
+# copy of the file back.
+name: Maven Central mirror
+description: Make sbt resolve from Google's mirror of Maven Central before Maven Central itself.
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      run: |
+        mkdir -p "$HOME/.sbt"
+        cp "$GITHUB_ACTION_PATH/repositories" "$HOME/.sbt/repositories"

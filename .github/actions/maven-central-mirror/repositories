@@ -1,0 +1,4 @@
+[repositories]
+  local
+  maven-central-mirror: https://maven-central.storage-download.googleapis.com/maven2/
+  maven-central-itself: https://repo1.maven.org/maven2/

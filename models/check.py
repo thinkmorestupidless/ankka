@@ -1,6 +1,6 @@
 """Check every model under models/ against what its own header says of it.
 
-A model is a Quint file. Its header carries one line for each instance it is checked as:
+A model is a Quint file. Its header carries two kinds of line.
 
     // check: <module> holds <invariant>
     // check: <module> violates <invariant>
@@ -10,18 +10,38 @@ the bounds the instance sets and for nothing larger. `violates` is a random simu
 seed that must find a counterexample: it is there so that a model is known to see the fault it was
 written for, since a model that cannot fail proves nothing by passing.
 
-A model with no check line fails, and so does a run that found no model, so neither can read as
-green. Run from the repository root after `npm ci --prefix models`; needs Node and a JDK.
+    // mirrors: <region> in <path> <digest>
+    // mirrors: nothing yet, <why>
+
+A region is the code between `// model:start <region>` and `// model:end <region>` in <path>: the
+code an action of the model stands for. The digest is of that code with its comments and layout
+taken out, so it moves when the code does and not when it is reformatted. A digest that no longer
+matches fails here, which is the whole point: someone changed code a model describes, and the model
+has to be read beside the change before the digest is recorded again (`--record`). Recording is a
+statement that the model was read, so it is never run to make a check pass.
+
+Usage, from the repository root:
+
+    python3 models/check.py             everything; needs `npm ci --prefix models`, Node and a JDK
+    python3 models/check.py --mirrors   the mirrors alone; needs Python and nothing else
+    python3 models/check.py --record    write each region's digest as it is now into its model
+
+A model with no check line or no mirrors line fails, and so does a run that found no model, so none
+of them can read as green.
 """
 
+import hashlib
 import pathlib
 import re
 import subprocess
 import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent
+REPO = ROOT.parent
 QUINT = ROOT / "node_modules" / ".bin" / "quint"
 CHECK = re.compile(r"^// check: (\w+) (holds|violates) (\w+)\s*$")
+MIRROR = re.compile(r"^// mirrors: (\S+) in (\S+)(?: ([0-9a-f]{12}))?\s*$")
+UNBUILT = re.compile(r"^// mirrors: nothing yet, \S.*$")
 SAMPLES, STEPS, SEED = "30000", "40", "51"
 
 
@@ -30,7 +50,66 @@ def run(*args: str) -> subprocess.CompletedProcess[str]:
     return subprocess.run([str(QUINT), *args], capture_output=True, text=True, cwd=ROOT)
 
 
-def check(model: pathlib.Path) -> list[str]:
+def digest(path: str, region: str) -> str | None:
+    """The digest of a region's code, or None when the file or the region is not there."""
+    source = REPO / path
+    if not source.is_file():
+        return None
+    inside, code, found = False, [], False
+    for raw in source.read_text().splitlines():
+        line = raw.strip()
+        if line == f"// model:start {region}":
+            inside, found = True, True
+        elif line == f"// model:end {region}":
+            inside = False
+        elif inside and line and not line.startswith(("//", "/*", "*")):
+            code.append(line)
+    if not found or inside or not code:
+        return None
+    return hashlib.sha256("\n".join(code).encode()).hexdigest()[:12]
+
+
+def mirrors(model: pathlib.Path, record: bool) -> list[str]:
+    name = model.relative_to(ROOT)
+    lines = model.read_text().splitlines()
+    problems, seen, rewritten = [], 0, []
+    for line in lines:
+        match = MIRROR.match(line)
+        if UNBUILT.match(line):
+            seen += 1
+        if not match:
+            rewritten.append(line)
+            continue
+        seen += 1
+        region, path, recorded = match.groups()
+        now = digest(path, region)
+        if now is None:
+            problems.append(
+                f"{name}: no code between `// model:start {region}` and `// model:end {region}` in {path}"
+            )
+            rewritten.append(line)
+        elif record:
+            if now != recorded:
+                print(f"recorded {name}: {region} {recorded or 'unrecorded'} -> {now}")
+            rewritten.append(f"// mirrors: {region} in {path} {now}")
+        else:
+            if now != recorded:
+                problems.append(
+                    f"{name}: the code of `{region}` in {path} changed since the model was last read "
+                    f"beside it ({recorded or 'never recorded'} -> {now}).\n"
+                    f"  Read the region and the action of the model it stands for. If what the code "
+                    f"does changed, change the model and run `just models`.\n"
+                    f"  Then, and only then, `python3 models/check.py --record`. See .claude/rules/models.md."
+                )
+            rewritten.append(line)
+    if seen == 0:
+        problems.append(f"{name}: no `// mirrors:` line, so nothing ties this model to the code")
+    if record and rewritten != lines:
+        model.write_text("\n".join(rewritten) + "\n")
+    return problems
+
+
+def searches(model: pathlib.Path) -> list[str]:
     name = model.relative_to(ROOT)
     typed = run("typecheck", str(model))
     if typed.returncode != 0:
@@ -57,20 +136,28 @@ def check(model: pathlib.Path) -> list[str]:
     return problems
 
 
-def main() -> int:
-    if not QUINT.exists():
-        print("models/node_modules has no quint; run `npm ci --prefix models` first")
+def main(args: list[str]) -> int:
+    unknown = [a for a in args if a not in ("--mirrors", "--record")]
+    if unknown:
+        print(f"unknown argument {unknown[0]}; see the top of models/check.py")
         return 1
+    record, only_mirrors = "--record" in args, "--mirrors" in args or "--record" in args
     models = sorted(p for p in ROOT.rglob("*.qnt") if "node_modules" not in p.parts)
     if not models:
         print("found no model under models/; has the directory moved?")
         return 1
-    problems = [p for model in models for p in check(model)]
+    if not only_mirrors and not QUINT.exists():
+        print("models/node_modules has no quint; run `npm ci --prefix models` first")
+        return 1
+    problems = [p for model in models for p in mirrors(model, record)]
+    if not only_mirrors:
+        problems += [p for model in models for p in searches(model)]
     for problem in problems:
         print(f"\n{problem}")
-    print(f"\n{len(models)} model(s) checked, {len(problems)} problem(s)")
+    what = "mirrors of" if only_mirrors else ""
+    print(f"\n{what} {len(models)} model(s) checked, {len(problems)} problem(s)".strip())
     return 1 if problems else 0
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    sys.exit(main(sys.argv[1:]))

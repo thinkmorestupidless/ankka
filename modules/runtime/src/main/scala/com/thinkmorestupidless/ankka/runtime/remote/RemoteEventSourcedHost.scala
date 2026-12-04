@@ -748,6 +748,7 @@ private[ankka] object RemoteEventSourcedHost:
               )
             case Journaled.Expiry(at) =>
               state.copy(expiryMillis = at)
+            // model:start handover.fold-remote
             case Journaled.Replication(record) =>
               record match
                 case Platform.Home(installation) =>
@@ -761,6 +762,7 @@ private[ankka] object RemoteEventSourcedHost:
                 case Platform.Conflict(other, written) =>
                   if written.orElse(self) == self then state.copy(conflict = Some(other))
                   else state
+            // model:end handover.fold-remote
             case Journaled.Mirrored(record) =>
               // Folded as the record it is. A snapshot the process made here, when this copy was
               // the home, stays good: its position is absolute, and what was mirrored after it is

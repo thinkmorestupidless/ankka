@@ -142,11 +142,13 @@ private[ankka] final class HostReplication(
       case Some(l) if !caughtUp(state, l) => Some(l.home)
       case _                              => state.home
 
+  // model:start handover.source
   /** The installation this copy should be mirroring, if any. */
   private def source(state: CopyState): Option[String] =
     if state.conflict.nonEmpty then None
     else if mode(state) == Mode.Follower then home(state)
     else None
+  // model:end handover.source
 
   // ── the puller ────────────────────────────────────────────────────────────
 
@@ -168,13 +170,16 @@ private[ankka] final class HostReplication(
     puller.foreach(_._2.shutdown())
     puller = None
 
+  // model:start handover.report
   /** The target of a pending handover tells the home how much it holds. */
   def reportIfTarget(state: CopyState, lastSequenceNr: Long): Unit =
     if state.pendingHandover.contains(me) then
       state.home.foreach(home =>
         rep.transport.report(home, componentId, entityId, lastSequenceNr): Unit
       )
+  // model:end handover.report
 
+  // model:start handover.confirms
   /**
    * Whether a report ends the pending handover: this copy is the home, the reporter is the target
    * it waits on, the target holds everything this home has written, and it is still in the
@@ -184,6 +189,7 @@ private[ankka] final class HostReplication(
   def confirms(state: CopyState, reported: EntityProtocol.Reported, lastSeq: Long): Boolean =
     mode(state) == Mode.Home && state.pendingHandover.contains(reported.installation) &&
       state.replicationSet.contains(reported.installation) && reported.position >= lastSeq
+  // model:end handover.confirms
 
   /**
    * The home's records from the one after the last this copy holds, each handed to the copy to
@@ -216,6 +222,7 @@ private[ankka] final class HostReplication(
 
   // ── a mirrored record ─────────────────────────────────────────────────────
 
+  // model:start handover.mirror
   /**
    * The record a follower's puller handed it, as the copy is to persist it, or why it refuses: not
    * the next record, or not written by the entity's home. A record written before replication is
@@ -236,6 +243,7 @@ private[ankka] final class HostReplication(
     else if replicate.record.installation.isEmpty then
       Right(replicate.record.at(Some(replicate.source)))
     else Right(replicate.record)
+  // model:end handover.mirror
 
   def refuseMirror(replicate: EntityProtocol.Replicate, reason: String): Unit =
     ctx.log.warn(
@@ -249,6 +257,7 @@ private[ankka] final class HostReplication(
 
   // ── what a home writes beside a handler's events ──────────────────────────
 
+  // model:start handover.records
   /**
    * The records a home writes beside a handler's events: for a creation, that this installation is
    * the home and the replication set it starts with (itself, and whoever the handler added); for a
@@ -318,6 +327,7 @@ private[ankka] final class HostReplication(
         refusal match
           case Some(message) => Left(CommandError(message, ErrorCode.BadRequest))
           case None          => Right((created(current), Vector(Platform.Handover(target))))
+  // model:end handover.records
 
   // ── answers a copy gives without a handler ────────────────────────────────
 

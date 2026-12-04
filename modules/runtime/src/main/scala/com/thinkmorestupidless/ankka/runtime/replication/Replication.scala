@@ -41,6 +41,7 @@ enum Mode:
   case Outside
 
 object Mode:
+  // model:start handover.mode
   def of(
       self: String,
       home: Option[String],
@@ -51,3 +52,4 @@ object Mode:
       case Some(h) if h == self      => Home
       case _ if replicationSet(self) => Follower
       case _                         => Outside
+  // model:end handover.mode

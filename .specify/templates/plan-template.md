@@ -44,6 +44,29 @@
 
 [Gates determined based on constitution file]
 
+## Model Check
+
+*GATE: Answer before Phase 1 design is finished. The rules are `.claude/rules/models.md`.*
+
+<!--
+  One of the two forms below, never empty.
+
+  No model: one line saying which of the rule file's reasons applies, e.g.
+  "No protocol: one actor and its own state."
+
+  A model: fill the table. The model is written in this stage, before tasks, and every
+  counterexample it finds is either a scenario in features/ or a decision put to the person.
+-->
+
+| Question | Answer |
+|---|---|
+| The parties that act | [e.g., the home, two followers] |
+| The state they share and cannot change together | [e.g., each copy's journal] |
+| What between them can be late, repeated or lost | [e.g., a pull, a report] |
+| What must never happen, one line each | [e.g., two homes at once] |
+| The model, and an existing one it extends | [models/<area>/<name>.qnt] |
+| What it found | [counterexamples, each with its scenario or decision; or "nothing at <bounds>"] |
+
 ## Project Structure
 
 ### Documentation (this feature)

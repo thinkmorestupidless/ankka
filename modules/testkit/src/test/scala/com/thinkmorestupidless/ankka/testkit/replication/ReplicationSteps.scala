@@ -874,8 +874,21 @@ abstract class ReplicationSteps(features: String) extends GherkinSuite(features)
 
   When("a handler of {string} removes {string} from its replication set") {
     (id: String, name: String) =>
-      entity(homeOf(id), id).call(kind.stopReplicatingTo).invoke(name): Unit
-      heldBeforeRemoval = journal(homeOf(id), id)
+      Try(entity(homeOf(id), id).call(kind.stopReplicatingTo).invoke(name)) match
+        case Failure(e) => refusal = Some(e)
+        case Success(_) => heldBeforeRemoval = journal(homeOf(id), id)
+  }
+
+  Then(
+    "the handler's command is refused naming {string} as the installation a handover of {string} is waiting on"
+  ) { (name: String, id: String) =>
+    val error = refusal match
+      case Some(e: CommandError) => e
+      case other                 => fail(s"the removal was not refused: $other")
+    assertEquals(error.code, ErrorCode.BadRequest)
+    assert(error.message.contains(s"a handover of '$id' to '$name' is waiting"), error.message)
+    val set = status(homeOf(id), id).replicationSet
+    assert(set.contains(name), s"$name is still in the replication set: $set")
   }
 
   Then("the journal of {string} at {string} does not grow") { (id: String, name: String) =>

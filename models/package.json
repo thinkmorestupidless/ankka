@@ -1,0 +1,8 @@
+{
+  "name": "ankka-models",
+  "private": true,
+  "description": "The Quint version the models under models/ are checked with.",
+  "dependencies": {
+    "@informalsystems/quint": "0.35.0"
+  }
+}

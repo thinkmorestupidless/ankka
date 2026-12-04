@@ -212,6 +212,14 @@ answering `Forbidden` naming both installations, which the forwarder returns unc
   written with the first record whatever it is.
 - **The home is handed only to an installation in its replication set.** `handOverTo` elsewhere is
   `BadRequest`, before anything is written.
+- **A rule checked when a handover is asked for must still hold when it is recorded** (2026-12-02,
+  issue #311). "The target is in the replication set" was checked by `handOverTo` and not again, so a
+  set change while the handover waited removed the target, which stopped mirroring but still reported
+  its position; the home recorded it, the target never held the record, and every write at every
+  installation was refused for good. A set change that removes the pending target is refused, and
+  `HostReplication.confirms`, the one check both hosts record a handover through, reads the set
+  again. Found by the model in `models/replication/handover.qnt`, not by a suite: every scenario
+  changed the set or handed over, none did both.
 - **A view at a follower is behind the home's by one poll at least.** The home's own view took about
   2.3s in the suite, so a bound on a follower's view is stated relative to the home's, never absolute.
 

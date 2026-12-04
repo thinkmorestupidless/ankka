@@ -26,6 +26,9 @@ feature also says what that feature does not do.
 - **No forced takeover.** Only the home hands the home over. While a home cannot be reached, its entity's
   writes are refused `NotHome` at every other installation and reads go on from each copy; a partition
   leaves the entity unwritable rather than written in two places.
+- **No handler abandons a handover.** A handover that waits is ended by the new home catching up, or,
+  where a service holds writes, by its timeout. Until then the installation it waits on cannot be
+  removed from the replication set, so one that never catches up stays in the set.
 - **No coordinated creation.** An entity is created where it is first written. Two installations that
   create the same id before either has heard of the other put the entity in conflict at both, refusing
   writes, and ankka offers no command that resolves a conflict: choose replicated ids that one

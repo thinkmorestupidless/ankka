@@ -661,10 +661,7 @@ private[ankka] object RemoteEventSourcedHost:
 
             case reported: EntityProtocol.Reported =>
               copy match
-                case Some(c)
-                    if c.mode(state) == Mode.Home &&
-                      state.pendingHandover.contains(reported.installation) &&
-                      reported.position >= lastSequence =>
+                case Some(c) if c.confirms(state, reported, lastSequence) =>
                   timers.cancel(HostReplication.HandoverTimer)
                   val before = lastSequence
                   thenRelease(

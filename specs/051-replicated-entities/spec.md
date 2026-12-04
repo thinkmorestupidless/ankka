@@ -206,6 +206,7 @@ is answered by the new home.
 - added `features/replication/handover.feature`: a handover configured to hold writes is abandoned when the new home does not confirm in time
 - added `features/replication/handover.feature`: a handover to an installation outside the replication set is refused
 - added `features/replication/handover.feature`: a handover is recorded in the entity's own history
+- added `features/replication/handover.feature`: an installation a handover is waiting on is not removed from the replication set
 
 ---
 

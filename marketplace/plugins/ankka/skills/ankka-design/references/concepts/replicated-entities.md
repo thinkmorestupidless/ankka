@@ -168,7 +168,8 @@ ankka.Command("stop-replicating-to", replicate(func(t string) ankka.PersistBuild
 An installation added to the set copies the whole history from the first record and is a follower once
 it has caught up. An installation removed from the set is no longer written to and keeps the copy it has.
 It answers no query from that copy: a query there is refused `NotHome`, naming the home, and a write
-there is still forwarded. The home cannot remove itself; it hands the home over first. A name the service's
+there is still forwarded. The home cannot remove itself; it hands the home over first. An installation a
+handover is waiting on cannot be removed either, until the handover has ended. A name the service's
 configuration does not list is refused `BadRequest`, and so is one command that adds and removes the same
 installation, or asks for a handover and a change to the set at once.
 

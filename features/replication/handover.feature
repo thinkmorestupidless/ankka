@@ -43,6 +43,13 @@ Feature: Handing over a replicated entity's home
     When a handler of "v1" hands its home to "bratislava"
     Then the handler's command is refused naming "bratislava" as outside the replication set of "v1"
 
+  Scenario: an installation a handover is waiting on is not removed from the replication set
+    Given the replication transport to "vienna" is paused
+    And a handler of "v1" handed its home to "vienna"
+    When a handler of "v1" removes "vienna" from its replication set
+    Then the handler's command is refused naming "vienna" as the installation a handover of "v1" is waiting on
+    And the handover is recorded once the replication transport to "vienna" is resumed and "vienna" holds every record before it
+
   Scenario: a handover is recorded in the entity's own history
     When a handler of "v1" hands its home to "vienna"
     Then the journal of "v1" holds a handover record naming "vienna" after every record "leipzig" wrote

@@ -176,6 +176,16 @@ private[ankka] final class HostReplication(
       )
 
   /**
+   * Whether a report ends the pending handover: this copy is the home, the reporter is the target
+   * it waits on, the target holds everything this home has written, and it is still in the
+   * replication set. A target outside the set has stopped mirroring and would never hold the
+   * record, so nothing is written for one, whatever an older journal left pending (issue #311).
+   */
+  def confirms(state: CopyState, reported: EntityProtocol.Reported, lastSeq: Long): Boolean =
+    mode(state) == Mode.Home && state.pendingHandover.contains(reported.installation) &&
+      state.replicationSet.contains(reported.installation) && reported.position >= lastSeq
+
+  /**
    * The home's records from the one after the last this copy holds, each handed to the copy to
    * persist as its next and acknowledged before the next is asked for. Opened again from the copy's
    * own position after any end: a refused record, a transport that failed, a source that completed.
@@ -273,6 +283,17 @@ private[ankka] final class HostReplication(
               CommandError(
                 s"'$me' is the home of '$entityId' and cannot leave its replication set; hand the " +
                   "home over first",
+                ErrorCode.BadRequest
+              )
+            )
+          case None if state.pendingHandover.exists(remove.contains) =>
+            // Removed, the target would stop mirroring and never hold the record that makes it the
+            // home, while this copy went on to write it: nobody would be the home (issue #311).
+            val pending = state.pendingHandover.mkString
+            Left(
+              CommandError(
+                s"a handover of '$entityId' to '$pending' is waiting, and '$pending' cannot leave " +
+                  "its replication set until the handover has ended",
                 ErrorCode.BadRequest
               )
             )

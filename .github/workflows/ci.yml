@@ -47,6 +47,7 @@ jobs:
       local-up: ${{ steps.filter.outputs.local-up == 'true' || github.event_name == 'workflow_dispatch' }}
       sdk-kotlin: ${{ steps.filter.outputs.sdk-kotlin == 'true' || github.event_name == 'workflow_dispatch' }}
       features: ${{ steps.filter.outputs.features == 'true' || github.event_name == 'workflow_dispatch' }}
+      models: ${{ steps.filter.outputs.models == 'true' || github.event_name == 'workflow_dispatch' }}
       web: ${{ steps.filter.outputs.web == 'true' || github.event_name == 'workflow_dispatch' }}
       cli-native: ${{ steps.filter.outputs.cli-native == 'true' || github.event_name == 'workflow_dispatch' }}
     steps:
@@ -307,6 +308,11 @@ jobs:
               - 'GLOSSARY.md'
               - 'specs/**'
               - '.specify/extensions/bdd/**'
+            # The models: each Quint file, the checker that reads its header, and the pinned Quint.
+            # A model is not held to the code by this job; `models/README.md` says what holds it.
+            models:
+              - *workflow
+              - 'models/**'
             # Files no job reads, each for a reason. No job uses this output; it exists so that
             # `ci-coverage.py` can tell a file left out on purpose from one nobody thought about.
             unchecked:
@@ -609,6 +615,24 @@ jobs:
       - uses: actions/checkout@v7
       - uses: astral-sh/setup-uv@v10.4.0
       - run: .github/features-check.sh
+
+  # The Quint models: every instance a model's header names is searched or simulated as it says.
+  # The exhaustive searches run on the JVM (TLC), which Quint fetches on first use.
+  models:
+    needs: changes
+    if: needs.changes.outputs.models == 'true'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: "21"
+      - run: npm ci --prefix models
+      - run: python3 models/check.py
 
   docs:
     needs: changes

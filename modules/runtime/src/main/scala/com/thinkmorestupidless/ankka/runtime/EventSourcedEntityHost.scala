@@ -735,6 +735,7 @@ private[ankka] object EventSourcedEntityHost:
       case Journaled.Expiry(atEpochMillis) =>
         state.copy(expiryMillis = atEpochMillis)
 
+      // model:start handover.fold
       case Journaled.Replication(record) =>
         record match
           case Platform.Home(installation) =>
@@ -750,6 +751,7 @@ private[ankka] object EventSourcedEntityHost:
             // record at its sequence number, so its positions stay the home's, and is not in
             // conflict itself.
             if written.orElse(self) == self then state.copy(conflict = Some(other)) else state
+      // model:end handover.fold
 
       case Journaled.Mirrored(record) =>
         onEvent(descriptor, entity, state, decode(descriptor, record), self, sequenceNumber)

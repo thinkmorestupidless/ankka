@@ -59,6 +59,10 @@ jobs:
       # The nightly k3s workflow's matrix comes from this script; run here so a change that breaks it
       # fails on the pull request rather than the next night.
       - run: python3 .github/cluster-suites.py
+      # The code each model describes is marked in the tree; a change inside the markers fails here
+      # until the model has been read beside it (`.claude/rules/models.md`). Python alone, so it
+      # runs on every pull request whatever it touched.
+      - run: python3 models/check.py --mirrors
       # On a pull request the action lists the changed files through the API against the base
       # branch; on a manual run there is no diff and every output is true.
       - uses: dorny/paths-filter@v4

@@ -21,6 +21,16 @@
 // What the model leaves out: a copy that joins late and asks where the entity lives (locate), a
 // conflict between two histories, held writes, and anything a handler's own events mean.
 //
+// The code each action stands for, by region; `models/check.py` fails when one changes.
+// mirrors: handover.mode in modules/runtime/src/main/scala/com/thinkmorestupidless/ankka/runtime/replication/Replication.scala f4d7ad2a5644
+// mirrors: handover.fold in modules/runtime/src/main/scala/com/thinkmorestupidless/ankka/runtime/EventSourcedEntityHost.scala 3994b56be5df
+// mirrors: handover.fold-remote in modules/runtime/src/main/scala/com/thinkmorestupidless/ankka/runtime/remote/RemoteEventSourcedHost.scala 1e1ee36d34a7
+// mirrors: handover.source in modules/runtime/src/main/scala/com/thinkmorestupidless/ankka/runtime/replication/HostReplication.scala 69d2996243c6
+// mirrors: handover.report in modules/runtime/src/main/scala/com/thinkmorestupidless/ankka/runtime/replication/HostReplication.scala a9e245e1ab39
+// mirrors: handover.confirms in modules/runtime/src/main/scala/com/thinkmorestupidless/ankka/runtime/replication/HostReplication.scala 61f2ad5c7bb8
+// mirrors: handover.mirror in modules/runtime/src/main/scala/com/thinkmorestupidless/ankka/runtime/replication/HostReplication.scala e19081a84b36
+// mirrors: handover.records in modules/runtime/src/main/scala/com/thinkmorestupidless/ankka/runtime/replication/HostReplication.scala 6d7b532f743a
+//
 // check: asBuilt holds safe
 // check: confirmsAlone holds safe
 // check: before311 violates safe

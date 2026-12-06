@@ -242,6 +242,8 @@ jobs:
               - *scala-build
               - *templates
               - 'cli/src/main/templates/project/**'
+              # The suite holds the template's gate.yml byte-equal to ankka's own.
+              - '.github/workflows/gate.yml'
               - 'cli/src/main/templates/project-service-scala/**'
               - 'controlplane-api/**'
               - 'cli/src/main/scala/**/cli/Init.scala'

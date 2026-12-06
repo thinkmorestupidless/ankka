@@ -639,6 +639,14 @@ jobs:
         with:
           distribution: temurin
           java-version: "21"
+      # quint fetches its Rust evaluator through GitHub's API with no token, so a runner shares the
+      # anonymous rate limit with everyone on its address, and a refusal fails every `violates` check
+      # (QNT516). The evaluator's version follows quint's, which the lockfile pins; `dependency-cache`
+      # keeps it in `main`'s cache, where every pull request can read it.
+      - uses: actions/cache@v6
+        with:
+          path: ~/.quint/rust-evaluator-*
+          key: quint-evaluator-${{ runner.os }}-${{ hashFiles('models/package-lock.json') }}
       - run: npm ci --prefix models
       - run: python3 models/check.py
 

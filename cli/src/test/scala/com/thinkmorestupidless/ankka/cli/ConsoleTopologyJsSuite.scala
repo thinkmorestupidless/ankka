@@ -71,3 +71,20 @@ final class ConsoleTopologyJsSuite extends munit.FunSuite:
     val ran = """(?m)^. pass (\d+)$""".r.findFirstMatchIn(output.toString).map(_.group(1).toInt)
     assert(ran.exists(_ > 1), s"no fixture was run:\n$output")
   }
+
+  test("the page calls the rules by the name they are loaded under") {
+    // `app.js` keeps its own state in a variable named `topology`; a rule called through it throws
+    // on the page, where a handler turns that into "This trace is no longer available".
+    if !onPath("node") then
+      if sys.env.contains("CI") then
+        fail("node is not on PATH, so the page's calls were not checked")
+      else assume(false, "node is not on PATH")
+
+    val output = StringBuilder()
+    val log    = ProcessLogger(line => output.append(line).append('\n'): Unit)
+    val exit   =
+      Process(Seq("node", "--test", "cli/src/test/js/app-rules.test.js"), root.toFile).!(log)
+    assertEquals(exit, 0, output.toString)
+    val ran = """(?m)^. pass (\d+)$""".r.findFirstMatchIn(output.toString).map(_.group(1).toInt)
+    assert(ran.exists(_ >= 2), s"the page's calls were not checked:\n$output")
+  }

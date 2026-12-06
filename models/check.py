@@ -42,6 +42,9 @@ QUINT = ROOT / "node_modules" / ".bin" / "quint"
 CHECK = re.compile(r"^// check: (\w+) (holds|violates) (\w+)\s*$")
 MIRROR = re.compile(r"^// mirrors: (\S+) in (\S+)(?: ([0-9a-f]{12}))?\s*$")
 UNBUILT = re.compile(r"^// mirrors: nothing yet, \S.*$")
+# Quint numbers its own errors (`error: [QNT516] Release v0.8.0 not found: ...`): the tool stopped
+# before it decided anything, which is neither a violation nor its absence.
+TOOL_ERROR = re.compile(r"^\s*error: \[QNT\d+\].*$", re.MULTILINE)
 SAMPLES, STEPS, SEED = "30000", "40", "51"
 
 
@@ -109,6 +112,12 @@ def mirrors(model: pathlib.Path, record: bool) -> list[str]:
     return problems
 
 
+def tool_error(result: subprocess.CompletedProcess[str]) -> str | None:
+    """Quint's own error, when it stopped before the search or the simulation said anything."""
+    match = TOOL_ERROR.search(result.stdout + result.stderr)
+    return match.group(0).strip() if match else None
+
+
 def searches(model: pathlib.Path) -> list[str]:
     name = model.relative_to(ROOT)
     typed = run("typecheck", str(model))
@@ -130,6 +139,8 @@ def searches(model: pathlib.Path) -> list[str]:
             )
             ok = result.returncode != 0 and "Invariant violated" in result.stdout + result.stderr
             said = "the violation it is kept to find" if ok else "no violation, so the model no longer sees the fault"
+        if not ok and (error := tool_error(result)):
+            said = f"quint did not run it, so nothing was decided: {error}"
         print(f"{'ok  ' if ok else 'FAIL'} {name}: {module} {verb} {invariant}: {said}")
         if not ok:
             problems.append(f"{name}: {module} {verb} {invariant}\n{result.stdout[-3000:]}{result.stderr[-2000:]}")

@@ -211,6 +211,21 @@ private[ankka] object EventSourcedEntityHost:
             if refused.details.contains(com.thinkmorestupidless.ankka.core.Personal.ErrorKey) =>
           Left(refused)
 
+    /**
+     * A reply as its serializer writes it, under the keyring the entity's records are written with:
+     * a replicated entity's home's, so one erasure at the home reaches a personal field in a reply
+     * too (#214). A follower makes no key, so a reply naming a subject the home holds no key for is
+     * refused, as a refused event is.
+     */
+    private def sealReply(encode: => Array[Byte]): Either[CommandError, Array[Byte]] =
+      try Right(com.thinkmorestupidless.ankka.core.Keyring.binding(keyring)(encode))
+      catch
+        case unavailable: com.thinkmorestupidless.ankka.core.KeyringUnavailable =>
+          Left(unavailable.error)
+        case refused: CommandError
+            if refused.details.contains(com.thinkmorestupidless.ankka.core.Personal.ErrorKey) =>
+          Left(refused)
+
     private def componentId = descriptor.componentId
 
     /**
@@ -497,10 +512,10 @@ private[ankka] object EventSourcedEntityHost:
                 case Outcome.Reply(compute, metadata) =>
                   val reply: Effect =
                     persisted.thenReply(invoke.replyTo) { stored =>
-                      EntityProtocol.Succeeded(
-                        binding.encodeReply(compute(stored.value)),
-                        MetaEntry.from(metadata) ++ handledAt
-                      )
+                      sealReply(binding.encodeReply(compute(stored.value))) match
+                        case Right(encoded) =>
+                          EntityProtocol.Succeeded(encoded, MetaEntry.from(metadata) ++ handledAt)
+                        case Left(refused) => EntityProtocol.Rejected(refused)
                     }
                   (reply, SpanOutcome.Ok)
                 case Outcome.Fail(error) =>

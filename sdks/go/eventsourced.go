@@ -31,7 +31,9 @@ type EventSourcedEntity[S, E any] struct {
 // esCommand is a command of an entity of state S and events E.
 type esCommand[S, E any] interface {
 	handlerPart
-	runCommand(ctx context.Context, state S, payload *pb.Payload) (esRun[S, E], error)
+	// home is the installation whose keys seal the reply's personal fields: the entity's home as its
+	// records name it, "" for this installation's own (FR-032, #214).
+	runCommand(ctx context.Context, state S, payload *pb.Payload, home string) (esRun[S, E], error)
 }
 
 // esRun is a command's effect, ready to be materialised with the entity's codecs.
@@ -141,7 +143,7 @@ func Command[S, E, I, R any](wire string, f func(ctx context.Context, state S, i
 
 func (c *commandPart[S, E, I, R]) readOnly() bool { return false }
 
-func (c *commandPart[S, E, I, R]) runCommand(ctx context.Context, state S, payload *pb.Payload) (esRun[S, E], error) {
+func (c *commandPart[S, E, I, R]) runCommand(ctx context.Context, state S, payload *pb.Payload, home string) (esRun[S, E], error) {
 	in, err := c.decode(payload)
 	if err != nil {
 		return nil, err
@@ -150,7 +152,7 @@ func (c *commandPart[S, E, I, R]) runCommand(ctx context.Context, state S, paylo
 	if err != nil {
 		return nil, err
 	}
-	return esEffect[S, E, R]{eff: eff, reply: c.out}, nil
+	return esEffect[S, E, R]{eff: eff, reply: atHome(c.out, home)}, nil
 }
 
 type esEffect[S, E, R any] struct {
@@ -283,7 +285,8 @@ func (i *esInstance[S, E]) Command(ctx context.Context, cmd *pb.EventSourcedIn_C
 		if q.wire() != cmd.GetName() {
 			continue
 		}
-		o, err := q.runQuery(ctx, i.state, cmd.GetPayload())
+		// A reply is sealed with the home's keys, as the records are, so an erasure there reaches it (#214).
+		o, err := q.runQuery(ctx, i.state, cmd.GetPayload(), i.keysAt())
 		if err != nil {
 			if isRefusal(err) {
 				return refusedEventSourced(err), nil
@@ -302,7 +305,7 @@ func (i *esInstance[S, E]) Command(ctx context.Context, cmd *pb.EventSourcedIn_C
 		if c.wire() != cmd.GetName() {
 			continue
 		}
-		run, err := c.runCommand(ctx, i.state, cmd.GetPayload())
+		run, err := c.runCommand(ctx, i.state, cmd.GetPayload(), i.keysAt())
 		if err != nil {
 			if isRefusal(err) {
 				return refusedEventSourced(err), nil

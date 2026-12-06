@@ -113,7 +113,9 @@ type queryPart[S, I, R any] struct {
 // stateQuery is a query over the state S, answering its outcome encoded.
 type stateQuery[S any] interface {
 	handlerPart
-	runQuery(ctx context.Context, state S, payload *pb.Payload) (*pb.Outcome, error)
+	// home is the installation whose keys seal the reply's personal fields: a replicated entity's
+	// home as its records name it, "" for this installation's own (FR-032, #214).
+	runQuery(ctx context.Context, state S, payload *pb.Payload, home string) (*pb.Outcome, error)
 }
 
 // Query is a read-only handler named wire, for an event sourced entity, a key value entity or a
@@ -124,7 +126,7 @@ func Query[S, I, R any](wire string, f func(ctx context.Context, state S, input 
 
 func (q *queryPart[S, I, R]) readOnly() bool { return true }
 
-func (q *queryPart[S, I, R]) runQuery(ctx context.Context, state S, payload *pb.Payload) (*pb.Outcome, error) {
+func (q *queryPart[S, I, R]) runQuery(ctx context.Context, state S, payload *pb.Payload, home string) (*pb.Outcome, error) {
 	in, err := q.decode(payload)
 	if err != nil {
 		return nil, err
@@ -133,7 +135,7 @@ func (q *queryPart[S, I, R]) runQuery(ctx context.Context, state S, payload *pb.
 	if err != nil {
 		return nil, err
 	}
-	return readOnlyToPb(eff, q.out)
+	return readOnlyToPb(eff, atHome(q.out, home))
 }
 
 // handlerProblems checks a component's handlers: wire names present and distinct, codecs sound.

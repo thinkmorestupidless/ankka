@@ -417,7 +417,7 @@ func (i *wfInstance[S]) Command(ctx context.Context, cmd *pb.WorkflowIn_Command)
 		if q.wire() != cmd.GetName() {
 			continue
 		}
-		o, err := q.runQuery(ctx, state, cmd.GetPayload())
+		o, err := q.runQuery(ctx, state, cmd.GetPayload(), "")
 		if err != nil {
 			if isRefusal(err) {
 				return &pb.WorkflowOut_Reply{Outcome: refusedOutcome(err)}, nil

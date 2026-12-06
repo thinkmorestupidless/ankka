@@ -41,15 +41,19 @@ final class ReplicatedPlayerEntity(ctx: EventSourcedEntityContext)
   def email: ReadOnlyEffect[String] =
     effects.reply(currentState.email.fold("none")(_.orElse("erased")))
 
+  /** The card itself: a reply whose field is personal (#214). */
+  def card: ReadOnlyEffect[PlayerCard] = effects.reply(currentState)
+
 object ReplicatedPlayerCodecs:
   given Serializer[RegisterPlayer] = Codecs.serializer[RegisterPlayer]("register-player")
+  given Serializer[PlayerCard]     = Codecs.serializer[PlayerCard]("player-card")
 
 import ReplicatedPlayerCodecs.given
 
 object ReplicatedPlayers
     extends EventSourcedEntity.Companion[ReplicatedPlayerEntity, PlayerCard, PlayerEvent](
       ComponentId("players"),
-      Codecs.serializer[PlayerCard]("player-card"),
+      summon[Serializer[PlayerCard]],
       Codecs.serializer[PlayerEvent]("player-event")
     ):
   override def replicated: Boolean = true
@@ -58,6 +62,7 @@ object ReplicatedPlayers
 
   val register = command("register")(_.register)
   val email    = query("email")(_.email)
+  val card     = query("card")(_.card)
 
 /**
  * `features/erasure/replication.feature`, in process (feature 042, user story 5, R17): two
@@ -82,6 +87,8 @@ class ErasureReplicationFeatures
   private val entity                                    = EntityId("8c1f")
   private val written                                   = "ada@example.com"
   private var answers                                   = Vector.empty[String]
+  // The bytes of a reply a copy gave, as a caller that keeps them holds them.
+  private var kept: Option[Array[Byte]] = None
 
   private val settings = ConfigFactory.parseString("ankka.keyring.cache.foreign-ttl = 1s")
 
@@ -120,6 +127,7 @@ class ErasureReplicationFeatures
   override def beforeEach(context: BeforeEach): Unit =
     TestKeyringRelay.unblockAll()
     answers = Vector.empty
+    kept = None
 
   override def afterEach(context: AfterEach): Unit =
     TestKeyringRelay.unblockAll()
@@ -204,4 +212,42 @@ class ErasureReplicationFeatures
   Then("the field {string} is never read as erased") { (_: String) =>
     assert(!answers.contains("erased"), answers)
     assert(answers.nonEmpty)
+  }
+
+  When("{string} answers a query whose reply holds the field {string}") {
+    (installation: String, _: String) =>
+      val bytes = scala.concurrent.Await.result(
+        at(installation).componentClient.transportRef.askQuery(
+          ReplicatedPlayers.componentId,
+          entity,
+          MethodName("card"),
+          Array.emptyByteArray,
+          Metadata.empty
+        ),
+        30.seconds
+      )
+      kept = Some(bytes)
+  }
+
+  /** The kept reply's email, read with the home's keyring: the value, `erased`, or `none`. */
+  private def keptEmail(): String =
+    val bytes = kept.getOrElse(fail("no reply was kept"))
+    com.thinkmorestupidless.ankka.runtime.keyring.ServiceKeyring
+      .binding(at(Home).service.system)(summon[Serializer[PlayerCard]].fromBytes(bytes))
+      .email
+      .fold("none")(_.orElse("erased"))
+
+  Then("the reply reads the field {string} with the subject key the home's keyring gives") {
+    (_: String) =>
+      assertEquals(keptEmail(), written)
+      // Sealing it made no key at the follower: the key is the home's.
+      val kit = at(Follower)
+      assertEquals(kit.keyring.keysMade(kit.project, subject), 0)
+  }
+
+  Then("within {int} seconds the reply reads the field {string} as erased") {
+    (seconds: Int, _: String) =>
+      eventually("the kept reply reads the email as erased", seconds.seconds)(
+        Some(keptEmail()).filter(_ == "erased")
+      )
   }

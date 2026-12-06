@@ -355,7 +355,15 @@ class EventSourcedServicer(event_sourced_pb2_grpc.EventSourcedServicer):
                     assert isinstance(effect.outcome, Reply)
                     try:
                         value = effect.outcome.compute(new_state)
-                        encoded = spec.reply_codec.encode(value)
+                        # A reply's personal fields are sealed as the entity's records are: with its
+                        # home's keys, so an erasure at the home reaches them too (#214).
+                        with keyring.at_home(keys_at()):
+                            unsealable = await _sealable([value], None)
+                            if unsealable is not None:
+                                reply.outcome.error.CopyFrom(unsealable)
+                                yield event_sourced_pb2.EventSourcedOut(reply=reply)
+                                continue
+                            encoded = spec.reply_codec.encode(value)
                     except Exception as e:
                         yield event_sourced_pb2.EventSourcedOut(failure=_failure(cmd.id, f"computing the reply failed: {e}"))
                         continue

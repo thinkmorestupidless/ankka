@@ -15,6 +15,12 @@
 #
 # Linux only: the key carries the runner's platform, and the one macOS job in `ci` is the native
 # image, which starts cold either way.
+#
+# `quint` does the same for the Rust evaluator the `models` job runs: quint downloads it through
+# GitHub's API with no token, under the anonymous rate limit a runner shares with its address, so a
+# cold `models` job can fail with QNT516 before it checks anything. Its key is the one `ci` computes,
+# from the lockfile that pins quint and so the evaluator's version. Apalache, the other thing quint
+# downloads, comes from a plain release URL that is not rate limited, and is not kept.
 name: dependency-cache
 on:
   push:
@@ -25,6 +31,7 @@ on:
       - '**/project/**.scala'
       - '.github/workflows/dependency-cache.yml'
       - '.github/actions/maven-central-mirror/**'
+      - 'models/package-lock.json'
   workflow_dispatch:
 concurrency:
   group: dependency-cache
@@ -46,3 +53,20 @@ jobs:
       - uses: ./.github/actions/maven-central-mirror
       # Every project's dependencies in every configuration, and the compiler bridge with them.
       - run: sbt update
+
+  quint:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - uses: actions/cache@v6
+        with:
+          path: ~/.quint/rust-evaluator-*
+          key: quint-evaluator-${{ runner.os }}-${{ hashFiles('models/package-lock.json') }}
+      - run: npm ci --prefix models
+      # One sample of one model is enough for quint to fetch the evaluator; the post step saves it.
+      - run: models/node_modules/.bin/quint run models/examples/checkout.qnt --main asDesigned --max-samples 1 --max-steps 1
+      - run: test -x ~/.quint/rust-evaluator-*/quint_evaluator

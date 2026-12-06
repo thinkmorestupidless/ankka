@@ -3,6 +3,12 @@
   <img src="assets/ankka-lockup.png" alt="ankka" width="320">
 </picture>
 
+<a href="https://youtu.be/AHoFinW_dts">
+  <img src="assets/what-is-ankka-video.png" alt="Watch on YouTube: What is ankka? A five-minute introduction to what ankka is, what it is for and why you would build on it" width="720">
+</a>
+
+**New here? [Watch "What is ankka?"](https://youtu.be/AHoFinW_dts)**, a five-minute introduction to what it is, what it is for and why you would build on it.
+
 [![ci](https://github.com/thinkmorestupidless/ankka/actions/workflows/ci.yml/badge.svg?event=pull_request)](https://github.com/thinkmorestupidless/ankka/actions/workflows/ci.yml) [![license](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE.md)
 
 | Language | Runtime | Package |

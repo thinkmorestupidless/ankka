@@ -168,8 +168,9 @@ also publishes `llms.txt` and `llms-full.txt`.
 
 The runtime and SDKs (`modules/`, `sdks/`), the control plane, operator and CLI, the sidecar, the console,
 the platform's manifests (`kustomization/`), the samples and the documentation. Contributing starts at
-[`CLAUDE.md`](CLAUDE.md) and the topic files in [`.claude/rules/`](.claude/rules): the architecture, the build,
-and the traps that have already cost debugging time.
+[`CONTRIBUTING.md`](CONTRIBUTING.md), which leads to [`CLAUDE.md`](CLAUDE.md) and the topic files in
+[`.claude/rules/`](.claude/rules): the architecture, the build, and the traps that have already cost
+debugging time. A vulnerability is reported in private, as [`SECURITY.md`](SECURITY.md) says.
 
 ## Licence
 

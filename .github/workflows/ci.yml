@@ -338,6 +338,8 @@ jobs:
               - 'Justfile'                        # thin wrappers over commands the jobs run directly
               - '.gitignore'
               - 'LICENSE.md'
+              - 'CONTRIBUTING.md'                 # read by people and by GitHub's contribution prompts; no job runs it
+              - 'SECURITY.md'                     # read by people and by GitHub's Security tab; no job runs it
               - 'CLAUDE.md'
               - 'REVIEW.md'                       # the review checklist the pr-review plugin reads; no job runs it
               - 'assets/**'                       # images for the repository's own pages, not the site's

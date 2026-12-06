@@ -4,7 +4,7 @@ description: Test ankka components at two levels in every language, with unit te
 kind: guide
 languages: [scala, java, kotlin, python, typescript, rust, go]
 components: [event-sourced-entity, key-value-entity, view, consumer, workflow, timed-action, agent, http-endpoint]
-related: [concepts/effects.md, build/agents.md, get-started/first-service-scala.md, get-started/first-service-python.md]
+related: [build/protocol-models.md, concepts/effects.md, build/agents.md, get-started/first-service-scala.md, get-started/first-service-python.md]
 ---
 
 # Testing
@@ -1879,6 +1879,16 @@ readiness wait. These are the ways an ankka test most often passes for the wrong
 
 The quickest proof that a test can fail is to break the behaviour on purpose and watch the test go red,
 then put it back.
+
+## Orders between components
+
+The test kits run one component through every order that component has, and an integration test runs
+the orders somebody wrote down. Neither finds an order between components that nobody thought of: a
+timer that fires between two steps of a workflow, or a change delivered twice on either side of a
+command. Where several components keep a rule between them, a
+[protocol model](protocol-models.md) searches every order their steps can happen in while the design is
+still a design, and each order that breaks the rule becomes an acceptance scenario, written as an
+integration test like any other.
 
 ## Acceptance scenarios as integration tests
 

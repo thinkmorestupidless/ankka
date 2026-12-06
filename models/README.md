@@ -8,6 +8,7 @@ finds the orders nobody wrote a test for.
 | Model | Covers | Found |
 |---|---|---|
 | `replication/handover.qnt` | a replicated entity's home, followers, replication set and handover | issue #311 |
+| `examples/checkout.qnt` | nothing of ankka's: the example a reader of `docs/build/protocol-models.md` is shown, a checkout workflow and a timer sharing an order | the fault it is written to show |
 
 ## Running
 

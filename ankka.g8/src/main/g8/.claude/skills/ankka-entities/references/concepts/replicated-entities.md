@@ -290,6 +290,26 @@ A caller that needs the handover complete waits for it. In Scala,
 old home, returns once its copy names `vienna` as the home, and throws `Unavailable` when the handover was
 abandoned or never asked for, or `Timeout` when it is still waiting.
 
+## What the handover is checked for
+
+The handover is described by a [protocol model](../build/protocol-models.md) that ankka's build
+searches, and the code the model stands for is marked so that a change to it fails the build until the
+model has been read beside it. The model is one entity at three installations whose journals hold up to
+six records, with every record between them free to arrive late, twice or never, and with writes,
+handovers, changes to the replication set and abandoned handovers happening in any order. In every
+state that model can reach:
+
+- no two installations are the home at once;
+- every installation's journal is the same history as far as it goes;
+- every record was written by the installation that was the home at that point of the history;
+- no history names a home outside its own replication set.
+
+That result is complete for three installations and six records, and says nothing of more. The model
+leaves out an installation that joins late and asks where the entity lives, a conflict between two
+histories, and held writes. It describes the protocol and not the code: scenarios and suites of the
+runtime's own tests hold the running code to each of the four. The model is
+[`models/replication/handover.qnt`](https://github.com/thinkmorestupidless/ankka/blob/main/models/replication/handover.qnt).
+
 ## How a copy stands
 
 Any copy answers how it stands. In Scala, `componentClient.forEventSourcedEntity(id).replication(Vehicles)`

@@ -4,7 +4,7 @@ description: The concepts that shape an ankka system — consistency boundaries,
 kind: concept
 languages: [scala, python]
 components: [event-sourced-entity, key-value-entity, view, consumer, workflow, timed-action, agent, http-endpoint]
-related: [concepts/projects.md, concepts/components.md, concepts/consistency.md, concepts/designing-agents.md, concepts/effects.md, concepts/wire-names.md, build/serialization.md]
+related: [build/protocol-models.md, concepts/projects.md, concepts/components.md, concepts/consistency.md, concepts/designing-agents.md, concepts/effects.md, concepts/wire-names.md, build/serialization.md]
 ---
 
 # Designing a service
@@ -202,6 +202,28 @@ where it is, and every crossing between them. [A project of several services](pr
 What another service sees should be a separate, stable message type that a consumer produces from those
 events, so the domain can change without breaking the services that listen.
 
+## Orders between components are checked with a protocol model
+
+Inside one entity nothing can come between a check and the change it guards. Between components
+everything can: a timer fires after the situation changed, a consumer is delivered a change twice, a
+workflow step acts on an answer it was given two steps ago. A design is open to those orders wherever
+all three of these are true:
+
+- **more than one party acts** — a workflow and a timer, a consumer and an endpoint, two services, a
+  service and an external system;
+- **they hold state that no single step changes together** — two entities, an entity and what a payment
+  provider holds;
+- **something between them can be late, repeated or lost** — an at-least-once delivery, a timer, a
+  retried step, a call that timed out.
+
+Where they are, and the design can say in one sentence what must never happen, write a
+[protocol model](../build/protocol-models.md): the parties' state, their steps and that sentence as a
+rule, in a form a tool can search for every order the steps can happen in. It is written before the
+components are, because what it finds is usually a missing state or a missing step, which is cheap to
+add to a table and expensive to add to a journal. Where one of the three is false — one entity, one
+workflow whose steps touch nothing another party changes — the design says "no protocol" and why, and
+the test kits are enough.
+
 ## Schema evolution is part of the design
 
 Events, state and view rows are stored as JSON under a **manifest**, a name for the type. Stored data is
@@ -246,6 +268,10 @@ Some decisions this table implies:
   refuses or ignores the second request, so a double-clicked button does not start two payments.
 - **Cancellation has one door.** The timer, the assistant and the admin endpoint all cancel through the same
   order command. The rule for when an order may be cancelled is written once.
+- **The checkout and the timer share the order, so their protocol is modelled.** The workflow reads that
+  the order is placed and charges two steps later; the timer may cancel in between, which leaves a
+  customer charged for a cancelled order. [Protocol models](../build/protocol-models.md#write-the-model)
+  works this example through to the two designs that close it.
 - **The view is not used for decisions.** The assistant lists orders from the view, but a cancellation reads
   the order entity, which is always current.
 - **The warehouse is a separate service** because another team deploys it and it scales with shipments, not

@@ -420,6 +420,13 @@ A named set of entries a member sets for a project, held in a Kubernetes Secret 
 namespace, which a descriptor's variable takes by `secretKeyRef`. The control plane writes it and can never
 read it back. Not a service secret. See [Secrets on the platform](../platform/secrets.md).
 
+### Protocol model
+
+A small executable description, written in Quint, of how several parties act on state they share: the
+state, the steps that change it and the rules that must hold in every state the steps can reach. A tool
+searches every order the steps can happen in and prints one that breaks a rule. It describes a design and
+proves nothing about the code. See [Protocol models](../build/protocol-models.md).
+
 ### Protocol version
 
 The version of the sidecar protocol a process-hosted service's SDK speaks, `MAJOR.MINOR`, such as `1.0`. The

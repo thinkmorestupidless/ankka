@@ -3,6 +3,21 @@
   <img src="assets/ankka-lockup.png" alt="ankka" width="320">
 </picture>
 
+ankka is a serverless platform for stateful services and agentic AI. You write components — entities,
+workflows, views, agents, endpoints — and the platform runs them: distributed, durable, secured and
+observed, on Kubernetes, with a database it provisions for you. Services are written in Scala, Java,
+Kotlin, Python, TypeScript, Go or Rust.
+
+<a href="https://youtu.be/AHoFinW_dts">
+  <img src="assets/what-is-ankka-video.png" alt="Watch on YouTube: What is ankka? A five-minute introduction to what ankka is, what it is for and why you would build on it" width="720">
+</a>
+
+**New here? [Watch "What is ankka?"](https://youtu.be/AHoFinW_dts)**, a five-minute introduction to what it is, what it is for and why you would build on it.
+
+**Documentation: [docs.ankka.cloud](https://docs.ankka.cloud/)** · **Website: [ankka.cloud](https://ankka.cloud/)**
+
+## Versions
+
 [![ci](https://github.com/thinkmorestupidless/ankka/actions/workflows/ci.yml/badge.svg?event=pull_request)](https://github.com/thinkmorestupidless/ankka/actions/workflows/ci.yml) [![license](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE.md)
 
 | Language | Runtime | Package |
@@ -15,12 +30,7 @@
 | Go | [![go 1.26+](https://img.shields.io/badge/go-1.26%2B-00ADD8?logo=go&logoColor=white)](docs/get-started/install.md) | [![pkg.go.dev](https://img.shields.io/github/v/tag/thinkmorestupidless/ankka-go?label=pkg.go.dev&logo=go&logoColor=white)](https://pkg.go.dev/github.com/thinkmorestupidless/ankka-go) |
 | Rust | [![rust 1.88+](https://img.shields.io/badge/rust-1.88%2B-000000?logo=rust&logoColor=white)](docs/get-started/install.md) | [![crates.io](https://img.shields.io/crates/v/ankka?label=crates.io&logo=rust&logoColor=white)](https://crates.io/crates/ankka) |
 
-**Documentation: [docs.ankka.cloud](https://docs.ankka.cloud/)**
-
-ankka is a serverless platform for stateful services and agentic AI. You write components — entities,
-workflows, views, agents, endpoints — and the platform runs them: distributed, durable, secured and
-observed, on Kubernetes, with a database it provisions for you. Services are written in Scala, Java,
-Kotlin, Python, TypeScript, Go or Rust.
+## A service, deployed
 
 ![The ankka console showing the shopping cart sample deployed: the cart service is Ready, exposed on the installation's gateway at its own hostname, running one instance with its database provisioned, beside its web interface cart-web in the same project.](assets/console-service.png)
 

@@ -239,7 +239,7 @@ async function loadRoutes(name) {
   }
   // MCP endpoints likewise: an MCP client calls their tools, so each endpoint is listed with its tools
   // under its path and offered no form.
-  for (const endpoint of topology.mcpEndpoints(all)) {
+  for (const endpoint of AnkkaTopology.mcpEndpoints(all)) {
     const row = document.createElement('div');
     row.className = 'route mcp';
     row.title = 'An MCP endpoint: point an MCP client at it; the console does not call its tools.';
@@ -532,7 +532,7 @@ function renderSpan(container, span, total, depth, unattributed) {
 
   const who = document.createElement('span');
   who.className = 'who';
-  who.textContent = topology.spanWho(span);
+  who.textContent = AnkkaTopology.spanWho(span);
 
   const bar = document.createElement('span');
   bar.className = 'bar';

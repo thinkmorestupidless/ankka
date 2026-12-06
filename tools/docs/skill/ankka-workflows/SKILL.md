@@ -1,6 +1,6 @@
 ---
 name: ankka-workflows
-description: Write, change or test an ankka workflow (a durable multi-step process with commands, steps, transitions, pauses, timeouts, retries and compensation) or a timer and timed action (a named, database-backed call made later) in Scala, Java, Kotlin, Python, TypeScript, Go or Rust. Use when the task names a workflow, a step, stepEffects, transitionTo, thenPause, RecoverStrategy, a saga or compensation, a timer, a recurring timer, TimerScheduler, a timed action, a deadline such as "cancel after thirty minutes", or waiting for a workflow's end (awaitEnd, thenAwaitEnd, await_end).
+description: Write, change or test an ankka workflow (a durable multi-step process with commands, steps, transitions, pauses, timeouts, retries and compensation) or a timer and timed action (a named, database-backed call made later) in Scala, Java, Kotlin, Python, TypeScript, Go or Rust. Use when the task names a workflow, a step, stepEffects, transitionTo, thenPause, RecoverStrategy, a saga or compensation, a timer, a recurring timer, TimerScheduler, a timed action, a deadline such as "cancel after thirty minutes", waiting for a workflow's end (awaitEnd, thenAwaitEnd, await_end), or a workflow and a timer, consumer or second workflow that can change the same entity between its steps.
 pages:
   - build/calling-services.md
   - build/workflows.md
@@ -12,6 +12,7 @@ pages:
   - concepts/consistency.md
   - concepts/wire-names.md
   - build/testing.md
+  - build/protocol-models.md
 ---
 
 # ankka workflows and timers
@@ -90,6 +91,32 @@ reports success. Both exist because a chain of calls from an endpoint dies with 
    for the same handler and period it keeps its next due. A handler is told the due time it is run for
    (`dueTime`, `due_time`, `ctx.due()`), the same on a retry, which is the key to make a repeat harmless.
    A period is a length of time; for a time of day, work out the first delay.
+
+## When another party can act between the steps
+
+Before writing or changing a workflow or a timed action, ask whether anything else can change what it
+reads while it runs. A workflow's steps run one at a time, so a workflow alone has no orders to search
+and its test kit is enough. That stops being true when **all three** hold:
+
+1. **Another party acts on the same thing**: a timer that cancels what the workflow is paying for, a
+   consumer, an endpoint, a second workflow, another service, an external provider.
+2. **A step relies on an answer an earlier step or command was given**: the order was placed, the seat
+   was free, the balance was enough.
+3. **Something can be late or repeated between them**: the timer fires at any moment, the step acts
+   twice, a call timed out and still happened.
+
+Then the workflow is one side of a protocol, and the rule it keeps with the other side ("a customer is
+never charged for a cancelled order") is checked with a protocol model before the steps are written:
+`references/build/protocol-models.md` has the procedure and this very case worked through. In the
+model a step that calls out is two actions, it acts and its transition is recorded, and a timer is an
+action that may happen at any moment; a model that writes either more strongly passes while the service
+fails.
+
+If the design already has a model of this protocol (a `.qnt` file beside it), read it before changing
+the workflow or the timed action, and change the model first when the change adds a step, a state or a
+party, or moves a check from one step to another. If the answer is no, say so in one line ("No
+protocol: nothing else writes what these steps read") and write the workflow. Do not write a model for
+a workflow that has no other party.
 
 ## Coordinating agents from a workflow
 
@@ -176,6 +203,9 @@ fail"); a compensation test, for one, must make the step fail and then see what 
   the end.
 - An `eventually` or a loop over the lifecycle where `awaitEnd` would do, or a second route a client polls
   for a result one request could have answered.
+- A step that acts on what an earlier step read from an entity a timer, a consumer or another workflow
+  can change in between, with no protocol model of the two and no line saying why none is needed.
+- A change to a step or a timed action that a protocol model describes, made without opening the model.
 - A wait for a workflow whose commands only update its state: it never ends, and every wait times out.
 
 ## Calling another service from a step

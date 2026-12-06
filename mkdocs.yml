@@ -233,6 +233,7 @@ nav:
       - Publish a graph: build/graph.md
       - Serialization and evolution: build/serialization.md
       - Testing: build/testing.md
+      - Protocol models: build/protocol-models.md
       - Document a service: build/documentation.md
   - Run and deploy:
       - Run a service locally: deploy/run-locally.md
@@ -297,3 +298,4 @@ nav:
   - Contributing:
       - Writing documentation: contributing/documentation.md
       - Adding a language SDK: contributing/language-sdks.md
+      - ankka's own protocol models: contributing/protocol-models.md

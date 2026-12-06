@@ -1,6 +1,6 @@
 ---
 name: ankka-design
-description: Design or review the architecture of an ankka application before writing components — decompose a domain into event sourced and key value entities, views, consumers, workflows, timers, agents and endpoints; decide where each rule lives, what may be eventually consistent, where service boundaries go, and how events, wire names and manifests evolve. Use when a task asks how to structure, model, architect or plan an ankka service, which component to use for something, or whether a design is sound.
+description: Design or review the architecture of an ankka application before writing components — decompose a domain into event sourced and key value entities, views, consumers, workflows, timers, agents and endpoints; decide where each rule lives, what may be eventually consistent, where service boundaries go, how events, wire names and manifests evolve, and whether a protocol between components needs a protocol model in Quint that searches every order its steps can happen in. Use when a task asks how to structure, model, architect or plan an ankka service, which component to use for something, whether a design is sound, whether a race, a retry, a redelivery or a timer can break a rule, or names Quint, a model checker, a formal model or a specification of a protocol.
 ---
 
 # Designing an ankka application
@@ -133,6 +133,51 @@ service never disagree.
     everything is eventually consistent. Each service owns its database. Publish a stable message type
     from a consumer, never the entity's own events.
 
+## Does the design need a protocol model
+
+Answer this for every design, after the component table and before any code, and write the answer in
+the design in one line either way. `references/build/protocol-models.md` has the whole procedure and a
+worked model.
+
+Go through the table's rows looking for a rule that no single entity enforces. For each, a protocol
+model is needed when **all three** are true:
+
+1. **More than one party acts** on it: a workflow and a timer, a consumer and an endpoint, two
+   services, a service and an external system, two installations of a replicated entity.
+2. **They hold state no single step changes together**: two entities, an entity and what a provider
+   holds, a workflow's state and the entity it coordinates.
+3. **Something between them can be late, repeated or lost**: an at-least-once delivery, a timer that
+   fires after the situation changed, a step that acts twice, a call that timed out and still happened,
+   a view that lags.
+
+And the design can say in one sentence what must never happen ("a customer is never charged for a
+cancelled order"). If it cannot, the design is not finished; ask for the sentence, do not invent it.
+
+Signs in the requirements: *eventually*, *until*, *while it waits*, *at most once*, *exactly one*,
+*unless it has already*, a state table with more than one actor, a rule checked at one moment and
+relied on at a later one.
+
+No model when: one entity and its own state; one workflow whose steps touch nothing another party
+changes; a question of shape (a codec, a route, a schema); a question of time or load; what an agent's
+model will say. Write "No protocol: <which of these>" and move on. Do not write a model to look
+thorough.
+
+When one is needed:
+
+- Write it before the components, from the design's words, as `models/<name>.qnt` beside the design.
+- Write each guarantee as weakly as ankka gives it, by the table in
+  `references/build/protocol-models.md`: an entity command is one atomic action, a step that calls out
+  is two actions and may act twice, a delivery stays in its set, a timer may fire at any moment.
+- Keep it small, name what each action stands for, and keep the design that fails as a module of its
+  own so the model is known to see the fault.
+- Run it: `quint run` to find a fault, `quint verify --backend tlc` for the design that must hold. Say
+  the bounds wherever the result is quoted, and never say the model proves the code.
+- A counterexample is a finding, not a fix. Replay it against the design by hand first. When it has
+  more than one fix, put the options and what each costs to the person; the model can check each and
+  says nothing about which is wanted.
+- Each counterexample becomes a row or a state in the component table, a scenario, and a test that
+  fails without the fix.
+
 ## Consistency, stated precisely
 
 - One entity, one writer, one command at a time. Within an entity, no races.
@@ -173,6 +218,10 @@ Refuse a design that has any of these, and say which rule it breaks:
 
 - An entity handler that calls another component, reads a clock into the fold, or holds a growing list.
 - A rule enforced by reading a view, or a "check then act" across two entities outside a workflow.
+- A rule that several parties must keep between them, with a timer, a retry or a redelivery in reach
+  of it, and neither a protocol model nor a line saying why none is needed.
+- A protocol model quoted as proof of the code, quoted without its bounds, or with no design in it
+  that fails.
 - A consumer or timed action whose reaction is not safe to repeat, or that errors on "nothing to do".
 - A workflow step with retries on a call that is not idempotent, or a failover step that expects an input.
 - Two services sharing a database, or one service reading another's tables or events.
@@ -211,6 +260,7 @@ Open the one a task needs; each is one topic and stands alone.
 - `references/build/component-client.md` — Call entities, workflows and agents through the component client — blocking or asynchronous, with typed refusals and timeouts — and query views through the view client.
 - `references/build/topics.md` — Read views and consumers from a Kafka topic and publish to one — start positions, groups, contracts, a topic on another broker, parallel partitions, rebuilding by version, headers, ordering, and testing without a broker.
 - `references/build/serialization.md` — How ankka encodes state, events, arguments and messages as JSON under a named manifest, what the JSON looks like in every language, and how to change a stored type without breaking a journal.
+- `references/build/protocol-models.md` — Decide whether a design needs a protocol model, write one in Quint from the design's own words, search every order its steps can happen in, and turn each order that breaks a rule into a scenario and a test.
 
 ### Reference
 

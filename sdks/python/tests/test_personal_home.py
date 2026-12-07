@@ -51,6 +51,10 @@ class MemberEntity(EventSourcedEntity[Member, Joined]):
         found = self.state.email
         return self.effects.reply("none" if found is None else found.or_else("erased"))
 
+    @query("member")
+    def member(self) -> ReadOnlyEffect[Member, Joined, Member]:
+        return self.effects.reply(self.state)
+
 
 class Homes(Keyring):
     """The sidecar beside a follower at "b" of an entity whose home is "a": "a" keeps the subject's
@@ -214,3 +218,28 @@ def test_a_home_that_cannot_be_reached_fails_the_read_and_is_never_erased() -> N
     which = message.WhichOneof("message")
     error = message.failure.error if which == "failure" else message.reply.outcome.error
     assert error.code == payload_pb2.UNAVAILABLE, message
+
+
+def test_a_followers_reply_is_sealed_with_its_homes_keys_and_an_erasure_there_reaches_it() -> None:
+    """#214: a personal field in a command's reply at a follower is sealed with the home's key, so
+    one erasure at the home covers a reply kept anywhere."""
+    ring, _, joined = _follower()
+    ask = In(command=In.Command(id=1, name="member", installation="b", at_home=False, home="a"))
+    out = _drive(_init(), _event(joined), ask)
+    assert out[0].WhichOneof("message") == "reply", out[0]
+    kept = out[0].reply.outcome.reply.payload.data
+    assert all(home == "a" and not create for home, _, _, create in ring.asked), ring.asked
+
+    async def read() -> Member:
+        ring.drop_all()
+        with keyrings.at_home("a"):
+            await ring.prefetch_json(kept)
+            decoded: Member = MemberEntity.handlers()["member"].reply_codec.decode(kept)
+            return decoded
+
+    before = asyncio.run(read())
+    assert isinstance(before.email, Present) and before.email.value == "ada@example.com"
+
+    del ring.keys[("a", "club", SUBJECT)]  # erased at the home
+    after = asyncio.run(read())
+    assert after.email is not None and not isinstance(after.email, Present), after

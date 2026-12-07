@@ -14,7 +14,7 @@ import { s } from "../src/schema.ts"
 import { Ankka } from "../src/service.ts"
 import { noClient } from "../src/client.ts"
 import { handleEventSourced } from "../src/server/eventSourced.ts"
-import { decodePayload, encodePayload, prefetchValueAt } from "../src/server/payloads.ts"
+import { decodePayload, encodePayload, prefetchPayloadAt, prefetchValueAt } from "../src/server/payloads.ts"
 import { currentKeyring, installKeyring, Keyring, type KeyReply } from "../src/keyring.ts"
 import { personal, subject, Present } from "../src/personal.ts"
 import { EventSourcedInSchema, type EventSourcedIn, type EventSourcedOut } from "../src/_proto/ankka/protocol/v1/event_sourced_pb.ts"
@@ -31,6 +31,7 @@ class MemberEntity extends EventSourcedEntity<Member, Joined> {
   static readonly events = jsonCodec(Joined, "joined")
   static readonly handlers = {
     email: query("email", s.string, (m: MemberEntity) => m.effects.reply(m.state.email?.orElse("erased") ?? "none")),
+    member: query("member", Member, (m: MemberEntity) => m.effects.reply(m.state)),
   }
   emptyState(): Member {
     return { email: null }
@@ -193,5 +194,30 @@ test("a home that cannot be reached fails the read and is never erased", async (
     const l = later[0]?.message
     assert.equal(l?.case, "failure", `a command with the home unreachable answered ${l?.case}`)
     assert.match(l?.case === "failure" ? l.value.error!.message : "", /unavailable/i)
+  })
+})
+
+test("a follower's reply is sealed with its home's keys, and an erasure there reaches it (#214)", async () => {
+  const f = follower()
+  await f.keyring.prefetchValue(personal(subject("player/0"), "x"))
+  await under(f.keyring, async () => {
+    const joined = await joinedAtHome(f.keyring)
+    f.asked.length = 0
+    const askMember = create(EventSourcedInSchema, { message: { case: "command", value: { id: 1n, name: "member", installation: "b", atHome: false, home: "a" } } })
+    const reply = replyOf(await stream([init(), event(joined), askMember]))
+    const o = reply.outcome?.outcome
+    if (o?.case !== "reply") throw new Error(`expected a reply, got ${o?.case}`)
+    for (const a of f.asked) assert.deepEqual([a.home, a.create], ["a", false], `asked ${JSON.stringify(a)}`)
+    const replies = codecFor(Member)
+    const read = async () => {
+      f.keyring.dropAll()
+      await prefetchPayloadAt("a", o.value.payload)
+      return decodePayload(replies, o.value.payload, "a")
+    }
+    const before = await read()
+    assert.ok(before.email instanceof Present, "the reply does not read with the home's key")
+    f.keys.delete(`a|club:${SUBJECT}`) // erased at the home
+    const after = await read()
+    assert.ok(after.email !== null && !(after.email instanceof Present), "the reply still reads after the home erased the subject")
   })
 })

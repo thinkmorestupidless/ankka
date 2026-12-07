@@ -214,7 +214,8 @@ async function runCommand(
     })
     // What is persisted, and the snapshot, are the record's: sealed with its home's keys (FR-032).
     await prefetchValueAt(keys, m.events, cmd.snapshotRequested ? m.newState : undefined)
-    await prefetchValue(m.reply)
+    // So is the reply's: an erasure at the home reaches a personal field in it too (#214).
+    await prefetchValueAt(keys, m.reply)
     const replication = !m.error && effect.kind === "persist" ? replicationToProto(effect.replication) : undefined
     const events = m.events.map((e) => encodePayload(registered.eventCodec, e, keys))
     const replyCodec = handler.reply ? codecFor(handler.reply) : binaryCodecs.done
@@ -222,7 +223,7 @@ async function runCommand(
       ? { outcome: { case: "error", value: { message: m.error.message, code: errorCodeToProto(m.error.code) } } }
       : m.noReply
         ? { outcome: { case: "noReply", value: {} } }
-        : { outcome: { case: "reply", value: { payload: encodePayload(replyCodec, m.reply), metadata: { entries: [] } } } }
+        : { outcome: { case: "reply", value: { payload: encodePayload(replyCodec, m.reply, keys), metadata: { entries: [] } } } }
     const out = create(EventSourcedOutSchema, {
       message: {
         case: "reply",

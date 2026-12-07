@@ -45,6 +45,9 @@ var fhEntity = EventSourced[fhMember, fhEvent]("fh-member", fhEvents,
 		}
 		return Reply("erased"), nil
 	}),
+	Query("member", func(_ context.Context, s fhMember, _ Unit) (ReadOnlyEffect[fhMember], error) {
+		return Reply(s), nil
+	}),
 	Replicated(),
 )
 
@@ -199,5 +202,47 @@ func TestAHomeThatCannotBeReachedFailsTheReadAndIsNeverErased(t *testing.T) {
 	reply, err := inst.Command(ctx, fhQuery("a"))
 	if !errors.As(err, &refusal) || refusal.Code != Unavailable {
 		t.Fatalf("a command with the home unreachable answered %v / %v, not unavailable", reply, err)
+	}
+}
+
+// #214: a personal field in a follower's reply is sealed with the home's key, so one erasure at the
+// home covers a reply kept anywhere.
+func TestAFollowersReplyIsSealedWithItsHomesKeysAndAnErasureThereReachesIt(t *testing.T) {
+	source, k, _, joined := fhFollower(t)
+	ctx := context.Background()
+	inst := fhEntity.instance("m-1")
+	if err := inst.Recover(ctx, &pb.EventSourcedIn_Init{ComponentId: "fh-member", EntityId: "m-1", Installation: "b"}); err != nil {
+		t.Fatal(err)
+	}
+	if err := inst.Apply(ctx, &pb.EventSourcedIn_Event{Sequence: 1, Payload: joined, Installation: "a"}); err != nil {
+		t.Fatal(err)
+	}
+	reply, err := inst.Command(ctx, &pb.EventSourcedIn_Command{Id: 1, Name: "member", Installation: "b", Home: "a"})
+	if err != nil {
+		t.Fatal(err)
+	}
+	kept := reply.GetOutcome().GetReply().GetPayload()
+	if kept == nil {
+		t.Fatalf("no reply: %v", reply)
+	}
+	for _, a := range source.asked {
+		if a.ref.home != "a" || a.create {
+			t.Fatalf("a follower asked %+v; every key it uses is the home's, never made", a)
+		}
+	}
+	read := func() fhMember {
+		k.dropAll()
+		m, err := valueOf(atHome(CodecFor[fhMember](), "a"), kept)
+		if err != nil {
+			t.Fatalf("the reply could not be read with the home's keys: %v", err)
+		}
+		return m
+	}
+	if v, ok := read().Email.Value(); !ok || v != "ada@example.com" {
+		t.Fatalf("the reply read %q (%v) with the home's key", v, ok)
+	}
+	delete(source.keys, subjectRef{project: "club", subject: fhSubject, home: "a"}) // erased at the home
+	if v, ok := read().Email.Value(); ok {
+		t.Fatalf("the reply still reads %q after the home erased the subject", v)
 	}
 }

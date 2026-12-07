@@ -145,7 +145,7 @@ func (i *kvInstance[S]) Command(ctx context.Context, cmd *pb.KeyValueIn_Command)
 		if q.wire() != cmd.GetName() {
 			continue
 		}
-		o, err := q.runQuery(ctx, i.state, cmd.GetPayload())
+		o, err := q.runQuery(ctx, i.state, cmd.GetPayload(), "")
 		if err != nil {
 			if isRefusal(err) {
 				return &pb.KeyValueOut_Reply{Outcome: refusedOutcome(err)}, nil

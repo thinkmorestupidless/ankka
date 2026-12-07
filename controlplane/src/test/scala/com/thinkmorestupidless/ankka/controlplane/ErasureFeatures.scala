@@ -80,6 +80,8 @@ class ErasureFeatures(
       "ErasureReplicationFeatures",
     "a follower that cannot reach the home's keyring and has no subject key retries the recovery of the entity" ->
       "ErasureReplicationFeatures",
+    "a personal field in a reply a follower of a replicated entity gives is sealed with the home's subject key" ->
+      "ErasureReplicationFeatures",
     // The console is the console package's own: its Playwright suite, against the fake control
     // plane, which ControlPlaneFixturesSuite holds to the real one's answers.
     "a member asks for an erasure request through the console" ->

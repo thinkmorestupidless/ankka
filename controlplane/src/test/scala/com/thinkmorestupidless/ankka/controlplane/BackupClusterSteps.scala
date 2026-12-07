@@ -380,8 +380,19 @@ abstract class BackupClusterSteps(feature: String) extends GherkinSuite(feature)
           "kubectl describe pod -n $ns $pod | sed -n '/^Init Containers:/,/^Containers:/p' | " +
           "grep -E 'State|Reason|Exit Code|Started' ; " +
           "kubectl describe pod -n $ns $pod | sed -n '/^Events:/,$p' | tail -12; " +
-          "kubectl logs -n $ns $pod -c schema-init --tail 15 2>&1; done"
+          "kubectl logs -n $ns $pod -c schema-init --tail 15 2>&1; " +
+          // The Secrets it mounts, with their ages and ids: a Secret written again under the pod has
+          // a new id and a recent age, one kubelet has not seen is old (#169).
+          "names=$(kubectl get pod -n $ns $pod -o jsonpath='{.spec.volumes[*].secret.secretName}'); " +
+          "[ -n \"$names\" ] && kubectl get secret -n $ns $names --ignore-not-found " +
+          "-o custom-columns=SECRET:.metadata.name,CREATED:.metadata.creationTimestamp,UID:.metadata.uid; " +
+          "done"
       ) + "\n" +
+      // What cert-manager issued and when, and what it said: a reissue shows only there (#169).
+      run("kubectl", "get", "certificaterequest", "-A", "-o", "wide").linesIterator
+        .filter(l => l.startsWith("NAMESPACE") || l.contains("ankka"))
+        .mkString("\n") + "\n" +
+      run("kubectl", "logs", "-n", "cert-manager", "deploy/cert-manager", "--tail", "200") + "\n" +
       run(
         "kubectl",
         "get",

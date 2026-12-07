@@ -492,7 +492,9 @@ class OpenApiSuite extends munit.FunSuite:
       }
     val d    = document(Players())
     val body = at(op(d, "/players/{playerId}", "patch"), "requestBody", "content")
-    assertEquals(Shapes.write(at(body, "text/plain", "schema")), ref("EditProfile"))
+    // A JSON shape is JSON, whatever type the handler reads the body as (#288).
+    assertEquals(Shapes.write(at(body, "application/json", "schema")), ref("EditProfile"))
+    assert(!has(body, "text/plain"))
     assert(!has(op(d, "/players/{playerId}", "patch"), "x-ankka-incomplete"))
     assertEquals(parserMessages(d), Vector.empty)
   }
@@ -720,6 +722,32 @@ class OpenApiSuite extends munit.FunSuite:
     )
     assert(!has(answers, "409", "content"))
     assertEquals(Shapes.write(at(answers, "default", "description")), "\"refused\"")
+  }
+
+  test(
+    "a handler-decided answer of bytes it built is documented as the JSON its description says (#288)"
+  ) {
+    final class Players extends HttpEndpoint("/players"):
+      val acl: Acl = Acl.AllowAll
+      described(_.answers[players.Profile](200)) {
+        get("/{playerId}")((_: String) => Respond(Bytes("application/json", "{}".getBytes), 200))
+      }
+    val answers = at(op(document(Players()), "/players/{playerId}", "get"), "responses")
+    assertEquals(
+      Shapes.write(at(answers, "200", "content", "application/json", "schema")),
+      ref("Profile")
+    )
+    assert(!has(answers, "200", "content", "application/octet-stream"))
+  }
+
+  test("a text answer described as a string keeps its text type") {
+    final class Players extends HttpEndpoint("/players"):
+      val acl: Acl = Acl.AllowAll
+      described(_.body[String]) {
+        patchBody("/{playerId}")((_: String, text: String) => text.length)
+      }
+    val body = at(op(document(Players()), "/players/{playerId}", "patch"), "requestBody", "content")
+    assert(has(body, "text/plain"), Shapes.write(body))
   }
 
   // T020: selection.

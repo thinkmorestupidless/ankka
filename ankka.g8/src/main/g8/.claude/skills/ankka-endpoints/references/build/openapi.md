@@ -90,6 +90,10 @@ and `@Tag` on the endpoint class apply to every route in it. In Kotlin, `describ
 the routes of a `routes { }` block, and a route written in that form has no answer type of its own, so it
 stays incomplete until its scope says `answers`.
 
+A described body or answer is documented as `application/json`, whatever type the handler reads or
+writes it as: the description states a JSON shape. A text body described as a string keeps
+`text/plain`.
+
 A description that contradicts the types is refused, not merged. A description that gives `200` a
 shape when the reply's type gives another, or a `@ReadsQuery` for a parameter the handler already
 binds, is a problem the command reports, naming the route.
@@ -110,7 +114,9 @@ ankka openapi --tag cart --prefix /carts --api-version 1.4.0
 The build is the service's: `sbt run` in an sbt build, `./mvnw -q exec:java` in a Maven one,
 `./gradlew --no-daemon -q run` in a Gradle one, or the `run` command its `local.json` names. In a
 project of several services, give the service's directory, and the build runs where
-`ankka local run` runs it. Nothing else starts: no database, broker or companion. Docker is not
+`ankka local run` runs it. A directory under `services/` that is a build of its own (its own
+`build.sbt` and `project/build.properties`, or a build file the project's root has none of) runs its
+own build there. Nothing else starts: no database, broker or companion. Docker is not
 consulted.
 
 The service's `main` reaches `start`, which writes the document before it needs anything from the

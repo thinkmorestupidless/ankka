@@ -98,8 +98,8 @@ object OpenApiCommand:
   private[openapi] def locate(dir: Path): Either[String, (Path, String, Path)] =
     val at     = dir.toAbsolutePath.normalize
     val parent = Option(at.getParent)
-    if parent.exists(_.getFileName.toString == "services") then
-      Right((parent.get.getParent, at.getFileName.toString, at))
+    if parent.exists(_.getFileName.toString == "services") && !ownBuild(at, parent.get.getParent)
+    then Right((parent.get.getParent, at.getFileName.toString, at))
     else
       val services = at.resolve("services")
       val found    =
@@ -122,6 +122,16 @@ object OpenApiCommand:
           Left(
             s"$at holds ${several.size} services; name one: ankka openapi services/<service>"
           )
+
+  /**
+   * Whether a directory under `services/` is a build of its own rather than a member of the
+   * project's root build (#288): it holds a build file and either the root holds none of that kind,
+   * or, for sbt, it has its own `project/build.properties`, which a member never has.
+   */
+  private def ownBuild(at: Path, root: Path): Boolean =
+    def holds(dir: Path, file: String) = Files.isRegularFile(dir.resolve(file))
+    OwnBuilds.exists(b => holds(at, b) && !holds(root, b)) ||
+    (holds(at, "build.sbt") && holds(at, "project/build.properties"))
 
   /** A service's name: its descriptor's, else its directory's. */
   private def nameOf(dir: Path): String =

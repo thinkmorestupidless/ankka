@@ -141,7 +141,11 @@ class StreamedBodySuite extends munit.FunSuite:
   private def uri(on: HttpServer, path: String) =
     URI.create(s"http://127.0.0.1:${on.boundPort.get}$path")
 
-  private def put(on: HttpServer, size: Long): (HttpResponse[String], Generated) =
+  private def put(
+      on: HttpServer,
+      size: Long,
+      expectContinue: Boolean = false
+  ): (HttpResponse[String], Generated) =
     val body      = Generated(size)
     val publisher = HttpRequest.BodyPublishers.fromPublisher(
       HttpRequest.BodyPublishers.ofInputStream(() => body),
@@ -151,6 +155,7 @@ class StreamedBodySuite extends munit.FunSuite:
       HttpRequest
         .newBuilder(uri(on, "/files/count"))
         .header("Content-Type", "video/mp4")
+        .expectContinue(expectContinue)
         .PUT(publisher)
         .build(),
       HttpResponse.BodyHandlers.ofString()
@@ -213,12 +218,12 @@ class StreamedBodySuite extends munit.FunSuite:
   }
 
   test("a declared body above the limit is 413 and the handler never runs") {
-    // What the client sends before the 413 reaches it fills the sockets' buffers, which on a Linux
-    // runner's loopback held all of a 2 MiB body: the body is far larger than any buffer, so only a
-    // server that reads it is sent it whole.
+    // The client waits for the server before it sends the body (`Expect: 100-continue`): sending
+    // while the server answered 413 and closed lost the answer to the reset (#252). A server that
+    // reads the body says continue and is sent all of it, which is far larger than any buffer.
     val declared         = 256L * 1024 * 1024
     val before           = handlerRuns.get
-    val (response, sent) = put(limited, declared)
+    val (response, sent) = put(limited, declared, expectContinue = true)
     assertEquals(response.statusCode, 413, response.body)
     assert(response.body.contains("at most 1048576"), response.body)
     assertEquals(handlerRuns.get, before)

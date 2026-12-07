@@ -282,6 +282,42 @@ class OpenApiCommandSuite extends munit.FunSuite:
       assert(Files.exists(dir.resolve("openapi.json")), "no openapi.json beside the service")
     }
 
+  // #288: a repository of single-service builds, each `ankka init`'s own build under `services/`.
+  for rootBuild <- Seq(false, true) do
+    standalone.test(
+      s"a service under services/ that is a build of its own runs its own build (root build: $rootBuild)"
+    ) { dir =>
+      val service = dir.resolve("services/ledger")
+      Files.createDirectories(service.resolve("src/main/scala"))
+      Files.createDirectories(service.resolve("project"))
+      Files.writeString(service.resolve("build.sbt"), "")
+      Files.writeString(service.resolve("project/build.properties"), "sbt.version=1.13.1\n")
+      if rootBuild then Files.writeString(dir.resolve("build.sbt"), ""): Unit
+      val build = Scripted()
+      val ran   = run(OpenApiCommand.Options(service), build)
+      assertEquals(ran.code, 0, ran.err)
+      assertEquals(
+        build.command,
+        Some(RunCommand(Vector("sbt", "run"), service.toAbsolutePath.normalize))
+      )
+      assert(Files.exists(service.resolve("openapi.json")), "no openapi.json beside the service")
+    }
+
+  standalone.test(
+    "a service under services/ with no build of its own runs the root build's project"
+  ) { dir =>
+    val service = dir.resolve("services/ledger")
+    Files.createDirectories(service.resolve("src/main/scala"))
+    Files.writeString(dir.resolve("build.sbt"), "")
+    val build = Scripted()
+    val ran   = run(OpenApiCommand.Options(service), build)
+    assertEquals(ran.code, 0, ran.err)
+    assertEquals(
+      build.command,
+      Some(RunCommand(Vector("sbt", "ledger/run"), dir.toAbsolutePath.normalize))
+    )
+  }
+
   standalone.test("a service with no build of its own is told to run the build that holds it") {
     dir =>
       Files.createDirectories(dir.resolve("src/main/scala"))

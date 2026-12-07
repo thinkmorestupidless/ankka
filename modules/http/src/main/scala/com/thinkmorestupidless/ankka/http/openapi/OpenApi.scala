@@ -164,12 +164,15 @@ private[ankka] object OpenApi:
   private def shown(shape: ShapeOf[?]): String = Shape.write(Shape.render(shape.shape, _.simple))
 
   /**
-   * A described shape's content: under the route's own text type when it has one, else JSON (a
-   * route answering bytes it built says through its description what they are).
+   * A described shape's content: JSON, since a description states a JSON shape whatever the
+   * handler's own type (#288); a text route described as a plain string keeps its text type.
    */
   private def describedContent(contentType: String, shape: ShapeOf[?]): Content =
     val media = contentType.takeWhile(_ != ';').trim
-    Content(if media.startsWith("text/") then media else Json, Some(shape.shape))
+    Content(
+      if media.startsWith("text/") && shape.shape == Shape.string then media else Json,
+      Some(shape.shape)
+    )
 
   private def operation(
       endpoint: HttpEndpoint,
@@ -250,8 +253,10 @@ private[ankka] object OpenApi:
     val typedStatuses    = derived.map(_._1.status).toSet
     val describedAnswers = described.answered.distinctBy(_._1).collect {
       case (s, d) if !typedStatuses(s.toString) =>
+        // A handler-decided answer of a typed body keeps its type's content; one of bytes the
+        // handler built is what its description says (#288).
         val content = d.map(shapeOf =>
-          if fixed.isEmpty then
+          if fixed.isEmpty && answer.shape.isDefined then
             Content(answer.contentType.takeWhile(_ != ';').trim, Some(shapeOf.shape))
           else describedContent(answer.contentType, shapeOf)
         )

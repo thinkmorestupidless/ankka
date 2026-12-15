@@ -5,8 +5,8 @@ preset:
   name: "Behaviour-Driven Specs"
   version: "0.2.0"
   description: "A spec template whose acceptance scenarios name scenarios in living Gherkin features instead of repeating them; install with the bdd extension."
-  author: "ankka"
-  repository: "https://github.com/ankka-cloud/speckit-bdd"
+  author: "thinkmorestupidless"
+  repository: "https://github.com/thinkmorestupidless/speckit-bdd"
   license: "Apache-2.0"
 
 requires:

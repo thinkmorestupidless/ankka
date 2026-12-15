@@ -18,4 +18,4 @@ specs: specs
 
 # How to run the checker. The default runs the version released with this extension; a local
 # checkout is `uv run --project /path/to/speckit-bdd/checker speckit-bdd`.
-checker: 'uvx --from "git+https://github.com/ankka-cloud/speckit-bdd@v0.2.0#subdirectory=checker" speckit-bdd'
+checker: 'uvx --from "git+https://github.com/thinkmorestupidless/speckit-bdd@v0.2.0#subdirectory=checker" speckit-bdd'

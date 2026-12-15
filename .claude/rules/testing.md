@@ -12,7 +12,7 @@ paths:
 ## Living features
 
 **Every spec's acceptance scenarios live in living features**, not in the
-spec. The [speckit-bdd](https://github.com/ankka-cloud/speckit-bdd) extension and preset are
+spec. The [speckit-bdd](https://github.com/thinkmorestupidless/speckit-bdd) extension and preset are
 installed under `.specify/`: `/speckit-specify` writes a spec whose acceptance scenarios *name*
 scenarios, the `after_specify` hook runs `/speckit-bdd-features` to write them as Gherkin under
 `features/` with every word they use in the root `GLOSSARY.md`, and the `before_clarify` hook runs

@@ -3,7 +3,7 @@ name: speckit-bdd-check
 description: Check the features, the glossary and the specs; turn each finding into a question to resolve
 compatibility: Requires spec-kit project structure with .specify/ directory
 metadata:
-  author: ankka
+  author: thinkmorestupidless
   source: bdd:commands/speckit.bdd.check.md
 ---
 
@@ -25,7 +25,7 @@ Consider the user input before proceeding, if it is not empty.
 
 Read `.specify/extensions/bdd/bdd-config.yml` (where it is missing: `glossary: GLOSSARY.md`,
 `features: features`, `specs: specs`, no `specs-from`, and as the `checker`
-`uvx --from "git+https://github.com/ankka-cloud/speckit-bdd@v0.2.0#subdirectory=checker" speckit-bdd`),
+`uvx --from "git+https://github.com/thinkmorestupidless/speckit-bdd@v0.2.0#subdirectory=checker" speckit-bdd`),
 then from the project root:
 
 ```bash

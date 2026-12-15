@@ -3,7 +3,7 @@ name: speckit-bdd-features
 description: Write or update the living features and glossary a spec describes, and reference the scenarios from the spec
 compatibility: Requires spec-kit project structure with .specify/ directory
 metadata:
-  author: ankka
+  author: thinkmorestupidless
   source: bdd:commands/speckit.bdd.features.md
 ---
 
@@ -25,7 +25,7 @@ Consider the user input before proceeding, if it is not empty.
 
 1. Read `.specify/extensions/bdd/bdd-config.yml`. Where it is missing, use `glossary: GLOSSARY.md`,
    `features: features`, `specs: specs`, no `specs-from`, and as the `checker`
-   `uvx --from "git+https://github.com/ankka-cloud/speckit-bdd@v0.2.0#subdirectory=checker" speckit-bdd`.
+   `uvx --from "git+https://github.com/thinkmorestupidless/speckit-bdd@v0.2.0#subdirectory=checker" speckit-bdd`.
 2. The spec is the one `/speckit-specify` just wrote. When that is unclear, take the most recently
    modified `specs/*/spec.md` and say which you took.
 3. Read the glossary, and every `.feature` file under the features directory. When the glossary does

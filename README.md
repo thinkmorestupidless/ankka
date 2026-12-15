@@ -99,7 +99,7 @@ out. The pieces compose in one way, and in Scala the type system refuses the wro
 handler cannot persist anything, by its signature. That is less code to generate, fewer tokens spent getting there, and
 a unit test for every handler that runs in milliseconds with no infrastructure.
 
-**A specification that cannot be read two ways.** [speckit-bdd](https://github.com/ankka-cloud/speckit-bdd)
+**A specification that cannot be read two ways.** [speckit-bdd](https://github.com/thinkmorestupidless/speckit-bdd)
 extends [Spec Kit](https://github.com/github/spec-kit) to keep a feature's acceptance scenarios as Gherkin,
 in a project-wide [glossary](GLOSSARY.md)'s words. Its checker turns every undefined word, synonym,
 contradiction and untraced requirement into a clarification question before anything is planned. A

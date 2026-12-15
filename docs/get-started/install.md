@@ -112,6 +112,7 @@ Released versions are at `https://maven.ankka.cloud`, a Maven repository that ne
 project created from the template names it; with a released CLI there is nothing to do. A build of your
 own adds it beside Maven Central, which holds everything else:
 
+<!-- languages: scala; this section installs the Scala libraries, and the Java and Kotlin templates name the repository themselves -->
 ```scala
 resolvers += "ankka" at "https://maven.ankka.cloud"
 ```

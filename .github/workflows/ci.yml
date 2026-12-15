@@ -59,6 +59,8 @@ jobs:
       # The nightly k3s workflow's matrix comes from this script; run here so a change that breaks it
       # fails on the pull request rather than the next night.
       - run: python3 .github/cluster-suites.py
+      # What publishes the libraries runs only on a tag; its promises are held here, on a local server.
+      - run: python3 .github/test-maven-repository.py
       # The code each model describes is marked in the tree; a change inside the markers fails here
       # until the model has been read beside it (`.claude/rules/models.md`). Python alone, so it
       # runs on every pull request whatever it touched.
@@ -326,6 +328,10 @@ jobs:
               - '.github/workflows/cluster.yml'   # the k3s suites, nightly and on demand; `changes` runs its matrix script
               - '.github/workflows/cluster-retry.yml'   # re-runs a cluster run's failed jobs once, after the run
               - '.github/cluster-suites.py'
+              - '.github/maven-publish.sh'   # release.yml's; `changes` runs the test of these two
+              - '.github/maven-repository.py'
+              - '.github/test-maven-repository.py'
+              - '.github/central-upload.sh'   # release.yml's upload to Maven Central, which only Sonatype can answer
               - '.github/cluster-sampler.py'   # cluster.yml's resource sampler
               - '.github/workflows/gcs.yml'   # GcsCompatibilitySuite against a real bucket, nightly and on demand
               - '.github/workflows/dependency-cache.yml'   # warms main's dependency cache on a push to main; runs no test

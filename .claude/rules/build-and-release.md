@@ -47,8 +47,8 @@ with no `_3` (`crossPaths := false`), published by the same `ci-release` as the 
 from the release workflow's own `sdk-kotlin` job after `publish`: it publishes the JVM modules to `~/.m2`
 at the tag's version (`cli/templateArtifacts`), writes the tag into `gradle.properties`' two `0.0.0`
 lines in its checkout, runs `./gradlew check`, signs into `build/staging` with the same PGP key
-(`ORG_GRADLE_PROJECT_signingKey`, the base64 of `PGP_SECRET` decoded) and uploads that directory, zipped,
-through the Central Portal's API exactly as `publish` uploads sbt's bundle. Its guard asks repo1 for
+(`ORG_GRADLE_PROJECT_signingKey`, the base64 of `PGP_SECRET` decoded) and publishes that directory with
+`.github/maven-publish.sh`, as `publish` does sbt's. Its guard asks maven.ankka.cloud for
 `ankka-kotlin/<version>.pom`. Locally, `sdks/kotlin/gradlew-this-commit.sh` (`just kotlin`) runs the
 Gradle build against this commit's Java SDK; `publishToMavenLocal -Pversion=<v>` is what the Kotlin
 template suite resolves.
@@ -76,24 +76,28 @@ entitlement. Three tagged attempts failed that way. The write was useless beside
 job checks the repository out afresh, so the publish job's workspace never reached the template
 that is pushed. The version is now written by that job, immediately before `git subtree split`.
 
-**A tag publishes, and the workflow does not wait for Central.** `ci-release` stops at sbt's own
-`sonaBundle` (`CI_SONATYPE_RELEASE: sonaBundle`), which zips the signed staging directory, and the
-next step uploads that zip through the Central Portal's API with `publishingType=AUTOMATIC`: the
-portal validates and publishes on its own, and repo1 follows in minutes to an hour. `sonaRelease`
-did the same upload and then polled every 30s until PUBLISHED — v0.4.0 sat in `PUBLISHING` for
-fifty minutes and v0.5.0 was cancelled by hand — and that wait is a runner doing nothing on the
-account's minutes. Nothing on Central can ever be unpublished, only superseded. `sonaUpload` is the
-upload that stops short and waits for the Publish button. All three are sbt's own, not a plugin's:
-sbt-ci-release 1.12.1 depends on sbt-dynver and sbt-pgp only, so sbt-sonatype's
-`sonatypeCentral*` names do not exist here, whatever a stale copy of that plugin in the coursier
-cache suggests.
+**The libraries are published at `https://maven.ankka.cloud`** (2026-12-15): the files of
+`ankka-cloud/maven`, served by GitHub Pages. `ci-release` signs the modules into a directory
+(`-Dankka.release.local`, with `CI_SONATYPE_RELEASE: version` in place of the upload), and
+`.github/maven-publish.sh` pushes that directory's new versions and waits until every file is served.
+GitHub Packages was declined because it asks for a token to download a public package, so no
+project `ankka init` writes would build on a machine without one. A bucket was declined because a
+domain of one's own over HTTPS needs a load balancer in front of it, and build tools refuse plain HTTP.
+Pages allows about 1 GB, so the Scala modules' `-javadoc.jar` is published empty.
 
-**The jobs behind `publish` need the version on repo1**, and it may not be there when they start:
-a step before `ci-release` asks repo1 whether the version is already published and skips the
-upload when it is, so a re-run of the tag once Central has caught up finishes the release without
-a second upload the portal would refuse. That is the recovery for a cut-off or cancelled run too,
-because a deployment the portal has accepted completes on Sonatype's own schedule, visible at
-central.sonatype.com/publishing/deployments.
+**Maven Central is the second destination, off until the repository variable `PUBLISH_TO_CENTRAL` is
+`true`.** Central limits what an organisation publishes in a calendar month (about 78 MB, 7 uploads and
+1,167 files; a release was 38 MB, 2 uploads and 450 files). **An upload answered 201 is not a
+release**: v0.20.1's run was green and no library of it ever appeared, for nine days unnoticed, because
+the job asked only whether the bundle was accepted. `.github/central-upload.sh` asks for the
+deployment's state and fails on `FAILED`; `maven-publish.sh` fails on any file not served. Nothing
+published is ever changed or removed, in either place.
+
+**A re-run of the tag finishes a release.** Both publishing jobs first ask whether the version is
+served and build nothing when it is, and `maven-repository.py add` leaves a version that is there as it
+is, so a run cut off between the two pushes publishes only what is missing. An upload to Maven Central
+that failed is not made again by a re-run, because the version is served by then: run
+`.github/central-upload.sh` by hand on the files of `ankka-cloud/maven`.
 
 **There is no `ThisBuild / version`, and there must never be one.** The version comes from the
 git tag through `sbt-dynver`; a version set in the build silently overrides the tag, which is the
@@ -384,9 +388,9 @@ decisions. A Pekko bump merged here is then mirrored across the family (`ankka-b
   and `mvnw` and `gradlew` must stay executable. `Scaffold` reads and writes text, so `index.txt` marks
   those entries `binary` (copied as they are) or `exec` (made executable); a new binary file in a template needs the same mark, or it is
   written corrupted and the build fails on the first `./mvnw`.
-- **The Kotlin SDK's release runs after sbt's**, in the release workflow's own job, and cannot be proved
-  before a tag: it signs and uploads `build/staging` through the Central Portal as `publish` does, and its
-  guard asks repo1 for the version's pom.
+- **The Kotlin SDK's release runs after sbt's**, in the release workflow's own job. Both are proved
+  before a tag with a throwaway key: stage each, then run `.github/maven-publish.sh` with `MAVEN_REPO_URL`
+  naming a bare repository and `MAVEN_SITE` a local HTTP server over its checkout.
 
 - **pekko-management pulls `pekko-http` 1.1.0, and eviction lifts only part of the family.**
   `pekko-http` goes to 1.4.0 but `pekko-http-spray-json` stays, and Pekko HTTP checks family

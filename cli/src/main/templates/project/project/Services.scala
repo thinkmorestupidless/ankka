@@ -48,6 +48,10 @@ object Services extends AutoPlugin {
       .sorted
   }
 
+  /** Where ankka's libraries are published; everything else comes from Maven Central. */
+  override def buildSettings: Seq[Setting[_]] =
+    Seq(resolvers += "ankka" at "https://maven.ankka.cloud")
+
   override def extraProjects: Seq[Project] = names.map(service)
 
   private def service(name: String): Project =

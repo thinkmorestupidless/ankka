@@ -134,7 +134,7 @@ WORKFLOW = Path(__file__).resolve().parents[3] / ".github/workflows/release.yml"
 @pytest.mark.skipif(not WORKFLOW.is_file(), reason="the release workflow is ankka's")
 def test_a_release_whose_libraries_were_not_published_leaves_the_latest_release_where_it_was() -> None:
     # The site, and latest.json in it, is written only by the job that builds with --release; that job
-    # runs only on a release tag and only once `publish` (Maven Central) has succeeded, so a release
+    # runs only on a release tag and only once `publish` (the libraries) has succeeded, so a release
     # whose libraries never arrived publishes neither and the previous latest.json stays.
     workflow = yaml.safe_load(WORKFLOW.read_text(encoding="utf-8"))
     jobs = [

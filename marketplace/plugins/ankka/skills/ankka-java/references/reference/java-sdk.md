@@ -11,8 +11,8 @@ builds one from the template.
 
 ## Installing
 
-The SDK is on Maven Central as three artifacts, each published by every ankka release at the release's
-version, with no Scala suffix:
+The SDK is at `https://maven.ankka.cloud` as three artifacts, each published by every ankka release at the
+release's version, with no Scala suffix:
 
 | Artifact | Holds |
 |---|---|
@@ -23,7 +23,7 @@ version, with no Scala suffix:
 Pin the version of the platform you deploy to, and say the same in the descriptor's `runtime`. The SDK needs
 JDK 21 or later. Compile with `-parameters`: an endpoint binds a path parameter to the method parameter of
 the same name, and without the flag the names are not in the class file. `ankka init cart --language java`
-writes a Maven project with both settings.
+writes a Maven project with both settings and the repository.
 
 The SDK's packages carry JSpecify's `@NullMarked`: every parameter and return is non-null unless marked
 `@Nullable`, and a value that may be absent is an `Optional`.

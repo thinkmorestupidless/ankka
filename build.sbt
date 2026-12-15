@@ -18,9 +18,9 @@ ThisBuild / developers := List(
     url("https://github.com/ankka-cloud")
   )
 )
-// The local proof of the release path (feature 006): `-Dankka.release.local=<dir>` points
-// `publishSigned` at a Maven-layout directory instead of the Central Portal, so signing, sources,
-// javadoc and POM metadata are exercised end to end before the public namespace exists.
+// `-Dankka.release.local=<dir>` points `publishSigned` at a directory in the Maven layout instead of the
+// Central Portal. A release is built into one and published from there to maven.ankka.cloud
+// (.github/maven-publish.sh), and the same path is proven on a laptop with a throwaway key.
 ThisBuild / publishTo := sys.props
   .get("ankka.release.local")
   .map(dir =>
@@ -158,6 +158,13 @@ lazy val commonSettings = Seq(
   // a release's `publishSigned` builds docs.
   Compile / compile / scalacOptions += "-Werror",
   Test / compile / scalacOptions += "-Werror",
+  // A Scala module's -javadoc.jar is published empty: Maven Central asks for one to exist, scaladoc was
+  // more than half of what a release weighs, and an editor reads the documentation from -sources.jar.
+  // The Java SDK, which carries no `_3`, keeps its javadoc.
+  Compile / doc / sources := {
+    val all = (Compile / doc / sources).value
+    if (crossPaths.value) Nil else all
+  },
   javacOptions ++= Seq("--release", "21"),
   libraryDependencies ++= commonTest,
   dependencyOverrides ++= pekkoHttpFamily,

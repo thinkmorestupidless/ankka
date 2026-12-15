@@ -33,7 +33,7 @@ you reported it, whichever comes first.
 ankka is before `1.0`. A fix is made on `main` and shipped in the next release; it is not
 backported. The supported version is the most recent release on the
 [releases page](https://github.com/ankka-cloud/ankka/releases), across every channel it
-publishes to: the Maven Central artifacts, the language SDKs, the images, the CLI, the GitHub
+publishes to: the libraries at `maven.ankka.cloud`, the language SDKs, the images, the CLI, the GitHub
 Action and the template.
 
 ## In scope

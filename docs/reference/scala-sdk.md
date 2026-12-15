@@ -9,7 +9,7 @@ related: [concepts/components.md, concepts/effects.md, reference/python-sdk.md, 
 
 # Scala SDK
 
-The Scala SDK is seven libraries, published to Maven Central under `cloud.ankka` for Scala 3 and
+The Scala SDK is seven libraries, published at `https://maven.ankka.cloud` under `cloud.ankka` for Scala 3 and
 JDK 21. This page lists what each component kind is made of. The guides under Build show each one in use.
 
 ## Artifacts
@@ -31,6 +31,8 @@ the service descriptor's validation, and depends on `ankka-core` alone. See
 
 ```scala
 val ankkaVersion = "0.20.1"
+
+resolvers += "ankka" at "https://maven.ankka.cloud"
 
 libraryDependencies ++= Seq(
   "cloud.ankka" %% "ankka-runtime" % ankkaVersion,

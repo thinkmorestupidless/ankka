@@ -44,7 +44,7 @@ subprojects {
     // The three libraries a Kotlin service depends on, as `cloud.ankka:<project>`.
     // `publishToMavenLocal -Pversion=<v>` puts them where a template's build finds them; a release
     // publishes them signed into build/staging (`publishAllPublicationsToStagingRepository`), which
-    // the release job zips and uploads to the Central Portal as the sbt modules' bundle is. The POM's
+    // the release job publishes to maven.ankka.cloud as it does the sbt modules. The POM's
     // metadata is the sbt build's (build.sbt, ThisBuild).
     if (!path.startsWith(":samples")) {
         apply(plugin = "maven-publish")

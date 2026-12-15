@@ -24,7 +24,7 @@ uv run --project tools/docs pytest tools/docs   # the tool's own tests, against 
 `just docs`, `just docs-sync` and `just docs-serve` are the same commands. The site lands in
 `target/docs-site`. ankka is the tool's own repository, so `tools/docs/pyproject.toml` is the tool's
 project and not a set-up's build settings, and the site is published by the release workflow after
-Maven Central rather than by a documentation job: `mkdocs.yml` says `kept: {settings: false, job: false}`.
+the libraries rather than by a documentation job: `mkdocs.yml` says `kept: {settings: false, job: false}`.
 The documentation workflow every set-up repository calls, `.github/workflows/documentation.yml`, lives
 here, and its release is the tool's.
 

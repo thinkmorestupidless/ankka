@@ -1,8 +1,9 @@
 addSbtPlugin("com.github.sbt" % "sbt-native-packager" % "1.13.0")
 addSbtPlugin("org.scalameta"  % "sbt-scalafmt"        % "2.6.2")
 // Releases: sbt-ci-release bundles sbt-dynver (the version comes from the git tag, never a file),
-// sbt-pgp (signing) and sbt-sonatype (the Central Portal). `sbt ci-release` on a tag publishes the
-// six application-facing modules; every other project carries `publish / skip`.
+// sbt-pgp (signing) and sbt-sonatype (the Central Portal). `sbt ci-release` on a tag signs the
+// application-facing modules into a directory, which release.yml publishes; every other project carries
+// `publish / skip`.
 addSbtPlugin("com.github.sbt" % "sbt-ci-release" % "1.12.1")
 // The platform's version as a value in code (ankka.core.BuildInfo.version), so the CLI can print it,
 // the control plane can compare an application's declared runtime against it, and the runtime can

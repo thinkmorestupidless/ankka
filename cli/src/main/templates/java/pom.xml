@@ -19,6 +19,21 @@
     <image>{{name}}:local</image>
   </properties>
 
+  <!-- ankka's libraries are published at maven.ankka.cloud. Maven Central is named first so that it is
+       asked first, for everything else. -->
+  <repositories>
+    <repository>
+      <id>central</id>
+      <url>https://repo.maven.apache.org/maven2</url>
+      <snapshots><enabled>false</enabled></snapshots>
+    </repository>
+    <repository>
+      <id>ankka</id>
+      <url>https://maven.ankka.cloud</url>
+      <snapshots><enabled>false</enabled></snapshots>
+    </repository>
+  </repositories>
+
   <dependencies>
     <dependency>
       <groupId>cloud.ankka</groupId>

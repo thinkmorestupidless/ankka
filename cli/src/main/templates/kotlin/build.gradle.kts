@@ -10,6 +10,8 @@ val ankkaVersion: String by project
 
 repositories {
     mavenCentral()
+    // Where ankka's libraries are published, and asked for nothing else.
+    maven("https://maven.ankka.cloud") { content { includeGroup("cloud.ankka") } }
 }
 
 // The platform's database schema, read from the ankka-runtime artifact.

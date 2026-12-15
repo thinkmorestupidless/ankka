@@ -1,7 +1,7 @@
 // $name;format="norm"$ — an ankka service.
 //
-// ankka's libraries come from Maven Central (or ~/.ivy2/local while the platform is being
-// developed). The same version is declared in service.json as `runtime`: change both together
+// ankka's libraries come from maven.ankka.cloud (or ~/.ivy2/local while the platform is being
+// developed); everything else from Maven Central. The same version is declared in service.json as `runtime`: change both together
 // when upgrading — see README.md, "Upgrading ankka".
 val ankkaVersion = "$ankka_version$"
 
@@ -24,6 +24,7 @@ val serviceNameChecked: String = {
 // For the whole build, so a subproject added beside the service — the generated code of a gRPC
 // service definition, say — is built with the same Scala version.
 ThisBuild / scalaVersion := "3.9.0"
+ThisBuild / resolvers    += "ankka" at "https://maven.ankka.cloud"
 
 lazy val root = project
   .in(file("."))

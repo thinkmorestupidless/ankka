@@ -8,7 +8,7 @@ and a platform to deploy to. This page installs the first two. The third has its
 [Install a local platform](../platform/install-local.md), and you need it only once you want to deploy.
 
 The CLI is installed with Homebrew, or unpacked from a release; the Scala libraries and the Java and
-Kotlin SDKs come from Maven Central, the Python SDK from PyPI, the TypeScript SDK from npm, the Go module
+Kotlin SDKs come from ankka's Maven repository, `https://maven.ankka.cloud`, the Python SDK from PyPI, the TypeScript SDK from npm, the Go module
 from its own repository through the Go module proxy and the Rust crate from crates.io. One piece is not
 yet packaged: the sidecar image that hosts a Python, TypeScript or Go
 service is built from the repository,
@@ -103,8 +103,15 @@ A Scala service depends on six libraries, published under the organization `clou
 | `ankka-agent` | agents: model providers, session memory, tools, the agent loop |
 | `ankka-testkit` | unit and integration test support |
 
-Released versions are on Maven Central, and a project created from the template resolves them from
-there; with a released CLI there is nothing to do. A CLI built from the repository reports a snapshot
+Released versions are at `https://maven.ankka.cloud`, a Maven repository that needs no account, and a
+project created from the template names it; with a released CLI there is nothing to do. A build of your
+own adds it beside Maven Central, which holds everything else:
+
+```scala
+resolvers += "ankka" at "https://maven.ankka.cloud"
+```
+
+A CLI built from the repository reports a snapshot
 version, and `ankka init` writes that version into the new project, so publish the libraries from the
 same checkout for the project to resolve them:
 
@@ -118,9 +125,10 @@ Run it again whenever you pull a newer version of the repository and want your p
 
 The Java SDK is three artifacts under `cloud.ankka`, built on the Scala libraries above:
 `ankka-java` (the SDK), `ankka-java-testkit` and `ankka-java-agent`. The Kotlin SDK is three more over
-them: `ankka-kotlin`, `ankka-kotlin-testkit` and `ankka-kotlin-agent`. All six are on Maven Central at
-every release, with the platform's version, and a project made by `ankka init --language java` or
-`--language kotlin` names that version in its `pom.xml` or `gradle.properties`. A Java or Kotlin service
+them: `ankka-kotlin`, `ankka-kotlin-testkit` and `ankka-kotlin-agent`. All six are at
+`https://maven.ankka.cloud` at every release, with the platform's version, and a project made by
+`ankka init --language java` or `--language kotlin` names the repository in its build and the version in
+its `pom.xml` or `gradle.properties`. A Java or Kotlin service
 runs in the runtime's own JVM, so it needs no sidecar image.
 
 To use a Java SDK that is not released yet, publish it from a checkout into the local Maven repository,

@@ -19,7 +19,7 @@ builds one from the template.
 
 ## Installing
 
-The SDK is on Maven Central, published by every ankka release at the release's version:
+The SDK is at `https://maven.ankka.cloud`, published by every ankka release at the release's version:
 
 | Artifact | Holds |
 |---|---|
@@ -27,8 +27,8 @@ The SDK is on Maven Central, published by every ankka release at the release's v
 | `cloud.ankka:ankka-kotlin-testkit` | the test kits' Kotlin forms, bringing `ankka-java-testkit` |
 | `cloud.ankka:ankka-kotlin-agent` | agents, for a service that declares them |
 
-The template's Gradle build, from `ankka init cart --language kotlin`, sets the two compiler options the SDK
-needs, on JDK 21:
+The template's Gradle build, from `ankka init cart --language kotlin`, names the repository and sets the two compiler
+options the SDK needs, on JDK 21:
 
 ```kotlin
 kotlin {

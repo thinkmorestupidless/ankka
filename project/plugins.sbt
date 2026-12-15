@@ -13,5 +13,5 @@ addSbtPlugin("com.eed3si9n" % "sbt-buildinfo" % "0.14.0")
 // a 2.12 artifact because sbt itself is.
 // docs:start scalapb
 addSbtPlugin("com.thesamet" % "sbt-protoc" % "1.0.8")
-libraryDependencies += "com.thesamet.scalapb" %% "compilerplugin" % "0.11.21"
+libraryDependencies += "com.thesamet.scalapb" %% "compilerplugin" % "0.11.22"
 // docs:end scalapb

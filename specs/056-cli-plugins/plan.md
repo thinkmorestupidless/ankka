@@ -106,14 +106,14 @@ specs/056-cli-plugins/
 ### Source Code (repository root)
 
 ```text
-cli/src/main/scala/com/thinkmorestupidless/ankka/cli/
+cli/src/main/scala/ankka/cli/
 ├── Main.scala           # builtIn set; dispatch before decline; `plugin list`; help appendix
 ├── Plugins.scala        # NEW: the path, candidates and statuses, running one, the usage errors
 ├── Session.scala        # Credential enum; `bearer` over it; `credential(settings)` for plugins
 ├── Settings.scala       # unchanged (resolve with no flags); path made absolute by the caller
 └── Output.scala         # plugins(rows, format): table and JSON
 
-cli/src/test/scala/com/thinkmorestupidless/ankka/cli/
+cli/src/test/scala/ankka/cli/
 ├── PluginSuite.scala    # NEW: one test per scenario of features/command-line/plugins.feature
 └── CliReferenceSuite.scala   # builtIn equals the root help's subcommands; no Plugins line in the block
 

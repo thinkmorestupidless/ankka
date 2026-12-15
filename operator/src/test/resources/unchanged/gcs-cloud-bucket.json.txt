@@ -170,8 +170,8 @@ ankka-shop
   "kind" : "Certificate",
   "metadata" : {
     "labels" : {
-      "ankka.thinkmorestupidless.com/project" : "shop",
-      "ankka.thinkmorestupidless.com/service" : "cart",
+      "ankka.cloud/project" : "shop",
+      "ankka.cloud/service" : "cart",
       "app.kubernetes.io/managed-by" : "ankka",
       "app.kubernetes.io/name" : "cart",
       "team" : "checkout"
@@ -179,7 +179,7 @@ ankka-shop
     "name" : "cart-database",
     "namespace" : "ankka-shop",
     "ownerReferences" : [ {
-      "apiVersion" : "ankka.thinkmorestupidless.com/v1alpha1",
+      "apiVersion" : "ankka.cloud/v1alpha1",
       "kind" : "AnkkaService",
       "blockOwnerDeletion" : true,
       "controller" : true,
@@ -213,8 +213,8 @@ ankka-shop
   "kind" : "Secret",
   "metadata" : {
     "labels" : {
-      "ankka.thinkmorestupidless.com/project" : "shop",
-      "ankka.thinkmorestupidless.com/service" : "cart",
+      "ankka.cloud/project" : "shop",
+      "ankka.cloud/service" : "cart",
       "app.kubernetes.io/managed-by" : "ankka",
       "app.kubernetes.io/name" : "cart"
     },
@@ -256,8 +256,8 @@ ankka-shop
   "kind" : "ServiceAccount",
   "metadata" : {
     "labels" : {
-      "ankka.thinkmorestupidless.com/project" : "shop",
-      "ankka.thinkmorestupidless.com/service" : "cart",
+      "ankka.cloud/project" : "shop",
+      "ankka.cloud/service" : "cart",
       "app.kubernetes.io/managed-by" : "ankka",
       "app.kubernetes.io/name" : "cart",
       "team" : "checkout"
@@ -265,7 +265,7 @@ ankka-shop
     "name" : "cart",
     "namespace" : "ankka-shop",
     "ownerReferences" : [ {
-      "apiVersion" : "ankka.thinkmorestupidless.com/v1alpha1",
+      "apiVersion" : "ankka.cloud/v1alpha1",
       "kind" : "AnkkaService",
       "blockOwnerDeletion" : true,
       "controller" : true,
@@ -281,8 +281,8 @@ ankka-shop
   "kind" : "Role",
   "metadata" : {
     "labels" : {
-      "ankka.thinkmorestupidless.com/project" : "shop",
-      "ankka.thinkmorestupidless.com/service" : "cart",
+      "ankka.cloud/project" : "shop",
+      "ankka.cloud/service" : "cart",
       "app.kubernetes.io/managed-by" : "ankka",
       "app.kubernetes.io/name" : "cart",
       "team" : "checkout"
@@ -290,7 +290,7 @@ ankka-shop
     "name" : "cart-peers",
     "namespace" : "ankka-shop",
     "ownerReferences" : [ {
-      "apiVersion" : "ankka.thinkmorestupidless.com/v1alpha1",
+      "apiVersion" : "ankka.cloud/v1alpha1",
       "kind" : "AnkkaService",
       "blockOwnerDeletion" : true,
       "controller" : true,
@@ -311,8 +311,8 @@ ankka-shop
   "kind" : "RoleBinding",
   "metadata" : {
     "labels" : {
-      "ankka.thinkmorestupidless.com/project" : "shop",
-      "ankka.thinkmorestupidless.com/service" : "cart",
+      "ankka.cloud/project" : "shop",
+      "ankka.cloud/service" : "cart",
       "app.kubernetes.io/managed-by" : "ankka",
       "app.kubernetes.io/name" : "cart",
       "team" : "checkout"
@@ -320,7 +320,7 @@ ankka-shop
     "name" : "cart-peers",
     "namespace" : "ankka-shop",
     "ownerReferences" : [ {
-      "apiVersion" : "ankka.thinkmorestupidless.com/v1alpha1",
+      "apiVersion" : "ankka.cloud/v1alpha1",
       "kind" : "AnkkaService",
       "blockOwnerDeletion" : true,
       "controller" : true,
@@ -343,7 +343,7 @@ ankka-shop
 # EnsureSecretKey
 ankka-shop
 cart-secret-key
-Map(app.kubernetes.io/managed-by -> ankka, app.kubernetes.io/name -> cart, ankka.thinkmorestupidless.com/project -> shop, ankka.thinkmorestupidless.com/service -> cart)
+Map(app.kubernetes.io/managed-by -> ankka, app.kubernetes.io/name -> cart, ankka.cloud/project -> shop, ankka.cloud/service -> cart)
 ---
 # RemoveHttpRoute
 ankka-shop
@@ -356,8 +356,8 @@ cart-storage
   "kind" : "Certificate",
   "metadata" : {
     "labels" : {
-      "ankka.thinkmorestupidless.com/project" : "shop",
-      "ankka.thinkmorestupidless.com/service" : "cart",
+      "ankka.cloud/project" : "shop",
+      "ankka.cloud/service" : "cart",
       "app.kubernetes.io/managed-by" : "ankka",
       "app.kubernetes.io/name" : "cart",
       "team" : "checkout"
@@ -365,7 +365,7 @@ cart-storage
     "name" : "cart-cluster",
     "namespace" : "ankka-shop",
     "ownerReferences" : [ {
-      "apiVersion" : "ankka.thinkmorestupidless.com/v1alpha1",
+      "apiVersion" : "ankka.cloud/v1alpha1",
       "kind" : "AnkkaService",
       "blockOwnerDeletion" : true,
       "controller" : true,
@@ -400,8 +400,8 @@ cart-storage
   "kind" : "Certificate",
   "metadata" : {
     "labels" : {
-      "ankka.thinkmorestupidless.com/project" : "shop",
-      "ankka.thinkmorestupidless.com/service" : "cart",
+      "ankka.cloud/project" : "shop",
+      "ankka.cloud/service" : "cart",
       "app.kubernetes.io/managed-by" : "ankka",
       "app.kubernetes.io/name" : "cart",
       "team" : "checkout"
@@ -409,7 +409,7 @@ cart-storage
     "name" : "cart-service",
     "namespace" : "ankka-shop",
     "ownerReferences" : [ {
-      "apiVersion" : "ankka.thinkmorestupidless.com/v1alpha1",
+      "apiVersion" : "ankka.cloud/v1alpha1",
       "kind" : "AnkkaService",
       "blockOwnerDeletion" : true,
       "controller" : true,
@@ -444,8 +444,8 @@ cart-storage
   "kind" : "NetworkPolicy",
   "metadata" : {
     "labels" : {
-      "ankka.thinkmorestupidless.com/project" : "shop",
-      "ankka.thinkmorestupidless.com/service" : "cart",
+      "ankka.cloud/project" : "shop",
+      "ankka.cloud/service" : "cart",
       "app.kubernetes.io/managed-by" : "ankka",
       "app.kubernetes.io/name" : "cart",
       "team" : "checkout"
@@ -453,7 +453,7 @@ cart-storage
     "name" : "cart-cluster",
     "namespace" : "ankka-shop",
     "ownerReferences" : [ {
-      "apiVersion" : "ankka.thinkmorestupidless.com/v1alpha1",
+      "apiVersion" : "ankka.cloud/v1alpha1",
       "kind" : "AnkkaService",
       "blockOwnerDeletion" : true,
       "controller" : true,
@@ -466,8 +466,8 @@ cart-storage
       "from" : [ {
         "podSelector" : {
           "matchLabels" : {
-            "ankka.thinkmorestupidless.com/project" : "shop",
-            "ankka.thinkmorestupidless.com/service" : "cart",
+            "ankka.cloud/project" : "shop",
+            "ankka.cloud/service" : "cart",
             "app.kubernetes.io/managed-by" : "ankka",
             "app.kubernetes.io/name" : "cart"
           }
@@ -505,8 +505,8 @@ cart-storage
     } ],
     "podSelector" : {
       "matchLabels" : {
-        "ankka.thinkmorestupidless.com/project" : "shop",
-        "ankka.thinkmorestupidless.com/service" : "cart",
+        "ankka.cloud/project" : "shop",
+        "ankka.cloud/service" : "cart",
         "app.kubernetes.io/managed-by" : "ankka",
         "app.kubernetes.io/name" : "cart"
       }
@@ -521,8 +521,8 @@ cart-storage
   "kind" : "NetworkPolicy",
   "metadata" : {
     "labels" : {
-      "ankka.thinkmorestupidless.com/project" : "shop",
-      "ankka.thinkmorestupidless.com/service" : "cart",
+      "ankka.cloud/project" : "shop",
+      "ankka.cloud/service" : "cart",
       "app.kubernetes.io/managed-by" : "ankka",
       "app.kubernetes.io/name" : "cart",
       "team" : "checkout"
@@ -530,7 +530,7 @@ cart-storage
     "name" : "cart-http",
     "namespace" : "ankka-shop",
     "ownerReferences" : [ {
-      "apiVersion" : "ankka.thinkmorestupidless.com/v1alpha1",
+      "apiVersion" : "ankka.cloud/v1alpha1",
       "kind" : "AnkkaService",
       "blockOwnerDeletion" : true,
       "controller" : true,
@@ -571,8 +571,8 @@ cart-storage
     } ],
     "podSelector" : {
       "matchLabels" : {
-        "ankka.thinkmorestupidless.com/project" : "shop",
-        "ankka.thinkmorestupidless.com/service" : "cart",
+        "ankka.cloud/project" : "shop",
+        "ankka.cloud/service" : "cart",
         "app.kubernetes.io/managed-by" : "ankka",
         "app.kubernetes.io/name" : "cart"
       }
@@ -592,12 +592,12 @@ cart-grpc
   "kind" : "Deployment",
   "metadata" : {
     "annotations" : {
-      "ankka.thinkmorestupidless.com/generation" : "3",
+      "ankka.cloud/generation" : "3",
       "example.test/owner" : "checkout-team"
     },
     "labels" : {
-      "ankka.thinkmorestupidless.com/project" : "shop",
-      "ankka.thinkmorestupidless.com/service" : "cart",
+      "ankka.cloud/project" : "shop",
+      "ankka.cloud/service" : "cart",
       "app.kubernetes.io/managed-by" : "ankka",
       "app.kubernetes.io/name" : "cart",
       "team" : "checkout"
@@ -605,7 +605,7 @@ cart-grpc
     "name" : "cart",
     "namespace" : "ankka-shop",
     "ownerReferences" : [ {
-      "apiVersion" : "ankka.thinkmorestupidless.com/v1alpha1",
+      "apiVersion" : "ankka.cloud/v1alpha1",
       "kind" : "AnkkaService",
       "blockOwnerDeletion" : true,
       "controller" : true,
@@ -618,8 +618,8 @@ cart-grpc
     "replicas" : 1,
     "selector" : {
       "matchLabels" : {
-        "ankka.thinkmorestupidless.com/project" : "shop",
-        "ankka.thinkmorestupidless.com/service" : "cart",
+        "ankka.cloud/project" : "shop",
+        "ankka.cloud/service" : "cart",
         "app.kubernetes.io/managed-by" : "ankka",
         "app.kubernetes.io/name" : "cart"
       }
@@ -634,15 +634,15 @@ cart-grpc
     "template" : {
       "metadata" : {
         "annotations" : {
-          "ankka.thinkmorestupidless.com/restarts" : "2",
-          "ankka.thinkmorestupidless.com/storage-credential-generation" : "1",
+          "ankka.cloud/restarts" : "2",
+          "ankka.cloud/storage-credential-generation" : "1",
           "example.test/owner" : "checkout-team"
         },
         "labels" : {
-          "ankka.thinkmorestupidless.com/formation" : "bootstrap",
-          "ankka.thinkmorestupidless.com/project" : "shop",
-          "ankka.thinkmorestupidless.com/service" : "cart",
-          "ankka.thinkmorestupidless.com/transport" : "tls",
+          "ankka.cloud/formation" : "bootstrap",
+          "ankka.cloud/project" : "shop",
+          "ankka.cloud/service" : "cart",
+          "ankka.cloud/transport" : "tls",
           "app.kubernetes.io/managed-by" : "ankka",
           "app.kubernetes.io/name" : "cart",
           "team" : "checkout"
@@ -679,7 +679,7 @@ cart-grpc
             "value" : "cart"
           }, {
             "name" : "ANKKA_CLUSTER_POD_SELECTOR",
-            "value" : "ankka.thinkmorestupidless.com/formation=bootstrap,ankka.thinkmorestupidless.com/project=shop,ankka.thinkmorestupidless.com/service=cart,ankka.thinkmorestupidless.com/transport=tls,app.kubernetes.io/managed-by=ankka,app.kubernetes.io/name=cart"
+            "value" : "ankka.cloud/formation=bootstrap,ankka.cloud/project=shop,ankka.cloud/service=cart,ankka.cloud/transport=tls,app.kubernetes.io/managed-by=ankka,app.kubernetes.io/name=cart"
           }, {
             "name" : "ANKKA_CLUSTER_CONTACT_POINTS",
             "value" : "1"
@@ -890,12 +890,12 @@ cart-grpc
   "kind" : "Service",
   "metadata" : {
     "annotations" : {
-      "ankka.thinkmorestupidless.com/generation" : "3",
+      "ankka.cloud/generation" : "3",
       "example.test/owner" : "checkout-team"
     },
     "labels" : {
-      "ankka.thinkmorestupidless.com/project" : "shop",
-      "ankka.thinkmorestupidless.com/service" : "cart",
+      "ankka.cloud/project" : "shop",
+      "ankka.cloud/service" : "cart",
       "app.kubernetes.io/managed-by" : "ankka",
       "app.kubernetes.io/name" : "cart",
       "team" : "checkout"
@@ -903,7 +903,7 @@ cart-grpc
     "name" : "cart",
     "namespace" : "ankka-shop",
     "ownerReferences" : [ {
-      "apiVersion" : "ankka.thinkmorestupidless.com/v1alpha1",
+      "apiVersion" : "ankka.cloud/v1alpha1",
       "kind" : "AnkkaService",
       "blockOwnerDeletion" : true,
       "controller" : true,
@@ -919,8 +919,8 @@ cart-grpc
       "targetPort" : 9000
     } ],
     "selector" : {
-      "ankka.thinkmorestupidless.com/project" : "shop",
-      "ankka.thinkmorestupidless.com/service" : "cart",
+      "ankka.cloud/project" : "shop",
+      "ankka.cloud/service" : "cart",
       "app.kubernetes.io/managed-by" : "ankka",
       "app.kubernetes.io/name" : "cart"
     },
@@ -939,8 +939,8 @@ cart-grpc-peers
   "kind" : "HTTPRoute",
   "metadata" : {
     "labels" : {
-      "ankka.thinkmorestupidless.com/project" : "shop",
-      "ankka.thinkmorestupidless.com/service" : "cart",
+      "ankka.cloud/project" : "shop",
+      "ankka.cloud/service" : "cart",
       "app.kubernetes.io/managed-by" : "ankka",
       "app.kubernetes.io/name" : "cart",
       "team" : "checkout"
@@ -948,7 +948,7 @@ cart-grpc-peers
     "name" : "cart",
     "namespace" : "ankka-shop",
     "ownerReferences" : [ {
-      "apiVersion" : "ankka.thinkmorestupidless.com/v1alpha1",
+      "apiVersion" : "ankka.cloud/v1alpha1",
       "kind" : "AnkkaService",
       "blockOwnerDeletion" : true,
       "controller" : true,
@@ -980,8 +980,8 @@ cart-grpc-peers
   "kind" : "BackendTLSPolicy",
   "metadata" : {
     "labels" : {
-      "ankka.thinkmorestupidless.com/project" : "shop",
-      "ankka.thinkmorestupidless.com/service" : "cart",
+      "ankka.cloud/project" : "shop",
+      "ankka.cloud/service" : "cart",
       "app.kubernetes.io/managed-by" : "ankka",
       "app.kubernetes.io/name" : "cart",
       "team" : "checkout"
@@ -989,7 +989,7 @@ cart-grpc-peers
     "name" : "cart",
     "namespace" : "ankka-shop",
     "ownerReferences" : [ {
-      "apiVersion" : "ankka.thinkmorestupidless.com/v1alpha1",
+      "apiVersion" : "ankka.cloud/v1alpha1",
       "kind" : "AnkkaService",
       "blockOwnerDeletion" : true,
       "controller" : true,

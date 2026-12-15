@@ -11,9 +11,9 @@ observability and the agent loop.
 
 This page is for people writing or debugging an SDK. A service's own code never sees the protocol; the SDK
 does. The definitions are in
-[`protocol/src/main/protobuf/ankka/protocol/v1`](https://github.com/thinkmorestupidless/ankka/blob/main/protocol/src/main/protobuf/ankka/protocol/v1),
+[`protocol/src/main/protobuf/ankka/protocol/v1`](https://github.com/ankka-cloud/ankka/blob/main/protocol/src/main/protobuf/ankka/protocol/v1),
 and the encoding of the bytes inside a payload is in
-[`protocol/ENCODING.md`](https://github.com/thinkmorestupidless/ankka/blob/main/protocol/ENCODING.md).
+[`protocol/ENCODING.md`](https://github.com/ankka-cloud/ankka/blob/main/protocol/ENCODING.md).
 
 ## Transport
 
@@ -215,7 +215,7 @@ matter, and unknown fields are ignored. A missing required field or an unknown `
 are the contract, so a Python field matching a Scala one is `productId`, not `product_id`.
 
 The fixtures in
-[`protocol/fixtures`](https://github.com/thinkmorestupidless/ankka/blob/main/protocol/fixtures) are encoded
+[`protocol/fixtures`](https://github.com/ankka-cloud/ankka/blob/main/protocol/fixtures) are encoded
 examples of every shape. An SDK decodes each fixture's bytes and compares the result with its `value`, then
 re-encodes the value and compares the bytes. A fixture with no matching codec is a failure, not a skip.
 

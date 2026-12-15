@@ -9,7 +9,7 @@ import (
 	"sync"
 	"time"
 
-	ankka "github.com/thinkmorestupidless/ankka-go"
+	ankka "github.com/ankka-cloud/ankka-go"
 )
 
 // The specialists the planner knows, which are the roles their agents write under.

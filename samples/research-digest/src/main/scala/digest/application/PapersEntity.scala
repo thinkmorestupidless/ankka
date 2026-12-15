@@ -1,7 +1,7 @@
 package digest.application
 
-import com.thinkmorestupidless.ankka.core.*
-import com.thinkmorestupidless.ankka.sdk.*
+import ankka.core.*
+import ankka.sdk.*
 import digest.domain.Entry
 
 /**

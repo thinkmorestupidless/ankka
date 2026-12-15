@@ -39,7 +39,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/thinkmorestupidless/ankka.git",
+    "url": "git+https://github.com/ankka-cloud/ankka.git",
     "directory": "console/package"
   },
   "homepage": "https://docs.ankka.cloud/",

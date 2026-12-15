@@ -2,7 +2,7 @@
 
 Decisions for [plan.md](plan.md), each with what in the repository it rests on. File references
 are to this branch's base (`64102d79`); `R/` is
-`modules/runtime/src/main/scala/com/thinkmorestupidless/ankka/runtime/`. "Verify first" marks a
+`modules/runtime/src/main/scala/ankka/runtime/`. "Verify first" marks a
 claim read from code or a dependency and not yet run; the task that touches it starts with a test
 that would show it false. The words are the glossary's: a service **exports** its **telemetry**
 (its **spans** and **metrics**) to a **collector** named by the installation's **telemetry

@@ -25,7 +25,7 @@ service over HTTP, restarting the runtime to show the state is durable.
 ## The runtime
 
 Running the service locally and the slow test both start the ankka runtime in Docker:
-`ghcr.io/thinkmorestupidless/ankka-sidecar`, public, at the same version as the crate this project
+`ghcr.io/ankka-cloud/ankka-sidecar`, public, at the same version as the crate this project
 depends on, pulled the first time it is needed. The same image hosts a process in another language
 beside it, or a module like this one inside it. `ANKKA_SIDECAR_IMAGE` names another image — one built
 from a checkout of the ankka repository with `sbt sidecar/Docker/publishLocal`, say.

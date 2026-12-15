@@ -1,10 +1,10 @@
 package shoppingcart
 
-import com.thinkmorestupidless.ankka.testkit.LogCapturing
-import com.thinkmorestupidless.ankka.core.EntityId
-import com.thinkmorestupidless.ankka.runtime.SqlSyntax.{jsonText, sql}
-import com.thinkmorestupidless.ankka.runtime.{InMemoryPublisher, ProjectionRuntime, SqlFragment}
-import com.thinkmorestupidless.ankka.testkit.AnkkaTestKit
+import ankka.testkit.LogCapturing
+import ankka.core.EntityId
+import ankka.runtime.SqlSyntax.{jsonText, sql}
+import ankka.runtime.{InMemoryPublisher, ProjectionRuntime, SqlFragment}
+import ankka.testkit.AnkkaTestKit
 import shoppingcart.application.{CartRows, CheckoutNotifier, ShoppingCartEntity}
 import shoppingcart.domain.LineItem
 
@@ -206,7 +206,7 @@ class CartViewSuite extends munit.FunSuite with LogCapturing:
   }
 
   test("a watcher of the open carts is given them, then told it is caught up, then each change") {
-    import com.thinkmorestupidless.ankka.sdk.WatchEvent
+    import ankka.sdk.WatchEvent
     import org.apache.pekko.stream.scaladsl.Sink
     given org.apache.pekko.stream.Materializer =
       org.apache.pekko.stream.Materializer(testKit.service.system)

@@ -3,20 +3,20 @@
 > A compact map of the Scala SDK — the artifacts, and for every component kind its base class, companion, handler declarations, effect builders and in-handler accessors.
 
 Source: https://docs.ankka.cloud/reference/scala-sdk/
-The Scala SDK is seven libraries, published to Maven Central under `com.thinkmorestupidless` for Scala 3 and
+The Scala SDK is seven libraries, published to Maven Central under `cloud.ankka` for Scala 3 and
 JDK 21. This page lists what each component kind is made of. The guides under Build show each one in use.
 
 ## Artifacts
 
 | Artifact | Package | Holds |
 |---|---|---|
-| `ankka-core` | `com.thinkmorestupidless.ankka.core` | Ids, `Done`, `Metadata`, `CommandError` and `ErrorCode`, codecs, and the effect types. No Pekko, no I/O. |
-| `ankka-sdk` | `com.thinkmorestupidless.ankka.sdk` | The component base classes and companions, `ChangeSource`, and `ComponentClient`. |
-| `ankka-runtime` | `com.thinkmorestupidless.ankka.runtime` | `Ankka.service`, `ProjectionRuntime`, `TimerRuntime`, `ViewClient` and SQL fragments. |
-| `ankka-http` | `com.thinkmorestupidless.ankka.http` | `HttpEndpoint`, `HttpServer`, `Acl` and the request context. |
-| `ankka-auth-oidc` | `com.thinkmorestupidless.ankka.auth.oidc` | `Oidc.authenticate`, the issuers a service lists, and the token verifier. Add it only when a service has users of its own to verify. |
-| `ankka-agent` | `com.thinkmorestupidless.ankka.agent` | `Agent`, `FunctionTool`, guardrails, session memory, `AgentRuntime` and model providers. |
-| `ankka-testkit` | `com.thinkmorestupidless.ankka.testkit` | Unit testkits, `AnkkaTestKit`, `TestTransport`. `TestModelProvider` is in `ankka-agent`. |
+| `ankka-core` | `ankka.core` | Ids, `Done`, `Metadata`, `CommandError` and `ErrorCode`, codecs, and the effect types. No Pekko, no I/O. |
+| `ankka-sdk` | `ankka.sdk` | The component base classes and companions, `ChangeSource`, and `ComponentClient`. |
+| `ankka-runtime` | `ankka.runtime` | `Ankka.service`, `ProjectionRuntime`, `TimerRuntime`, `ViewClient` and SQL fragments. |
+| `ankka-http` | `ankka.http` | `HttpEndpoint`, `HttpServer`, `Acl` and the request context. |
+| `ankka-auth-oidc` | `ankka.auth.oidc` | `Oidc.authenticate`, the issuers a service lists, and the token verifier. Add it only when a service has users of its own to verify. |
+| `ankka-agent` | `ankka.agent` | `Agent`, `FunctionTool`, guardrails, session memory, `AgentRuntime` and model providers. |
+| `ankka-testkit` | `ankka.testkit` | Unit testkits, `AnkkaTestKit`, `TestTransport`. `TestModelProvider` is in `ankka-agent`. |
 
 An eighth library, `ankka-controlplane-api`, is published beside these for programs that call the
 control plane rather than run as a service. It holds the control plane's request and response types and
@@ -24,14 +24,14 @@ the service descriptor's validation, and depends on `ankka-core` alone. See
 [Control plane HTTP API](control-plane-api.md#from-scala).
 
 ```scala
-val ankkaVersion = "0.17.0"
+val ankkaVersion = "0.20.1"
 
 libraryDependencies ++= Seq(
-  "com.thinkmorestupidless" %% "ankka-runtime" % ankkaVersion,
-  "com.thinkmorestupidless" %% "ankka-http"    % ankkaVersion,
-  "com.thinkmorestupidless" %% "ankka-agent"   % ankkaVersion,
-  "com.thinkmorestupidless" %% "ankka-telemetry-otlp" % ankkaVersion,
-  "com.thinkmorestupidless" %% "ankka-testkit" % ankkaVersion % Test
+  "cloud.ankka" %% "ankka-runtime" % ankkaVersion,
+  "cloud.ankka" %% "ankka-http"    % ankkaVersion,
+  "cloud.ankka" %% "ankka-agent"   % ankkaVersion,
+  "cloud.ankka" %% "ankka-telemetry-otlp" % ankkaVersion,
+  "cloud.ankka" %% "ankka-testkit" % ankkaVersion % Test
 )
 ```
 
@@ -64,7 +64,7 @@ object ShoppingCartEntity
 
 `companion.descriptor` is what `Ankka.service.register` takes. A handler's argument and reply types each
 need a `Serializer` in scope; `Codecs.serializer[A]("manifest")` derives a JSON one, and
-`import com.thinkmorestupidless.ankka.core.Serializers.given` supplies them for primitives such as `String`, `Int`, `Long` and `Boolean`, and for `Done`.
+`import ankka.core.Serializers.given` supplies them for primitives such as `String`, `Int`, `Long` and `Boolean`, and for `Done`.
 
 ## Event sourced entity
 
@@ -112,7 +112,7 @@ See [Key value entities](../build/key-value-entities.md).
 
 Rows are keyed by the source's subject: the entity id, or a topic message's `ce-subject`. Conditions are SQL
 fragments over the row's JSON, built with `jsonText("field") ++ sql" = $value"` from
-`com.thinkmorestupidless.ankka.runtime.SqlSyntax`. See [Views](../build/views.md).
+`ankka.runtime.SqlSyntax`. See [Views](../build/views.md).
 
 ## Consumer
 
@@ -133,7 +133,7 @@ of them; an empty list is handled at once. See [Consumers](../build/consumers.md
 
 ## Graph consumer
 
-A consumer that publishes its source as graph deltas, in `com.thinkmorestupidless.ankka.sdk.graph`. It is
+A consumer that publishes its source as graph deltas, in `ankka.sdk.graph`. It is
 registered as a consumer and can publish nothing but deltas.
 
 | Part | API |
@@ -147,7 +147,7 @@ registered as a consumer and can publish nothing but deltas.
 | Effects | `effects.publish(elements*)`, `effects.done()`, `effects.ignore()` |
 | A refusal | `GraphElementRefused`, an `IllegalArgumentException` whose `why` names the rule broken |
 
-A delta as it is published and read is a `GraphDelta`, in `com.thinkmorestupidless.ankka.core.graph`:
+A delta as it is published and read is a `GraphDelta`, in `ankka.core.graph`:
 
 | Part | API |
 |---|---|

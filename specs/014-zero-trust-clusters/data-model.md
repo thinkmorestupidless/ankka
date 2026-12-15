@@ -112,7 +112,7 @@ older minor is still served (a minor only adds), and it simply never sees `calle
 | `NetworkPolicy` | `<service>-cluster` | yes | always |
 | `NetworkPolicy` | `<service>-http` | yes | `port` declared |
 | `BackendTLSPolicy` | `<service>` | yes | exposed (with the `HTTPRoute`) |
-| pod template | label `ankka.thinkmorestupidless.com/transport: tls`; volumes `ankka-cluster-tls`, `ankka-service-tls`, `ankka-database-tls`, `ankka-database-ca` (Secret `<cluster>-ca`, `items: [ca.crt]`); container port `probe` 7627; readiness probe on `probe` | — | always |
+| pod template | label `ankka.cloud/transport: tls`; volumes `ankka-cluster-tls`, `ankka-service-tls`, `ankka-database-tls`, `ankka-database-ca` (Secret `<cluster>-ca`, `items: [ca.crt]`); container port `probe` 7627; readiness probe on `probe` | — | always |
 | env (platform-set, refused in descriptors) | `ANKKA_NAMESPACE_PREFIX` | — | always |
 | credential Secret (`<service>-db`) | keys `ANKKA_DB_HOST/PORT/NAME/USER` (existing), `ANKKA_DB_SSL_MODE=verify-full`, `ANKKA_DB_SSL_ROOT_CERT`, `ANKKA_DB_SSL_CERT`, `ANKKA_DB_SSL_KEY`; **no** `ANKKA_DB_PASSWORD`, **no** `password` (basic-auth) | no (data) | `provisionDatabase` |
 | `DatabaseRole` | `disablePassword: true`, no `passwordSecret`, `inRoles: [ankka_tls]` | no | `provisionDatabase` |

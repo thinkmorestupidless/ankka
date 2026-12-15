@@ -1,6 +1,6 @@
 package shoppingcart.javasdk
 
-import com.thinkmorestupidless.ankka.testkit.LogCapturing
+import ankka.testkit.LogCapturing
 
 import scala.concurrent.duration.DurationInt
 import scala.jdk.CollectionConverters.*

@@ -1,6 +1,6 @@
 package shoppingcart
 
-import com.thinkmorestupidless.ankka.runtime.{Ankka, AnkkaService}
+import ankka.runtime.{Ankka, AnkkaService}
 import shoppingcart.application.ShoppingCartEntity
 
 /**

@@ -1,9 +1,9 @@
 package shoppingcart
 
 import com.github.plokhotnyuk.jsoniter_scala.core.JsonValueCodec
-import com.thinkmorestupidless.ankka.core.{Codecs, EntityId}
-import com.thinkmorestupidless.ankka.http.*
-import com.thinkmorestupidless.ankka.runtime.{Ankka, ServiceBuilder}
+import ankka.core.{Codecs, EntityId}
+import ankka.http.*
+import ankka.runtime.{Ankka, ServiceBuilder}
 import shoppingcart.api.ShoppingCartEndpoint
 import shoppingcart.application.{CartRow, CartRows, CheckoutWorkflow, ShoppingCartEntity}
 

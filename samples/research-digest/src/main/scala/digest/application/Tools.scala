@@ -1,9 +1,9 @@
 package digest.application
 
-import com.thinkmorestupidless.ankka.agent.{FunctionTool, Json}
-import com.thinkmorestupidless.ankka.core.EntityId
-import com.thinkmorestupidless.ankka.runtime.ViewClient
-import com.thinkmorestupidless.ankka.sdk.ComponentClient
+import ankka.agent.{FunctionTool, Json}
+import ankka.core.EntityId
+import ankka.runtime.ViewClient
+import ankka.sdk.ComponentClient
 import digest.domain.Paper
 
 import java.time.{Clock, Instant, LocalDate}

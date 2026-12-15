@@ -108,17 +108,17 @@ specs/048-awaiting-workflows/
 ### Source Code (repository root)
 
 ```text
-modules/core/src/main/scala/com/thinkmorestupidless/ankka/core/
+modules/core/src/main/scala/ankka/core/
 └── CommandError.scala                 # ErrorCode.WorkflowFailed; CommandError.details; WorkflowEnd
 
-modules/sdk/src/main/scala/com/thinkmorestupidless/ankka/sdk/
+modules/sdk/src/main/scala/ankka/sdk/
 ├── ComponentClient.scala              # CallTransport.awaitEnd; WorkflowCalls.awaitEnd/awaitEndAsync;
 │                                      # WorkflowInvocation with thenAwaitEnd
 ├── CommandHandle.scala                # a workflow's handle carries its state serializer
 ├── Workflow.scala                     # Companion.command passes the state serializer
 └── WorkflowLifecycle.scala            # the reserved method name AwaitEnd beside Method
 
-modules/runtime/src/main/scala/com/thinkmorestupidless/ankka/runtime/
+modules/runtime/src/main/scala/ankka/runtime/
 ├── wire.scala                         # Reply: NotYet, WorkflowFailed; Rejected unchanged
 ├── WorkflowHost.scala                 # Run.failedStep, Run.deleted; Event.Failed(message, step);
 │                                      # WorkflowSnapshot two fields; PostStop signal
@@ -126,16 +126,16 @@ modules/runtime/src/main/scala/com/thinkmorestupidless/ankka/runtime/
 ├── ShardingTransport.scala            # awaitEnd loop; NotFound on the reserved method → "before awaiting"
 └── Observability.scala                # outcomeOf(WorkflowFailed)
 
-modules/http/src/main/scala/com/thinkmorestupidless/ankka/http/
+modules/http/src/main/scala/ankka/http/
 ├── HttpEndpoint.scala                 # HttpProblem.from: WorkflowFailed → 424, details in the body
 ├── EndpointClients.scala              # awaitEnd(workflowId, Companion, timeout): Source[SseEvent, NotUsed]
 ├── HttpServer.scala                   # the heartbeat interval from the server's idle timeout
 └── SseEvent.scala                     # heartbeat, ended, failed, timedOut
 
-modules/grpc/src/main/scala/com/thinkmorestupidless/ankka/grpc/GrpcStatus.scala   # WorkflowFailed → ABORTED
+modules/grpc/src/main/scala/ankka/grpc/GrpcStatus.scala   # WorkflowFailed → ABORTED
 
-modules/testkit/src/main/scala/com/thinkmorestupidless/ankka/testkit/TestTransport.scala  # awaitEnd stub
-modules/testkit/src/test/scala/com/thinkmorestupidless/ankka/testkit/
+modules/testkit/src/main/scala/ankka/testkit/TestTransport.scala  # awaitEnd stub
+modules/testkit/src/test/scala/ankka/testkit/
 ├── awaiting/QuoteWorkflow.scala       # rates, margin, offer; scripted durations and failures per id
 ├── awaiting/AwaitSteps.scala          # abstract GherkinSuite with LogCapturing
 ├── awaiting/{Awaiting,Composition,Serving,Instances,Languages}Features.scala
@@ -148,7 +148,7 @@ protocol/src/main/protobuf/ankka/protocol/v1/
 └── (copies) sdks/python/proto, sdks/typescript/proto, sdks/rust/ankka/protocol
 protocol/README.md, protocol/WASM-ABI.md                        # 1.15; the await_end import
 
-sidecar/src/main/scala/com/thinkmorestupidless/ankka/sidecar/
+sidecar/src/main/scala/ankka/sidecar/
 ├── ClientService.scala                # the two rpcs
 ├── ClientLogic.scala                  # awaitEnd, awaitEndStream (heartbeats from the same interval)
 ├── Translate.scala                    # WORKFLOW_FAILED both ways; details both ways

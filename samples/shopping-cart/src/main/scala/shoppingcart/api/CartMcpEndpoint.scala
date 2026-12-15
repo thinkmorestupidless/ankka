@@ -1,10 +1,10 @@
 package shoppingcart.api
 
 import com.github.plokhotnyuk.jsoniter_scala.core.JsonValueCodec
-import com.thinkmorestupidless.ankka.core.{Codecs, EntityId}
-import com.thinkmorestupidless.ankka.http.Acl
-import com.thinkmorestupidless.ankka.mcp.{ClientKeys, McpEndpoint}
-import com.thinkmorestupidless.ankka.sdk.ComponentClient
+import ankka.core.{Codecs, EntityId}
+import ankka.http.Acl
+import ankka.mcp.{ClientKeys, McpEndpoint}
+import ankka.sdk.ComponentClient
 import shoppingcart.application.ShoppingCartEntity
 import shoppingcart.domain.{LineItem, ShoppingCart}
 

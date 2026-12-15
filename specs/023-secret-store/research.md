@@ -349,7 +349,7 @@ program, and the operator trusts no writer.
 `removeSecretEntry(namespace, name, key)`. Setting sends a JSON merge patch
 `{"stringData": {…}}`; a `404` means the Secret does not exist, and it is then **created** (type
 `Opaque`, labelled `app.kubernetes.io/managed-by: ankka` and
-`ankka.thinkmorestupidless.com/project-secret: "true"`); a `409` on that create means another
+`ankka.cloud/project-secret: "true"`); a `409` on that create means another
 request won the race, and the patch is sent again. Removing sends `{"data": {"<key>": null}}`. The
 endpoint reaches the client through a two-method `ProjectSecretWriter` that `ServiceProjector`
 implements, beside `RegistryWriter`.

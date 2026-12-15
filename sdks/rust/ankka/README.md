@@ -1,6 +1,6 @@
 # ankka
 
-Build [ankka](https://github.com/thinkmorestupidless/ankka) services in Rust.
+Build [ankka](https://github.com/ankka-cloud/ankka) services in Rust.
 
 A Rust service is built to a WebAssembly module, and the ankka runtime loads that module into its own
 process. Your functions decide what each command does. The runtime owns everything stateful and

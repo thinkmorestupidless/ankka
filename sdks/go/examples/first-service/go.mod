@@ -2,7 +2,7 @@ module example.com/cart
 
 go 1.26
 
-require github.com/thinkmorestupidless/ankka-go v0.0.0
+require github.com/ankka-cloud/ankka-go v0.0.0
 
 require (
 	dario.cat/mergo v1.0.2 // indirect
@@ -64,4 +64,4 @@ require (
 	gopkg.in/yaml.v3 v3.0.1 // indirect
 )
 
-replace github.com/thinkmorestupidless/ankka-go => ../..
+replace github.com/ankka-cloud/ankka-go => ../..

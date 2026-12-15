@@ -109,7 +109,7 @@ specs/014-zero-trust-clusters/
 ### Source Code (repository root)
 
 ```text
-modules/runtime/src/main/scala/com/thinkmorestupidless/ankka/runtime/
+modules/runtime/src/main/scala/ankka/runtime/
 ├── RotatingTls.scala                 # NEW (R12): PEM → SSLContext, mtime reload, server/client engines
 ├── ProbeEndpoint.scala               # NEW (R2): plain GET /ready on 7627 via HealthChecks
 ├── ClusterFormation.scala            # management HTTPS (Need), default client HTTPS context before bootstrap

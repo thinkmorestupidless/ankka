@@ -1,11 +1,11 @@
 package shoppingcart.kotlin.samples
 
-import com.thinkmorestupidless.ankka.javasdk.Ankka
-import com.thinkmorestupidless.ankka.javasdk.ServiceBuilder
-import com.thinkmorestupidless.ankka.javasdk.http.Caller
-import com.thinkmorestupidless.ankka.javasdk.testkit.AnkkaTestKit
-import com.thinkmorestupidless.ankka.javasdk.client.ServiceResponse
-import com.thinkmorestupidless.ankka.javasdk.testkit.Settings
+import ankka.javasdk.Ankka
+import ankka.javasdk.ServiceBuilder
+import ankka.javasdk.http.Caller
+import ankka.javasdk.testkit.AnkkaTestKit
+import ankka.javasdk.client.ServiceResponse
+import ankka.javasdk.testkit.Settings
 import java.time.Duration
 import kotlin.test.AfterTest
 import kotlin.test.BeforeTest

@@ -81,7 +81,7 @@ made by `ankka init` already has; the Java and Kotlin SDKs carry it themselves, 
 module exports through the runtime beside it, which carries it too:
 
 ```scala
-libraryDependencies += "com.thinkmorestupidless" %% "ankka-telemetry-otlp" % ankkaVersion
+libraryDependencies += "cloud.ankka" %% "ankka-telemetry-otlp" % ankkaVersion
 ```
 
 With no address the module starts nothing: no thread, no connection.

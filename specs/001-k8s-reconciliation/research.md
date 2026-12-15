@@ -179,7 +179,7 @@ and management health routes wired to the readiness and liveness probes. `cloudf
 - The `AnkkaService` resource lives in that namespace, named for the service.
 - Every object the operator creates carries an `ownerReference` to the resource.
 - Identity labels: `app.kubernetes.io/managed-by=ankka`, `app.kubernetes.io/name={service}`,
-  `ankka.thinkmorestupidless.com/project`, `ankka.thinkmorestupidless.com/service`.
+  `ankka.cloud/project`, `ankka.cloud/service`.
 - ankka's generation is an **annotation**, never a label.
 - The Deployment's `spec.selector` is the identity labels and **never** the generation.
 

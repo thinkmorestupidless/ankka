@@ -41,7 +41,7 @@ holds the pages of this documentation the task needs. The samples in those pages
 ankka build compiles and tests, so an agent that reads them writes current signatures and imports.
 
 **In a project made from the template**, the skills are already there. `ankka init` and
-`sbt new thinkmorestupidless/ankka.g8` create `.claude/skills/` in the new project, holding the
+`sbt new ankka-cloud/ankka.g8` create `.claude/skills/` in the new project, holding the
 documentation of the ankka version the project was created with, and a `.mcp.json` that starts
 [the MCP server](#the-mcp-server). Claude Code loads both with no configuration. Other agents that read Agent
 Skills can be pointed at the skills directory.
@@ -49,7 +49,7 @@ Skills can be pointed at the skills directory.
 **In any other project**, install the Claude Code plugin from the ankka marketplace:
 
 ```text
-/plugin marketplace add thinkmorestupidless/ankka-marketplace
+/plugin marketplace add ankka-cloud/ankka-marketplace
 /plugin install ankka@ankka
 ```
 

@@ -1,12 +1,12 @@
 package shoppingcart.javasdk;
 
-import com.thinkmorestupidless.ankka.javasdk.Done;
-import com.thinkmorestupidless.ankka.javasdk.annotations.Body;
-import com.thinkmorestupidless.ankka.javasdk.annotations.Get;
-import com.thinkmorestupidless.ankka.javasdk.annotations.Post;
-import com.thinkmorestupidless.ankka.javasdk.client.ServiceClient;
-import com.thinkmorestupidless.ankka.javasdk.http.Acl;
-import com.thinkmorestupidless.ankka.javasdk.http.HttpEndpoint;
+import ankka.javasdk.Done;
+import ankka.javasdk.annotations.Body;
+import ankka.javasdk.annotations.Get;
+import ankka.javasdk.annotations.Post;
+import ankka.javasdk.client.ServiceClient;
+import ankka.javasdk.http.Acl;
+import ankka.javasdk.http.HttpEndpoint;
 
 /** The Java cart's calls to the Scala cart, running beside it as the service "scala-cart". */
 // docs:start call-another-service

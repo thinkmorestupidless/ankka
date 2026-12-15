@@ -34,7 +34,7 @@ Every object the operator creates carries:
 
 ```yaml
 ownerReferences:
-  - apiVersion: ankka.thinkmorestupidless.com/v1alpha1
+  - apiVersion: ankka.cloud/v1alpha1
     kind: AnkkaService
     name: cart
     uid: <the resource's uid>
@@ -53,8 +53,8 @@ Identity labels are still applied, for selectors and for `kubectl` ergonomics:
 ```
 app.kubernetes.io/managed-by           = ankka
 app.kubernetes.io/name                 = {serviceName}
-ankka.thinkmorestupidless.com/project  = {projectId}
-ankka.thinkmorestupidless.com/service  = {serviceName}
+ankka.cloud/project  = {projectId}
+ankka.cloud/service  = {serviceName}
 ```
 
 Descriptor labels merge **under** these — a descriptor cannot override an identity label, because
@@ -66,7 +66,7 @@ that would let it impersonate another service.
    the selector bricks the service at generation 2, permanently, because the API server rejects a
    selector change. This has a dedicated regression test.
 
-2. **Restart works through the pod template annotation.** `ankka.thinkmorestupidless.com/generation`
+2. **Restart works through the pod template annotation.** `ankka.cloud/generation`
    on the *pod template* changes on every apply and restart, triggering a rolling replacement. That
    is why restart needs no separate mechanism (FR-027).
 

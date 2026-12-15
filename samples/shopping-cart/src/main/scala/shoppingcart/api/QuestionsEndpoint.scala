@@ -1,10 +1,10 @@
 package shoppingcart.api
 
 import com.github.plokhotnyuk.jsoniter_scala.core.JsonValueCodec
-import com.thinkmorestupidless.ankka.agent.autonomous.*
-import com.thinkmorestupidless.ankka.core.Codecs
-import com.thinkmorestupidless.ankka.http.*
-import com.thinkmorestupidless.ankka.sdk.ComponentClient
+import ankka.agent.autonomous.*
+import ankka.core.Codecs
+import ankka.http.*
+import ankka.sdk.ComponentClient
 import shoppingcart.application.{Answer, CartAnswerer, CartTasks}
 
 /** Questions about carts, answered by an autonomous agent while the caller gets on with things. */

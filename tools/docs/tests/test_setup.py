@@ -202,7 +202,7 @@ class FakeDistribution:
 
 
 def installed_at(revision: str) -> FakeDistribution:
-    return FakeDistribution({"url": "https://github.com/thinkmorestupidless/ankka", "vcs_info": {"vcs": "git", "commit_id": "4f8a14dc564c8e1778c956d4256e4a67ff5c02f5", "requested_revision": revision}, "subdirectory": "tools/docs"})
+    return FakeDistribution({"url": "https://github.com/ankka-cloud/ankka", "vcs_info": {"vcs": "git", "commit_id": "4f8a14dc564c8e1778c956d4256e4a67ff5c02f5", "requested_revision": revision}, "subdirectory": "tools/docs"})
 
 
 def test_the_release_is_the_tag_the_tool_was_installed_from() -> None:
@@ -314,7 +314,7 @@ def test_the_set_up_names_the_release_of_the_documentation_tool_that_made_it(wid
     for path, content in snapshot(widget).items():
         text = content.decode()
         assert "@main" not in text, path
-        assert not re.search(r"thinkmorestupidless/ankka[^\s\"]*@(?!v(\d|<release>))", text), path
+        assert not re.search(r"ankka-cloud/ankka[^\s\"]*@(?!v(\d|<release>))", text), path
 
 
 def test_no_release_named_and_none_installed_is_refused(repository: Callable[[str], Path], capsys: pytest.CaptureFixture[str]) -> None:

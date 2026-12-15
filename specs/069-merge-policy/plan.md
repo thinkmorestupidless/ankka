@@ -112,7 +112,7 @@ build.sbt                                          # only if `specKit` does not 
 docs/get-started/design-and-build.md               # the new section and three edits
 docs/reference/limitations.md
 marketplace/…, ankka.g8/…                          # rendered by `just docs-sync`
-modules/testkit/src/test/scala/com/thinkmorestupidless/ankka/testkit/
+modules/testkit/src/test/scala/ankka/testkit/
 ├── MergeGateSuite.scala                           # new
 ├── DesignAndBuildExtensionSuite.scala
 └── DesignAndBuildDocumentationSuite.scala

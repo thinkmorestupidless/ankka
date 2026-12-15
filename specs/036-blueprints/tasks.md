@@ -20,7 +20,7 @@ the named suite named for the scenario it holds.
   runs), US6 (the research digest sample)
 
 Paths are repository-relative. Abbreviations, each followed by
-`…/com/thinkmorestupidless/ankka/<module>` where it is a Scala tree: `SDK` =
+`…/ankka/<module>` where it is a Scala tree: `SDK` =
 `modules/sdk/src/main/scala/…/sdk`; `RT`/`RTT` = `modules/runtime/src/{main,test}/scala/…/runtime`;
 `AGENT`/`AGENTT` = `modules/agent/src/{main,test}/scala/…/agent`; `AUTO` = `AGENT/autonomous`;
 `BP`/`BPU` = `AGENT/blueprint`, `AGENTT/blueprint`; `TK`/`TKT` =

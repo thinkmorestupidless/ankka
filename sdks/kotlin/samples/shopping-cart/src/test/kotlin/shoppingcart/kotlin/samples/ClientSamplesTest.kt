@@ -1,14 +1,14 @@
 package shoppingcart.kotlin.samples
 
-import com.thinkmorestupidless.ankka.javasdk.Done
-import com.thinkmorestupidless.ankka.javasdk.client.CommandException
-import com.thinkmorestupidless.ankka.kotlin.call
-import com.thinkmorestupidless.ankka.kotlin.commandRef
-import com.thinkmorestupidless.ankka.kotlin.getOrNull
-import com.thinkmorestupidless.ankka.kotlin.suspend.invokeSuspending
-import com.thinkmorestupidless.ankka.kotlin.testkit.ankkaTestKit
-import com.thinkmorestupidless.ankka.kotlin.testkit.eventSourcedTestKit
-import com.thinkmorestupidless.ankka.kotlin.testkit.eventually
+import ankka.javasdk.Done
+import ankka.javasdk.client.CommandException
+import ankka.kotlin.call
+import ankka.kotlin.commandRef
+import ankka.kotlin.getOrNull
+import ankka.kotlin.suspend.invokeSuspending
+import ankka.kotlin.testkit.ankkaTestKit
+import ankka.kotlin.testkit.eventSourcedTestKit
+import ankka.kotlin.testkit.eventually
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue

@@ -74,7 +74,7 @@ Stop, having changed nothing, and say why, when:
    the skills this session lists. Print, and stop:
 
    ```text
-   /plugin marketplace add thinkmorestupidless/ankka-marketplace
+   /plugin marketplace add ankka-cloud/ankka-marketplace
    /plugin install pr-review@ankka
    ```
 

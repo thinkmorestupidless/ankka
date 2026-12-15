@@ -11,7 +11,7 @@ plan's first task in that area is a spike that proves it.
 
 **Decision**: The task type, task entity, autonomous agent definition, instance entity, agent host
 and notifications live in `modules/agent`, in a new package
-`com.thinkmorestupidless.ankka.agent.autonomous`. `AgentRuntime.start` hosts autonomous agents
+`ankka.agent.autonomous`. `AgentRuntime.start` hosts autonomous agents
 exactly as it hosts request agents today (`AgentRuntime.scala:70–94`: collect descriptors of the
 kind, `sharding.init(Entity(EntityTypeKey(componentId)) { … })`). `AgentRuntime.descriptors` grows
 by the two platform entities and the one platform consumer this feature adds (R5, R7), so a service

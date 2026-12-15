@@ -21,7 +21,7 @@ The findings below lean toward the paths the offline suites do not reach: hostin
 
 ## Blocking
 
-- `cli/src/main/scala/com/thinkmorestupidless/ankka/cli/local/LocalPlan.scala:204` — issue (blocking): a service whose descriptor reads an `ANKKA_DB_` or `ANKKA_KAFKA_` variable from a secret cannot be brought up at all.
+- `cli/src/main/scala/ankka/cli/local/LocalPlan.scala:204` — issue (blocking): a service whose descriptor reads an `ANKKA_DB_` or `ANKKA_KAFKA_` variable from a secret cannot be brought up at all.
   - **What happens:** `valueProblems.secrets` refuses each `secretKeyRef` variable that has no local value. `owned` then refuses a local value for any name `LocalVariables.isCommandOwned` covers, and `ANKKA_DB_` and `ANKKA_KAFKA_` are among them. Either way the command refuses.
   - **Why it matters:** `docs/platform/databases.md:160` documents exactly this descriptor for a supplied database: `{"name": "ANKKA_DB_PASSWORD", "secretKeyRef": …}`. A broker credential from a secret has the same shape. SC-008 promises that a project made outside the template comes up with no change to any service. The literal form of the same variables is already dropped with a notice (`isInstallationOnly`, and the control-plane trap of 2026-11-17); the secret form needs the same treatment.
   - **Suggestion:** filter the secret check the same way, and name the dropped variables in the same notice:
@@ -34,24 +34,24 @@ The findings below lean toward the paths the offline suites do not reach: hostin
 
 ## Should fix
 
-- `cli/src/main/scala/com/thinkmorestupidless/ankka/cli/local/Compose.scala:62` — issue (non-blocking): values go into the compose document without escaping `$`.
+- `cli/src/main/scala/ankka/cli/local/Compose.scala:62` — issue (non-blocking): values go into the compose document without escaping `$`.
   - **What happens:** Compose interpolates `$VAR` and `${VAR}` in every string of the file, environment values included, and in JSON as well as YAML. A local value, a descriptor literal or a companion's `env` that holds `$` reaches the container changed, or fails the whole `up` with a compose interpolation error. Examples: a bcrypt hash, a regex, `JAVA_TOOL_OPTIONS` naming `$HOME`.
   - **Why it matters:** the developer is shown neither the value nor the reason, by design (FR-020).
   - **Suggestion:** write each environment value, command word and label with `$` doubled (`$$`) when the document is rendered. Add a plan case with a value holding `$`.
   - Resolved: the rendered document doubles every `$` in commands, entrypoints, environment values, healthchecks and labels; plan case added, 66af4ecd5
 
-- `cli/src/main/scala/com/thinkmorestupidless/ankka/cli/local/LocalPlan.scala:327` with `LocalUp.scala:155` — issue (non-blocking): `--without` stops only the first container of a process-hosted or web-hosted service.
+- `cli/src/main/scala/ankka/cli/local/LocalPlan.scala:327` with `LocalUp.scala:155` — issue (non-blocking): `--without` stops only the first container of a process-hosted or web-hosted service.
   - **What happens:** `containers` is filled for `selected` only, so `containersOf(plan.leftOut)` falls back to `Vector(name)`. `up --without billing` therefore removes `billing` (the sidecar, or the proxy) and leaves `billing-app` running in the network namespace of a container that no longer exists. `--remove-orphans` does not catch it, because every service stays in the document.
   - **Why it matters:** the one `--without` test (`LocalCommandSuite`, "a service left out of a project that is up is stopped …") is embedded-only.
   - **Suggestion:** fill `containers` for every service of the project, or compute `containerNames` for `leftOut` too. Add a scripted case for a process service left out, which expects `stop ankka-shop billing billing-app`.
   - Resolved: the plan lists the containers of every service, so `--without` stops a process or web service whole; scripted case expects `stop ankka-shop billing billing-app`, 68cd098e9
 
-- `cli/src/main/scala/com/thinkmorestupidless/ankka/cli/local/LocalStatus.scala:41` — issue (non-blocking): a web-hosted service is always reported as "running, not ready".
+- `cli/src/main/scala/ankka/cli/local/LocalStatus.scala:41` — issue (non-blocking): a web-hosted service is always reported as "running, not ready".
   - **What happens:** status asks the observability address chosen in `state.json`. The proxy serves none there, and the web compose service does not even publish that port. `LocalUp` asks a web service's readiness with `ReadyCheck.Port(spec.port)`.
   - **Suggestion:** reuse the plan's ready check per hosting, so `up` and `status` cannot disagree. Add a status case for a web service.
   - Resolved: `LocalPlan.readyCheck` is the one ready check for `up` and `status`, so a web service is ready when its port answers; status case added, 95e316bf1
 
-- `cli/src/main/scala/com/thinkmorestupidless/ankka/cli/Projects.scala:166` — issue (non-blocking): this breaks a project made from the earlier template once it adds a non-Scala service. FR-025 and FR-031 say running one service from source in such a project keeps working.
+- `cli/src/main/scala/ankka/cli/Projects.scala:166` — issue (non-blocking): this breaks a project made from the earlier template once it adds a non-Scala service. FR-025 and FR-031 say running one service from source in such a project keeps working.
   - **What happens:** `ankka init --service x --language python` (or TypeScript, Go, Rust) no longer writes the service's `docker-compose.yml`. The old `scripts/run.sh` reads that file both to start the sidecar or runtime and to export `ANKKA_PROCESS_PORT`. `scripts/run.sh x` in an old project therefore starts the process with no sidecar. `addSteps` now prints `ankka local run x`, which works only once the project has moved to the command.
   - **Why it matters:** `docs/build/projects.md:161` tells such a project it "can keep" its scripts.
   - **Suggestion:** pick one. Either keep writing the per-service compose file when the project root still holds `scripts/run.sh` or a root `docker-compose.yml`, or say on `projects.md` that a service added after the upgrade runs only with `ankka local`.
@@ -62,18 +62,18 @@ The findings below lean toward the paths the offline suites do not reach: hostin
   - **Suggestion:** make the row `sbt Docker/publishLocal`, `ankka local up` (and `ankka local run <service>` for one from source), then `just docs-sync`.
   - Resolved: the row now says `sbt Docker/publishLocal`, `ankka local up`, and `--without` with `local run` for one from source; copies synced, 7ea4b053a
 
-- `cli/src/main/scala/com/thinkmorestupidless/ankka/cli/local/LocalState.scala:50` — issue (non-blocking): an unreadable `state.json` is silently replaced with an empty state.
+- `cli/src/main/scala/ankka/cli/local/LocalState.scala:50` — issue (non-blocking): an unreadable `state.json` is silently replaced with an empty state.
   - **What happens:** the next `up` chooses new observability ports and new secret keys. The services' databases are kept, so a secret store written under the old `ANKKA_SECRET_KEY` becomes unreadable with nothing said. The class's own doc says "a secret store reads what it kept".
   - **Suggestion:** refuse with a line naming the file. Something like: `.ankka/local/state.json is not readable: <why>; ankka local down --volumes removes it with what was recorded`. Treat it as a first-tier problem.
   - Resolved: an unreadable state is refused before anything starts, naming the file and `down --volumes`, never replaced (the person chose this; contracts/cli.md gained the row); scripted case added, e0d9917c1
 
-- `cli/src/main/scala/com/thinkmorestupidless/ankka/cli/local/LocalPlan.scala:164` — issue (non-blocking): only the ports the descriptors name are checked for being taken.
+- `cli/src/main/scala/ankka/cli/local/LocalPlan.scala:164` — issue (non-blocking): only the ports the descriptors name are checked for being taken.
   - **What happens:** the ports `state.json` chose once (Postgres, Kafka, each observability port, a companion's unnamed ports) are never re-checked. Once another program holds one, `up` fails part-way with Docker's "port is already allocated", after the database server may already have started.
   - **Why it matters:** FR-010 asks for the ports to be checked before anything starts.
   - **Suggestion:** pass every port of `state.ports` through `machine.holder` in `problems`, and keep `Ours` exempt.
   - Resolved: every port the state chose once (Postgres, Kafka, observability, a companion's) is checked before anything starts, unless what it was chosen for holds it; contract row widened; scripted case added, e0d9917c1
 
-- `cli/src/main/scala/com/thinkmorestupidless/ankka/cli/local/LocalLogs.scala:46` — issue (non-blocking) (if-minor): `--follow` follows the last container in the `"" , "-app", "-module"` order, not "the platform's", which the comment says.
+- `cli/src/main/scala/ankka/cli/local/LocalLogs.scala:46` — issue (non-blocking) (if-minor): `--follow` follows the last container in the `"" , "-app", "-module"` order, not "the platform's", which the comment says.
   - **What happens:** for a module service the last container is `<name>-module`, which has already exited, so `ankka local logs <wasm> --follow` returns at once. For a process service it follows the program, not the sidecar.
   - **Suggestion:** follow the hosting's main container, which is `name` for every hosting. Or order the suffixes per hosting as `containerNames` does.
   - Resolved: `--follow` follows the container named for the service, after the others' logs so far; module case added, 95e316bf1
@@ -90,7 +90,7 @@ The findings below lean toward the paths the offline suites do not reach: hostin
 
 ## Nits
 
-- `modules/core/src/main/scala/com/thinkmorestupidless/ankka/core/TopicDeclarations.scala:30` — nitpick (non-blocking): compaction can be said two ways, `"compacted": true` and `"cleanup": "compact"`.
+- `modules/core/src/main/scala/ankka/core/TopicDeclarations.scala:30` — nitpick (non-blocking): compaction can be said two ways, `"compacted": true` and `"cleanup": "compact"`.
   - **Where it shows:** the two new examples use one each: `local-projects.md` uses `compacted`, `topics.md` uses `cleanup`. `TopicsCommand.unchanged` compares `request.compacted == listed.compacted` (`TopicsCommand.scala:169`), so a file that says only `cleanup: compact` is sent and reported "declared" on every `apply`.
   - **Suggestion:** use one form in both pages. Either refuse the redundant pair or normalise the two before comparing.
   - Resolved: once `cleanup` is given it says the compaction, so `topics apply` no longer compares the `compacted` flag; TopicsApplySuite case red without it, db197c38d. Both pages keep their form: `--compacted` is the documented short form
@@ -100,14 +100,14 @@ The findings below lean toward the paths the offline suites do not reach: hostin
   - Resolved: the line names the CLI's `ankka/ddl` resource, 2865fbedb
 - `docs/build/local-projects.md:170` — suggestion: "A project made outside the template" should tell such a project to ignore `.ankka/`. `state.json` holds each service's secret key, and only the template's `.gitignore` ignores it today.
   - Resolved: the section asks a project to ignore `.ankka/` and says why, 7ea4b053a
-- `cli/src/main/scala/com/thinkmorestupidless/ankka/cli/local/LocalStatus.scala:22` — nitpick (non-blocking): `status` does not ask `engine.available`. With Docker stopped, `ps` answers empty and every service is "not running", with exit 0. `up`, `run` and `down` say "docker is not running on this machine".
+- `cli/src/main/scala/ankka/cli/local/LocalStatus.scala:22` — nitpick (non-blocking): `status` does not ask `engine.available`. With Docker stopped, `ps` answers empty and every service is "not running", with exit 0. `up`, `run` and `down` say "docker is not running on this machine".
   - Declined: contracts/cli.md says status exits 1 only when the project cannot be read; with Docker stopped it says every service is not running, which is true, and a contract change is not worth a nit
-- `cli/src/main/scala/com/thinkmorestupidless/ankka/cli/local/ConsoleEntries.scala:78` — nitpick (non-blocking): `sourceRun` matches unowned entries by service name alone. A service of another project with the same name, run from source, makes this project refuse its port with "it is running from its source". Matching the entry's `project` (or its port) would make that true.
+- `cli/src/main/scala/ankka/cli/local/ConsoleEntries.scala:78` — nitpick (non-blocking): `sourceRun` matches unowned entries by service name alone. A service of another project with the same name, run from source, makes this project refuse its port with "it is running from its source". Matching the entry's `project` (or its port) would make that true.
   - Left: nit. The runtime's console entry carries no project, so matching on it needs a runtime change outside this feature
 
 ## Questions
 
-- `cli/src/main/scala/com/thinkmorestupidless/ankka/cli/local/LocalPlan.scala:349` — question: does `ankka local up` refuse after an `ankka local run` of a process service has ended?
+- `cli/src/main/scala/ankka/cli/local/LocalPlan.scala:349` — question: does `ankka local up` refuse after an `ankka local run` of a process service has ended?
   - **What I read:** `run` brings up `<name>-sidecar`, which publishes the service's HTTP and observability ports, and leaves it running when the process ends. It is in the document, so it is never an orphan. A later plain `up` selects `name`. `Machines.holder` does not count `<name>-sidecar` as `Ours`, because `ours` keys on the service name. The port is therefore held by "something on this machine" and the service is refused until `down`.
   - **What would settle it:** a `LocalCommandSuite` case of run, then end, then `up`. If the refusal is real, stop `<name>-sidecar` when the run ends, or count it as the service's own container.
   - Resolved: yes, it was refused. A running `<name>-sidecar` now counts as the service's own port, and `up` stops it before the service's containers start; scripted case added, 68cd098e9
@@ -115,19 +115,19 @@ The findings below lean toward the paths the offline suites do not reach: hostin
   - **Why I ask:** the SDKs bind `ANKKA_PROCESS_PORT` on loopback (`service.ts:413`, `service.py:223`). The sidecar container dials `host.docker.internal:<port>`, which on Linux is the bridge gateway and cannot reach a loopback-only listener. The old template's compose had the same shape, so this may be pre-existing. CI's `LocalUpSuite` covers process hosting only inside the pod-like namespace, not from source.
   - **What would settle it:** either a Linux run, or a limitations line saying that from source on Linux the process must bind every interface.
   - Answered: not on Linux. The SDKs listen on 127.0.0.1 by default, as the reviewer read; limitations.md now says a process run from source on Linux must listen on every interface, 7ea4b053a
-- `cli/src/main/scala/com/thinkmorestupidless/ankka/cli/local/LocalPlan.scala:168` — question: is refusing a plain `ankka local up` while a service runs from its source what FR-007 means?
+- `cli/src/main/scala/ankka/cli/local/LocalPlan.scala:168` — question: is refusing a plain `ankka local up` while a service runs from its source what FR-007 means?
   - **What I read:** the refusal names the service and says it runs from source, which is honest. FR-007 reads as "start what is not running", and treating that service as one of the project's (US5) would suggest leaving it out implicitly with a notice.
   - Answered: yes. contracts/cli.md names that refusal (`; it is running from its source`); leaving the service out silently would hide that the developer's own process holds the port, and `--without` says it in one word
-- `cli/src/main/scala/com/thinkmorestupidless/ankka/cli/local/LocalUp.scala:404` — question: should `movable` handle the case where both versions are development builds?
+- `cli/src/main/scala/ankka/cli/local/LocalUp.scala:404` — question: should `movable` handle the case where both versions are development builds?
   - **What I read:** `movable` accepts a development version only as the new one. When both the old and the new are development builds with different versions (`Release.parse` is `None` for both), the database is refused and the developer is told to drop it. That case looks reachable for a development CLI whose descriptor names no runtime.
   - **The answer that resolves it:** either "a descriptor always names a runtime", or treating the new development build as newest in that case too.
   - Resolved: a development build is taken as newest after another development build too; case added, f823cb546
 
 ## Praise
 
-- `cli/src/main/scala/com/thinkmorestupidless/ankka/cli/local/LocalPlan.scala` — praise: the whole command is a pure plan with a single executor behind the `Engine` seam. This is the family's "effects are inert data" principle applied to Docker, and it is what lets `LocalCommandSuite` prove ordering, refusals and the never-printed values offline.
-- `controlplane/src/test/scala/com/thinkmorestupidless/ankka/controlplane/ProxyEnvironmentSuite.scala` — praise: the proxy's local mode drops TLS and admits every caller, and the new case pins that the operator never sets `ANKKA_PROXY_LOCAL` or `ANKKA_PROXY_LOCAL_SERVICES`. That is the right guard for a switch in a production image.
-- `modules/core/src/main/scala/com/thinkmorestupidless/ankka/core/TopicDeclarations.scala` — praise: one strict file is read by the check, by `local up` and by `topics apply`, and it is held to `ProjectTopics.problems`, the control plane's own rules. The machine and the installation cannot drift apart.
+- `cli/src/main/scala/ankka/cli/local/LocalPlan.scala` — praise: the whole command is a pure plan with a single executor behind the `Engine` seam. This is the family's "effects are inert data" principle applied to Docker, and it is what lets `LocalCommandSuite` prove ordering, refusals and the never-printed values offline.
+- `controlplane/src/test/scala/ankka/controlplane/ProxyEnvironmentSuite.scala` — praise: the proxy's local mode drops TLS and admits every caller, and the new case pins that the operator never sets `ANKKA_PROXY_LOCAL` or `ANKKA_PROXY_LOCAL_SERVICES`. That is the right guard for a switch in a production image.
+- `modules/core/src/main/scala/ankka/core/TopicDeclarations.scala` — praise: one strict file is read by the check, by `local up` and by `topics apply`, and it is held to `ProjectTopics.problems`, the control plane's own rules. The machine and the installation cannot drift apart.
 - `.claude/rules/control-plane.md` — praise: each trap is dated the day it cost time: the `SO_REUSEADDR` free-port check, `sbt --client -D`, the 200 for an empty GET, and `--without` having to stop the container. Each one explains a line of code that would otherwise look arbitrary.
 
 ## Out of scope
@@ -195,7 +195,7 @@ The findings below lean toward the paths the offline suites do not reach: hostin
 
 ## Blocking
 
-- `cli/src/main/scala/com/thinkmorestupidless/ankka/cli/local/LocalUp.scala:314` with `:177` — issue (blocking): a plain `ankka local up` while `ankka local run billing` is still running a process service now stops that run's sidecar and starts `billing` from its image in its place, with nothing said.
+- `cli/src/main/scala/ankka/cli/local/LocalUp.scala:314` with `:177` — issue (blocking): a plain `ankka local up` while `ankka local run billing` is still running a process service now stops that run's sidecar and starts `billing` from its image in its place, with nothing said.
   - **What happens:** `ours` counts billing's ports as the project's own whenever `billing-sidecar` runs, whether or not the developer's process is still alive. The run's console entry is written by the command with an owner, so `sourceRun` does not see it and no `FromSource` refusal is reached. `stateTaken` exempts the sidecar's owner as well. `start` then puts `billing-sidecar` in `leaving`, stops it, and brings `billing` up on the same ports. The developer's foreground process loses its sidecar.
   - **Second path, same cause:** a second `ankka local run billing` during the first stops the first run's sidecar. `ForRun`'s `plan.services` is `Vector(billing)`, and `LocalRun` checks only for a running `billing` container, not `billing-sidecar`.
   - **Before this commit:** the port was `Holder.Other`, so both were refused. That is what contracts/cli.md and the first round's FR-007 answer say should happen.
@@ -210,35 +210,35 @@ The findings below lean toward the paths the offline suites do not reach: hostin
 
 ## Should fix
 
-- `cli/src/main/scala/com/thinkmorestupidless/ankka/cli/local/LocalUp.scala:185` — issue (non-blocking): after an ended run, the `up` that stops `billing-sidecar` also prints `"billing-sidecar" is no longer in the context map; it is stopped, and its database is kept`. That is false: `billing` is in the map and the sidecar has no database of its own.
+- `cli/src/main/scala/ankka/cli/local/LocalUp.scala:185` — issue (non-blocking): after an ended run, the `up` that stops `billing-sidecar` also prints `"billing-sidecar" is no longer in the context map; it is stopped, and its database is kept`. That is false: `billing` is in the map and the sidecar has no database of its own.
   - **What happens:** `gone` is every container in `before` that the plain plan's document does not hold. The run's sidecar is only in a `ForRun` document.
   - **Suggestion:** compute `gone` without the containers already in `leaving` (or without every `sidecarKey`). Make the new case "after a process service ran from its source, up brings it up from its image" assert that `err` is empty.
   - Resolved: a run's sidecar is not counted among what the map dropped, so no notice is printed for it; asserted in the ended-run case, e5940e019
-- `cli/src/main/scala/com/thinkmorestupidless/ankka/cli/local/LocalStatus.scala:65` — issue (non-blocking): now that a web-hosted service can be "ready", `status` writes it a console entry. The entry points at the observability port `state.json` chose for it, which the proxy does not serve.
+- `cli/src/main/scala/ankka/cli/local/LocalStatus.scala:65` — issue (non-blocking): now that a web-hosted service can be "ready", `status` writes it a console entry. The entry points at the observability port `state.json` chose for it, which the proxy does not serve.
   - **What happens:** `LocalPlan.entries` leaves web-hosted services out on purpose, and limitations.md says the console does not list them. `LocalSource` keeps an owned entry that does not answer, so the console would show a web service that never answers.
   - **Suggestion:** filter `isWebHosted` out of the rows written here, as `entries` does. Extend the new status case to assert that no `<project>.billing.json` entry is written.
   - Resolved: status writes no console entry for a web-hosted service; asserted in the web status case, e5940e019
 
 ## Nits
 
-- `cli/src/main/scala/com/thinkmorestupidless/ankka/cli/local/Compose.scala:72` — nitpick (non-blocking): `volumes` and `image` are not escaped. A companion's volume in `local.json`, or a project directory, holding `$` would still be interpolated, though the doc comment says each `$` is escaped. Escape `volumes` too, or narrow the comment.
+- `cli/src/main/scala/ankka/cli/local/Compose.scala:72` — nitpick (non-blocking): `volumes` and `image` are not escaped. A companion's volume in `local.json`, or a project directory, holding `$` would still be interpolated, though the doc comment says each `$` is escaped. Escape `volumes` too, or narrow the comment.
   - Resolved: `image` and `volumes` are escaped too, 015d4e96f
-- `cli/src/main/scala/com/thinkmorestupidless/ankka/cli/local/LocalUp.scala:99` — nitpick (non-blocking): the chosen-port check has two gaps, both cheap to close in the same expression.
+- `cli/src/main/scala/ankka/cli/local/LocalUp.scala:99` — nitpick (non-blocking): the chosen-port check has two gaps, both cheap to close in the same expression.
   - It leaves out `processPorts`. The sidecar's call-back port is published by `local run`, so a held one still fails part-way at Docker's refusal.
   - It includes a web-hosted service's observability port, which is never published, so an unrelated holder of that port refuses `up` for no reason.
   - Resolved in part: a web service's observability port is no longer checked, e5940e019. Left: `processPorts` are a run's, and the run's own start meets a held one
 
 ## Questions
 
-- `cli/src/main/scala/com/thinkmorestupidless/ankka/cli/local/LocalUp.scala:432` — question: `(None, Some(_))` is still refused. A database a development build made, opened next by a released CLI, is refused with the `dropdb` line. This happens, for example, to someone who builds from `main` and then installs the next release. Is that intended? The answer that settles it is either "yes, a release after a development build is a drop", said in local-projects.md, or treating a release as movable from any development build of the same major.
+- `cli/src/main/scala/ankka/cli/local/LocalUp.scala:432` — question: `(None, Some(_))` is still refused. A database a development build made, opened next by a released CLI, is refused with the `dropdb` line. This happens, for example, to someone who builds from `main` and then installs the next release. Is that intended? The answer that settles it is either "yes, a release after a development build is a drop", said in local-projects.md, or treating a release as movable from any development build of the same major.
   - Answered: intended. A development build's schema may be ahead of any release, so a released CLI refuses its database and says to drop it, the safe direction; only a contributor running a CLI built from source meets it
-- `cli/src/main/scala/com/thinkmorestupidless/ankka/cli/local/LocalStatus.scala:40` — thought: while a process service runs from its source, `status` reports it "not running". The service's own container is not there, and the run's entry is owned, so `fromSource` is false. This predates the round. It falls out of the same "is the run still going" test the Blocking fix needs, if that test is shared.
+- `cli/src/main/scala/ankka/cli/local/LocalStatus.scala:40` — thought: while a process service runs from its source, `status` reports it "not running". The service's own container is not there, and the run's entry is owned, so `fromSource` is false. This predates the round. It falls out of the same "is the run still going" test the Blocking fix needs, if that test is shared.
   - Left: a thought on behaviour from before this round, noted for a follow-up
 
 ## Praise
 
-- `cli/src/main/scala/com/thinkmorestupidless/ankka/cli/local/LocalPlan.scala:231` — praise: `readyCheck` as one function for `up` and `status` removes the disagreement for good, not just for web hosting.
-- `cli/src/test/scala/com/thinkmorestupidless/ankka/cli/LocalCommandSuite.scala` — praise: each fix came with a case that fails without it. The movable table, the unreadable-state case (which checks the file is untouched and no `up` was called) and the companion-port case are all small and state-based.
+- `cli/src/main/scala/ankka/cli/local/LocalPlan.scala:231` — praise: `readyCheck` as one function for `up` and `status` removes the disagreement for good, not just for web hosting.
+- `cli/src/test/scala/ankka/cli/LocalCommandSuite.scala` — praise: each fix came with a case that fails without it. The movable table, the unreadable-state case (which checks the file is untouched and no `up` was called) and the companion-port case are all small and state-based.
 
 ## Checks applied
 

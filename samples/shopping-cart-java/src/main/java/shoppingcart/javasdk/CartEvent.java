@@ -1,6 +1,6 @@
 package shoppingcart.javasdk;
 
-import com.thinkmorestupidless.ankka.javasdk.codec.Manifest;
+import ankka.javasdk.codec.Manifest;
 
 // docs:start events
 /** What happened to a cart: the journal holds these, as the Scala cart's journal does. */

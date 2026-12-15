@@ -283,7 +283,7 @@ third round found nothing above LOW.
   never as a bullet, so it is no finding. With these rules every review on disk reads as finished,
   and the two should-fix findings that were declined (061's and 065's) are named.
   `MergeGateSuite` reads every review under `specs/`.
-- **T025, the scratch repository** (2026-12-02). `thinkmorestupidless/merge-policy-scratch`,
+- **T025, the scratch repository** (2026-12-02). `ankka-cloud/merge-policy-scratch`,
   private, from `ankka init --project --services orders,stock` with this branch's extension,
   skills and `gate.yml`. `main` requires the `gate` check, branches up to date, admins included;
   merge-when-ready allowed, squash only. One signer, "Scratch Signer", with a key made for it and
@@ -306,7 +306,7 @@ third round found nothing above LOW.
     off again and the steps started again: merged at 1160744.
   - (d) #6, a change to `.github/workflows/deploy.yml`: held with `protected-path`. Labelled
     `read-by-a-person` by hand, the check went green, its log saying the reason and `marked read
-    by thinkmorestupidless (label read-by-a-person)`; the steps started again ran the gate on the
+    by a person (label read-by-a-person)`; the steps started again ran the gate on the
     checkout, still held, and did not ask for the merge.
   - (e) #8 and #7, two signed-off changes at once: #8 merged; #7, behind, was brought up to date
     by merging `main` in and merged at 70bb936. Its first attempt found a defect (below).

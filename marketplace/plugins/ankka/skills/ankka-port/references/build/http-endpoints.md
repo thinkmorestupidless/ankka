@@ -23,10 +23,10 @@ whole endpoint, the same routes in each language:
 package shoppingcart.api
 
 import com.github.plokhotnyuk.jsoniter_scala.core.{JsonValueCodec, writeToString}
-import com.thinkmorestupidless.ankka.core.{Codecs, EntityId}
-import com.thinkmorestupidless.ankka.http.*
-import com.thinkmorestupidless.ankka.http.openapi.Description
-import com.thinkmorestupidless.ankka.sdk.ComponentClient
+import ankka.core.{Codecs, EntityId}
+import ankka.http.*
+import ankka.http.openapi.Description
+import ankka.sdk.ComponentClient
 import shoppingcart.application.ShoppingCartEntity
 import shoppingcart.domain.{LineItem, ShoppingCart}
 
@@ -124,23 +124,23 @@ final class ShoppingCartEndpoint(client: ComponentClient) extends HttpEndpoint("
 ```java
 package shoppingcart.javasdk;
 
-import com.thinkmorestupidless.ankka.javasdk.Done;
-import com.thinkmorestupidless.ankka.javasdk.annotations.Answers;
-import com.thinkmorestupidless.ankka.javasdk.annotations.Body;
-import com.thinkmorestupidless.ankka.javasdk.annotations.BodyShape;
-import com.thinkmorestupidless.ankka.javasdk.annotations.Delete;
-import com.thinkmorestupidless.ankka.javasdk.annotations.Get;
-import com.thinkmorestupidless.ankka.javasdk.annotations.Post;
-import com.thinkmorestupidless.ankka.javasdk.annotations.ReadsQuery;
-import com.thinkmorestupidless.ankka.javasdk.annotations.Refuses;
-import com.thinkmorestupidless.ankka.javasdk.annotations.Summary;
-import com.thinkmorestupidless.ankka.javasdk.annotations.Tag;
-import com.thinkmorestupidless.ankka.javasdk.client.EntityRef;
-import com.thinkmorestupidless.ankka.javasdk.http.Acl;
-import com.thinkmorestupidless.ankka.javasdk.http.HttpEndpoint;
-import com.thinkmorestupidless.ankka.javasdk.http.Problem;
-import com.thinkmorestupidless.ankka.javasdk.http.ProblemException;
-import com.thinkmorestupidless.ankka.javasdk.http.Response;
+import ankka.javasdk.Done;
+import ankka.javasdk.annotations.Answers;
+import ankka.javasdk.annotations.Body;
+import ankka.javasdk.annotations.BodyShape;
+import ankka.javasdk.annotations.Delete;
+import ankka.javasdk.annotations.Get;
+import ankka.javasdk.annotations.Post;
+import ankka.javasdk.annotations.ReadsQuery;
+import ankka.javasdk.annotations.Refuses;
+import ankka.javasdk.annotations.Summary;
+import ankka.javasdk.annotations.Tag;
+import ankka.javasdk.client.EntityRef;
+import ankka.javasdk.http.Acl;
+import ankka.javasdk.http.HttpEndpoint;
+import ankka.javasdk.http.Problem;
+import ankka.javasdk.http.ProblemException;
+import ankka.javasdk.http.Response;
 
 /**
  * The cart over HTTP, route for route as the Scala cart serves it. Every route carries the route
@@ -1047,7 +1047,7 @@ admits a request only when it carries a token one of them signed. Add the module
 **Scala**
 
 ```scala
-"com.thinkmorestupidless" %% "ankka-auth-oidc" % ankkaVersion
+"cloud.ankka" %% "ankka-auth-oidc" % ankkaVersion
 ```
 
 and declare the access rule with `Oidc.authenticate()`, which reads the issuers from the service's

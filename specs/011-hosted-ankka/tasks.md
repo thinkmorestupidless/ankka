@@ -19,7 +19,7 @@ foundational phase; US3 and US4 are P2 and independent of everything but the fou
 ## Path Conventions
 
 Multi-module sbt build at the repository root: `controlplane-api/`, `controlplane/`, `cli/`,
-`docs/`, `build.sbt`. Package root `com.thinkmorestupidless.ankka`, written `…` below.
+`docs/`, `build.sbt`. Package root `ankka`, written `…` below.
 
 ---
 
@@ -186,7 +186,7 @@ depending on the one artifact compiles `ServiceSpec.problems` with no Pekko on t
       doc comment to say it is published for clients of the control plane (the product's
       provisioner is the first) and still depends on `core` only; update the `templateArtifacts`
       comment ("six of the seven — the template is a service and does not need the wire library").
-      Verify with `sbt publishLocal` and `ls ~/.ivy2/local/com.thinkmorestupidless/` (FR-013,
+      Verify with `sbt publishLocal` and `ls ~/.ivy2/local/cloud.ankka/` (FR-013,
       FR-015).
 - [x] T021 [US3] Prove the dependency edge: `sbt 'show controlPlaneApi/libraryDependencies'` and
       `sbt 'controlPlaneApi/dependencyTree'` (or `evicted`) show `ankka-core` and jsoniter and no

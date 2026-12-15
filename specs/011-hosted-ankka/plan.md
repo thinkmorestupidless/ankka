@@ -95,12 +95,12 @@ specs/011-hosted-ankka/
 ### Source Code (repository root)
 
 ```text
-controlplane-api/src/main/scala/com/thinkmorestupidless/ankka/controlplane/api/
+controlplane-api/src/main/scala/ankka/controlplane/api/
 └── descriptors.scala                  # CreateOrganization.owner, Owner
 
 controlplane/src/main/
 ├── resources/reference.conf           # ankka.controlplane.organizations { creation, signup-url }
-└── scala/com/thinkmorestupidless/ankka/controlplane/
+└── scala/ankka/controlplane/
     ├── ControlPlane.scala             # endpoints(..., policy), builder loads it
     ├── api/OrganizationEndpoint.scala # policy check, owner check, create-for-owner
     ├── auth/Authorization.scala       # administrator(principal): Metadata
@@ -110,7 +110,7 @@ controlplane/src/main/
     ├── domain/model.scala             # onCreated(name, creator, at, owner)
     └── tenancy/OrganizationPolicy.scala       # new: the policy and its loader
 
-controlplane/src/test/scala/com/thinkmorestupidless/ankka/controlplane/
+controlplane/src/test/scala/ankka/controlplane/
 ├── OrganizationPolicySuite.scala          # new: from(config), both values, refusal
 ├── OrganizationCreationPolicySuite.scala  # new: HTTP, restricted policy
 ├── AuthorizationMatrixSuite.scala         # owner scenarios under the default policy
@@ -119,7 +119,7 @@ controlplane/src/test/scala/com/thinkmorestupidless/ankka/controlplane/
 ├── ControlPlaneRoutesReferenceSuite.scala # regenerated table (no route added; prose changes)
 └── EndToEndClusterSuite.scala             # the spoke case
 
-cli/src/main/scala/com/thinkmorestupidless/ankka/cli/
+cli/src/main/scala/ankka/cli/
 ├── Main.scala                         # --owner, --owner-email, --owner-name
 └── ControlPlaneClient.scala           # createOrganization(id, name, owner)
 

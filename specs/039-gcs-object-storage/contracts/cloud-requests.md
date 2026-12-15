@@ -39,7 +39,7 @@ All in the project's namespace, owned by the `AnkkaService`, `spec.provider` cop
 | `bucket` | `ANKKA_S3_BUCKET`, `status.objectStorage.bucket`, the credential request |
 | `location` | `status.objectStorage.location` |
 
-Annotation `ankka.thinkmorestupidless.com/settings-generation`: the `objectStorageSettingsGeneration`
+Annotation `ankka.cloud/settings-generation`: the `objectStorageSettingsGeneration`
 the `softDeleteDays` and `kmsKey` were last taken at.
 
 ### `<service>-storage-credential` (`bucket-credential`)

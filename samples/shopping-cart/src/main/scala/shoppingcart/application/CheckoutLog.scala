@@ -1,8 +1,8 @@
 package shoppingcart.application
 
-import com.thinkmorestupidless.ankka.core.*
-import com.thinkmorestupidless.ankka.core.Serializers.given
-import com.thinkmorestupidless.ankka.sdk.*
+import ankka.core.*
+import ankka.core.Serializers.given
+import ankka.sdk.*
 import shoppingcart.domain.CheckoutRecord
 
 /**

@@ -77,14 +77,14 @@ specs/063-new-version-notice/
 ### Source Code (repository root)
 
 ```text
-cli/src/main/scala/com/thinkmorestupidless/ankka/cli/
+cli/src/main/scala/ankka/cli/
 ├── ReleaseCheck.scala          # new: Release, LatestRelease, RememberedCheck, the rules, read, file
 ├── Main.run                    # start the read, give the notice; `version` reads at once
 └── mcp/
     ├── McpServer.scala         # instructions take a ReleaseStatus
     ├── AnkkaTools.scala        # whoami, installation_status, search_docs, read_doc
     └── ReleaseStatus.scala     # new: the server's view, refreshed daily
-cli/src/test/scala/com/thinkmorestupidless/ankka/cli/
+cli/src/test/scala/ankka/cli/
 ├── ReleaseCheckSuite.scala     # new
 ├── DocsBundleSuite.scala       # new
 └── McpServerSuite.scala        # extended

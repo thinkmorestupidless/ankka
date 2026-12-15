@@ -231,7 +231,7 @@ kubectl create namespace ankka-controlplane --dry-run=client -o yaml | kubectl a
 # Once, and only when the running template predates the transport label.
 if kubectl -n ankka-controlplane get deployment ankka-controlplane >/dev/null 2>&1; then
   transport="$(kubectl -n ankka-controlplane get deployment ankka-controlplane \
-    -o jsonpath='{.spec.template.metadata.labels.ankka\.thinkmorestupidless\.com/transport}')"
+    -o jsonpath='{.spec.template.metadata.labels.ankka\.cloud/transport}')"
   if [[ "$transport" != "tls" ]]; then
     echo "==> the control plane predates mutual TLS: stopping its instances before applying, once"
     kubectl -n ankka-controlplane delete deployment ankka-controlplane --wait=true

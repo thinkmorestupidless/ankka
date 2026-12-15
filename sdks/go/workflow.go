@@ -7,9 +7,9 @@ import (
 	"sync"
 	"time"
 
-	"github.com/thinkmorestupidless/ankka-go/internal/kit"
-	"github.com/thinkmorestupidless/ankka-go/internal/pb"
-	"github.com/thinkmorestupidless/ankka-go/internal/server"
+	"github.com/ankka-cloud/ankka-go/internal/kit"
+	"github.com/ankka-cloud/ankka-go/internal/pb"
+	"github.com/ankka-cloud/ankka-go/internal/server"
 )
 
 // WorkflowComponent is a workflow's declaration: its id, its empty state, its steps and its

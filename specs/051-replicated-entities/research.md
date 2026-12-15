@@ -2,7 +2,7 @@
 
 Every unknown the technical context raised, resolved against the code as it is on
 `051-replicated-entities` (main at 5f1474a8). File references are to that tree. The spike that
-decided the shape is `modules/testkit/src/test/scala/com/thinkmorestupidless/ankka/testkit/ReplicationOrderSpike.scala`.
+decided the shape is `modules/testkit/src/test/scala/ankka/testkit/ReplicationOrderSpike.scala`.
 
 ## R1. Why not Pekko's replicated event sourcing
 

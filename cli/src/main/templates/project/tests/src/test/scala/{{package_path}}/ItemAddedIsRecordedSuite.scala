@@ -2,9 +2,9 @@ package {{package}}
 
 import {{package}}.{{first_pkg}}.{{First}}Service
 import {{package}}.{{second_pkg}}.{{Second}}Service
-import com.thinkmorestupidless.ankka.http.HttpServer
-import com.thinkmorestupidless.ankka.runtime.{InMemoryBroker, ProjectionRuntime, ServiceIdentity}
-import com.thinkmorestupidless.ankka.testkit.AnkkaTestKit
+import ankka.http.HttpServer
+import ankka.runtime.{InMemoryBroker, ProjectionRuntime, ServiceIdentity}
+import ankka.testkit.AnkkaTestKit
 
 import java.net.URI
 import java.net.http.{HttpClient, HttpRequest, HttpResponse}

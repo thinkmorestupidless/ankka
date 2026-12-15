@@ -115,12 +115,12 @@ specs/008-authenticated-control-plane/
 ### Source Code (repository root)
 
 ```text
-modules/http/src/main/scala/com/thinkmorestupidless/ankka/http/
+modules/http/src/main/scala/ankka/http/
 ├── HttpEndpoint.scala          # Acl.Authenticate, AuthDecision, Principal (R7)
 ├── RequestContext.scala        # + principal: Option[Principal]
 └── HttpServer.scala            # 401 with WWW-Authenticate vs 403; principal into the context
 
-controlplane/src/main/scala/com/thinkmorestupidless/ankka/controlplane/
+controlplane/src/main/scala/ankka/controlplane/
 ├── auth/
 │   ├── AuthConfig.scala        # issuer, jwks-url, audience, client-id; refuses to start unset
 │   ├── TokenVerifier.scala     # nimbus: JWKS cache + refresh, checks (R4, R5)
@@ -148,7 +148,7 @@ controlplane-api/src/main/scala/.../controlplane/api/descriptors.scala
                                     # Member, Invitation, Whoami, AuthDiscovery, HistoryEntry,
                                     # ServiceLifecycle.Suspended, OrganizationSummary.disabled
 
-cli/src/main/scala/com/thinkmorestupidless/ankka/cli/
+cli/src/main/scala/ankka/cli/
 ├── Main.scala                  # login, logout, whoami, organizations members …, disable/enable,
 │                               # services history; 401 → "run ankka login"
 ├── Settings.scala              # unchanged shape; token flag semantics documented

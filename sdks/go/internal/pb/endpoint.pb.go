@@ -1230,8 +1230,8 @@ const file_ankka_protocol_v1_endpoint_proto_rawDesc = "" +
 	"\x04Http\x12F\n" +
 	"\x06Handle\x12\x1e.ankka.protocol.v1.HttpRequest\x1a\x1c.ankka.protocol.v1.HttpReply\x12P\n" +
 	"\fHandleStream\x12\x1e.ankka.protocol.v1.HttpRequest\x1a\x1e.ankka.protocol.v1.StreamFrame0\x01\x12M\n" +
-	"\fHandleSocket\x12\x1b.ankka.protocol.v1.SocketIn\x1a\x1c.ankka.protocol.v1.SocketOut(\x010\x01B\xc1\x01\n" +
-	"\x15com.ankka.protocol.v1B\rEndpointProtoP\x01Z3github.com/thinkmorestupidless/ankka-go/internal/pb\xa2\x02\x03APX\xaa\x02\x11Ankka.Protocol.V1\xca\x02\x11Ankka\\Protocol\\V1\xe2\x02\x1dAnkka\\Protocol\\V1\\GPBMetadata\xea\x02\x13Ankka::Protocol::V1b\x06proto3"
+	"\fHandleSocket\x12\x1b.ankka.protocol.v1.SocketIn\x1a\x1c.ankka.protocol.v1.SocketOut(\x010\x01B\xb9\x01\n" +
+	"\x15com.ankka.protocol.v1B\rEndpointProtoP\x01Z+github.com/ankka-cloud/ankka-go/internal/pb\xa2\x02\x03APX\xaa\x02\x11Ankka.Protocol.V1\xca\x02\x11Ankka\\Protocol\\V1\xe2\x02\x1dAnkka\\Protocol\\V1\\GPBMetadata\xea\x02\x13Ankka::Protocol::V1b\x06proto3"
 
 var (
 	file_ankka_protocol_v1_endpoint_proto_rawDescOnce sync.Once

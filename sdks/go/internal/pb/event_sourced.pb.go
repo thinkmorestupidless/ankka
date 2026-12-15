@@ -818,8 +818,8 @@ const file_ankka_protocol_v1_event_sourced_proto_rawDesc = "" +
 	"\x06remove\x18\x02 \x03(\tR\x06removeB\b\n" +
 	"\x06change2c\n" +
 	"\fEventSourced\x12S\n" +
-	"\x06Handle\x12!.ankka.protocol.v1.EventSourcedIn\x1a\".ankka.protocol.v1.EventSourcedOut(\x010\x01B\xc5\x01\n" +
-	"\x15com.ankka.protocol.v1B\x11EventSourcedProtoP\x01Z3github.com/thinkmorestupidless/ankka-go/internal/pb\xa2\x02\x03APX\xaa\x02\x11Ankka.Protocol.V1\xca\x02\x11Ankka\\Protocol\\V1\xe2\x02\x1dAnkka\\Protocol\\V1\\GPBMetadata\xea\x02\x13Ankka::Protocol::V1b\x06proto3"
+	"\x06Handle\x12!.ankka.protocol.v1.EventSourcedIn\x1a\".ankka.protocol.v1.EventSourcedOut(\x010\x01B\xbd\x01\n" +
+	"\x15com.ankka.protocol.v1B\x11EventSourcedProtoP\x01Z+github.com/ankka-cloud/ankka-go/internal/pb\xa2\x02\x03APX\xaa\x02\x11Ankka.Protocol.V1\xca\x02\x11Ankka\\Protocol\\V1\xe2\x02\x1dAnkka\\Protocol\\V1\\GPBMetadata\xea\x02\x13Ankka::Protocol::V1b\x06proto3"
 
 var (
 	file_ankka_protocol_v1_event_sourced_proto_rawDescOnce sync.Once

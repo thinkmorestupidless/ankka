@@ -2,9 +2,9 @@ package $package$.application
 
 import $package$.domain.*
 import $package$.domain.ItemEvent.*
-import com.thinkmorestupidless.ankka.core.*
-import com.thinkmorestupidless.ankka.core.Serializers.given
-import com.thinkmorestupidless.ankka.sdk.*
+import ankka.core.*
+import ankka.core.Serializers.given
+import ankka.sdk.*
 
 /**
  * An event sourced entity: one instance per item id, holding the item's state as the fold of its

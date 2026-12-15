@@ -33,7 +33,7 @@ production change is small, and the tests and pages belong with it.
   session waits behind it" to that sentence (the step search in `ErasureAgentsFeatures` does not
   depend on that sentence).
   Resolved: the sentence now says every other session's compaction waits behind it for the length of the outage, aacc9c17d
-- `controlplane/src/test/scala/com/thinkmorestupidless/ankka/controlplane/ErasureAgentsFeatures.scala:436`
+- `controlplane/src/test/scala/ankka/controlplane/ErasureAgentsFeatures.scala:436`
   — issue (non-blocking) (if-minor): in "a session of an erased data subject is not compacted", the
   step `compaction runs on the session` sends a fourth turn that an erased session answers and does
   not record. So the compactor is given no event of the erased session after the erasure, and the
@@ -48,21 +48,21 @@ production change is small, and the tests and pages belong with it.
   Resolved: the step's wording is the feature's, settled in the design, so it stays; the step now says in a comment that it proves the outcome and `CompactionSuite` the rule, and the PR body says the same, 6aea964ff
 
 ## Nits
-- `modules/testkit/src/test/scala/com/thinkmorestupidless/ankka/testkit/agents/CompactionSteps.scala:295`
+- `modules/testkit/src/test/scala/ankka/testkit/agents/CompactionSteps.scala:295`
   — nitpick (non-blocking): the outage step waits for any captured line that contains
   "keyring is unavailable", from any logger. The scenario's later asserts (no summary before
   recovery, no recorded failure) make it hard for this to pass wrongly. Still, matching that line in
   `capturedWarnings` by the projection's logger name, or by the compactor's component id, would make
   this wait prove the thing its message says.
   Left: nit. The line is a refusal's message logged by whichever restart caught it, so a logger name needs a fresh run of the keyring scenario to pin.
-- `controlplane/src/test/scala/com/thinkmorestupidless/ankka/controlplane/ErasureAgentsFeatures.scala:101`
+- `controlplane/src/test/scala/ankka/controlplane/ErasureAgentsFeatures.scala:101`
   — nitpick (non-blocking): `summaryText` is set by one scenario and never reset in `beforeEach`,
   unlike `long` and the compactor queues. Today nothing reads it across scenarios, but resetting it
   beside `long = Vector.empty` would keep the suite's per-scenario state in one place.
   Resolved: reset in `beforeEach` beside `long`, 6aea964ff
 
 ## Questions
-- `modules/agent/src/main/scala/com/thinkmorestupidless/ankka/agent/compaction.scala:121` — thought:
+- `modules/agent/src/main/scala/ankka/agent/compaction.scala:121` — thought:
   if an erasure lands between `history` and `compact`, the summariser's model has already been sent
   the conversation. The entity's `record` then writes nothing, yet `SessionCompactor.compacted`
   still gains the session id. This race existed before (it needs the history read before the
@@ -70,7 +70,7 @@ production change is small, and the tests and pages belong with it.
   queue overstates. No change asked; a follow-up could have `compact` reply whether anything was
   written.
   Answered: agreed, and the race predates this change. The model call is covered by the page's "beyond an erasure", and `compacted` is a diagnostic queue for tests; a reply from `compact` saying whether it wrote is a follow-up, not this fix.
-- `modules/agent/src/test/scala/com/thinkmorestupidless/ankka/agent/CompactionSuite.scala:106` —
+- `modules/agent/src/test/scala/ankka/agent/CompactionSuite.scala:106` —
   thought: `considered` tells "acted on" from "ignored" by whether `messageContext` throws
   `IllegalStateException` outside a delivery. That relies on the SDK's behaviour, but it fails
   safely: if the behaviour changed, the "considers" case would go red rather than the "ignores"
@@ -79,15 +79,15 @@ production change is small, and the tests and pages belong with it.
   Answered: yes, it fails safely as described: a changed SDK turns the "considers" cases red, never the "ignores" cases green. The existing comment names the dependency; left as it is.
 
 ## Praise
-- `modules/agent/src/main/scala/com/thinkmorestupidless/ankka/agent/SessionMemoryEntity.scala:153`
+- `modules/agent/src/main/scala/ankka/agent/SessionMemoryEntity.scala:153`
   — praise: `opened` is the repository's "one function both sides share" rule applied exactly. The
   entity's replay and the consumer now cannot disagree about what a sealed event holds. The new
   trap in `.claude/rules/agents.md` tells the next consumer of these events to use it.
-- `modules/agent/src/main/scala/com/thinkmorestupidless/ankka/agent/compaction.scala:155` — praise:
+- `modules/agent/src/main/scala/ankka/agent/compaction.scala:155` — praise:
   the warning logs the failure's class and `CommandError` code, never `getMessage` or the throwable.
   The comment says why, and `CompactionSuite` asserts the kind with conversation words planted in
   the message. FR-009 is held by construction, not by convention.
-- `modules/testkit/src/test/scala/com/thinkmorestupidless/ankka/testkit/agents/CompactionSteps.scala:179`
+- `modules/testkit/src/test/scala/ankka/testkit/agents/CompactionSteps.scala:179`
   — praise: before a "not compacted" scenario reads, `compactorPassed` waits for a plain fence
   session written after it to be compacted. So a not-compacted check cannot pass by reading too
   early, which answers CLAUDE.md's "could this pass while false" question directly. The keyring

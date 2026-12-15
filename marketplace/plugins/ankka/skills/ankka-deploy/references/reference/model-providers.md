@@ -22,9 +22,9 @@ of a variable's name with nothing changed. `scripted`, `default`, `name` and `sc
 ## In Scala
 
 A Scala service builds each provider it uses and hands one to the runtime as the default.
-`AnthropicProvider` is in `com.thinkmorestupidless.ankka.agent`, `OpenAiProvider` in
-`com.thinkmorestupidless.ankka.agent.openai`, and `ModelProviders` in
-`com.thinkmorestupidless.ankka.agent.providers`:
+`AnthropicProvider` is in `ankka.agent`, `OpenAiProvider` in
+`ankka.agent.openai`, and `ModelProviders` in
+`ankka.agent.providers`:
 
 | Built with | What it is |
 |---|---|
@@ -42,7 +42,7 @@ starts, and refuses only the work that names the missing one.
 ## In Java and Kotlin
 
 A Java or Kotlin service builds its providers with `ModelProviders`, in
-`com.thinkmorestupidless.ankka.agent.javasdk`, and gives one to the agents module as the default
+`ankka.agent.javasdk`, and gives one to the agents module as the default
 (`Agents.module().withModelProvider(provider)`):
 
 | Built with | What it is |

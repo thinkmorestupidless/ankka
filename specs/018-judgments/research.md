@@ -10,7 +10,7 @@ leaves unverified and which suite pins it.
 ## R1. Placement: a package in `modules/agent`, configured on `AgentRuntime`
 
 **Decision**: Questions, the judgment, the provider seam, the Jev adapter, the scripted provider
-and the judged guardrail live in a new package `com.thinkmorestupidless.ankka.agent.judgment`. The
+and the judged guardrail live in a new package `ankka.agent.judgment`. The
 effect builder is reached from the existing `AgentEffects` (`AgentEffect.scala:113`), the guardrail
 from the existing `Guardrail` companion (`AgentEffect.scala:178`), and the service's default
 provider is set on `AgentRuntime` beside the default model (`AgentRuntime.scala:229`).

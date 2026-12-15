@@ -1,6 +1,6 @@
 # Contract: the Scala API of `ankka-grpc`
 
-What a service's code sees. Package `com.thinkmorestupidless.ankka.grpc`. Types named `io.grpc.*`
+What a service's code sees. Package `ankka.grpc`. Types named `io.grpc.*`
 are grpc-java's; `Acl`, `Caller`, `Principal` and `EndpointClients` are `ankka-http`'s, unchanged.
 Decisions are in [research.md](../research.md) (R3, R5–R7, R13–R15).
 

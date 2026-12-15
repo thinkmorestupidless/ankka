@@ -1,8 +1,8 @@
 package shoppingcart.api
 
-import com.thinkmorestupidless.ankka.core.CommandError
-import com.thinkmorestupidless.ankka.grpc.GrpcClients
-import com.thinkmorestupidless.ankka.http.*
+import ankka.core.CommandError
+import ankka.grpc.GrpcClients
+import ankka.http.*
 import io.grpc.reflection.v1.{
   ServerReflectionGrpc,
   ServerReflectionRequest,

@@ -1,15 +1,15 @@
 package {{package}}
 
-import com.thinkmorestupidless.ankka.javasdk.client.EntityRef
-import com.thinkmorestupidless.ankka.javasdk.http.Acl
-import com.thinkmorestupidless.ankka.javasdk.http.HttpEndpoint
-import com.thinkmorestupidless.ankka.javasdk.http.Problem
-import com.thinkmorestupidless.ankka.javasdk.http.ProblemException
-import com.thinkmorestupidless.ankka.javasdk.spi.RouteRegistrar
-import com.thinkmorestupidless.ankka.kotlin.call
-import com.thinkmorestupidless.ankka.kotlin.dsl.routes
-import com.thinkmorestupidless.ankka.kotlin.getOrNull
-import com.thinkmorestupidless.ankka.kotlin.suspend.invokeSuspending
+import ankka.javasdk.client.EntityRef
+import ankka.javasdk.http.Acl
+import ankka.javasdk.http.HttpEndpoint
+import ankka.javasdk.http.Problem
+import ankka.javasdk.http.ProblemException
+import ankka.javasdk.spi.RouteRegistrar
+import ankka.kotlin.call
+import ankka.kotlin.dsl.routes
+import ankka.kotlin.getOrNull
+import ankka.kotlin.suspend.invokeSuspending
 
 // docs:start endpoint
 /** The cart over HTTP. Each handler suspends while it waits for the cart, holding no thread. */

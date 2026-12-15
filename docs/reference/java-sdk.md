@@ -22,9 +22,9 @@ version, with no Scala suffix:
 
 | Artifact | Holds |
 |---|---|
-| `com.thinkmorestupidless:ankka-java` | the components, effects, clients, endpoints and codec |
-| `com.thinkmorestupidless:ankka-java-testkit` | the component test kits and the whole-service kit, for tests |
-| `com.thinkmorestupidless:ankka-java-agent` | agents, for a service that declares them |
+| `cloud.ankka:ankka-java` | the components, effects, clients, endpoints and codec |
+| `cloud.ankka:ankka-java-testkit` | the component test kits and the whole-service kit, for tests |
+| `cloud.ankka:ankka-java-agent` | agents, for a service that declares them |
 
 Pin the version of the platform you deploy to, and say the same in the descriptor's `runtime`. The SDK needs
 JDK 21 or later. Compile with `-parameters`: an endpoint binds a path parameter to the method parameter of
@@ -72,7 +72,7 @@ A component is a class that extends its kind's base class, annotated `@Component
 takes nothing (an entity's may take its `EntityContext`). Its handlers are methods annotated with their wire
 names; each takes one parameter or none and returns an effect built by `effects()`. A key value entity:
 
-<!-- include: modules/sdk-java/src/test/java/com/thinkmorestupidless/ankka/javasdk/reference/Profile.java#key-value-entity -->
+<!-- include: modules/sdk-java/src/test/java/ankka/javasdk/reference/Profile.java#key-value-entity -->
 ```java
 /** A key value entity holding a name. */
 @ComponentId("profile")
@@ -331,7 +331,7 @@ public class CartRows extends View<CartEvent, CartRows.CartRow> {
 A declared query is SQL over the view's table, each value written `:name`, checked when the service starts.
 A recursive one, and one declared watchable, which selects each row's key beside the row:
 
-<!-- include: modules/sdk-java/src/test/java/com/thinkmorestupidless/ankka/javasdk/reference/TreeRows.java#declared-queries -->
+<!-- include: modules/sdk-java/src/test/java/ankka/javasdk/reference/TreeRows.java#declared-queries -->
 ```java
 /** Every row under the row {@code row}, to any depth, by key: the same in every language. */
 public static final ViewQuery UNDER =
@@ -370,7 +370,7 @@ A view that reads several sources and names its rows by key. Each source is a me
 | Effects | `effects().updateRow(key, row)`, `deleteRow(key)`, `updateRows(map)`, `deleteRows(keys)`, `ignore()`, then `.and(other)` |
 | Querying | `viewClient().forKeyedView(View.class)`, as a view's |
 
-<!-- include: modules/sdk-java/src/test/java/com/thinkmorestupidless/ankka/javasdk/reference/JoinedRows.java#keyed-view -->
+<!-- include: modules/sdk-java/src/test/java/ankka/javasdk/reference/JoinedRows.java#keyed-view -->
 ```java
 @ComponentId("joined-rows")
 public class JoinedRows extends KeyedView<JoinedRows.JoinedRow> {
@@ -425,7 +425,7 @@ public class JoinedRows extends KeyedView<JoinedRows.JoinedRow> {
 | Effects | `effects().publish(message)`, `publish(message, key)`, `publishAll(messages)`, `publishMessages(outgoings)`, `done()`, `ignore()` |
 | One of several messages | `Outgoing.of(payload)`, then `.withKey(key)` and `.withMetadata(name, value)` |
 
-<!-- include: modules/sdk-java/src/test/java/com/thinkmorestupidless/ankka/javasdk/reference/CheckoutFanout.java#consumer -->
+<!-- include: modules/sdk-java/src/test/java/ankka/javasdk/reference/CheckoutFanout.java#consumer -->
 ```java
 @ComponentId("checkout-fanout")
 public class CheckoutFanout extends Consumer<CartEvent, Fanned> {
@@ -480,7 +480,7 @@ A property's value is a `String`, `Boolean`, `Integer`, `Long` or `Double`, or a
 those; anything else, or an element the graph rules refuse, is an `IllegalArgumentException` where it is
 built.
 
-<!-- include: modules/sdk-java/src/test/java/com/thinkmorestupidless/ankka/javasdk/reference/CartGraph.java#graph-consumer -->
+<!-- include: modules/sdk-java/src/test/java/ankka/javasdk/reference/CartGraph.java#graph-consumer -->
 ```java
 @ComponentId("cart-graph")
 public class CartGraph extends GraphConsumer<CartEvent> {
@@ -540,7 +540,7 @@ See [Publish a graph](../build/graph.md).
 | Recovery | `RecoverStrategy.fail()`, `maxRetries(n)`, then `.failoverTo(Step::ref)` |
 | In a step | `currentState()`, `context().componentClient()`, `services()`, `secrets()`, `storage()` |
 
-<!-- include: modules/sdk-java/src/test/java/com/thinkmorestupidless/ankka/javasdk/reference/Checkout.java#workflow -->
+<!-- include: modules/sdk-java/src/test/java/ankka/javasdk/reference/Checkout.java#workflow -->
 ```java
 @ComponentId("checkout")
 public class Checkout extends Workflow<Checkout.CheckoutState> {
@@ -642,7 +642,7 @@ leaves the journal's step name, the `@Step` value, alone. See [Workflows](../bui
 | Effects | `effects().done()`, `error(message)`, `error(problem)` |
 | Scheduling | `timers().schedule(name, delay, Action::ref, input)`, `schedule(name, delay, Action::ref)`, `scheduleRecurring(name, delay, period, Action::ref[, input])`, `cancel(name)`, `exists(name)` |
 
-<!-- include: modules/sdk-java/src/test/java/com/thinkmorestupidless/ankka/javasdk/reference/Reminder.java#timed-action -->
+<!-- include: modules/sdk-java/src/test/java/ankka/javasdk/reference/Reminder.java#timed-action -->
 ```java
 /** A timed action that records on the conformance entity it is given. */
 @ComponentId("reminder")
@@ -680,7 +680,7 @@ See [Timers](../build/timers.md).
 ## Agent
 
 Agents, autonomous agents, judgments and blueprints are in `ankka-java-agent`, package
-`com.thinkmorestupidless.ankka.agent.javasdk`. A service that declares any of them gives the service the
+`ankka.agent.javasdk`. A service that declares any of them gives the service the
 agents module, `Agents.module()`; one that registers an agent without it refuses to start, naming the
 module.
 
@@ -700,7 +700,7 @@ module.
 
 The cart's helper reads a cart through a tool and refunds one only once a person approves:
 
-<!-- include: modules/testkit-java/src/test/java/com/thinkmorestupidless/ankka/javasdk/testkit/kinds/CartHelper.java#agent -->
+<!-- include: modules/testkit-java/src/test/java/ankka/javasdk/testkit/kinds/CartHelper.java#agent -->
 ```java
 /** An agent whose tool reads a cart, one that refunds only once approved, and a guarded handler. */
 @ComponentId("cart-helper")
@@ -765,7 +765,7 @@ A tool runs after the handler has returned, so a tool that calls other component
 when it is built, as `Tools` is here. The service gives the module its default model; an effect that
 names a model with `.model(p)` is answered by that one instead:
 
-<!-- include: modules/testkit-java/src/test/java/com/thinkmorestupidless/ankka/javasdk/testkit/kinds/AgentSamples.java#registration -->
+<!-- include: modules/testkit-java/src/test/java/ankka/javasdk/testkit/kinds/AgentSamples.java#registration -->
 ```java
 /** The cart, the agent that helps with it and the one that answers questions about it. */
 public static ServiceBuilder service(ModelProvider model) {
@@ -779,7 +779,7 @@ public static ServiceBuilder service(ModelProvider model) {
 
 A turn is called by the agent's session id and the handler's method reference:
 
-<!-- include: modules/testkit-java/src/test/java/com/thinkmorestupidless/ankka/javasdk/testkit/kinds/AgentSamples.java#call-agent -->
+<!-- include: modules/testkit-java/src/test/java/ankka/javasdk/testkit/kinds/AgentSamples.java#call-agent -->
 ```java
 /** One turn of the session {@code session}: the model's answer, its tools run on the way. */
 public static String ask(ComponentClient client, String session, String question) {
@@ -790,7 +790,7 @@ public static String ask(ComponentClient client, String session, String question
 `AgentTestKit` runs one turn with no runtime against a scripted model, the tool's calls answered by a
 `TestClient`:
 
-<!-- include: modules/testkit-java/src/test/java/com/thinkmorestupidless/ankka/javasdk/testkit/kinds/AgentSamples.java#unit-test -->
+<!-- include: modules/testkit-java/src/test/java/ankka/javasdk/testkit/kinds/AgentSamples.java#unit-test -->
 ```java
 var model =
     new TestModelProvider()
@@ -831,7 +831,7 @@ and `messages()`, the session's length after the turn. See [Agents](../build/age
 
 A task type's result is a record, whose components are the schema the model is shown:
 
-<!-- include: modules/testkit-java/src/test/java/com/thinkmorestupidless/ankka/javasdk/testkit/kinds/CartTasks.java#task-type -->
+<!-- include: modules/testkit-java/src/test/java/ankka/javasdk/testkit/kinds/CartTasks.java#task-type -->
 ```java
 /** The kinds of work the cart answerer accepts. */
 public final class CartTasks {
@@ -858,7 +858,7 @@ public final class CartTasks {
 }
 ```
 
-<!-- include: modules/testkit-java/src/test/java/com/thinkmorestupidless/ankka/javasdk/testkit/kinds/CartAnswerer.java#agent -->
+<!-- include: modules/testkit-java/src/test/java/ankka/javasdk/testkit/kinds/CartAnswerer.java#agent -->
 ```java
 /**
  * Answers questions about carts, on its own: it is handed a task and works it, iteration by
@@ -916,7 +916,7 @@ public class CartAnswerer extends AutonomousAgent {
 The agents module brings the platform's own components an autonomous agent needs, so registering the
 agent is all a service does. Running a task answers its id at once; anyone holding the id reads its record:
 
-<!-- include: modules/testkit-java/src/test/java/com/thinkmorestupidless/ankka/javasdk/testkit/kinds/AgentSamples.java#run-task -->
+<!-- include: modules/testkit-java/src/test/java/ankka/javasdk/testkit/kinds/AgentSamples.java#run-task -->
 ```java
 /** Starts the work and answers at once, with the task's id. */
 public static String startAnswer(ComponentClient client, String question) {
@@ -931,7 +931,7 @@ public static TaskSnapshot<CartTasks.Answer> answer(ComponentClient client, Stri
 
 In the whole-service kit the scripted model is the module's default, and a task is worked to its end:
 
-<!-- include: modules/testkit-java/src/test/java/com/thinkmorestupidless/ankka/javasdk/testkit/kinds/AgentSamples.java#service-test -->
+<!-- include: modules/testkit-java/src/test/java/ankka/javasdk/testkit/kinds/AgentSamples.java#service-test -->
 ```java
 var model =
     new TestModelProvider()
@@ -962,7 +962,7 @@ See [Autonomous agents](../build/autonomous-agents.md).
 
 Questions are values with wire ids, declared once and asked from any handler:
 
-<!-- include: modules/agent-java/src/test/java/com/thinkmorestupidless/ankka/agent/javasdk/fixtures/Judge.java#questions -->
+<!-- include: modules/agent-java/src/test/java/ankka/agent/javasdk/fixtures/Judge.java#questions -->
 ```java
 public static final ChoiceQuestion<Tone> TONE =
     Question.choice(
@@ -978,7 +978,7 @@ public static final YesNoQuestion ABUSIVE =
     Question.yesNo("abusive", "Is the text abusive?").describing("it is", "it is not");
 ```
 
-<!-- include: modules/agent-java/src/test/java/com/thinkmorestupidless/ankka/agent/javasdk/fixtures/Judge.java#judgment -->
+<!-- include: modules/agent-java/src/test/java/ankka/agent/javasdk/fixtures/Judge.java#judgment -->
 ```java
 @Command("verdict")
 public AgentEffect<Verdict> verdict(String text) {
@@ -1021,7 +1021,7 @@ See [Judgments](../build/judgments.md).
 
 A blueprint and the registry that carries it, a worker listing titles and a handler keeping them:
 
-<!-- include: modules/agent-java/src/test/java/com/thinkmorestupidless/ankka/agent/javasdk/fixtures/Keeper.java#blueprint -->
+<!-- include: modules/agent-java/src/test/java/ankka/agent/javasdk/fixtures/Keeper.java#blueprint -->
 ```java
 public static final Blueprint KEEPER =
     Blueprint.named("keeper")
@@ -1047,7 +1047,7 @@ The registry is built once when the service starts, from a `BlueprintContext` ho
 handler needs; `Agents.module().withBlueprints(Keeper::registry)` gives it to the service. A run is started
 by the blueprint's name with its input as JSON:
 
-<!-- include: modules/agent-java/src/test/java/com/thinkmorestupidless/ankka/agent/javasdk/fixtures/AutonomousCalls.java#run -->
+<!-- include: modules/agent-java/src/test/java/ankka/agent/javasdk/fixtures/AutonomousCalls.java#run -->
 ```java
 public static RunsRef.RunSnapshot keep(ComponentClient client, String runId, String topic) {
   var runs = AgentClients.runs(client);
@@ -1184,7 +1184,7 @@ project's topic is written again under that project's key, as long as the handle
 read rather than making a new one.
 
 `withErasureHandler(handler)` on the builder registers the service's erasure handler, an `ErasureHandler`
-(`com.thinkmorestupidless.ankka.javasdk.erasure`) given an `ErasureContext` and the `DataSubject` and
+(`ankka.javasdk.erasure`) given an `ErasureContext` and the `DataSubject` and
 answering an `ErasureReport`; `bucket.erase(subject)` erases the objects under the subject's prefix and
 answers what `ErasureReport.of` takes. `erasures().ask(subject)` on an endpoint or a consumer, and
 `ctx.erasures()` in the handler, asks for an erasure as the service; `ask(subject, ErasureAsk.inProject(p)
@@ -1199,7 +1199,7 @@ service, so the other service's access rules can admit it by name
 project and `of(project, name)` one of another that has granted this one; an endpoint, a workflow, a
 consumer and a timed action have `services()`, an entity does not.
 
-<!-- include: modules/sdk-java/src/test/java/com/thinkmorestupidless/ankka/javasdk/reference/ConformanceEndpoint.java#service-call -->
+<!-- include: modules/sdk-java/src/test/java/ankka/javasdk/reference/ConformanceEndpoint.java#service-call -->
 ```java
 var client = services().of(service);
 try {

@@ -73,10 +73,10 @@ docker compose up -d
 createdb -h localhost -U ankka fleet_a && createdb -h localhost -U ankka fleet_b   # the DDL from kustomization/components/postgres/ddl/
 ANKKA_INSTALLATION=a ANKKA_DB_NAME=fleet_a ANKKA_HTTP_PORT=9000 ANKKA_CLUSTER_PORT=17355 \
   ANKKA_INSTALLATION_B_DB_HOST=localhost ANKKA_INSTALLATION_B_DB_NAME=fleet_b ANKKA_INSTALLATION_B_DB_PASSWORD=ankka \
-  sbt 'testkit/Test/runMain com.thinkmorestupidless.ankka.testkit.replication.FleetMain'
+  sbt 'testkit/Test/runMain ankka.testkit.replication.FleetMain'
 ANKKA_INSTALLATION=b ANKKA_DB_NAME=fleet_b ANKKA_HTTP_PORT=9001 ANKKA_CLUSTER_PORT=17356 \
   ANKKA_INSTALLATION_A_DB_HOST=localhost ANKKA_INSTALLATION_A_DB_NAME=fleet_a ANKKA_INSTALLATION_A_DB_PASSWORD=ankka \
-  sbt 'testkit/Test/runMain com.thinkmorestupidless.ankka.testkit.replication.FleetMain'
+  sbt 'testkit/Test/runMain ankka.testkit.replication.FleetMain'
 ```
 
 An installation's database is named by `_DB_HOST`; without it the runtime's own transport cannot

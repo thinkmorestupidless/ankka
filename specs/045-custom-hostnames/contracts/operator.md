@@ -31,7 +31,7 @@ kind: Certificate
 metadata:
   name: app.example.com
   namespace: ankka-checkout
-  labels: { ankka.thinkmorestupidless.com/hostname-certificate: "true", <the service labels> }
+  labels: { ankka.cloud/hostname-certificate: "true", <the service labels> }
   ownerReferences: [the AnkkaService]
 spec:
   secretName: app.example.com

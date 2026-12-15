@@ -5,8 +5,8 @@ import (
 	"strings"
 	"testing"
 
-	ankka "github.com/thinkmorestupidless/ankka-go"
-	"github.com/thinkmorestupidless/ankka-go/testkit"
+	ankka "github.com/ankka-cloud/ankka-go"
+	"github.com/ankka-cloud/ankka-go/testkit"
 )
 
 // The client-side samples against a real sidecar, whose model is scripted: a turn that waits for a

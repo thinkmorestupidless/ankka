@@ -1,13 +1,13 @@
 package {{package}};
 
-import com.thinkmorestupidless.ankka.javasdk.Done;
-import com.thinkmorestupidless.ankka.javasdk.annotations.Body;
-import com.thinkmorestupidless.ankka.javasdk.annotations.Delete;
-import com.thinkmorestupidless.ankka.javasdk.annotations.Get;
-import com.thinkmorestupidless.ankka.javasdk.annotations.Post;
-import com.thinkmorestupidless.ankka.javasdk.client.EntityRef;
-import com.thinkmorestupidless.ankka.javasdk.http.Acl;
-import com.thinkmorestupidless.ankka.javasdk.http.HttpEndpoint;
+import ankka.javasdk.Done;
+import ankka.javasdk.annotations.Body;
+import ankka.javasdk.annotations.Delete;
+import ankka.javasdk.annotations.Get;
+import ankka.javasdk.annotations.Post;
+import ankka.javasdk.client.EntityRef;
+import ankka.javasdk.http.Acl;
+import ankka.javasdk.http.HttpEndpoint;
 
 // docs:start endpoint
 /** The cart over HTTP, route for route as the Scala cart serves it. */

@@ -9,7 +9,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/thinkmorestupidless/ankka-go/testkit"
+	"github.com/ankka-cloud/ankka-go/testkit"
 )
 
 const cartImage = "sample-shopping-cart-go:latest"

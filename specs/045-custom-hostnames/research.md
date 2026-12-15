@@ -169,7 +169,7 @@ cert-manager.io}`, private key RSA 2048 `rotationPolicy: Always`, as `ZeroTrust.
 renders every workload's (`operator/.../ZeroTrust.scala` L484-521), through the existing
 `EnsureCertificate` action and the existing `certificates` grant. A new `RemoveCertificate` action
 deletes one the service no longer names: the operator lists the namespace's Certificates carrying
-the label `ankka.thinkmorestupidless.com/hostname` and owned by the resource (`list` is granted) and
+the label `ankka.cloud/hostname` and owned by the resource (`list` is granted) and
 removes those not in the spec. On a cloud installation the issuer answers ACME HTTP-01 through the
 gateway (`solvers[].http01.gatewayHTTPRoute.parentRefs: [{name: ankka, namespace: ankka-gateway,
 kind: Gateway}]`); the Gateway's `http` listener admits routes from the managed namespaces
@@ -565,7 +565,7 @@ the `ankka-deploy` and `ankka-platform` skills list the page.
 - **Implementation (2026-10-09)**:
   - `isApex` lives in `controlplane-api`'s `CustomHostnames`, not `crd`'s `Hostnames`: only the
     control plane needs it, and `controlplane-api` cannot see `crd`.
-  - The certificates are marked `ankka.thinkmorestupidless.com/hostname-certificate: "true"` rather
+  - The certificates are marked `ankka.cloud/hostname-certificate: "true"` rather
     than labelled with the hostname, which can be longer than a label value's 63 characters.
   - cert-manager leaves a Certificate's Secret behind when the Certificate is deleted, unless
     `--enable-certificate-owner-ref`: without it a removed hostname's key outlives it (FR-012) and a

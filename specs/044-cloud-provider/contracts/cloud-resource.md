@@ -7,17 +7,17 @@ platform's words and no cloud's.
 ## The resource
 
 ```yaml
-apiVersion: ankka.thinkmorestupidless.com/v1alpha1
+apiVersion: ankka.cloud/v1alpha1
 kind: CloudResource
 metadata:
   name: reports-bucket                 # <service>-<suffix>, or <project>.<suffix>
   namespace: ankka-shop
   labels:
     app.kubernetes.io/managed-by: ankka
-    ankka.thinkmorestupidless.com/project: shop
-    ankka.thinkmorestupidless.com/service: reports
+    ankka.cloud/project: shop
+    ankka.cloud/service: reports
   ownerReferences:
-    - apiVersion: ankka.thinkmorestupidless.com/v1alpha1
+    - apiVersion: ankka.cloud/v1alpha1
       kind: AnkkaService
       name: reports
       uid: …

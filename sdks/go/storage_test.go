@@ -19,7 +19,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/thinkmorestupidless/ankka-go/internal/pb"
+	"github.com/ankka-cloud/ankka-go/internal/pb"
 )
 
 func mustURL(t *testing.T, s string) *url.URL {

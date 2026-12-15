@@ -14,8 +14,8 @@ import (
 	"path/filepath"
 	"runtime"
 
-	ankka "github.com/thinkmorestupidless/ankka-go"
-	"github.com/thinkmorestupidless/ankka-go/examples/shopping-cart/conformance"
+	ankka "github.com/ankka-cloud/ankka-go"
+	"github.com/ankka-cloud/ankka-go/examples/shopping-cart/conformance"
 )
 
 func main() { os.Exit(run()) }

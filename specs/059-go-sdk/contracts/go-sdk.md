@@ -4,7 +4,7 @@
 
 What a developer imports and what it promises. The sketches below are the shape of the API, not
 its implementation; names may be tightened during implementation but what each guarantees may not.
-Module `github.com/thinkmorestupidless/ankka-go`, Go 1.26 or later; packages `ankka` and
+Module `github.com/ankka-cloud/ankka-go`, Go 1.26 or later; packages `ankka` and
 `ankka/testkit`. The protocol, descriptor and conformance contracts are feature 009's and later
 features' and are unchanged.
 
@@ -13,7 +13,7 @@ features' and are unchanged.
 ```go
 package main
 
-import ankka "github.com/thinkmorestupidless/ankka-go"
+import ankka "github.com/ankka-cloud/ankka-go"
 
 func main() {
     svc := ankka.NewService(cart.Cart, cart.CartRows, cart.API)

@@ -14,10 +14,10 @@ import (
 	"sync"
 	"time"
 
-	ankka "github.com/thinkmorestupidless/ankka-go"
-	"github.com/thinkmorestupidless/ankka-go/internal/kit"
-	"github.com/thinkmorestupidless/ankka-go/internal/pb"
-	"github.com/thinkmorestupidless/ankka-go/internal/server"
+	ankka "github.com/ankka-cloud/ankka-go"
+	"github.com/ankka-cloud/ankka-go/internal/kit"
+	"github.com/ankka-cloud/ankka-go/internal/pb"
+	"github.com/ankka-cloud/ankka-go/internal/server"
 )
 
 // Result is what one command or query did: its reply or refusal, the events it persisted and the

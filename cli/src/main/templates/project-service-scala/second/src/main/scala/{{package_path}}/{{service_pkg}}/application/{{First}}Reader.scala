@@ -1,8 +1,8 @@
 package {{package}}.{{service_pkg}}.application
 
 import {{package}}.contracts.{{First}}V1
-import com.thinkmorestupidless.ankka.core.{ComponentId, EntityId}
-import com.thinkmorestupidless.ankka.sdk.*
+import ankka.core.{ComponentId, EntityId}
+import ankka.sdk.*
 
 /**
  * A crossing of the project's context map: {{service}} reads the declared topic `{{first}}-events`,

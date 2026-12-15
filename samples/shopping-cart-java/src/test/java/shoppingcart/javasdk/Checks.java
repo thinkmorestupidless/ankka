@@ -1,8 +1,8 @@
 package shoppingcart.javasdk;
 
-import com.thinkmorestupidless.ankka.javasdk.testkit.AnkkaTestKit;
-import com.thinkmorestupidless.ankka.javasdk.mcp.Expiry;
-import com.thinkmorestupidless.ankka.javasdk.testkit.Published;
+import ankka.javasdk.testkit.AnkkaTestKit;
+import ankka.javasdk.mcp.Expiry;
+import ankka.javasdk.testkit.Published;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
 import java.time.Duration;

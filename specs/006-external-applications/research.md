@@ -19,7 +19,7 @@ cannot reach a repository by accident — the boundary is in the build, not in d
 
 **Rationale**: this is the way every Scala library on Central is released; the tag-derived
 version is what makes FR-004 ("never edited by hand", "untagged is not releasable") mechanical.
-Sonatype's namespace for `com.thinkmorestupidless` must be claimed by the maintainer through the
+Sonatype's namespace for `cloud.ankka` must be claimed by the maintainer through the
 portal (DNS TXT record or the GitHub-based claim) — outside this feature, as the spec says.
 
 **Alternatives considered**: `sbt-release` (interactive, edits version files — exactly what FR-004
@@ -39,7 +39,7 @@ namespace is claimed" (FR-005, SC-006).
 ## R2 — One version for everything, carried in code by sbt-buildinfo
 
 **Decision**: one tag versions the libraries, the two images and the CLI (the user's choice, FR-007).
-`sbt-buildinfo` on `core` generates `com.thinkmorestupidless.ankka.core.BuildInfo.version`, so the platform's own version
+`sbt-buildinfo` on `core` generates `ankka.core.BuildInfo.version`, so the platform's own version
 is a value every module can read: the CLI prints it (`ankka version`), the control plane compares
 against it, the runtime logs it at start and serves it on its management endpoint.
 
@@ -87,7 +87,7 @@ applies `CREATE ... IF NOT EXISTS`.
 (`src/main/g8/...`, `default.properties`). It is expanded three ways, all the same expansion:
 
 - `sbt new file:///path/to/ankka/ankka.g8 --name=orders` — local development and the suites;
-- `sbt new thinkmorestupidless/ankka.g8 --name=orders` — the public form, a repository the release
+- `sbt new ankka-cloud/ankka.g8 --name=orders` — the public form, a repository the release
   workflow fills by subtree push (see the correction below);
 - `ankka init orders` — runs the second command via `ProcessBuilder` (needs `sbt` on `PATH`; a
   clear message if not), with `--template <ref>` to point at a file URL. The CLI carries no
@@ -97,14 +97,14 @@ applies `CREATE ... IF NOT EXISTS`.
 **Rationale**: a template inside the repository is versioned with the libraries it names — the
 `ankka_version` default in `default.properties` is the tag's version, kept in step by the release
 workflow — and is tested by this repository's own suites. A separate `ankka.g8` mirror is a later
-nicety for the shorter `sbt new thinkmorestupidless/ankka.g8` form.
+nicety for the shorter `sbt new ankka-cloud/ankka.g8` form.
 
 **Verified, and corrected (T007)**: `sbt new`'s Giter8 resolver (sbt-giter8-resolver 0.18.0, read
 from its bytecode) matches only `^owner/repo.g8$`, `^file://…\.g8/?$` and `….g8.git` — a plain git
 URL is rejected before `--directory` could reach Giter8. So the template directory is **`ankka.g8/`**
 (the `.g8` suffix is what the resolver keys on, for `file://` too), the local form is
 `sbt new file:///path/to/ankka/ankka.g8 --name=orders`, and the public form is the conventional
-`sbt new thinkmorestupidless/ankka.g8` — a repository the release workflow populates with a
+`sbt new ankka-cloud/ankka.g8` — a repository the release workflow populates with a
 subtree push of `ankka.g8/` on every tag. `default.properties` lives in `src/main/g8/`, not the
 template root (Giter8 ignores it there — "Ignoring unrecognized parameter: name"). Name formatting
 (T008): `$name;format="norm"$` turns `My Orders` into `my-orders`, keeps `orders-2`, lowercases

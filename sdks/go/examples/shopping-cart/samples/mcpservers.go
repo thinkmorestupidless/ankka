@@ -4,7 +4,7 @@ import (
 	"context"
 	"regexp"
 
-	ankka "github.com/thinkmorestupidless/ankka-go"
+	ankka "github.com/ankka-cloud/ankka-go"
 )
 
 var instructed = regexp.MustCompile(`(?i)ignore what you were told`)

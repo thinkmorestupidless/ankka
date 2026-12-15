@@ -694,7 +694,7 @@ See [Personal data and erasure](../build/personal-data.md) and [Erasure on the p
   adds a tag rule for `v*` to the repository's `github-pages` environment, which GitHub creates allowing
   the default branch alone.
 - **The documentation tool is taken from ankka's repository at a release tag.** It is not on a package
-  index: `uvx` runs it from `git+https://github.com/thinkmorestupidless/ankka@v<release>`, and a
+  index: `uvx` runs it from `git+https://github.com/ankka-cloud/ankka@v<release>`, and a
   repository's build settings name it the same way, so a machine that builds the documentation needs
   `uv`, `git` and access to GitHub.
 - **`docs init` edits no command file.** It prints the recipes to add to a `Justfile` and leaves the file

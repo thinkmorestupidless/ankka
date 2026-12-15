@@ -35,7 +35,7 @@ Build the provider from the preset and the model, and hand it to the runtime or 
 <!-- languages: scala, rust; `ModelProviders` and `AgentRuntime` are the JVM runtime's; a process names a configured provider, not a model, so a Python, TypeScript or Go service names a local server on the sidecar's `ANKKA_MODEL_*` variables, as the next section shows -->
 /// tab | Scala
 
-<!-- include: modules/testkit/src/test/scala/com/thinkmorestupidless/ankka/testkit/ModelProviderSamples.scala#local-provider -->
+<!-- include: modules/testkit/src/test/scala/ankka/testkit/ModelProviderSamples.scala#local-provider -->
 ```scala
 val laptop = ModelProviders.named("local", preset = Some("ollama"), model = Some("qwen3:8b"))
 
@@ -72,7 +72,7 @@ impl Agent for Triage {
 
 ///
 
-`ModelProviders` is in `com.thinkmorestupidless.ankka.agent.providers`. The name is yours: logs, failures and the session's model usage say `local`. Nothing is detected: the
+`ModelProviders` is in `ankka.agent.providers`. The name is yours: logs, failures and the session's model usage say `local`. Nothing is detected: the
 provider exists because it was built, and a server that is not running fails the first call
 `Unavailable`, naming `local`.
 

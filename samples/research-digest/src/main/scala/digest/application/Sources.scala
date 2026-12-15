@@ -1,6 +1,6 @@
 package digest.application
 
-import com.thinkmorestupidless.ankka.agent.Json
+import ankka.agent.Json
 import digest.domain.Paper
 
 import java.net.http.{HttpClient, HttpRequest, HttpResponse}

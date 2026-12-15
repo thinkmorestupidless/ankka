@@ -46,11 +46,11 @@ edition = "2024"
 crate-type = ["cdylib", "rlib"]            # cdylib: the module; rlib: the tests
 
 [dependencies]
-ankka = "0.17.0"                            # the version of the platform you will deploy to
+ankka = "0.20.1"                            # the version of the platform you will deploy to
 serde = { version = "1", features = ["derive"] }
 
 [dev-dependencies]
-ankka = { version = "0.17.0", features = ["testkit"] }
+ankka = { version = "0.20.1", features = ["testkit"] }
 
 [features]
 slow = []                                  # the tests that start Docker

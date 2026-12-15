@@ -36,7 +36,7 @@ by a name, an email address or a document number: the data subject is in the cle
 
 /// tab | Scala
 
-<!-- include: sidecar/src/test/scala/com/thinkmorestupidless/ankka/sidecar/conformance/ConformanceReference.scala#personal-entity -->
+<!-- include: sidecar/src/test/scala/ankka/sidecar/conformance/ConformanceReference.scala#personal-entity -->
 ```scala
 /** What `record` is asked: the data subject and the email kept as a personal field of it. */
 final case class RecordContact(subject: String, email: String)
@@ -75,7 +75,7 @@ object PersonalContact
 
 /// tab | Java
 
-<!-- include: modules/testkit-java/src/test/java/com/thinkmorestupidless/ankka/javasdk/testkit/kinds/Players.java#marking -->
+<!-- include: modules/testkit-java/src/test/java/ankka/javasdk/testkit/kinds/Players.java#marking -->
 ```java
 @Manifest("player-registered")
 public record PlayerRegistered(String playerId, Personal<String> email, String currency) {}
@@ -94,8 +94,8 @@ public Effect<Done> register(String email) {
 
 <!-- include: sdks/kotlin/samples/shopping-cart/src/test/kotlin/shoppingcart/kotlin/samples/Players.kt#marking -->
 ```kotlin
-import com.thinkmorestupidless.ankka.kotlin.personal
-import com.thinkmorestupidless.ankka.kotlin.subject
+import ankka.kotlin.personal
+import ankka.kotlin.subject
 
 @Manifest("player-registered")
 data class PlayerRegistered(val playerId: String, val email: Personal<String>, val currency: String)
@@ -300,7 +300,7 @@ allowed: equality with a value the caller gives, on a field the view marks for *
 <!-- languages: scala; lookup fields are declared in the Scala SDK only -->
 /// tab | Scala
 
-<!-- include: modules/testkit/src/test/scala/com/thinkmorestupidless/ankka/testkit/LookupTokenSuite.scala#lookup-view -->
+<!-- include: modules/testkit/src/test/scala/ankka/testkit/LookupTokenSuite.scala#lookup-view -->
 ```scala
 object Members
     extends View.Companion[MembersView, Joined, MemberRow](
@@ -359,7 +359,7 @@ replaces a session's oldest messages.
 <!-- languages: scala, python, typescript, rust, go; Java and Kotlin services start no session or autonomous agent's instance with a data subject -->
 /// tab | Scala
 
-<!-- include: modules/testkit/src/test/scala/com/thinkmorestupidless/ankka/testkit/PersonalAgentsSuite.scala#agent-subject -->
+<!-- include: modules/testkit/src/test/scala/ankka/testkit/PersonalAgentsSuite.scala#agent-subject -->
 ```scala
 val calls =
   componentClient.forAgent(SessionId("support-91"), subject = Some(DataSubject("player/8c1f")))
@@ -474,7 +474,7 @@ its handler never runs.
 
 /// tab | Scala
 
-<!-- include: modules/testkit/src/test/scala/com/thinkmorestupidless/ankka/testkit/ErasureHandlerSuite.scala#erasure-handler -->
+<!-- include: modules/testkit/src/test/scala/ankka/testkit/ErasureHandlerSuite.scala#erasure-handler -->
 ```scala
 /** The service's part of an erasure: the subject's objects in its `kyc` bucket. */
 def withKycErasure(service: ServiceBuilder): ServiceBuilder =
@@ -491,7 +491,7 @@ sequence `erasureSeq`, and `rerun`.
 
 /// tab | Java
 
-<!-- include: modules/testkit-java/src/test/java/com/thinkmorestupidless/ankka/javasdk/testkit/docs/ErasureSamples.java#erasure-handler -->
+<!-- include: modules/testkit-java/src/test/java/ankka/javasdk/testkit/docs/ErasureSamples.java#erasure-handler -->
 ```java
 static ServiceBuilder players() {
   return Ankka.service("players")
@@ -501,7 +501,7 @@ static ServiceBuilder players() {
 }
 ```
 
-`ErasureHandler`, `ErasureContext` and `ErasureReport` are in `com.thinkmorestupidless.ankka.javasdk.erasure`.
+`ErasureHandler`, `ErasureContext` and `ErasureReport` are in `ankka.javasdk.erasure`.
 The context has `componentClient()`, `services()`, `secrets()`, `storage()` and `erasures()`, the
 erasure's sequence `erasureSeq()`, and `rerun()`. A report is `ErasureReport.immediate(count)`,
 `ErasureReport.after(count, within)`, or `ErasureReport.of(...)` over what `Bucket.erase` answered.
@@ -596,7 +596,7 @@ closed, a retention period ended.
 
 /// tab | Scala
 
-<!-- include: modules/runtime/src/test/scala/com/thinkmorestupidless/ankka/runtime/keyring/ControlPlaneErasuresSuite.scala#ask -->
+<!-- include: modules/runtime/src/test/scala/ankka/runtime/keyring/ControlPlaneErasuresSuite.scala#ask -->
 ```scala
 val asked = erasures.ask(
   DataSubject("player/8c1f"),
@@ -613,7 +613,7 @@ An endpoint reaches it as `clients.erasures`, a consumer and an erasure handler 
 
 /// tab | Java
 
-<!-- include: modules/testkit-java/src/test/java/com/thinkmorestupidless/ankka/javasdk/testkit/kinds/PlayerErasures.java#ask -->
+<!-- include: modules/testkit-java/src/test/java/ankka/javasdk/testkit/kinds/PlayerErasures.java#ask -->
 ```java
 ErasureAsked asked =
     erasures()
@@ -732,7 +732,7 @@ installation's keyring outlives a restart:
 
 /// tab | Scala
 
-<!-- include: modules/testkit/src/test/scala/com/thinkmorestupidless/ankka/testkit/AnkkaTestKitKeyringSuite.scala#erase -->
+<!-- include: modules/testkit/src/test/scala/ankka/testkit/AnkkaTestKitKeyringSuite.scala#erase -->
 ```scala
 kit.erase(DataSubject("player/77a0")) // destroys the key now and sends the notice
 kit.restartService()                  // read from the database, not from memory
@@ -745,7 +745,7 @@ kit.assertNoPersonalValue("ida@example.com") // fails naming the table and colum
 
 /// tab | Java
 
-<!-- include: modules/testkit-java/src/test/java/com/thinkmorestupidless/ankka/javasdk/testkit/docs/PersonalChecks.java#erase -->
+<!-- include: modules/testkit-java/src/test/java/ankka/javasdk/testkit/docs/PersonalChecks.java#erase -->
 ```java
 /** Registers a player, erases them, and reads the email back after a restart. */
 static String emailAfterErasure(AnkkaTestKit kit) {

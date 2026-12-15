@@ -29,7 +29,7 @@ Markdown (pages, skills); YAML (CI).
 
 **Primary Dependencies**: the `docker` executable with Compose v2, run through `ProcessBuilder`
 (no client library); images `postgres:17-alpine`, `apache/kafka:3.8.0`,
-`ghcr.io/thinkmorestupidless/ankka-sidecar` and `ankka-proxy`; jsoniter (already the CLI's,
+`ghcr.io/ankka-cloud/ankka-sidecar` and `ankka-proxy`; jsoniter (already the CLI's,
 through `core`); decline; `proxy-core`'s `ProxyEngine` and `Transport.plain`; the existing
 `ControlPlaneClient.declareTopic`. No new library in any module.
 
@@ -126,12 +126,12 @@ specs/066-local-up/
 ### Source Code (repository root)
 
 ```text
-modules/core/src/main/scala/com/thinkmorestupidless/ankka/core/
+modules/core/src/main/scala/ankka/core/
 ├── TopicDeclarations.scala              # topics.json: types, strict codec, problems (R4)
 └── ContextMap.scala                     # check: the three topic problems (FR-015)
 modules/core/src/test/scala/…/TopicDeclarationsSuite.scala, ContextMapSuite.scala
 
-cli/src/main/scala/com/thinkmorestupidless/ankka/cli/
+cli/src/main/scala/ankka/cli/
 ├── Main.scala                           # local up|down|status|logs|run; projects topics apply
 ├── TopicsCommand.scala                  # apply: each declaration through declare (R4)
 ├── Projects.scala                       # no compose file for a service added to a project (R12)
@@ -161,7 +161,7 @@ cli/src/test/scala/…/
 └── DiscoverySuite.scala, CliReferenceSuite.scala, InitSuite.scala   # extended
 cli/src/test/resources/standin/          # Dockerfile and Standin.java: the stand-in image
 
-proxy/src/main/scala/com/thinkmorestupidless/ankka/proxy/
+proxy/src/main/scala/ankka/proxy/
 ├── Main.scala                           # ANKKA_PROXY_LOCAL: plain transport, the local locator (R10)
 └── LocalLocator.scala                   # ANKKA_PROXY_LOCAL_SERVICES
 proxy/src/test/scala/…/LocalModeSuite.scala

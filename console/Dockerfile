@@ -23,7 +23,7 @@ RUN npm run build -w package && npm run build -w host \
  && mkdir -p package/node_modules host/node_modules
 
 FROM node:24-bookworm-slim
-LABEL org.opencontainers.image.source="https://github.com/thinkmorestupidless/ankka"
+LABEL org.opencontainers.image.source="https://github.com/ankka-cloud/ankka"
 LABEL org.opencontainers.image.description="The ankka console: a web console for a deployed installation."
 ENV NODE_ENV=production
 WORKDIR /app

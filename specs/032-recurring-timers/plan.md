@@ -143,11 +143,11 @@ The acceptance scenarios are in `features/timers/` (six files) and
 kustomization/components/postgres/ddl/
 └── 30-timers-postgres.sql            # + three columns and a partial index, idempotent
 
-modules/sdk/src/main/scala/com/thinkmorestupidless/ankka/sdk/
+modules/sdk/src/main/scala/ankka/sdk/
 ├── TimedAction.scala                 # TimerScheduler.createRecurringTimer; TimedActionContext.dueTime
 └── TimerRules.scala                  # new: the period's rule and its message
 
-modules/runtime/src/main/scala/com/thinkmorestupidless/ankka/runtime/
+modules/runtime/src/main/scala/ankka/runtime/
 ├── TimerRuntime.scala                # the scheduler's new method; TimerStore's statements; the observer argument
 ├── TimerSweeper.scala                # matched delete, backoff and advance; ankka.due; the observer
 ├── Cadence.scala                     # new: next(dueFor, period, now)

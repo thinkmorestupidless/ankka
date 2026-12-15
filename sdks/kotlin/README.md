@@ -8,7 +8,7 @@ is no sidecar.
 
 | Project | Artifact | Is |
 |---|---|---|
-| `ankka-kotlin` | `com.thinkmorestupidless:ankka-kotlin` | the SDK, package `com.thinkmorestupidless.ankka.kotlin` |
+| `ankka-kotlin` | `cloud.ankka:ankka-kotlin` | the SDK, package `ankka.kotlin` |
 | `ankka-kotlin-agent` | `ankka-kotlin-agent` | agents, over `ankka-java-agent` |
 | `ankka-kotlin-testkit` | `ankka-kotlin-testkit` | the test kits, over `ankka-java-testkit` |
 | `samples:shopping-cart` | not published | the shopping cart in Kotlin, held to the Scala sample's features |

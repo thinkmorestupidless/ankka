@@ -3,8 +3,8 @@ package {{package}};
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-import com.thinkmorestupidless.ankka.javasdk.Done;
-import com.thinkmorestupidless.ankka.javasdk.testkit.EventSourcedTestKit;
+import ankka.javasdk.Done;
+import ankka.javasdk.testkit.EventSourcedTestKit;
 import java.util.List;
 import org.junit.jupiter.api.Test;
 

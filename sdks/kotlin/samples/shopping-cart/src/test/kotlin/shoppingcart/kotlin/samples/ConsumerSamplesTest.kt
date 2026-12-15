@@ -1,12 +1,12 @@
 package shoppingcart.kotlin.samples
 
-import com.thinkmorestupidless.ankka.javasdk.testkit.ConsumerTestKit
-import com.thinkmorestupidless.ankka.javasdk.testkit.TestClient
-import com.thinkmorestupidless.ankka.kotlin.call
-import com.thinkmorestupidless.ankka.kotlin.orNull
-import com.thinkmorestupidless.ankka.kotlin.suspend.invokeSuspending
-import com.thinkmorestupidless.ankka.kotlin.testkit.ankkaTestKit
-import com.thinkmorestupidless.ankka.kotlin.testkit.eventually
+import ankka.javasdk.testkit.ConsumerTestKit
+import ankka.javasdk.testkit.TestClient
+import ankka.kotlin.call
+import ankka.kotlin.orNull
+import ankka.kotlin.suspend.invokeSuspending
+import ankka.kotlin.testkit.ankkaTestKit
+import ankka.kotlin.testkit.eventually
 import java.util.Optional
 import kotlin.test.Test
 import kotlin.test.assertEquals

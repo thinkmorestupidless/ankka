@@ -1,8 +1,8 @@
 package shoppingcart.api
 
 import com.github.plokhotnyuk.jsoniter_scala.core.JsonValueCodec
-import com.thinkmorestupidless.ankka.core.Codecs
-import com.thinkmorestupidless.ankka.http.*
+import ankka.core.Codecs
+import ankka.http.*
 
 import scala.concurrent.duration.*
 

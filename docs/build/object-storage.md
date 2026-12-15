@@ -86,7 +86,7 @@ An entity that records a photo's name:
 
 /// tab | Scala
 
-<!-- include: modules/testkit/src/test/scala/com/thinkmorestupidless/ankka/testkit/storage/StorageComponents.scala#entity -->
+<!-- include: modules/testkit/src/test/scala/ankka/testkit/storage/StorageComponents.scala#entity -->
 ```scala
 /** What a listing records about a photo: its name in the bucket, never its bytes. */
 final case class PhotoRecorded(name: String)
@@ -123,7 +123,7 @@ object Listing
 
 /// tab | Java
 
-<!-- include: modules/testkit-java/src/test/java/com/thinkmorestupidless/ankka/javasdk/testkit/docs/Listing.java#entity -->
+<!-- include: modules/testkit-java/src/test/java/ankka/javasdk/testkit/docs/Listing.java#entity -->
 ```java
 /** A listing's photos: their names in the bucket, never their bytes. */
 @ComponentId("listing")
@@ -356,7 +356,7 @@ gives the entity the name:
 
 /// tab | Scala
 
-<!-- include: modules/testkit/src/test/scala/com/thinkmorestupidless/ankka/testkit/storage/StorageComponents.scala#endpoint -->
+<!-- include: modules/testkit/src/test/scala/ankka/testkit/storage/StorageComponents.scala#endpoint -->
 ```scala
 /** An endpoint over the service's buckets: keep, read, list, describe, delete, sign and address. */
 final class PhotosEndpoint(clients: EndpointClients) extends HttpEndpoint("/storage"):
@@ -450,7 +450,7 @@ final class PhotosEndpoint(clients: EndpointClients) extends HttpEndpoint("/stor
 
 /// tab | Java
 
-<!-- include: modules/testkit-java/src/test/java/com/thinkmorestupidless/ankka/javasdk/testkit/docs/PhotosEndpoint.java#endpoint -->
+<!-- include: modules/testkit-java/src/test/java/ankka/javasdk/testkit/docs/PhotosEndpoint.java#endpoint -->
 ```java
 /** An endpoint over the service's buckets: keep, read, describe, list, delete, sign and address. */
 public class PhotosEndpoint extends HttpEndpoint {
@@ -1133,7 +1133,7 @@ declares; a test declares one with `declareBucket`, and reads and seeds the stor
 <!-- languages: scala, java, kotlin, python, typescript, rust; the Go integration test kit declares no bucket and reads no store: a Go handler is tested against ankka.NewMemoryStorage, handed to it with ankka.WithStorage(ctx, store) -->
 /// tab | Scala
 
-<!-- include: modules/testkit/src/test/scala/com/thinkmorestupidless/ankka/testkit/storage/AnkkaTestKitStorageSuite.scala#kit -->
+<!-- include: modules/testkit/src/test/scala/ankka/testkit/storage/AnkkaTestKitStorageSuite.scala#kit -->
 ```scala
 kit.declareBucket("photos", BucketExposure.Public)
 kit.storage.bucket("photos").putBytes("a/b.png", "png".getBytes(UTF_8), "image/png")
@@ -1148,7 +1148,7 @@ assert(kit.storage.bucket("photos").url("a/b.png").toString.endsWith("/a/b.png")
 
 /// tab | Java
 
-<!-- include: modules/testkit-java/src/test/java/com/thinkmorestupidless/ankka/javasdk/testkit/docs/StorageChecks.java#kit -->
+<!-- include: modules/testkit-java/src/test/java/ankka/javasdk/testkit/docs/StorageChecks.java#kit -->
 ```java
 /** Seeds the store the service reads through the kit, and reads back what it holds. */
 static Optional<String> seeded(AnkkaTestKit kit) {

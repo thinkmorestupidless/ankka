@@ -869,8 +869,8 @@ const file_ankka_protocol_v1_workflow_proto_rawDesc = "" +
 	"\x03EndB\t\n" +
 	"\aoutcome2W\n" +
 	"\bWorkflow\x12K\n" +
-	"\x06Handle\x12\x1d.ankka.protocol.v1.WorkflowIn\x1a\x1e.ankka.protocol.v1.WorkflowOut(\x010\x01B\xc1\x01\n" +
-	"\x15com.ankka.protocol.v1B\rWorkflowProtoP\x01Z3github.com/thinkmorestupidless/ankka-go/internal/pb\xa2\x02\x03APX\xaa\x02\x11Ankka.Protocol.V1\xca\x02\x11Ankka\\Protocol\\V1\xe2\x02\x1dAnkka\\Protocol\\V1\\GPBMetadata\xea\x02\x13Ankka::Protocol::V1b\x06proto3"
+	"\x06Handle\x12\x1d.ankka.protocol.v1.WorkflowIn\x1a\x1e.ankka.protocol.v1.WorkflowOut(\x010\x01B\xb9\x01\n" +
+	"\x15com.ankka.protocol.v1B\rWorkflowProtoP\x01Z+github.com/ankka-cloud/ankka-go/internal/pb\xa2\x02\x03APX\xaa\x02\x11Ankka.Protocol.V1\xca\x02\x11Ankka\\Protocol\\V1\xe2\x02\x1dAnkka\\Protocol\\V1\\GPBMetadata\xea\x02\x13Ankka::Protocol::V1b\x06proto3"
 
 var (
 	file_ankka_protocol_v1_workflow_proto_rawDescOnce sync.Once

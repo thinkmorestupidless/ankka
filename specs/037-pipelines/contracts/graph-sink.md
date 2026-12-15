@@ -6,7 +6,7 @@ every assertion), `Neo4jSinkSuite` and `GraphFixturesSuite`.
 ## The component (`ankka-graph-neo4j`)
 
 ```scala
-import com.thinkmorestupidless.ankka.graph.neo4j.{Neo4jSink, Neo4jSettings}
+import ankka.graph.neo4j.{Neo4jSink, Neo4jSettings}
 builder.register(Neo4jSink("cart-graph", Neo4jSettings(uri, username, password, database = "neo4j", transactionTimeout = 30.seconds), version = 1, parallel = true))
 ```
 
@@ -28,13 +28,13 @@ reported as `failing` on the topic source, and redelivered. The driver retries a
 failure; a transaction past the timeout fails the change. No message, log line or status ever
 contains the password.
 
-## The image (`ghcr.io/thinkmorestupidless/ankka-graph-sink:<version>`)
+## The image (`ghcr.io/ankka-cloud/ankka-graph-sink:<version>`)
 
 Deployed into a project like any service:
 
 ```json
 {"name": "cart-graph-sink",
- "service": {"image": "ghcr.io/thinkmorestupidless/ankka-graph-sink:0.9.0", "http": false, "database": "none",
+ "service": {"image": "ghcr.io/ankka-cloud/ankka-graph-sink:0.9.0", "http": false, "database": "none",
    "env": [{"name": "ANKKA_GRAPH_SINK_TOPIC", "value": "cart-graph"},
            {"name": "ANKKA_GRAPH_SINK_VERSION", "value": "1"},
            {"name": "NEO4J_URI", "value": "neo4j://neo4j.graph.svc:7687"},

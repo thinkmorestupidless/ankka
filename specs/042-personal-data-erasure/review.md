@@ -34,7 +34,7 @@ The findings below are dense in the parts read in full, which suggests the light
 
 - `.github/workflows/release.yml:150` and `:178` — issue (blocking): the `ankka-keyring` image is never published.
   - `IMAGES` and the `Docker/publish` step list every other platform image but not this one.
-  - The cloud overlay names `ghcr.io/thinkmorestupidless/ankka-keyring` at the release tag. So an installation that turns erasure on after a release sits in ImagePullBackOff, and erasure cannot be turned on anywhere but kind.
+  - The cloud overlay names `ghcr.io/ankka-cloud/ankka-keyring` at the release tag. So an installation that turns erasure on after a release sits in ImagePullBackOff, and erasure cannot be turned on anywhere but kind.
   - Suggestion: add `ankka-keyring` to `IMAGES` and `keyring/Docker/publish` to the publish step, and check the multi-arch manifest loop at `:202` and `:233` too.
   - Resolved: `ankka-keyring` is in `IMAGES` and the `Docker/publish` step, and the manifest loops read `IMAGES`, 6850521f5
 
@@ -62,14 +62,14 @@ The findings below are dense in the parts read in full, which suggests the light
   - Suggestion: use `foreign-ttl` for a key whose project is not this process's own, and add a cache-lifetime test (none exists in Go).
   - Resolved: another project's key is held for `foreign-ttl`, with a cache-lifetime test under `-race`, c5622e8ab
 
-- `operator/src/main/scala/com/thinkmorestupidless/ankka/operator/Rendering.scala:920`, `:958`, `:2338` — issue (blocking): `StorageEnv.softDelete` renders `ANKKA_S3_SOFT_DELETE_DAYS` on every service with a cloud bucket on a GCS installation, whether it is personal or not.
+- `operator/src/main/scala/ankka/operator/Rendering.scala:920`, `:958`, `:2338` — issue (blocking): `StorageEnv.softDelete` renders `ANKKA_S3_SOFT_DELETE_DAYS` on every service with a cloud bucket on a GCS installation, whether it is personal or not.
   - `softDeleteDays` is never 0 on GCS, so every bucket-holding service there rolls on the operator upgrade.
   - This breaks the plan's constraint "nothing rendered for a service without `personal` differs" and kubernetes.md's "never render what must not roll".
   - `RenderingUnchangedSuite` has no cloud-bucket fixture, so it passes while the property it guards is false.
   - Suggestion: gate the variable on `spec.personal` (or on an erasure handler being declared), and add a GCS-bucket fixture to `RenderingUnchangedSuite`.
   - Resolved: rendered only for `spec.personal`; a GCS-bucket fixture in `RenderingUnchangedSuite` goes red without the gate, a8bf6dc75
 
-- `keyring/src/main/scala/com/thinkmorestupidless/ankka/keyring/Notices.scala:54-56` and `:257-312` — issue (blocking): an acknowledgement is recorded for any `seq` the instance names, and `status(seq)` groups acks by service name without the project.
+- `keyring/src/main/scala/ankka/keyring/Notices.scala:54-56` and `:257-312` — issue (blocking): an acknowledgement is recorded for any `seq` the instance names, and `status(seq)` groups acks by service name without the project.
   - The instance's project is admitted at hello, but nothing checks that `ack.seq` is an erasure of `hello.project`.
   - So any service of any project can write `notice_ack` rows for another project's erasure. That adds a phantom service to its status, or completes a same-named service whose expected instances have gone.
   - The control plane turns that status into completions and the erasure certificate, so one tenant can corrupt another tenant's compliance record.
@@ -81,7 +81,7 @@ The findings below are dense in the parts read in full, which suggests the light
 
 ## Should fix
 
-- `modules/runtime/src/main/scala/com/thinkmorestupidless/ankka/runtime/keyring/KeyringClient.scala:173-185` with `KeyCache.scala:38-43` — issue (non-blocking): in a real outage the outage bound (`cache.outage-bound = 15m`) cannot take effect.
+- `modules/runtime/src/main/scala/ankka/runtime/keyring/KeyringClient.scala:173-185` with `KeyCache.scala:38-43` — issue (non-blocking): in a real outage the outage bound (`cache.outage-bound = 15m`) cannot take effect.
   - The notices channel goes unconfirmed in an outage, so `check()` calls `dropAll()` after `notice-bound` (60 s), and `stale()` has nothing left to serve.
   - SC-010 ("keeps answering reads of cached subjects for the outage bound") therefore holds for 60 s, not 15 minutes.
   - `KeyringClientSuite`'s outage case (line 115) never calls `check()`, and `KeyringOutageSuite` runs within the first second, so neither can see this.
@@ -98,12 +98,12 @@ The findings below are dense in the parts read in full, which suggests the light
   - Suggestion: start the hello from what the service's own database records as carried out. `ankka_erasure_replay` already holds a line's high-water mark, so store the seq there per line. Advance `acked` only over a contiguous prefix.
   - Resolved: the hello starts from `carried_through` in `ankka_erasure_replay`, advanced only over a contiguous prefix (`CarriedThrough`), d0cc2c7f8
 
-- `modules/runtime/src/main/scala/com/thinkmorestupidless/ankka/runtime/ViewStore.scala` (`redact`, `lookup = NULL`) — issue (non-blocking): redacting one subject from a row drops the row's whole `lookup` column, including other subjects' tokens.
+- `modules/runtime/src/main/scala/ankka/runtime/ViewStore.scala` (`redact`, `lookup = NULL`) — issue (non-blocking): redacting one subject from a row drops the row's whole `lookup` column, including other subjects' tokens.
   - The spec's edge case "One event, two subjects" says erasing one leaves the other's fields readable. Here the other subject's row stops matching declared lookup queries until the projection happens to rewrite it.
   - Suggestion: drop only the paths whose envelope belongs to the erased subject (`lookup - <paths>`). Add a two-subject row to `ViewRedactionSuite`.
   - Resolved: only the erased subject's lookup paths are dropped; a two-subject row in `ViewRedactionSuite`, 5a57a987e
 
-- `modules/runtime/src/main/scala/com/thinkmorestupidless/ankka/runtime/LookupTokens.scala` (`forRow`, `.distinctBy(_._1)`) — issue (non-blocking) (if-minor): a lookup field inside a collection (`contacts[*].email`, which `PersonalFields` derives) keeps only the first element's token, so a lookup query for any other element finds nothing.
+- `modules/runtime/src/main/scala/ankka/runtime/LookupTokens.scala` (`forRow`, `.distinctBy(_._1)`) — issue (non-blocking) (if-minor): a lookup field inside a collection (`contacts[*].email`, which `PersonalFields` derives) keeps only the first element's token, so a lookup query for any other element finds nothing.
   - When `found.size != sealedFields.size`, every token is silently dropped.
   - Suggestion: refuse `lookup` on a `[*]` path at registration, or store a token array per path. Fail loudly on a size mismatch.
   - Resolved: a lookup on a `[*]` path is refused at registration, and a size mismatch refuses the write, bfeca7eb4
@@ -139,13 +139,13 @@ The findings below are dense in the parts read in full, which suggests the light
   - Suggestion: admit the filing service on both routes, or amend FR-014.
   - Resolved: the filing service may replace and withdraw while it holds the grant, f89210cce
 
-- `sidecar/src/main/scala/com/thinkmorestupidless/ankka/sidecar/ClientLogic.scala:663-669` and `:791-798` — issue (non-blocking): when the keyring cannot be reached, a process or module receives `INTERNAL` instead of `UNAVAILABLE`.
+- `sidecar/src/main/scala/ankka/sidecar/ClientLogic.scala:663-669` and `:791-798` — issue (non-blocking): when the keyring cannot be reached, a process or module receives `INTERNAL` instead of `UNAVAILABLE`.
   - The cause: `KeyringUnavailable` is a `RuntimeException`, not a `CommandError`, so it falls through to the `NonFatal` case.
   - The proto comment and Rust's `from_host` both expect `UNAVAILABLE` with `personal=unavailable`.
   - Suggestion: add `case e: KeyringUnavailable => refused(error(e.error))` in both places, plus a `ClientPersonalSuite` case with the kit's keyring in an outage. That suite also lacks a `Refused` case.
   - Resolved: `KeyringUnavailable` answers UNAVAILABLE with `personal=unavailable` in both places; `ClientPersonalSuite` cases for an outage and for Refused, 4a43abd4b
 
-- `sidecar/src/main/scala/com/thinkmorestupidless/ankka/sidecar/ProcessNotices.scala:551,591-592` — issue (non-blocking): when a stream reopens under the same instance name, the old stream's termination deregisters the new one.
+- `sidecar/src/main/scala/ankka/sidecar/ProcessNotices.scala:551,591-592` — issue (non-blocking): when a stream reopens under the same instance name, the old stream's termination deregisters the new one.
   - The cause: `close(instance)` removes by key, not by queue.
   - Python reconnects under the same instance name, so the process can end up with a live stream that never hears another notice, while `notify` reads "no stream" as done. That breaks FR-022.
   - Suggestion: `streams.remove(instance, queue)`, and settle waiters only on that removal. Add a test that opens twice and then notifies.
@@ -192,13 +192,13 @@ The findings below are dense in the parts read in full, which suggests the light
 
 ## Nits
 
-- `modules/core/src/main/scala/com/thinkmorestupidless/ankka/core/Personal.scala:118` — nitpick (non-blocking): `PersonalScope.within(manifest, nonce)` is public API that lets any caller fix the GCM nonce. A nonce used twice under one subject key breaks GCM. Make the `nonce` overload `private[ankka]` and give the fixture suites a test-only door.
+- `modules/core/src/main/scala/ankka/core/Personal.scala:118` — nitpick (non-blocking): `PersonalScope.within(manifest, nonce)` is public API that lets any caller fix the GCM nonce. A nonce used twice under one subject key breaks GCM. Make the `nonce` overload `private[ankka]` and give the fixture suites a test-only door.
   - Resolved: the nonce overload is `private[ankka]`, 9fca7bf81
 - `Personal.scala:32` and the subject-rule errors in the Python, TypeScript and Go SDKs — nitpick (non-blocking): the refusal repeats the refused value. A caller who passes an email as the subject puts the email in an error message, which FR-029 covers. Name the rule, not the value.
   - Resolved: the refusal names the rule, in Scala and the three SDKs, 9fca7bf81 d2f5078df
-- `cli/src/main/scala/com/thinkmorestupidless/ankka/cli/mcp/AnkkaTools.scala` — nitpick (non-blocking): `erasure_file` is annotated `idempotent = true`, but two calls before the request is applied make two requests. Mark it `false`.
+- `cli/src/main/scala/ankka/cli/mcp/AnkkaTools.scala` — nitpick (non-blocking): `erasure_file` is annotated `idempotent = true`, but two calls before the request is applied make two requests. Mark it `false`.
   - Resolved: `idempotent = false`, and `McpServerSuite` asserts the hint, b34cffa21
-- `sidecar/.../ClientLogic.scala` — nitpick (non-blocking): fully qualified `com.thinkmorestupidless.ankka.core.*` names repeat through the personal block. Imports would read better. `EventSourcedEntityHost` does the same.
+- `sidecar/.../ClientLogic.scala` — nitpick (non-blocking): fully qualified `ankka.core.*` names repeat through the personal block. Imports would read better. `EventSourcedEntityHost` does the same.
   - Resolved: imports, 4a43abd4b
 - `sdks/go/keyring.go:120-121` — nitpick (non-blocking): a full cache is cleared all at once, which causes a burst of refetches. Evict one entry.
   - Resolved: a full cache evicts one key, c5622e8ab
@@ -207,7 +207,7 @@ The findings below are dense in the parts read in full, which suggests the light
 
 ## Questions
 
-- `keyring/src/main/scala/com/thinkmorestupidless/ankka/keyring/ErasureLogReplay.scala:89` — question: replay starts after `max(erasure_seq)` in `applied_log`.
+- `keyring/src/main/scala/ankka/keyring/ErasureLogReplay.scala:89` — question: replay starts after `max(erasure_seq)` in `applied_log`.
   - If the control plane can order two erasures concurrently, a keyring database restored to a point holding seq 6 but not 5 skips 5, and that subject's key comes back.
   - Is the order serialised (one sweep, one at a time)? If yes, say so where `lastApplied` is read. If no, replay every log entry missing from `applied_log` rather than everything above a high-water mark.
   - Answered: not serialised (a destroy that met an unavailable keyring is retried later); replay now applies every log entry missing from `applied_log`, db84a30c0
@@ -215,7 +215,7 @@ The findings below are dense in the parts read in full, which suggests the light
   - `VACUUM` frees the tuple but does not overwrite the page. The WAL, and CNPG's WAL archive and base backups, keep the wrapped key, and the KEK and root key are what unwrap it.
   - Replay covers a restore. Does `docs/platform/erasure.md` say plainly that whoever holds a keyring backup and the root key can recover an erased subject's key until that backup ages out? If not, it should, and the comment should claim less.
   - Answered: no; `erasure.md` now says a keyring backup or WAL archive plus the root key can recover an erased key until it ages out, and the comment claims less, 8bd7fd3c1
-- `modules/runtime/src/main/scala/com/thinkmorestupidless/ankka/runtime/Ankka.scala:586-606` — question: the remote (process and module) entity hosts are not wrapped in `KeyringSupervision`, so a replay that needs an uncached key during an outage rejects the command and drops the session. Is the next command's re-open meant to be the retry R4 describes? If so, the docs should say so.
+- `modules/runtime/src/main/scala/ankka/runtime/Ankka.scala:586-606` — question: the remote (process and module) entity hosts are not wrapped in `KeyringSupervision`, so a replay that needs an uncached key during an outage rejects the command and drops the session. Is the next command's re-open meant to be the retry R4 describes? If so, the docs should say so.
   - Answered: yes; the runtime never decrypts a remote host's journal, so the next command's re-open is R4's retry; `limitations.md` and research say so, 7adfd4eb7
 - `sidecar/.../ClientLogic.scala:230` — question: `LocalDate.parse(text.take(10))` accepts `2026-01-01garbage` and drops any time or offset. Is not-before meant to be a date only? Then refuse anything longer than 10 characters.
   - Resolved: exactly a date, or an instant at midnight UTC; anything else is BAD_REQUEST, 4a43abd4b
@@ -232,7 +232,7 @@ The findings below are dense in the parts read in full, which suggests the light
 
 ## Praise
 
-- `modules/core/src/main/scala/com/thinkmorestupidless/ankka/core/Personal.scala:153-200` — praise: the envelope is tight.
+- `modules/core/src/main/scala/ankka/core/Personal.scala:153-200` — praise: the envelope is tight.
   - AES-256-GCM with a fresh CSPRNG nonce.
   - Length-prefixed associated data binding subject, project and manifest, so a spliced envelope fails as corrupt, never as erased.
   - `Destroyed`, `Absent`, `Refused` and `Unavailable` are kept apart all the way through `KeyringUnavailable`.
@@ -339,7 +339,7 @@ Each first-round resolution, checked against HEAD:
 
 ## Blocking
 
-- `modules/sdk-java/src/test/scala/com/thinkmorestupidless/ankka/javasdk/codec/PersonalRecordCodecSuite.scala:146-150` and `sdks/kotlin/ankka-kotlin/src/test/kotlin/com/thinkmorestupidless/ankka/kotlin/codec/PersonalTest.kt:127` — issue (blocking): both tests still expect `'<value>' is not a data subject: <rule>`.
+- `modules/sdk-java/src/test/scala/ankka/javasdk/codec/PersonalRecordCodecSuite.scala:146-150` and `sdks/kotlin/ankka-kotlin/src/test/kotlin/ankka/kotlin/codec/PersonalTest.kt:127` — issue (blocking): both tests still expect `'<value>' is not a data subject: <rule>`.
   - Since 9fca7bf81, core's `DataSubject.from` answers `the value given is not a data subject: <rule>`. The Java `DataSubject` and Kotlin's `subject()` both refuse through `PersonalJson.subjectProblem`, so these two cases fail on HEAD.
   - The commit changed `PersonalSuite` and the three process SDKs' tests, but not these two. Neither was run, since sbt was not run here, but the assertion is exact equality on the message.
   - Suggestion: assert `s"the value given is not a data subject: ${message}"` in both.
@@ -350,7 +350,7 @@ Each first-round resolution, checked against HEAD:
 
 ## Should fix
 
-- `modules/runtime/src/main/scala/com/thinkmorestupidless/ankka/runtime/keyring/ErasureDuties.scala:80-83` — issue (non-blocking): the service's database records a notice as carried out before the keyring has its acknowledgement.
+- `modules/runtime/src/main/scala/ankka/runtime/keyring/ErasureDuties.scala:80-83` — issue (non-blocking): the service's database records a notice as carried out before the keyring has its acknowledgement.
   - `record(after)` advances `carried_through` first. The ack then waits in `RemoteKeyStoreClient`'s in-memory `pending` queue until a socket takes it.
   - If the instance stops in between, the next start says hello from the raised mark and is never handed that notice again. During a keyring outage that is any restart, since acks queue for the outage's length.
   - The keyring's `status` needs at least one ack per service (`acks.isEmpty` is incomplete). A single-instance service, or a service whose every instance restarted, therefore never completes that erasure. The request waits out the window and is read no more, never final.
@@ -358,7 +358,7 @@ Each first-round resolution, checked against HEAD:
   - Suggestion: advance the database mark only once the keyring has taken the ack, from `flush` once the frame is sent (as `RemoteKeyStoreClient`'s own `carried` does). Or have the keyring's backlog also hand any applied seq this service has no ack for. Add a case that stops an instance between the duties and the ack and restarts it.
   - Resolved: `KeyStoreClient.ack` answers once the ack frame is sent, and only then is `carried_through` advanced; an `ErasureDutiesSuite` case stops an instance between the duties and the ack and sees the notice handed again on restart, acba498b8
 
-- `modules/runtime/src/main/scala/com/thinkmorestupidless/ankka/runtime/keyring/KeyringClient.scala:204-217` with `sdks/python/src/ankka/keyring.py`, `sdks/typescript/src/keyring.ts` and `sdks/go/keyring.go` — issue (non-blocking): the notice bound that "wins" (FR-020, decided 2026-11-05) holds only for the JVM's own cache.
+- `modules/runtime/src/main/scala/ankka/runtime/keyring/KeyringClient.scala:204-217` with `sdks/python/src/ankka/keyring.py`, `sdks/typescript/src/keyring.ts` and `sdks/go/keyring.go` — issue (non-blocking): the notice bound that "wins" (FR-020, decided 2026-11-05) holds only for the JVM's own cache.
   - When the runtime's channel to the keyring goes unconfirmed past `notice-bound`, `check()` drops the runtime's keys. Nothing reaches the process beside it: `ProcessNotices` is told only of notices, and its stream stays open.
   - A Python, TypeScript or Go process therefore keeps serving a key from its own cache for `ttl` (5 minutes) after the runtime stopped hearing notices. An erasure applied in that window reaches its reads up to 5 minutes late, past SC-004's 60 seconds.
   - The process SDKs' docstrings claim "the runtime's rules", and the JVM cache now enforces them.
@@ -370,20 +370,20 @@ Each first-round resolution, checked against HEAD:
   - Suggestion: put the answer inside `fetchOne` under the same lock that reads `dropped`, or keep a generation as the JVM does.
   - Resolved: the answer is cached or forgotten inside `fetchOne`, under the lock that reads `dropped`; a `-race` test drops in that window, 4f78b9461
 
-- `controlplane/src/main/scala/com/thinkmorestupidless/ankka/controlplane/erasure/ErasurePlane.scala:23-34` — suggestion (if-minor): `personalServices` costs a view query plus one entity call per service of the project, and it runs often.
+- `controlplane/src/main/scala/ankka/controlplane/erasure/ErasurePlane.scala:23-34` — suggestion (if-minor): `personalServices` costs a view query plus one entity call per service of the project, and it runs often.
   - It is called for every open applied request on every sweep pass, and again on every GET of a request and its certificate.
   - For a project of tens of services with a backlog of applied requests, that is hundreds of entity calls per pass.
   - Suggestion: carry `personal` on the `ServiceRows` row and filter in the query, or compute the set once per project per pass.
   - Resolved: the sweep reads a project's personal services once per pass; carrying `personal` on `ServiceRows` was declined, since that row is the `services list` wire type and the view would need a version (research.md), 3970d82d1
 
-- `modules/testkit-java/src/main/scala/com/thinkmorestupidless/ankka/javasdk/testkit/bridge/InstallationsKit.scala:17-27` — issue (non-blocking) (if-minor): `start` and `restart` drop the `configure` function that `ServiceKit.start` uses to hand over the Java erasure handler (`(_, _, _, _, _)`).
+- `modules/testkit-java/src/main/scala/ankka/javasdk/testkit/bridge/InstallationsKit.scala:17-27` — issue (non-blocking) (if-minor): `start` and `restart` drop the `configure` function that `ServiceKit.start` uses to hand over the Java erasure handler (`(_, _, _, _, _)`).
   - A Java service started through `InstallationsKit` runs with no erasure handler, and nothing says so.
   - Suggestion: pass `configure` into `group.start`/`restart`. If the Scala group cannot take one, refuse a service that has a handler, naming it.
   - Resolved: `InstallationsKit` hands `configure` to the group's start and restart; an `ErasureJavaSuite` case runs the handler at a started and a restarted installation, f81313614
 
 ## Nits
 
-- `modules/runtime/src/main/scala/com/thinkmorestupidless/ankka/runtime/keyring/ErasureHandlerHost.scala:57-64` — nitpick (non-blocking): two scaladoc blocks are stacked on `requireKeyring`. The first ("Marks the instance holding it…") belongs to `marker`, below. Move it there.
+- `modules/runtime/src/main/scala/ankka/runtime/keyring/ErasureHandlerHost.scala:57-64` — nitpick (non-blocking): two scaladoc blocks are stacked on `requireKeyring`. The first ("Marks the instance holding it…") belongs to `marker`, below. Move it there.
   - Resolved: moved to `marker`, aec885152
 - `controlplane/.../erasure/ErasureRequestEntity.scala:190` (`ranQuietly`) — nitpick (non-blocking): quiet runs are now one `RanQuietly` event per service per pass. A request whose S handlers keep re-running quietly appends about S × 2,880 events over the 30 days, where it used to append 2,880. The state stays small, but consider recording a quiet run only when it changes the service's last known run.
   - Resolved: a quiet run is recorded only when it changes the service's last known run, e6ae17255

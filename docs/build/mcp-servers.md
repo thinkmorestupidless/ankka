@@ -23,7 +23,7 @@ optionally, the headers it is sent and whether its tools wait for a person.
 
 /// tab | Scala
 
-<!-- include: modules/testkit/src/test/scala/com/thinkmorestupidless/ankka/testkit/McpAgentSuite.scala#mcp-servers -->
+<!-- include: modules/testkit/src/test/scala/ankka/testkit/McpAgentSuite.scala#mcp-servers -->
 ```scala
 object McpAgent extends Agent.Companion[McpAgent](ComponentId("ticket-agent")):
 
@@ -44,7 +44,7 @@ object McpAgent extends Agent.Companion[McpAgent](ComponentId("ticket-agent")):
 
 /// tab | Java
 
-<!-- include: modules/testkit-java/src/test/java/com/thinkmorestupidless/ankka/javasdk/testkit/docs/TicketAgent.java#mcp-servers -->
+<!-- include: modules/testkit-java/src/test/java/ankka/javasdk/testkit/docs/TicketAgent.java#mcp-servers -->
 ```java
 /** An agent offering the tools of a ticketing system's MCP server. */
 @ComponentId("ticket-agent")
@@ -73,7 +73,7 @@ public class TicketAgent extends Agent {
 
 /// tab | Kotlin
 
-<!-- include: sdks/kotlin/ankka-kotlin-agent/src/test/kotlin/com/thinkmorestupidless/ankka/kotlin/agent/samples/TicketAgent.kt#mcp-servers -->
+<!-- include: sdks/kotlin/ankka-kotlin-agent/src/test/kotlin/ankka/kotlin/agent/samples/TicketAgent.kt#mcp-servers -->
 ```kotlin
 /** An agent whose tools are two MCP servers'. */
 @ComponentId("ticket-agent")
@@ -238,7 +238,7 @@ the service starts:
 
 /// tab | Scala
 
-<!-- include: modules/testkit/src/test/scala/com/thinkmorestupidless/ankka/testkit/McpAgentSuite.scala#credential -->
+<!-- include: modules/testkit/src/test/scala/ankka/testkit/McpAgentSuite.scala#credential -->
 ```scala
 .mcpServers(McpServer.named("tickets").header("Authorization", "ANKKA_MCP_TICKETS_TOKEN"))
 ```
@@ -247,7 +247,7 @@ the service starts:
 
 /// tab | Java
 
-<!-- include: modules/testkit-java/src/test/java/com/thinkmorestupidless/ankka/javasdk/testkit/docs/TicketServers.java#credential -->
+<!-- include: modules/testkit-java/src/test/java/ankka/javasdk/testkit/docs/TicketServers.java#credential -->
 ```java
 /** Found at ANKKA_MCP_TICKETS_URL, and sent the credential in ANKKA_MCP_TICKETS_TOKEN. */
 public static McpServer tickets() {
@@ -259,7 +259,7 @@ public static McpServer tickets() {
 
 /// tab | Kotlin
 
-<!-- include: sdks/kotlin/ankka-kotlin-agent/src/test/kotlin/com/thinkmorestupidless/ankka/kotlin/agent/samples/TicketAgent.kt#credential -->
+<!-- include: sdks/kotlin/ankka-kotlin-agent/src/test/kotlin/ankka/kotlin/agent/samples/TicketAgent.kt#credential -->
 ```kotlin
 // Found at ANKKA_MCP_TICKETS_URL, and sent the credential in ANKKA_MCP_TICKETS_TOKEN.
 .mcpServer(McpServer.named("tickets").header("Authorization", "ANKKA_MCP_TICKETS_TOKEN"))
@@ -365,7 +365,7 @@ server's address with `withVariables`, which reads variables from a map instead 
 <!-- languages: scala, python, typescript, go; the Java SDK's test kits hold no MCP server of their own, so a Java or Kotlin test of an agent's MCP tools runs a server on loopback -->
 /// tab | Scala
 
-<!-- include: modules/testkit/src/test/scala/com/thinkmorestupidless/ankka/testkit/McpAgentSuite.scala#test-mcp-server -->
+<!-- include: modules/testkit/src/test/scala/ankka/testkit/McpAgentSuite.scala#test-mcp-server -->
 ```scala
 tickets = TestMcpServer()
   .tool("create", "Opens a ticket", schema = titleSchema)(args =>

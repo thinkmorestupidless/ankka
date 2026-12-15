@@ -3,19 +3,19 @@ import com.typesafe.sbt.packager.docker.DockerPlugin
 import com.typesafe.sbt.packager.archetypes.JavaAppPackaging
 
 ThisBuild / scalaVersion := V.scala
-ThisBuild / organization := "com.thinkmorestupidless"
+ThisBuild / organization := "cloud.ankka"
 // No `ThisBuild / version`: sbt-dynver derives it from the nearest tag (`v0.2.0` → `0.2.0`; a
 // commit past it → `0.2.0+3-abc1234-SNAPSHOT`; a dirty tree → `…+<timestamp>-SNAPSHOT`). Setting the
 // version anywhere silently overrides the tag, which is the one thing a release must not do.
 ThisBuild / versionScheme := Some("early-semver")
-ThisBuild / homepage      := Some(url("https://github.com/thinkmorestupidless/ankka"))
+ThisBuild / homepage      := Some(url("https://github.com/ankka-cloud/ankka"))
 ThisBuild / licenses   := List("Apache-2.0" -> url("https://www.apache.org/licenses/LICENSE-2.0"))
 ThisBuild / developers := List(
   Developer(
-    "thinkmorestupidless",
+    "ankka-cloud",
     "Trevor Burton-McCreadie",
     "",
-    url("https://github.com/thinkmorestupidless")
+    url("https://github.com/ankka-cloud")
   )
 )
 // The local proof of the release path (feature 006): `-Dankka.release.local=<dir>` points
@@ -123,7 +123,7 @@ lazy val dockerSettings = Seq(
   // The title and description replace the base image's, which ghcr.io would otherwise show as this
   // package's: "ubuntu", and a paragraph about Ubuntu.
   dockerLabels ++= Map(
-    "org.opencontainers.image.source"   -> "https://github.com/thinkmorestupidless/ankka",
+    "org.opencontainers.image.source"   -> "https://github.com/ankka-cloud/ankka",
     "org.opencontainers.image.licenses" -> "Apache-2.0",
     "org.opencontainers.image.title"    -> (Docker / packageName).value,
     "org.opencontainers.image.description" -> s"${(Docker / packageName).value}, part of ankka: https://docs.ankka.cloud/"
@@ -255,14 +255,14 @@ lazy val core = project
       jsonSchemaValidator % Test,
       munitScalacheck     % Test
     ) ++ jacksonForSchemas.map(_ % Test),
-    // com.thinkmorestupidless.ankka.core.BuildInfo.version — the one version everything published from a tag shares.
+    // ankka.core.BuildInfo.version — the one version everything published from a tag shares.
     // `imageTag` is what `Docker / version` produces (`+` → `-`), so a suite that deploys the
     // sidecar or the sample names the image this sbt session built, never a literal tag.
     buildInfoKeys := Seq[BuildInfoKey](
       version,
       BuildInfoKey("imageTag", version.value.replace('+', '-'))
     ),
-    buildInfoPackage := "com.thinkmorestupidless.ankka.core",
+    buildInfoPackage := "ankka.core",
     buildInfoObject  := "BuildInfo"
   )
 
@@ -539,22 +539,22 @@ lazy val operator = project
     // Explicit rather than auto-discovered: sbt-native-packager needs exactly one entry
     // point, and leaving it to discovery is one new `@main` away from an ambiguous-main
     // build failure that has nothing to do with what changed.
-    Compile / mainClass := Some("com.thinkmorestupidless.ankka.operator.Main"),
+    Compile / mainClass := Some("ankka.operator.Main"),
     libraryDependencies ++= Seq(fabric8, logback, testcontainersK3s % Test, awsS3 % Test),
     // The one declaration of which variables are the platform's lives in `core`, read there by the
     // control plane and the sidecar. The operator compiles the same file rather than depending on
     // `core`, so "its only ankka dependency is the resource contract" stays a build-level fact. The
     // file imports nothing outside the standard library; `PlatformDeclarationSuite` holds both.
     Compile / unmanagedSources += (core / Compile / scalaSource).value /
-      "com/thinkmorestupidless/ankka/core/PlatformVariables.scala",
+      "ankka/core/PlatformVariables.scala",
     // The one derivation of a secret's id in Secret Manager (feature 038), the same way: the operator
     // asks the cloud provider for access by the prefixes the runtime names its secrets under.
     Compile / unmanagedSources += (core / Compile / scalaSource).value /
-      "com/thinkmorestupidless/ankka/core/secrets/DerivedIds.scala",
+      "ankka/core/secrets/DerivedIds.scala",
     // The model server's status document (feature 053), the same way: the keeper writes it and the
     // operator reads it to decide whether a service's installation model is served.
     Compile / unmanagedSources += (core / Compile / scalaSource).value /
-      "com/thinkmorestupidless/ankka/core/ModelServerDocument.scala",
+      "ankka/core/ModelServerDocument.scala",
     // Named, not discovered: the control plane and the sidecar take this module's test classes, and
     // a logback-test.xml here would be a second one beside ankka-testkit's in both.
     Test / javaOptions += "-Dlogback.configurationFile=logback-operator-test.xml",
@@ -618,7 +618,7 @@ lazy val controlPlane = project
   .settings(
     name                := "ankka-controlplane",
     publish / skip      := true,
-    Compile / mainClass := Some("com.thinkmorestupidless.ankka.controlplane.runControlPlane"),
+    Compile / mainClass := Some("ankka.controlplane.runControlPlane"),
     dockerExposedPorts  := Seq(9000),
     libraryDependencies ++= Seq(fabric8, testcontainersK3s % Test, awsS3 % Test),
     // SampleDeploymentClusterSuite deploys the *real* shopping cart, so something has to build its
@@ -743,7 +743,7 @@ lazy val sidecar = project
   .settings(
     name                := "ankka-sidecar",
     publish / skip      := true,
-    Compile / mainClass := Some("com.thinkmorestupidless.ankka.sidecar.Main"),
+    Compile / mainClass := Some("ankka.sidecar.Main"),
     dockerExposedPorts  := Seq(9000),
     // A module's directory store on a developer's machine (feature 055): the working directory,
     // /opt/docker, is not the image user's to write, and a store it cannot write stops the start. A
@@ -845,7 +845,7 @@ lazy val proxy = project
   .settings(
     name                := "ankka-proxy",
     publish / skip      := true,
-    Compile / mainClass := Some("com.thinkmorestupidless.ankka.proxy.Main"),
+    Compile / mainClass := Some("ankka.proxy.Main"),
     dockerExposedPorts  := Seq(9000, 7627),
     libraryDependencies += logback,
     Universal / javaOptions ++= Seq(
@@ -876,7 +876,7 @@ lazy val storageMover = project
     name                 := "ankka-storage-mover",
     publish / skip       := true,
     Docker / packageName := "ankka-storage-mover",
-    Compile / mainClass  := Some("com.thinkmorestupidless.ankka.mover.Main"),
+    Compile / mainClass  := Some("ankka.mover.Main"),
     libraryDependencies ++= Seq(awsS3, logback, testcontainers % Test)
   )
 
@@ -905,7 +905,7 @@ lazy val modelKeeper = project
     name                 := "ankka-model-keeper",
     publish / skip       := true,
     Docker / packageName := "ankka-model-keeper",
-    Compile / mainClass  := Some("com.thinkmorestupidless.ankka.modelkeeper.Main"),
+    Compile / mainClass  := Some("ankka.modelkeeper.Main"),
     dockerExposedPorts   := Seq(8443, 8080, 7627),
     libraryDependencies ++= Seq(logback, testcontainers % Test),
     // The proxy's allotment (research R19 of feature 021): the keeper is I/O bound too.
@@ -940,7 +940,7 @@ lazy val keyring = project
     name                 := "ankka-keyring",
     publish / skip       := true,
     Docker / packageName := "ankka-keyring",
-    Compile / mainClass  := Some("com.thinkmorestupidless.ankka.keyring.Main"),
+    Compile / mainClass  := Some("ankka.keyring.Main"),
     dockerExposedPorts   := Seq(8443, 7627),
     libraryDependencies ++= Seq(logback, r2dbcPostgres, testcontainers % Test)
   )

@@ -1,8 +1,8 @@
 package shoppingcart
 
-import com.thinkmorestupidless.ankka.agent.{AgentRuntime, Json}
-import com.thinkmorestupidless.ankka.core.{ComponentDescriptor, ComponentRegistry}
-import com.thinkmorestupidless.ankka.runtime.{CallCounts, TopologyJson}
+import ankka.agent.{AgentRuntime, Json}
+import ankka.core.{ComponentDescriptor, ComponentRegistry}
+import ankka.runtime.{CallCounts, TopologyJson}
 import shoppingcart.application.*
 
 import java.nio.file.{Files, Path}

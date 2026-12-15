@@ -5,7 +5,7 @@ model: opus
 argument-hint: "optional --base <branch>"
 compatibility: "Requires spec-kit project structure with .specify/ directory, the bdd and review extensions, the pr-review skill"
 metadata:
-  author: thinkmorestupidless
+  author: ankka
   source: "design-build:commands/speckit.build.md"
 ---
 
@@ -80,7 +80,7 @@ Stop, having changed nothing, and say why, when:
    the skills this session lists. Print, and stop:
 
    ```text
-   /plugin marketplace add thinkmorestupidless/ankka-marketplace
+   /plugin marketplace add ankka-cloud/ankka-marketplace
    /plugin install pr-review@ankka
    ```
 

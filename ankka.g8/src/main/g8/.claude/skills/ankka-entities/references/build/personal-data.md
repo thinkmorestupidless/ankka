@@ -81,8 +81,8 @@ public Effect<Done> register(String email) {
 **Kotlin**
 
 ```kotlin
-import com.thinkmorestupidless.ankka.kotlin.personal
-import com.thinkmorestupidless.ankka.kotlin.subject
+import ankka.kotlin.personal
+import ankka.kotlin.subject
 
 @Manifest("player-registered")
 data class PlayerRegistered(val playerId: String, val email: Personal<String>, val currency: String)
@@ -450,7 +450,7 @@ static ServiceBuilder players() {
 }
 ```
 
-`ErasureHandler`, `ErasureContext` and `ErasureReport` are in `com.thinkmorestupidless.ankka.javasdk.erasure`.
+`ErasureHandler`, `ErasureContext` and `ErasureReport` are in `ankka.javasdk.erasure`.
 The context has `componentClient()`, `services()`, `secrets()`, `storage()` and `erasures()`, the
 erasure's sequence `erasureSeq()`, and `rerun()`. A report is `ErasureReport.immediate(count)`,
 `ErasureReport.after(count, within)`, or `ErasureReport.of(...)` over what `Bucket.erase` answered.

@@ -494,7 +494,7 @@ gains goes in `ErasureReplay.Table` and its own `ALTER`, never in a DDL file.
   `*.example.test` covers `cart-checkout.example.test` and not `cart.checkout.example.test`; two
   implementations that got the listener rule wrong filed it as a bug. With TLS on the
   installation's single Gateway, that is *why* an exposed service's hostname is
-  `<service>-<project>.<base>` (one label; `com.thinkmorestupidless.ankka.crd.Hostnames`) and not the two-level form
+  `<service>-<project>.<base>` (one label; `ankka.crd.Hostnames`) and not the two-level form
   that reads better. Two costs, both refused at expose time: a label over 63 characters, and a
   collision between hyphenated names (`a-b` in `c`, `a` in `b-c`).
 - **A cert-manager `ClusterIssuer` looks up its `ca.secretName` in cert-manager's own namespace,

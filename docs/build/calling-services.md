@@ -101,7 +101,7 @@ public class Neighbour extends HttpEndpoint {
 
 /// tab | Kotlin
 
-<!-- include: sdks/kotlin/samples/reference/src/main/kotlin/com/thinkmorestupidless/ankka/kotlin/reference/ConformanceEndpoint.kt#call-another-service -->
+<!-- include: sdks/kotlin/samples/reference/src/main/kotlin/ankka/kotlin/reference/ConformanceEndpoint.kt#call-another-service -->
 ```kotlin
 // A call to another service, as the case asks for it: `service`, `method` and `path` from the
 // query, the body and every `X-Conformance-*` header sent on, and two headers no handler may
@@ -295,7 +295,7 @@ the same client an endpoint has:
 
 /// tab | Scala
 
-<!-- include: modules/testkit/src/test/scala/com/thinkmorestupidless/ankka/testkit/ServiceCallComponents.scala#step-calls-service -->
+<!-- include: modules/testkit/src/test/scala/ankka/testkit/ServiceCallComponents.scala#step-calls-service -->
 ```scala
 /**
  * Asks the PSP gateway service to start a payout, from a step: a step may call another service, as
@@ -320,7 +320,7 @@ final class PayoutWorkflow(context: WorkflowContext) extends Workflow[PayoutStat
 
 /// tab | Java
 
-<!-- include: modules/testkit-java/src/test/java/com/thinkmorestupidless/ankka/javasdk/testkit/docs/PayoutWorkflow.java#step-calls-service -->
+<!-- include: modules/testkit-java/src/test/java/ankka/javasdk/testkit/docs/PayoutWorkflow.java#step-calls-service -->
 ```java
 /**
  * Asks the PSP gateway service to start a payout, from a step: a step may call another service, as

@@ -60,7 +60,7 @@ cargo publish -p ankka --allow-dirty          # with a crates.io token that has 
 git checkout -- ankka/Cargo.toml Cargo.lock
 ```
 
-Then on crates.io: the crate's settings → Trusted Publishing → GitHub: owner `thinkmorestupidless`,
+Then on crates.io: the crate's settings → Trusted Publishing → GitHub: owner `ankka-cloud`,
 repository `ankka`, workflow `release.yml`, environment `crates-io`. From the next tag the job
 publishes. Recorded in `CLAUDE.md` beside npm's.
 

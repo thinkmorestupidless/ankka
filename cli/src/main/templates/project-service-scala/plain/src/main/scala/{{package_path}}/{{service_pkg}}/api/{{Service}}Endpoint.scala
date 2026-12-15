@@ -3,9 +3,9 @@ package {{package}}.{{service_pkg}}.api
 import {{package}}.{{service_pkg}}.application.{AddItem, ItemEntity, ItemRow, ItemRows}
 import {{package}}.{{service_pkg}}.domain.Item
 import com.github.plokhotnyuk.jsoniter_scala.core.JsonValueCodec
-import com.thinkmorestupidless.ankka.core.{Codecs, EntityId}
-import com.thinkmorestupidless.ankka.http.*
-import com.thinkmorestupidless.ankka.runtime.SqlSyntax.{jsonText, sql}
+import ankka.core.{Codecs, EntityId}
+import ankka.http.*
+import ankka.runtime.SqlSyntax.{jsonText, sql}
 
 /**
  * {{service}}'s HTTP surface. Handlers run on virtual threads, so calling an entity, or another

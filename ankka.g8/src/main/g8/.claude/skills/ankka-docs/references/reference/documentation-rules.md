@@ -35,12 +35,12 @@ A repository with no documentation yet takes the tool with `docs init`, run once
 tool before the repository depends on it:
 
 ```bash
-uvx --from "git+https://github.com/thinkmorestupidless/ankka@v<release>#subdirectory=tools/docs" \
+uvx --from "git+https://github.com/ankka-cloud/ankka@v<release>#subdirectory=tools/docs" \
   docs init --description "Widgets, as a service." --site-url https://docs.widget.example/
 ```
 
 `<release>` is a release of ankka that carries the command, as
-https://github.com/thinkmorestupidless/ankka/releases lists them; a release from before the command
+https://github.com/ankka-cloud/ankka/releases lists them; a release from before the command
 existed answers `docs init` with the tool's usage text and exit code 2, and writes nothing.
 
 `docs init` reads the repository's name and address from its `origin` on GitHub and writes the set-up:
@@ -355,7 +355,7 @@ its block, and the reason is what a reviewer checks:
 /// tab | Scala
 
 ```scala
-"com.thinkmorestupidless" %% "ankka-auth-oidc" % ankkaVersion
+"cloud.ankka" %% "ankka-auth-oidc" % ankkaVersion
 ```
 
 ///

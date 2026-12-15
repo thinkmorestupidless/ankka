@@ -6,7 +6,7 @@
 
 ## Summary
 
-A Go module, `github.com/thinkmorestupidless/ankka-go`, with which a service is written in Go and
+A Go module, `github.com/ankka-cloud/ankka-go`, with which a service is written in Go and
 hosted as a process behind the sidecar, speaking protocol 1.22 over gRPC exactly as the Python and
 TypeScript SDKs do: every component kind, every effect, the component client, secrets, client keys,
 timers, calls to other services and the storage client; a codec that reads the developer's struct
@@ -14,7 +14,7 @@ types and `json` tags by reflection once at registration and writes the encoding
 defines; component test kits and a Docker-backed integration kit under `go test`; the shopping cart
 and the conformance reference as an example module whose image is a static executable in a
 distroless base; `ankka init --language go`; a CI job on Go 1.26 and 1.27; a release job that
-subtree-pushes `sdks/go` to the mirror repository `thinkmorestupidless/ankka-go` and tags it, never
+subtree-pushes `sdks/go` to the mirror repository `ankka-cloud/ankka-go` and tags it, never
 moving a tag; a getting-started page, a reference page, an `ankka-go` skill and `## Go differences`
 sections. Nothing under `sidecar/`, `modules/`, `operator/`, `controlplane*/`, `crd/` or `protocol/`
 changes. The research is in [research.md](./research.md); the API in
@@ -89,7 +89,7 @@ files touched for the template and CI.
 | Ask of every check whether it could pass while the thing is false | the proto check regenerates and diffs rather than trusting the copy; the pack smoke asserts the dependency graph, not just a build; the release smoke runs the fetched module and reads its version; `GoTemplateSuite` asserts no `--- SKIP`; the conformance runner exits with sbt's status |
 | The platform does not change | FR-041; `git diff --stat` on the platform's directories is empty at the end, except the three language-enumerating tests FR-041 carves out (`ModelProvidersDocumentationSuite`, `McpEndpointsDocumentationSuite`, `InitSuite`), which gain the word `go` and nothing else (quickstart reviewer's checklist) |
 
-**One thing a person must do, named**: the mirror repository `thinkmorestupidless/ankka-go` must
+**One thing a person must do, named**: the mirror repository `ankka-cloud/ankka-go` must
 exist and `TEMPLATE_REPO_TOKEN` must be allowed to push to it before the first tag that carries the
 SDK, as was done for `ankka.g8`, `ankka-action` and `homebrew-tap`. Unlike npm and crates.io, nothing
 is published by hand: the first release goes through the workflow like every later one.

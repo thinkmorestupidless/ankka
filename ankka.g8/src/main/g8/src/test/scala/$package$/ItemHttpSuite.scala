@@ -2,9 +2,9 @@ package $package$
 
 import $package$.api.ItemEndpoint
 import $package$.application.{ItemEntity, ItemRows}
-import com.thinkmorestupidless.ankka.http.HttpServer
-import com.thinkmorestupidless.ankka.runtime.ProjectionRuntime
-import com.thinkmorestupidless.ankka.testkit.AnkkaTestKit
+import ankka.http.HttpServer
+import ankka.runtime.ProjectionRuntime
+import ankka.testkit.AnkkaTestKit
 
 import java.net.URI
 import java.net.http.{HttpClient, HttpRequest as JdkRequest, HttpResponse as JdkResponse}

@@ -36,7 +36,7 @@ recorded in `SessionCompactor.failures`. The session is compacted once the keyri
 A failure reading the session, summarising, or writing the summary:
 
 - adds `"<session id>: <message>"` to `SessionCompactor.failures` (unchanged);
-- logs one line at `WARN` from the logger `com.thinkmorestupidless.ankka.agent.SessionCompactor`:
+- logs one line at `WARN` from the logger `ankka.agent.SessionCompactor`:
 
   ```text
   compaction of session '<session id>' failed: <kind>

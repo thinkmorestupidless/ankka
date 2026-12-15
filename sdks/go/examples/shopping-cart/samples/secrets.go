@@ -4,7 +4,7 @@ import (
 	"context"
 	"fmt"
 
-	ankka "github.com/thinkmorestupidless/ankka-go"
+	ankka "github.com/ankka-cloud/ankka-go"
 )
 
 // KeepSecret is a credential a person gives the service.

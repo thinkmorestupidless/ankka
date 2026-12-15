@@ -1,12 +1,12 @@
 package shoppingcart
 
-import com.thinkmorestupidless.ankka.core.Done
-import com.thinkmorestupidless.ankka.testkit.EventSourcedTestKit
+import ankka.core.Done
+import ankka.testkit.EventSourcedTestKit
 import shoppingcart.application.ShoppingCartEntity
 import shoppingcart.domain.LineItem
 
 // docs:start log-capturing
-import com.thinkmorestupidless.ankka.testkit.LogCapturing
+import ankka.testkit.LogCapturing
 
 class QuietCartSuite extends munit.FunSuite with LogCapturing:
   // docs:end log-capturing

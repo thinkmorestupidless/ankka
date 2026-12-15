@@ -122,7 +122,7 @@ protocol/src/main/protobuf/ankka/protocol/v1/wasm.proto   # NEW, additive: WasmS
 protocol/WASM-ABI.md                                       # NEW: the ABI contract beside ENCODING.md; copied into every guest library
 protocol/README.md                                         # the module mode's rules beside the stream's
 
-sidecar/src/main/scala/com/thinkmorestupidless/ankka/sidecar/
+sidecar/src/main/scala/ankka/sidecar/
 ├── Main.scala                       # ANKKA_WASM_MODULE chooses the module mode; build() takes a Conversation and a Discovered from either
 ├── Settings.scala                   # wasmModule: Option[Path], wasmInstances, wasmMaxMemoryPages
 ├── Discovery.scala                  # validate() split from the gRPC dial; a wasm refusal for streaming handlers and routes
@@ -134,7 +134,7 @@ sidecar/src/main/scala/com/thinkmorestupidless/ankka/sidecar/
     ├── WasmDiscovery.scala          # SidecarInfo in, WasmSpec out; the per-component shape
     ├── WasmConversation.scala       # Conversation: open() → a stateless or stateful InstanceSession over the held state; the unary calls
     └── HeldState.scala              # the encoded state per loaded instance, both shapes
-sidecar/src/test/scala/com/thinkmorestupidless/ankka/sidecar/
+sidecar/src/test/scala/ankka/sidecar/
 ├── WasmHostSuite.scala              # NEW: discovery, faults, pools, config filtering, ABI version refusal, against test modules
 ├── WasmHostSpike.scala              # unchanged: the benchmark
 ├── conformance/ConformanceTarget.scala   # + Module(path, shape): wasm:<path>

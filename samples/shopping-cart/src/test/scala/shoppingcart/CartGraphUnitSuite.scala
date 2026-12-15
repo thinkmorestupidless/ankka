@@ -1,7 +1,7 @@
 package shoppingcart
 
-import com.thinkmorestupidless.ankka.core.graph.GraphDelta
-import com.thinkmorestupidless.ankka.testkit.ConsumerTestKit
+import ankka.core.graph.GraphDelta
+import ankka.testkit.ConsumerTestKit
 import shoppingcart.application.CartGraph
 import shoppingcart.domain.LineItem
 import shoppingcart.domain.ShoppingCartEvent.*

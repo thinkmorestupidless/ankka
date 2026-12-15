@@ -5,7 +5,7 @@ package conformance
 import (
 	"context"
 
-	ankka "github.com/thinkmorestupidless/ankka-go"
+	ankka "github.com/ankka-cloud/ankka-go"
 )
 
 // refuse is the conformance entity's refusal: nothing is persisted, the caller is told a conflict.

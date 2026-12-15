@@ -1,17 +1,17 @@
 package shoppingcart.kotlin.samples
 
-import com.thinkmorestupidless.ankka.javasdk.annotations.Command
-import com.thinkmorestupidless.ankka.javasdk.annotations.ComponentId
-import com.thinkmorestupidless.ankka.javasdk.annotations.Source
-import com.thinkmorestupidless.ankka.javasdk.client.ViewQuery
-import com.thinkmorestupidless.ankka.javasdk.codec.Manifest
-import com.thinkmorestupidless.ankka.javasdk.component.EventSourcedEntity
-import com.thinkmorestupidless.ankka.javasdk.component.KeyedChange
-import com.thinkmorestupidless.ankka.javasdk.component.KeyedView
-import com.thinkmorestupidless.ankka.javasdk.effect.Effect
-import com.thinkmorestupidless.ankka.javasdk.effect.KeyedViewEffect
-import com.thinkmorestupidless.ankka.kotlin.dsl.effects
-import com.thinkmorestupidless.ankka.kotlin.getOrNull
+import ankka.javasdk.annotations.Command
+import ankka.javasdk.annotations.ComponentId
+import ankka.javasdk.annotations.Source
+import ankka.javasdk.client.ViewQuery
+import ankka.javasdk.codec.Manifest
+import ankka.javasdk.component.EventSourcedEntity
+import ankka.javasdk.component.KeyedChange
+import ankka.javasdk.component.KeyedView
+import ankka.javasdk.effect.Effect
+import ankka.javasdk.effect.KeyedViewEffect
+import ankka.kotlin.dsl.effects
+import ankka.kotlin.getOrNull
 
 /** What either side of the joined view records. */
 @Manifest("noted")

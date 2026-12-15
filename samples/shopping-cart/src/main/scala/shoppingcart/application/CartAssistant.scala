@@ -1,8 +1,8 @@
 package shoppingcart.application
 
-import com.thinkmorestupidless.ankka.agent.*
-import com.thinkmorestupidless.ankka.core.*
-import com.thinkmorestupidless.ankka.core.Serializers.given
+import ankka.agent.*
+import ankka.core.*
+import ankka.core.Serializers.given
 
 /**
  * An agent that answers questions about a cart.

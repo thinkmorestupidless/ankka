@@ -133,14 +133,14 @@ specs/051-replicated-entities/
 ### Source Code (repository root)
 
 ```text
-modules/core/src/main/scala/com/thinkmorestupidless/ankka/core/
+modules/core/src/main/scala/ankka/core/
 ├── CommandError.scala                 # ErrorCode.NotHome (and Conflict if absent)
 ├── ComponentDescriptor.scala          # ComponentDescriptor.replicated (false by default)
 ├── PlatformVariables.scala            # ANKKA_INSTALLATION platform-only; ANKKA_INSTALLATION_ runtime-only
 └── effect/EventSourcedEffect.scala    # ReplicationChange on Persisting; PersistBuilder.handOverTo/replicateTo/stopReplicatingTo;
                                        # Materialised.replication; materialise reduces it
 
-modules/sdk/src/main/scala/com/thinkmorestupidless/ankka/sdk/
+modules/sdk/src/main/scala/ankka/sdk/
 ├── EventSourcedEntity.scala           # Companion.replicated; descriptor carries it; eventContext; _setEventContext
 ├── contexts.scala                     # CommandContext.installation/isHome; EventContext; SimpleEventContext
 ├── ChangeSource.scala                 # ChangeContext.installation; SimpleChangeContext
@@ -148,7 +148,7 @@ modules/sdk/src/main/scala/com/thinkmorestupidless/ankka/sdk/
 ├── ComponentClient.scala              # EventSourcedCalls.replication (the reserved query), handoverStatus loop
 └── ReplicationStatus.scala            # the reserved query's answer
 
-modules/runtime/src/main/scala/com/thinkmorestupidless/ankka/runtime/
+modules/runtime/src/main/scala/ankka/runtime/
 ├── wire.scala                         # JournalRecord.installation + kinds 3–7; StateRecord/RemoteStateRecord fields;
 │                                      # Replicate, Wake, Reported, Forwarded module commands
 ├── EventSourcedEntityHost.scala       # Stored fields; Journaled cases; mode; forwarding; puller; handover; conflict
@@ -173,26 +173,26 @@ modules/runtime/src/main/scala/com/thinkmorestupidless/ankka/runtime/
 └── remote/RemoteProjection.scala      # ankka.installation and ankka.local on consumer requests
 modules/runtime/src/main/resources/reference.conf   # ankka.replication.{installation,installations,poll,handover.*}
 
-modules/testkit/src/main/scala/com/thinkmorestupidless/ankka/testkit/
+modules/testkit/src/main/scala/ankka/testkit/
 ├── AnkkaTestKit.scala                 # installations(names*) group handle: start(name, …), transport pause/resume/unreachable
 ├── TestReplicationTransport.scala     # the runtime's own transport over the kits' databases, in-JVM forward
 ├── EventSourcedTestKit.scala          # Mode.Home | Mode.Follower(home); NotHome on a persisting command
 └── ConsumerTestKit.scala              # a change's installation and localOrigin
-modules/testkit/src/test/scala/com/thinkmorestupidless/ankka/testkit/
+modules/testkit/src/test/scala/ankka/testkit/
 ├── replication/ReplicationSteps.scala # the step definitions; one final class per feature file
 ├── JournalRecordCompatibilitySuite.scala
 ├── ReplicatedEntitiesDocumentationSuite.scala
 └── ReplicationOrderSpike.scala        # unchanged; the evidence
 modules/testkit/src/test/resources/journal/{journal-record.txt,state-record.txt}
 
-controlplane-api/src/main/scala/com/thinkmorestupidless/ankka/controlplane/api/
+controlplane-api/src/main/scala/ankka/controlplane/api/
 └── descriptors.scala                  # ServiceSpec.problems: the two variables refused as platform-only
 
 protocol/src/main/protobuf/ankka/protocol/v1/
 ├── discovery.proto                    # EventSourcedDetail.replicated; ConsumerDetail.mirrored_changes
 ├── event_sourced.proto                # Event.installation; Command.installation, at_home
 └── consumer.proto                     # (metadata entries, documented)
-sidecar/src/main/scala/com/thinkmorestupidless/ankka/sidecar/
+sidecar/src/main/scala/ankka/sidecar/
 ├── Discovery.scala                    # the minor; refuse replicated below it
 ├── GrpcConversation.scala             # the event and command fields
 └── Translate.scala                    # mirrored_changes → ConsumerDescriptor

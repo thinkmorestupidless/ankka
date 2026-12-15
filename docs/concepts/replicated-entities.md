@@ -86,7 +86,7 @@ entity's set is its home alone. A handler adds an installation with `replicateTo
 
 /// tab | Scala
 
-<!-- include: modules/testkit/src/test/scala/com/thinkmorestupidless/ankka/testkit/replication/FleetComponents.scala#replication-set -->
+<!-- include: modules/testkit/src/test/scala/ankka/testkit/replication/FleetComponents.scala#replication-set -->
 ```scala
 /** Allots the vehicle to a dealership, whose installation holds it from now on. */
 def replicateTo(installation: String): Effect[Receipt] =
@@ -101,7 +101,7 @@ def stopReplicatingTo(installation: String): Effect[Receipt] =
 
 /// tab | Java
 
-<!-- include: modules/testkit-java/src/test/java/com/thinkmorestupidless/ankka/javasdk/testkit/kinds/Ledger.java#replicated-effects -->
+<!-- include: modules/testkit-java/src/test/java/ankka/javasdk/testkit/kinds/Ledger.java#replicated-effects -->
 ```java
 /** Allots the ledger to an installation, which holds it from now on. */
 @Command("share")
@@ -207,7 +207,7 @@ A handover makes another installation in the replication set the home. A handler
 
 /// tab | Scala
 
-<!-- include: modules/testkit/src/test/scala/com/thinkmorestupidless/ankka/testkit/replication/FleetComponents.scala#hand-over -->
+<!-- include: modules/testkit/src/test/scala/ankka/testkit/replication/FleetComponents.scala#hand-over -->
 ```scala
 /** Ships the vehicle: its home is the dealership's installation from now on. */
 def handOver(installation: String): Effect[Receipt] =
@@ -218,7 +218,7 @@ def handOver(installation: String): Effect[Receipt] =
 
 /// tab | Java
 
-<!-- include: modules/testkit-java/src/test/java/com/thinkmorestupidless/ankka/javasdk/testkit/kinds/Ledger.java#replicated-effects -->
+<!-- include: modules/testkit-java/src/test/java/ankka/javasdk/testkit/kinds/Ledger.java#replicated-effects -->
 ```java
 /** Allots the ledger to an installation, which holds it from now on. */
 @Command("share")
@@ -356,7 +356,7 @@ That result is complete for three installations and six records, and says nothin
 leaves out an installation that joins late and asks where the entity lives, a conflict between two
 histories, and held writes. It describes the protocol and not the code: scenarios and suites of the
 runtime's own tests hold the running code to each of the four. The model is
-[`models/replication/handover.qnt`](https://github.com/thinkmorestupidless/ankka/blob/main/models/replication/handover.qnt).
+[`models/replication/handover.qnt`](https://github.com/ankka-cloud/ankka/blob/main/models/replication/handover.qnt).
 
 ## How a copy stands
 

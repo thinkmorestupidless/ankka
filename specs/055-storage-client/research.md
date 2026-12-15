@@ -1,10 +1,10 @@
 # Research: A Storage Client in the SDKs
 
 Decisions, each with what it rests on. File references are to the worktree at the plan's date;
-`RT` is `modules/runtime/src/main/scala/com/thinkmorestupidless/ankka/runtime/`, `HTTP` is
-`modules/http/src/main/scala/com/thinkmorestupidless/ankka/http/`, `OP` is
-`operator/src/main/scala/com/thinkmorestupidless/ankka/operator/`, `CP` is
-`controlplane/src/main/scala/com/thinkmorestupidless/ankka/controlplane/`.
+`RT` is `modules/runtime/src/main/scala/ankka/runtime/`, `HTTP` is
+`modules/http/src/main/scala/ankka/http/`, `OP` is
+`operator/src/main/scala/ankka/operator/`, `CP` is
+`controlplane/src/main/scala/ankka/controlplane/`.
 
 Three things the survey found that the spec did not know, each decided below and written back
 into the spec as a planning amendment: a module cannot reach an S3 endpoint at all (R6); the

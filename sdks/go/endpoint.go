@@ -10,7 +10,7 @@ import (
 	"regexp"
 	"strings"
 
-	"github.com/thinkmorestupidless/ankka-go/internal/pb"
+	"github.com/ankka-cloud/ankka-go/internal/pb"
 )
 
 // Endpoint is an HTTP endpoint's declaration: a prefix, who may call, and its routes. The sidecar

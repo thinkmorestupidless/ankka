@@ -14,7 +14,7 @@ only when the delta's version is newer than the element's in the store, so a del
 changes nothing the second time, and the store is the graph however often the service restarts or
 replays. The sink and its rules are the platform's, in the module `ankka-graph-sink`. The store it
 writes to is yours to choose: the in-memory store the module ships, a store over a database from
-[ankka-contrib](https://github.com/thinkmorestupidless/ankka-contrib), or one you write against the
+[ankka-contrib](https://github.com/ankka-cloud/ankka-contrib), or one you write against the
 store interface. ankka-contrib also publishes a ready image, the sink into Neo4j, to deploy into a
 project like any service.
 
@@ -40,7 +40,7 @@ language runs the sink as the sidecar image beside it rather than registering it
 
 <!-- languages: scala; the sink and its stores are Scala libraries, registered in a Scala service or run as the sidecar image -->
 ```scala
-import com.thinkmorestupidless.ankka.graph.sink.{GraphSink, InMemoryGraphStore}
+import ankka.graph.sink.{GraphSink, InMemoryGraphStore}
 
 val store = InMemoryGraphStore()
 
@@ -55,7 +55,7 @@ is one, for Neo4j 5.26 or later:
 
 <!-- languages: scala; the stores are Scala libraries, handed to the sink by the Scala service or the sidecar image that registers it -->
 ```scala
-import com.thinkmorestupidless.ankka.contrib.neo4j.{Neo4jSettings, Neo4jStore}
+import ankka.contrib.neo4j.{Neo4jSettings, Neo4jStore}
 
 val store = Neo4jStore(Neo4jSettings(uri, username, password))
 ```
@@ -100,7 +100,7 @@ elements.
 ## Deploy the sink
 
 A store over a database needs no service of yours to host the sink: ankka-contrib publishes the
-image `ghcr.io/thinkmorestupidless/ankka-graph-sink-neo4j`, a service that registers one sink into
+image `ghcr.io/ankka-cloud/ankka-graph-sink-neo4j`, a service that registers one sink into
 Neo4j from its environment. Its descriptor names the topic, the store, and a project secret holding
 the store's credential, and says `"database": "none"`: a sink keeps no state of its own, and nothing
 is provisioned for it.
@@ -113,7 +113,7 @@ ankka projects secrets set graph-store username=neo4j password=- -p checkout
 {
   "name": "cart-graph-sink",
   "service": {
-    "image": "ghcr.io/thinkmorestupidless/ankka-graph-sink-neo4j:0.1.0",
+    "image": "ghcr.io/ankka-cloud/ankka-graph-sink-neo4j:0.1.0",
     "http": false,
     "database": "none",
     "env": [

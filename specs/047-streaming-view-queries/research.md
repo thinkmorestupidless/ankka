@@ -3,7 +3,7 @@
 **Feature**: 047 | **Date**: 2026-10-10 | **Spec**: [spec.md](spec.md), clarified 2026-10-10
 
 Every "Decision" below was taken against the code as it stands on `main` at `c1cc0f78`; file paths are
-repository-relative, `R` is `modules/runtime/src/main/scala/com/thinkmorestupidless/ankka/runtime`.
+repository-relative, `R` is `modules/runtime/src/main/scala/ankka/runtime`.
 Items under "Verify first" are facts the plan rests on that a running database or a library has to
 confirm; `tasks.md` turns each into a task that runs before the code depending on it.
 

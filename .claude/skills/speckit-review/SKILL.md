@@ -3,7 +3,7 @@ name: speckit-review
 description: Review the implemented branch before its pull request, with a fresh context, and act on the findings
 compatibility: Requires spec-kit project structure with .specify/ directory
 metadata:
-  author: thinkmorestupidless
+  author: ankka
   source: review:commands/speckit.review.md
 ---
 
@@ -46,7 +46,7 @@ review was skipped and why, and stops here.
    is listed, stop and say how to install it:
 
    ```text
-   /plugin marketplace add thinkmorestupidless/ankka-marketplace
+   /plugin marketplace add ankka-cloud/ankka-marketplace
    /plugin install pr-review@ankka
    ```
 

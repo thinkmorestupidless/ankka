@@ -65,7 +65,7 @@ jobs:
 
       # Installs the CLI, verifies it against its published checksum, and authenticates it for the
       # rest of this job.
-      - uses: thinkmorestupidless/ankka-action@v1
+      - uses: ankka-cloud/ankka-action@v1
         with:
           url: ${{ secrets.ANKKA_URL }}
           token: ${{ secrets.ANKKA_TOKEN }}

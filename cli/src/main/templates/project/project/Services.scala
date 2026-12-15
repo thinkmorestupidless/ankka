@@ -57,12 +57,12 @@ object Services extends AutoPlugin {
       .settings(
         scalacOptions ++= Seq("-deprecation", "-feature", "-Wunused:all"),
         libraryDependencies ++= Seq(
-          "com.thinkmorestupidless" %% "ankka-sdk"     % ankkaVersion,
-          "com.thinkmorestupidless" %% "ankka-runtime" % ankkaVersion,
-          "com.thinkmorestupidless" %% "ankka-http"    % ankkaVersion,
+          "cloud.ankka" %% "ankka-sdk"     % ankkaVersion,
+          "cloud.ankka" %% "ankka-runtime" % ankkaVersion,
+          "cloud.ankka" %% "ankka-http"    % ankkaVersion,
           // Exports the service's traces and metrics to the collector the installation names.
-          "com.thinkmorestupidless" %% "ankka-telemetry-otlp" % ankkaVersion,
-          "com.thinkmorestupidless" %% "ankka-testkit"        % ankkaVersion % Test,
+          "cloud.ankka" %% "ankka-telemetry-otlp" % ankkaVersion,
+          "cloud.ankka" %% "ankka-testkit"        % ankkaVersion % Test,
           "org.scalameta"           %% "munit"                % "1.3.6"      % Test
         ),
         // The test kit starts a throwaway Postgres in Docker; a forked JVM keeps it out of sbt.

@@ -84,7 +84,7 @@ jobs:
           export SERVICE_VERSION="${SERVICE_VERSION#v}"
           sbt Docker/publish
           echo "IMAGE=$DOCKER_REPOSITORY/orders:$SERVICE_VERSION" >> "$GITHUB_ENV"
-      - uses: thinkmorestupidless/ankka-action@v1
+      - uses: ankka-cloud/ankka-action@v1
         with:
           url: ${{ secrets.ANKKA_URL }}
           token: ${{ secrets.ANKKA_TOKEN }}
@@ -138,7 +138,7 @@ its own that a service should face the internet.
 
 - `TemplateSuite`: a new case reads the two expanded workflow files, asserts they parse as YAML (a
   minimal check: every line that has `${{` closes it, and no `\${{` survives), contain
-  `thinkmorestupidless/ankka-action@`, and name the project's service in the `deploy` step. The
+  `ankka-cloud/ankka-action@`, and name the project's service in the `deploy` step. The
   existing cases (own tests pass, image builds under its name) keep running, which proves the build
   changes.
 - The manual tier in `quickstart.md`: a real repository, one push with no secrets (green `ci`, skipped

@@ -5,7 +5,7 @@ import (
 	"sync"
 	"testing"
 
-	"github.com/thinkmorestupidless/ankka-go/internal/pb"
+	"github.com/ankka-cloud/ankka-go/internal/pb"
 )
 
 var traceSeen struct {

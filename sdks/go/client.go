@@ -11,7 +11,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/thinkmorestupidless/ankka-go/internal/pb"
+	"github.com/ankka-cloud/ankka-go/internal/pb"
 	"google.golang.org/grpc"
 	"google.golang.org/grpc/backoff"
 	"google.golang.org/grpc/codes"

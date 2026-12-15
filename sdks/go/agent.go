@@ -9,8 +9,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/thinkmorestupidless/ankka-go/internal/pb"
-	"github.com/thinkmorestupidless/ankka-go/internal/server"
+	"github.com/ankka-cloud/ankka-go/internal/pb"
+	"github.com/ankka-cloud/ankka-go/internal/server"
 )
 
 // An agent: this process declares the instructions, the tools and the guardrails; the sidecar runs

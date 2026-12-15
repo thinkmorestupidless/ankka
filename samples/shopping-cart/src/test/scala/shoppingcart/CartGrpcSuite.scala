@@ -1,12 +1,12 @@
 package shoppingcart
 
-import com.thinkmorestupidless.ankka.grpc.{GrpcChannels, GrpcServer}
-import com.thinkmorestupidless.ankka.http.HttpServer
-import com.thinkmorestupidless.ankka.testkit.{AnkkaTestKit, LogCapturing}
+import ankka.grpc.{GrpcChannels, GrpcServer}
+import ankka.http.HttpServer
+import ankka.testkit.{AnkkaTestKit, LogCapturing}
 import io.grpc.{ManagedChannel, Status, StatusRuntimeException}
 import shoppingcart.api.{CartGrpcEndpoint, ShoppingCartEndpoint}
 import shoppingcart.application.ShoppingCartEntity
-import com.thinkmorestupidless.ankka.http.Caller
+import ankka.http.Caller
 import shoppingcart.v1.cart.{
   AddItemRequest,
   CartServiceGrpc,
@@ -60,7 +60,7 @@ class CartGrpcSuite extends munit.FunSuite with LogCapturing:
   test("adding to a checked-out cart is refused as a failed precondition, with the cart's reason") {
     val _ = carts.addItem(AddItemRequest("grpc-2", Some(LineItem("p1", "Widget", 1))))
     val _ = testKit.componentClient
-      .forEventSourcedEntity(com.thinkmorestupidless.ankka.core.EntityId("grpc-2"))
+      .forEventSourcedEntity(ankka.core.EntityId("grpc-2"))
       .call(ShoppingCartEntity.checkout)
       .invoke()
     val failure = intercept[StatusRuntimeException](

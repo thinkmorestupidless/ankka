@@ -10,7 +10,7 @@ import (
 	"path/filepath"
 )
 
-const modulePath = "github.com/thinkmorestupidless/ankka-go"
+const modulePath = "github.com/ankka-cloud/ankka-go"
 
 func main() {
 	dir, version, proxy := os.Args[1], os.Args[2], os.Args[3]

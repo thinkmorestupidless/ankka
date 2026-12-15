@@ -20,7 +20,7 @@ says "case", it means a `test(...)` in the named suite, named for the scenario o
   at), US4 (removing a hostname releases it, and so does deleting the service)
 
 Paths are repository-relative. Abbreviations, each followed by
-`…/com/thinkmorestupidless/ankka/<module>` where it is a Scala tree: `CRD`/`CRDT` =
+`…/ankka/<module>` where it is a Scala tree: `CRD`/`CRDT` =
 `crd/src/{main,test}/scala/…/crd`; `API`/`APIT` = `controlplane-api/src/{main,test}/scala/…/controlplane/api`;
 `CP`/`CPT` = `controlplane/src/{main,test}/scala/…/controlplane`; `OP`/`OPT` =
 `operator/src/{main,test}/scala/…/operator`; `PXC`/`PXCT` = `proxy-core/src/{main,test}/scala/…/proxy/core`;

@@ -1,9 +1,9 @@
 package shoppingcart
 
-import com.thinkmorestupidless.ankka.core.EntityId
-import com.thinkmorestupidless.ankka.core.graph.GraphDelta
-import com.thinkmorestupidless.ankka.runtime.{InMemoryPublisher, ProjectionRuntime}
-import com.thinkmorestupidless.ankka.testkit.{AnkkaTestKit, LogCapturing}
+import ankka.core.EntityId
+import ankka.core.graph.GraphDelta
+import ankka.runtime.{InMemoryPublisher, ProjectionRuntime}
+import ankka.testkit.{AnkkaTestKit, LogCapturing}
 import shoppingcart.application.{CartGraph, ShoppingCartEntity}
 import shoppingcart.domain.LineItem
 

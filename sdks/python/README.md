@@ -14,7 +14,7 @@ HTTP, the agent loop and the model key.
 - [Sidecar protocol](https://docs.ankka.cloud/reference/sidecar-protocol/)
 
 The same pages are in this repository under
-[`docs/`](https://github.com/thinkmorestupidless/ankka/tree/main/docs).
+[`docs/`](https://github.com/ankka-cloud/ankka/tree/main/docs).
 
 ```bash
 uv add "ankka==<the version of the platform you deploy to>"   # from PyPI, published with every release

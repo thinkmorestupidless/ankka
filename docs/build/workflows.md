@@ -40,7 +40,7 @@ handlers; the companion registers them under their wire names.
 <!-- languages: scala, java, kotlin, typescript, rust, go; python has no companion: step and handler wire names are on the `@step`, `@command` and `@query` decorators, shown in the two blocks that follow (start, steps) -->
 /// tab | Scala
 
-<!-- include: modules/testkit/src/test/scala/com/thinkmorestupidless/ankka/testkit/TransferWorkflow.scala#companion -->
+<!-- include: modules/testkit/src/test/scala/ankka/testkit/TransferWorkflow.scala#companion -->
 ```scala
 object TransferWorkflow
     extends Workflow.Companion[TransferWorkflow, TransferState](
@@ -64,7 +64,7 @@ object TransferWorkflow
 
 /// tab | Java
 
-<!-- include: modules/testkit-java/src/test/java/com/thinkmorestupidless/ankka/javasdk/testkit/docs/TransferWorkflow.java#steps -->
+<!-- include: modules/testkit-java/src/test/java/ankka/javasdk/testkit/docs/TransferWorkflow.java#steps -->
 ```java
 @Step("withdraw")
 public StepEffect withdraw(Transfer transfer) {
@@ -239,7 +239,7 @@ A command sets the initial state and starts the workflow at its first step:
 
 /// tab | Scala
 
-<!-- include: modules/testkit/src/test/scala/com/thinkmorestupidless/ankka/testkit/TransferWorkflow.scala#start -->
+<!-- include: modules/testkit/src/test/scala/ankka/testkit/TransferWorkflow.scala#start -->
 ```scala
 def start(transfer: Transfer): Effect[Done] =
   if transfer.amount <= 0 then effects.error("transfer amount must be greater than zero")
@@ -256,7 +256,7 @@ def start(transfer: Transfer): Effect[Done] =
 
 /// tab | Java
 
-<!-- include: modules/testkit-java/src/test/java/com/thinkmorestupidless/ankka/javasdk/testkit/docs/TransferWorkflow.java#start -->
+<!-- include: modules/testkit-java/src/test/java/ankka/javasdk/testkit/docs/TransferWorkflow.java#start -->
 ```java
 @Command("start")
 public Effect<Done> start(Transfer transfer) {
@@ -380,7 +380,7 @@ nothing because steps run on virtual threads:
 
 /// tab | Scala
 
-<!-- include: modules/testkit/src/test/scala/com/thinkmorestupidless/ankka/testkit/TransferWorkflow.scala#steps -->
+<!-- include: modules/testkit/src/test/scala/ankka/testkit/TransferWorkflow.scala#steps -->
 ```scala
 def withdrawStep(transfer: Transfer): StepEffect =
   wallet(transfer.from).call(WalletEntity.withdraw).invoke(transfer.amount)
@@ -409,7 +409,7 @@ def compensateStep: StepEffect =
 
 /// tab | Java
 
-<!-- include: modules/testkit-java/src/test/java/com/thinkmorestupidless/ankka/javasdk/testkit/docs/TransferWorkflow.java#steps -->
+<!-- include: modules/testkit-java/src/test/java/ankka/javasdk/testkit/docs/TransferWorkflow.java#steps -->
 ```java
 @Step("withdraw")
 public StepEffect withdraw(Transfer transfer) {
@@ -639,13 +639,13 @@ func compensateStep(ctx context.Context, s TransferState, _ ankka.Unit) (transfe
 The class is `final class TransferWorkflow(context: WorkflowContext) extends Workflow[TransferState]`,
 with `def emptyState` giving the state before the workflow starts and `context.componentClient` giving
 the client its steps call through. The whole file is
-[TransferWorkflow.scala](https://github.com/thinkmorestupidless/ankka/blob/main/modules/testkit/src/test/scala/com/thinkmorestupidless/ankka/testkit/TransferWorkflow.scala).
+[TransferWorkflow.scala](https://github.com/ankka-cloud/ankka/blob/main/modules/testkit/src/test/scala/ankka/testkit/TransferWorkflow.scala).
 
 Register it on the service like any other component:
 
 /// tab | Scala
 
-<!-- include: modules/testkit/src/test/scala/com/thinkmorestupidless/ankka/testkit/WorkflowRegistrationSuite.scala#register -->
+<!-- include: modules/testkit/src/test/scala/ankka/testkit/WorkflowRegistrationSuite.scala#register -->
 ```scala
 val service = Ankka.service
   .register(WalletEntity.descriptor)
@@ -656,7 +656,7 @@ val service = Ankka.service
 
 /// tab | Java
 
-<!-- include: modules/testkit-java/src/test/java/com/thinkmorestupidless/ankka/javasdk/testkit/docs/TransferCalls.java#register -->
+<!-- include: modules/testkit-java/src/test/java/ankka/javasdk/testkit/docs/TransferCalls.java#register -->
 ```java
 /** A workflow is registered on the service like any other component. */
 public static ServiceBuilder service() {
@@ -816,7 +816,7 @@ object CheckoutWorkflow
 
 /// tab | Java
 
-<!-- include: modules/sdk-java/src/test/java/com/thinkmorestupidless/ankka/javasdk/reference/Checkout.java#workflow -->
+<!-- include: modules/sdk-java/src/test/java/ankka/javasdk/reference/Checkout.java#workflow -->
 ```java
 @ComponentId("checkout")
 public class Checkout extends Workflow<Checkout.CheckoutState> {
@@ -1371,7 +1371,7 @@ enforce it on itself.
 
 /// tab | Scala
 
-<!-- include: modules/testkit/src/test/scala/com/thinkmorestupidless/ankka/testkit/TransferWorkflow.scala#settings -->
+<!-- include: modules/testkit/src/test/scala/ankka/testkit/TransferWorkflow.scala#settings -->
 ```scala
 override def settings: WorkflowSettings =
   WorkflowSettings.builder
@@ -1390,7 +1390,7 @@ override def settings: WorkflowSettings =
 
 /// tab | Java
 
-<!-- include: modules/testkit-java/src/test/java/com/thinkmorestupidless/ankka/javasdk/testkit/docs/TransferWorkflow.java#settings -->
+<!-- include: modules/testkit-java/src/test/java/ankka/javasdk/testkit/docs/TransferWorkflow.java#settings -->
 ```java
 @Override
 protected WorkflowSettings settings() {
@@ -1550,7 +1550,7 @@ get("/{planId}/lifecycle") { (planId: String) =>
 
 /// tab | Java
 
-<!-- include: modules/testkit-java/src/test/java/com/thinkmorestupidless/ankka/javasdk/testkit/docs/PlanRoutes.java#lifecycle -->
+<!-- include: modules/testkit-java/src/test/java/ankka/javasdk/testkit/docs/PlanRoutes.java#lifecycle -->
 ```java
 /** The engine's own view: running, paused, completed or failed, and why. */
 @Get("/plans/{planId}/lifecycle")
@@ -1670,7 +1670,7 @@ the caller waits for the end, within the same timeout.
 
 /// tab | Scala
 
-<!-- include: modules/testkit/src/test/scala/com/thinkmorestupidless/ankka/testkit/awaiting/QuoteEndpoint.scala#start-and-await -->
+<!-- include: modules/testkit/src/test/scala/ankka/testkit/awaiting/QuoteEndpoint.scala#start-and-await -->
 ```scala
 /** Starts the quote and answers the request with the quote, once the workflow has ended. */
 postBody("/{id}") { (id: String, request: QuoteRequest) =>
@@ -1686,7 +1686,7 @@ postBody("/{id}") { (id: String, request: QuoteRequest) =>
 
 /// tab | Java
 
-<!-- include: modules/sdk-java/src/test/java/com/thinkmorestupidless/ankka/javasdk/reference/ConformanceEndpoint.java#start-and-await -->
+<!-- include: modules/sdk-java/src/test/java/ankka/javasdk/reference/ConformanceEndpoint.java#start-and-await -->
 ```java
 // Starts a checkout and answers with how it ended, as one request; a failed one is 424.
 @Post("/conformance/checkout-await/{id}")
@@ -1710,7 +1710,7 @@ public String checkoutAwait(String id, @Body String mode) {
 
 /// tab | Kotlin
 
-<!-- include: sdks/kotlin/samples/reference/src/main/kotlin/com/thinkmorestupidless/ankka/kotlin/reference/ConformanceEndpoint.kt#start-and-await -->
+<!-- include: sdks/kotlin/samples/reference/src/main/kotlin/ankka/kotlin/reference/ConformanceEndpoint.kt#start-and-await -->
 ```kotlin
 // Starts a checkout and answers with how it ended, as one request; a failed one is 424.
 @Post("/conformance/checkout-await/{id}")
@@ -1794,7 +1794,7 @@ result an event started, a caller that reconnects, or several callers at once, e
 
 /// tab | Scala
 
-<!-- include: modules/testkit/src/test/scala/com/thinkmorestupidless/ankka/testkit/awaiting/QuoteEndpoint.scala#await-later -->
+<!-- include: modules/testkit/src/test/scala/ankka/testkit/awaiting/QuoteEndpoint.scala#await-later -->
 ```scala
 /**
  * Answers with a quote started earlier, by anyone: at once if it has ended, when it ends if not.
@@ -1808,7 +1808,7 @@ get("/{id}/wait") { (id: String) =>
 
 /// tab | Java
 
-<!-- include: modules/testkit-java/src/test/java/com/thinkmorestupidless/ankka/javasdk/testkit/docs/PlanRoutes.java#await-later -->
+<!-- include: modules/testkit-java/src/test/java/ankka/javasdk/testkit/docs/PlanRoutes.java#await-later -->
 ```java
 /** A plan started earlier, by anyone: at once if it has ended, when it ends if not. */
 @Get("/plans/{planId}/wait")
@@ -1923,7 +1923,7 @@ its own timeout, and fails as timed out if the other has not ended by then; the 
 
 /// tab | Scala
 
-<!-- include: modules/testkit/src/test/scala/com/thinkmorestupidless/ankka/testkit/awaiting/CompositionWorkflows.scala#step-awaits -->
+<!-- include: modules/testkit/src/test/scala/ankka/testkit/awaiting/CompositionWorkflows.scala#step-awaits -->
 ```scala
 def verifyStep: StepEffect =
   val kyc = context.componentClient
@@ -1940,7 +1940,7 @@ def verifyStep: StepEffect =
 
 /// tab | Java
 
-<!-- include: modules/testkit-java/src/test/java/com/thinkmorestupidless/ankka/javasdk/testkit/docs/OnboardingWorkflow.java#step-awaits -->
+<!-- include: modules/testkit-java/src/test/java/ankka/javasdk/testkit/docs/OnboardingWorkflow.java#step-awaits -->
 ```java
 @Step("verify")
 public StepEffect verify() {
@@ -2072,7 +2072,7 @@ or half the idle timeout when that is sooner, and the caller does not set it; se
 <!-- languages: scala, java, kotlin, python, typescript, go; a module cannot stream: a WebAssembly module answers every call whole, so its handlers and HTTP routes cannot stream, and it cannot declare a socket route -->
 /// tab | Scala
 
-<!-- include: modules/testkit/src/test/scala/com/thinkmorestupidless/ankka/testkit/awaiting/QuoteEndpoint.scala#sse-await -->
+<!-- include: modules/testkit/src/test/scala/ankka/testkit/awaiting/QuoteEndpoint.scala#sse-await -->
 ```scala
 /**
  * A quote's end as server-sent events: a heartbeat while it is worked out, then the quote, on one
@@ -2087,7 +2087,7 @@ sseEvents("/{id}/events") { (id: String) =>
 
 /// tab | Java
 
-<!-- include: modules/testkit-java/src/test/java/com/thinkmorestupidless/ankka/javasdk/testkit/kinds/CheckoutEvents.java#sse-await -->
+<!-- include: modules/testkit-java/src/test/java/ankka/javasdk/testkit/kinds/CheckoutEvents.java#sse-await -->
 ```java
 @Sse("/checkouts/{id}/end")
 public Flow.Publisher<SseEvent> end(String id) {

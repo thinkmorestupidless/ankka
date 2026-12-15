@@ -11,9 +11,9 @@ ankka hosts a service in a language off the JVM through the sidecar: the ankka r
 service's process and speaks a gRPC protocol to it. The platform never learns which language is on the other
 end. A new language therefore needs no change to the platform, only an SDK, and an SDK is compatible when it
 passes two things: the encoding fixtures and the conformance suite. The Python SDK in
-[`sdks/python`](https://github.com/thinkmorestupidless/ankka/blob/main/sdks/python), the TypeScript SDK in
-[`sdks/typescript`](https://github.com/thinkmorestupidless/ankka/blob/main/sdks/typescript) and the Go SDK in
-[`sdks/go`](https://github.com/thinkmorestupidless/ankka/blob/main/sdks/go) are the working examples; the Go
+[`sdks/python`](https://github.com/ankka-cloud/ankka/blob/main/sdks/python), the TypeScript SDK in
+[`sdks/typescript`](https://github.com/ankka-cloud/ankka/blob/main/sdks/typescript) and the Go SDK in
+[`sdks/go`](https://github.com/ankka-cloud/ankka/blob/main/sdks/go) are the working examples; the Go
 SDK, a compiled language with no code generation at build time, is described in
 [The Go SDK as an example](#the-go-sdk-as-an-example).
 
@@ -21,15 +21,15 @@ There is a second route for a language that compiles to WebAssembly: a **guest l
 service to a module the runtime loads into its own process instead of running a process beside it. It
 answers the same discovery and the same messages, across the module's linear memory rather than over gRPC,
 and passes the same fixtures and the same suite. The Rust crate in
-[`sdks/rust`](https://github.com/thinkmorestupidless/ankka/blob/main/sdks/rust) is the working example; see
+[`sdks/rust`](https://github.com/ankka-cloud/ankka/blob/main/sdks/rust) is the working example; see
 [A guest library](#a-guest-library).
 
 There is a third route for a language that runs on the JVM: an **embedded SDK**, a facade over the Scala SDK
 that the runtime hosts in its own process, as it hosts a Scala service. There is no sidecar, no protocol and
 no module: the facade reads the developer's classes when the service starts and hands the runtime the same
 descriptors a Scala service registers. The Java SDK in
-[`modules/sdk-java`](https://github.com/thinkmorestupidless/ankka/blob/main/modules/sdk-java) and the Kotlin
-SDK over it in [`sdks/kotlin`](https://github.com/thinkmorestupidless/ankka/blob/main/sdks/kotlin) are the
+[`modules/sdk-java`](https://github.com/ankka-cloud/ankka/blob/main/modules/sdk-java) and the Kotlin
+SDK over it in [`sdks/kotlin`](https://github.com/ankka-cloud/ankka/blob/main/sdks/kotlin) are the
 working examples; see [An embedded SDK](#an-embedded-sdk).
 
 ## What an SDK does
@@ -46,14 +46,14 @@ working examples; see [An embedded SDK](#an-embedded-sdk).
    effects as values rather than performing them; queries that can only return a read-only effect, refused at
    registration otherwise.
 4. **Encodes values exactly as the Scala SDK does.** Its default codec produces and accepts the encoding in
-   [`protocol/ENCODING.md`](https://github.com/thinkmorestupidless/ankka/blob/main/protocol/ENCODING.md), so a
+   [`protocol/ENCODING.md`](https://github.com/ankka-cloud/ankka/blob/main/protocol/ENCODING.md), so a
    journal written in one language is readable in the other.
 5. **Ships testkits.** Unit testkits that run one component with no sidecar and still round-trip every value
    through its codec, and an integration testkit that starts Postgres and the real sidecar image.
 
 ## The protocol artifact
 
-[`protocol/`](https://github.com/thinkmorestupidless/ankka/blob/main/protocol) is what an SDK consumes: the
+[`protocol/`](https://github.com/ankka-cloud/ankka/blob/main/protocol) is what an SDK consumes: the
 `.proto` files under `src/main/protobuf`, `ENCODING.md`, and `fixtures/`. Copy the whole directory into the
 SDK so it builds on its own, and generate stubs from the copy; the Python SDK's `scripts/proto.py`, the
 TypeScript SDK's `npm run proto` and the Go SDK's `scripts/proto.sh` do both.
@@ -62,7 +62,7 @@ SDK deliberately.
 
 ## The encoding fixtures
 
-Each file in [`protocol/fixtures`](https://github.com/thinkmorestupidless/ankka/blob/main/protocol/fixtures)
+Each file in [`protocol/fixtures`](https://github.com/ankka-cloud/ankka/blob/main/protocol/fixtures)
 is one encoded value: a manifest, a content type, the bytes in base64, and the value in a language-neutral
 JSON form. The fixtures are generated from the Scala codecs, and a build check fails if regenerating them
 would change a committed file, so they always describe what the Scala SDK actually writes.
@@ -75,7 +75,7 @@ codec is a failure, never a skip. The Python SDK's `tests/test_encoding_fixtures
 ## The conformance suite
 
 `ConformanceSuite`, in
-[`sidecar/src/test`](https://github.com/thinkmorestupidless/ankka/blob/main/sidecar/src/test/scala/com/thinkmorestupidless/ankka/sidecar/conformance),
+[`sidecar/src/test`](https://github.com/ankka-cloud/ankka/blob/main/sidecar/src/test/scala/ankka/sidecar/conformance),
 is the platform's definition of a compatible SDK. It drives a reference service through that service's own HTTP
 routes and reads the journal directly, so it works against any language. Each behaviour is one test case named
 for what it checks, such as `es.refusal-persists-nothing`, so a failure names the behaviour.
@@ -107,15 +107,15 @@ client key through the SDK's own client keys, and `GET /mcp-keys` lists them. Th
 that endpoint with the raw protocol, so an SDK's MCP endpoint is held to the same answers as the Scala one. The Scala reference, `ConformanceReference`, beside the suite is the full list of
 components, wire names and routes, and the suite itself names every behaviour. The behaviours are also
 written down, one per case, in the
-[conformance contract](https://github.com/thinkmorestupidless/ankka/tree/main/specs/009-polyglot-runtimes/contracts).
+[conformance contract](https://github.com/ankka-cloud/ankka/tree/main/specs/009-polyglot-runtimes/contracts).
 
 The Python reference service is the SDK's shopping cart example plus a conformance entity and endpoint, in
-[`examples/shopping_cart`](https://github.com/thinkmorestupidless/ankka/blob/main/sdks/python/examples/shopping_cart).
+[`examples/shopping_cart`](https://github.com/ankka-cloud/ankka/blob/main/sdks/python/examples/shopping_cart).
 `uv run conformance` in `sdks/python` serves it and runs the suite against it, and exits with the suite's
 status. The TypeScript reference is the same shape, in
-[`examples/shopping-cart`](https://github.com/thinkmorestupidless/ankka/blob/main/sdks/typescript/examples/shopping-cart),
+[`examples/shopping-cart`](https://github.com/ankka-cloud/ankka/blob/main/sdks/typescript/examples/shopping-cart),
 served by `npm run conformance` in `sdks/typescript`, and so is the Go reference, in
-[`examples/shopping-cart`](https://github.com/thinkmorestupidless/ankka/blob/main/sdks/go/examples/shopping-cart),
+[`examples/shopping-cart`](https://github.com/ankka-cloud/ankka/blob/main/sdks/go/examples/shopping-cart),
 served by `go run ./cmd/conformance` in that directory. `ANKKA_CONFORMANCE_ONLY` narrows any of these runs to
 matching behaviours, as a glob over the full case name (`'*es.*'`).
 

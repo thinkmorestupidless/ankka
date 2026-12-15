@@ -1,7 +1,7 @@
 package shoppingcart.javasdk
 
-import com.thinkmorestupidless.ankka.javasdk.cart.{CartEvent, CartState, LineItem as JLineItem}
-import com.thinkmorestupidless.ankka.javasdk.codec.{RecordCodec, Serializer as JSerializer}
+import ankka.javasdk.cart.{CartEvent, CartState, LineItem as JLineItem}
+import ankka.javasdk.codec.{RecordCodec, Serializer as JSerializer}
 import shoppingcart.application.ShoppingCartEntity
 import shoppingcart.domain.{LineItem, ShoppingCart, ShoppingCartEvent}
 
@@ -20,7 +20,7 @@ class CrossLanguageBytesSuite extends munit.FunSuite:
   private val javaEvents  = RecordCodec.forType(classOf[CartEvent])
 
   private def same[S, J](scala: S, java: J)(
-      s: com.thinkmorestupidless.ankka.core.Serializer[S],
+      s: ankka.core.Serializer[S],
       j: JSerializer[J]
   ): Unit =
     val fromScala = s.toBytes(scala)

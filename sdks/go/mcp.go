@@ -11,7 +11,7 @@ import (
 	"regexp"
 	"strings"
 
-	"github.com/thinkmorestupidless/ankka-go/internal/pb"
+	"github.com/ankka-cloud/ankka-go/internal/pb"
 )
 
 // An MCP endpoint (1.20): a path, an access rule and its tools, which the platform serves to any

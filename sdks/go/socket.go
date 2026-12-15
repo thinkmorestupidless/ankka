@@ -9,8 +9,8 @@ import (
 	"net/http"
 	"strings"
 
-	"github.com/thinkmorestupidless/ankka-go/internal/pb"
-	"github.com/thinkmorestupidless/ankka-go/internal/server"
+	"github.com/ankka-cloud/ankka-go/internal/pb"
+	"github.com/ankka-cloud/ankka-go/internal/server"
 )
 
 // Socket is an open socket of a socket route (1.9): Receive reads the frames the client sends, in

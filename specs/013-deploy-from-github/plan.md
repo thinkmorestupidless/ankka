@@ -23,7 +23,7 @@ node through the same stream, within the read journal's propagation window.
 
 Around it: `ankka services deploy <service> <image> [-f service.json]`, Akka's verb with Akka's
 positional image and everything else from the descriptor; a composite action in `action/`, pushed to
-`thinkmorestupidless/ankka-action` by the release the way the template, marketplace and formula are;
+`ankka-cloud/ankka-action` by the release the way the template, marketplace and formula are;
 two workflows in the template, written with Giter8's `$` escaping and checked by `TemplateSuite`;
 and, last, per-project registry credentials — a `dockerconfigjson` Secret the control plane writes into
 the project's namespace and the operator names in `imagePullSecrets`, with no secret value ever in the
@@ -143,12 +143,12 @@ specs/013-deploy-from-github/
 ### Source Code (repository root)
 
 ```text
-controlplane-api/src/main/scala/com/thinkmorestupidless/ankka/controlplane/api/
+controlplane-api/src/main/scala/ankka/controlplane/api/
 ├── descriptors.scala            # wire types: CreateDeployToken, DeployTokenCreated, DeployTokenSummary,
 │                                #   SetRegistry, RegistrySummary; ProjectDetail/ProjectSummary gain `registry`
 └── Deploy.scala                 # NEW: ServiceDescriptor.withImage — the one field replacement `services deploy` makes
 
-controlplane/src/main/scala/com/thinkmorestupidless/ankka/controlplane/
+controlplane/src/main/scala/ankka/controlplane/
 ├── domain/
 │   ├── model.scala              # DeployToken state; Project gains `registry: Option[RegistryRef]`
 │   └── events.scala             # DeployTokenEvent; ProjectEvent.RegistryConfigured / RegistryCleared
@@ -173,17 +173,17 @@ controlplane/src/main/scala/com/thinkmorestupidless/ankka/controlplane/
 │   └── ServiceProjector.scala   # reads ProjectEntity.get for the registry before projecting
 └── ControlPlane.scala           # registers the entity, the view, the index extension; aclFor composes
 
-crd/src/main/scala/com/thinkmorestupidless/ankka/crd/AnkkaService.scala   # imagePullSecret: Option[String] = None
-operator/src/main/scala/com/thinkmorestupidless/ankka/operator/Rendering.scala # withImagePullSecrets on both pod shapes
+crd/src/main/scala/ankka/crd/AnkkaService.scala   # imagePullSecret: Option[String] = None
+operator/src/main/scala/ankka/operator/Rendering.scala # withImagePullSecrets on both pod shapes
 kustomization/components/controlplane/controlplane-rbac.yaml               # secrets: create, patch — with the reasoning
 
-cli/src/main/scala/com/thinkmorestupidless/ankka/cli/
+cli/src/main/scala/ankka/cli/
 ├── Main.scala                   # organizations tokens {create,list,revoke}; services deploy;
 │                                #   projects registry {set,clear}
 ├── ControlPlaneClient.scala     # the corresponding calls
 └── Output.scala                 # tokens listing; the one-time secret line
 
-action/                          # NEW, outside sbt; subtree-pushed to thinkmorestupidless/ankka-action
+action/                          # NEW, outside sbt; subtree-pushed to ankka-cloud/ankka-action
 ├── action.yml                   # composite: check Java, fetch + verify the CLI, configure, whoami
 ├── README.md
 └── LICENSE

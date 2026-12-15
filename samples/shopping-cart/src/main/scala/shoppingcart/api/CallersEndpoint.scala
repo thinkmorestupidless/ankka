@@ -1,7 +1,7 @@
 package shoppingcart.api
 
-import com.thinkmorestupidless.ankka.http.*
-import com.thinkmorestupidless.ankka.sdk.{ServiceClients, ServiceUnresolvable}
+import ankka.http.*
+import ankka.sdk.{ServiceClients, ServiceUnresolvable}
 
 /**
  * Who is calling, as the platform established it (feature 014). In a cluster every request arrives

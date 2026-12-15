@@ -1,8 +1,8 @@
 package shoppingcart.api
 
-import com.thinkmorestupidless.ankka.core.EntityId
-import com.thinkmorestupidless.ankka.grpc.GrpcEndpoint
-import com.thinkmorestupidless.ankka.http.{Acl, Caller, Callers, EndpointClients}
+import ankka.core.EntityId
+import ankka.grpc.GrpcEndpoint
+import ankka.http.{Acl, Caller, Callers, EndpointClients}
 import shoppingcart.application.ShoppingCartEntity
 import shoppingcart.domain
 import shoppingcart.v1.cart.{Cart, CartServiceGrpc, LineItem, WhoCalledReply}

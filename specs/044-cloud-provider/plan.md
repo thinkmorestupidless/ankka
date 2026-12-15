@@ -93,11 +93,11 @@ specs/044-cloud-provider/
 ### Source Code (repository root)
 
 ```text
-modules/core/src/main/scala/com/thinkmorestupidless/ankka/core/
+modules/core/src/main/scala/ankka/core/
 └── PlatformVariables.scala          # + Cloud* names, CloudProviders, CloudProviderNone; PlatformOnly grows by six
 modules/core/src/test/.../PlatformVariablesSuite.scala
 
-crd/src/main/scala/com/thinkmorestupidless/ankka/crd/
+crd/src/main/scala/ankka/crd/
 ├── CloudResource.scala              # NEW: CloudResourceSpec, CloudSubject, CloudResourceStatus, CloudResource, CloudKinds
 └── AnkkaService.scala               # + storageCredentialGeneration
 crd/src/test/.../CloudResourceCodecSuite.scala   # NEW
@@ -113,7 +113,7 @@ kustomization/overlays/cloud/{platform-configmap,kustomization}.yaml   # + six k
 kustomization/deploy-local.sh        # pre-applies cloudresource.yaml beside ankkaservice.yaml
 
 operator/src/main/resources/ankka/crd/cloudresource.yaml   # symlink into kustomization/components/crd/
-operator/src/main/scala/com/thinkmorestupidless/ankka/operator/
+operator/src/main/scala/ankka/operator/
 ├── Settings.scala                   # + cloud: Option[CloudSettings]; CloudSettings.read
 ├── Names.scala                      # + cloudRequest; ReservedProjectIds + "cloud-provider"
 ├── CloudRequests.scala              # NEW: the six renderers, Keys, the owner reference
@@ -125,7 +125,7 @@ operator/src/main/scala/com/thinkmorestupidless/ankka/operator/
 ├── ServiceReconciler.scala          # decides the cloud plans, enqueueAfter on an unacknowledged request
 ├── Operator.scala                   # + the CloudResource informer, enqueuing the controller owner
 └── WorkQueue.scala                  # unchanged (enqueueAfter exists)
-operator/src/test/scala/com/thinkmorestupidless/ankka/operator/
+operator/src/test/scala/ankka/operator/
 ├── cloud/ScriptedFulfilment.scala   # NEW: pure
 ├── cloud/ScriptedCloudProvider.scala   # NEW: the informer and the three writes
 ├── cloud/CloudProviderStack.scala   # NEW: applies the component's RBAC into k3s, mints the provider's token
@@ -138,21 +138,21 @@ operator/src/test/scala/com/thinkmorestupidless/ankka/operator/
 ├── RenderingGoldenSuite.scala       # + cloud-bucket case and golden file; objectOf knows EnsureCloudResource
 └── OperatorClusterSuite.scala       # + the two identities' cloud verbs
 
-controlplane-api/src/main/scala/com/thinkmorestupidless/ankka/controlplane/api/
+controlplane-api/src/main/scala/ankka/controlplane/api/
 ├── descriptors.scala                # ProjectId.Reserved + "cloud-provider"; Installation, CloudInstallation
 └── CloudProviderNeeded.scala        # NEW
 controlplane-api/src/test/.../CloudProviderNeededSuite.scala   # NEW
 controlplane/src/main/resources/reference.conf   # + ankka.controlplane.cloud
-controlplane/src/main/scala/com/thinkmorestupidless/ankka/controlplane/
+controlplane/src/main/scala/ankka/controlplane/
 ├── CloudConfig.scala                # NEW
 ├── InstallationEndpoint.scala       # NEW: GET /installation
 └── ControlPlane.scala               # registers it
-controlplane/src/test/scala/com/thinkmorestupidless/ankka/controlplane/
+controlplane/src/test/scala/ankka/controlplane/
 ├── InstallationRouteSuite.scala     # NEW
 ├── CloudProviderClusterFeatures.scala   # NEW: k3s, features/cloud-provider
 ├── RemoteOverlaySuite.scala         # + the six variables, the component, the grants
 └── ReservedProjectIdsSuite.scala    # sees the new id in both lists
-cli/src/main/scala/com/thinkmorestupidless/ankka/cli/   # + `ankka installation`, Output.installation
+cli/src/main/scala/ankka/cli/   # + `ankka installation`, Output.installation
 cli/src/test/.../InstallationCommandSuite.scala        # NEW
 
 build.sbt                            # Test / javaOptions forwards ankka.cloud.external

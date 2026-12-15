@@ -13,7 +13,7 @@ and the agent loop. The two talk over gRPC on loopback, and the SDK hides that e
 ## The sidecar
 
 Running the service locally and the integration test both start the ankka sidecar in Docker:
-`ghcr.io/thinkmorestupidless/ankka-sidecar`, public, at the same version as the SDK this module
+`ghcr.io/ankka-cloud/ankka-sidecar`, public, at the same version as the SDK this module
 requires, pulled the first time it is needed. `ANKKA_SIDECAR_IMAGE` names another image: one built
 from a checkout of the ankka repository with `sbt sidecar/Docker/publishLocal`, say.
 
@@ -151,7 +151,7 @@ rollback) in under about three hundred words; the detail goes in a design note o
 
 ## Upgrading ankka
 
-The SDK version is required in `go.mod`: `go get github.com/thinkmorestupidless/ankka-go@vX.Y.Z`, then
+The SDK version is required in `go.mod`: `go get github.com/ankka-cloud/ankka-go@vX.Y.Z`, then
 `go mod tidy`. The integration test's sidecar follows the SDK's version by itself; the sidecar's tag in
 `docker-compose.yml` is written once, so move it to the same version, then
 `docker compose down -v && docker compose up -d` for the local database. `protocol` in `service.json`

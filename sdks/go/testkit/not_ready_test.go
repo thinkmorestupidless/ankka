@@ -10,9 +10,9 @@ import (
 	"testing"
 	"time"
 
+	ankka "github.com/ankka-cloud/ankka-go"
 	"github.com/moby/moby/client"
 	"github.com/testcontainers/testcontainers-go"
-	ankka "github.com/thinkmorestupidless/ankka-go"
 )
 
 // features/polyglot/starting.feature, "a service is not ready until its process has declared its

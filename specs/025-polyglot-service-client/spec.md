@@ -18,7 +18,7 @@ shape of the Scala API; and give the Scala agent, workflow, consumer and timed-a
 ## Context
 
 A Scala service can already call another service as itself. `ServiceClient` and `ServiceClients`
-in `modules/sdk/src/main/scala/com/thinkmorestupidless/ankka/sdk/ServiceClient.scala` offer `get`,
+in `modules/sdk/src/main/scala/ankka/sdk/ServiceClient.scala` offer `get`,
 `getText`, `post`, `put`, `delete` and a raw `request(method, path, body, contentType, headers)` to
 a service by name, or by project and name, with three errors: `ServiceCallFailed`,
 `ServiceUnresolvable` and `ServiceIdentityMismatch`. The runtime's implementation,

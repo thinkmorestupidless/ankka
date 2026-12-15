@@ -21,7 +21,7 @@ The release workflow (`.github/workflows/release.yml`, job `images`) publishes s
 sidecar/Docker/publish proxy/Docker/publish storageMover/Docker/publish`, and `docker build` of
 `console/`. Every one is built on an `ubuntu-24.04` runner by sbt-native-packager 1.11.7 over
 `eclipse-temurin:21-jre`, or by Docker over a Node base, and neither names a platform: each tag on
-`ghcr.io/thinkmorestupidless/<image>` is one manifest for `linux/amd64`. The job's last two steps ask
+`ghcr.io/ankka-cloud/<image>` is one manifest for `linux/amd64`. The job's last two steps ask
 ghcr.io whether each image is publicly pullable and warm the installations' pull-through cache by
 pulling each image once, which fetches the runner's architecture alone.
 
@@ -42,7 +42,7 @@ them, and the GitHub Action already picks the runner's.
 Three things follow from "one tag, both architectures".
 
 - **One tag is one manifest list.** A tag names one release for both platforms, never two tags or a
-  suffix. A cluster pulls `ghcr.io/thinkmorestupidless/ankka-operator:0.12.0` and the registry serves
+  suffix. A cluster pulls `ghcr.io/ankka-cloud/ankka-operator:0.12.0` and the registry serves
   the node's architecture. The installations' cache, which stores what it has served, has to be
   warmed for both, or an arm64 node's first pull during a ghcr.io outage finds nothing.
 - **The local flow is untouched.** sbt-native-packager builds a multi-platform image only with

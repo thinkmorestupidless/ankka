@@ -30,10 +30,10 @@ whole endpoint, the same routes in each language:
 package shoppingcart.api
 
 import com.github.plokhotnyuk.jsoniter_scala.core.{JsonValueCodec, writeToString}
-import com.thinkmorestupidless.ankka.core.{Codecs, EntityId}
-import com.thinkmorestupidless.ankka.http.*
-import com.thinkmorestupidless.ankka.http.openapi.Description
-import com.thinkmorestupidless.ankka.sdk.ComponentClient
+import ankka.core.{Codecs, EntityId}
+import ankka.http.*
+import ankka.http.openapi.Description
+import ankka.sdk.ComponentClient
 import shoppingcart.application.ShoppingCartEntity
 import shoppingcart.domain.{LineItem, ShoppingCart}
 
@@ -134,23 +134,23 @@ final class ShoppingCartEndpoint(client: ComponentClient) extends HttpEndpoint("
 ```java
 package shoppingcart.javasdk;
 
-import com.thinkmorestupidless.ankka.javasdk.Done;
-import com.thinkmorestupidless.ankka.javasdk.annotations.Answers;
-import com.thinkmorestupidless.ankka.javasdk.annotations.Body;
-import com.thinkmorestupidless.ankka.javasdk.annotations.BodyShape;
-import com.thinkmorestupidless.ankka.javasdk.annotations.Delete;
-import com.thinkmorestupidless.ankka.javasdk.annotations.Get;
-import com.thinkmorestupidless.ankka.javasdk.annotations.Post;
-import com.thinkmorestupidless.ankka.javasdk.annotations.ReadsQuery;
-import com.thinkmorestupidless.ankka.javasdk.annotations.Refuses;
-import com.thinkmorestupidless.ankka.javasdk.annotations.Summary;
-import com.thinkmorestupidless.ankka.javasdk.annotations.Tag;
-import com.thinkmorestupidless.ankka.javasdk.client.EntityRef;
-import com.thinkmorestupidless.ankka.javasdk.http.Acl;
-import com.thinkmorestupidless.ankka.javasdk.http.HttpEndpoint;
-import com.thinkmorestupidless.ankka.javasdk.http.Problem;
-import com.thinkmorestupidless.ankka.javasdk.http.ProblemException;
-import com.thinkmorestupidless.ankka.javasdk.http.Response;
+import ankka.javasdk.Done;
+import ankka.javasdk.annotations.Answers;
+import ankka.javasdk.annotations.Body;
+import ankka.javasdk.annotations.BodyShape;
+import ankka.javasdk.annotations.Delete;
+import ankka.javasdk.annotations.Get;
+import ankka.javasdk.annotations.Post;
+import ankka.javasdk.annotations.ReadsQuery;
+import ankka.javasdk.annotations.Refuses;
+import ankka.javasdk.annotations.Summary;
+import ankka.javasdk.annotations.Tag;
+import ankka.javasdk.client.EntityRef;
+import ankka.javasdk.http.Acl;
+import ankka.javasdk.http.HttpEndpoint;
+import ankka.javasdk.http.Problem;
+import ankka.javasdk.http.ProblemException;
+import ankka.javasdk.http.Response;
 
 /**
  * The cart over HTTP, route for route as the Scala cart serves it. Every route carries the route
@@ -512,7 +512,7 @@ socket("/{cartId}/watch") { (cartId: String, socket: Socket) =>
 
 /// tab | Java
 
-<!-- include: modules/testkit-java/src/test/java/com/thinkmorestupidless/ankka/javasdk/testkit/docs/CartRoutes.java#socket -->
+<!-- include: modules/testkit-java/src/test/java/ankka/javasdk/testkit/docs/CartRoutes.java#socket -->
 ```java
 private static final Serializer<CartState> CART = Serializer.of(CartState.class);
 
@@ -728,7 +728,7 @@ keeps a session. `Respond` wraps any body the endpoint can already answer with a
 <!-- languages: scala, java, kotlin, rust, go; a Python or TypeScript route answers a value or a problem and cannot set a response's status or headers itself, so pages, redirects and cookies are the other SDKs' -->
 /// tab | Scala
 
-<!-- include: modules/http/src/test/scala/com/thinkmorestupidless/ankka/http/ResponseSuite.scala#pages -->
+<!-- include: modules/http/src/test/scala/ankka/http/ResponseSuite.scala#pages -->
 ```scala
 get("/account")(() => Respond(Html(page), headers = Vector("Set-Cookie" -> cookie)))
 post("/logout")(() => Respond.redirect("/")) // 303 See Other, Location: /
@@ -739,7 +739,7 @@ get("/style.css")(() => Bytes("text/css", stylesheet))
 
 /// tab | Java
 
-<!-- include: modules/testkit-java/src/test/java/com/thinkmorestupidless/ankka/javasdk/testkit/docs/SiteRoutes.java#pages -->
+<!-- include: modules/testkit-java/src/test/java/ankka/javasdk/testkit/docs/SiteRoutes.java#pages -->
 ```java
 @Get("/site/account")
 public Response account() {
@@ -871,7 +871,7 @@ from the request instead:
 
 /// tab | Scala
 
-<!-- include: modules/testkit/src/test/scala/com/thinkmorestupidless/ankka/testkit/QueryEndpoint.scala#header -->
+<!-- include: modules/testkit/src/test/scala/ankka/testkit/QueryEndpoint.scala#header -->
 ```scala
 /** Headers. */
 get("/trace") { () =>
@@ -883,7 +883,7 @@ get("/trace") { () =>
 
 /// tab | Java
 
-<!-- include: modules/testkit-java/src/test/java/com/thinkmorestupidless/ankka/javasdk/testkit/docs/SearchRoutes.java#header -->
+<!-- include: modules/testkit-java/src/test/java/ankka/javasdk/testkit/docs/SearchRoutes.java#header -->
 ```java
 /** Headers. */
 @Get("/search/trace")
@@ -977,7 +977,7 @@ reading parameters while building the `Source`, because its elements are pulled 
 <!-- languages: scala, java, kotlin, python, typescript, go; a module cannot stream: a WebAssembly module answers every call whole, so its handlers and HTTP routes cannot stream, and it cannot declare a socket route -->
 /// tab | Scala
 
-<!-- include: modules/testkit/src/test/scala/com/thinkmorestupidless/ankka/testkit/QueryEndpoint.scala#sse-query -->
+<!-- include: modules/testkit/src/test/scala/ankka/testkit/QueryEndpoint.scala#sse-query -->
 ```scala
 sse("/stream") { () =>
   val term  = query.required[String]("q")
@@ -990,7 +990,7 @@ sse("/stream") { () =>
 
 /// tab | Java
 
-<!-- include: modules/testkit-java/src/test/java/com/thinkmorestupidless/ankka/javasdk/testkit/docs/SearchRoutes.java#sse-query -->
+<!-- include: modules/testkit-java/src/test/java/ankka/javasdk/testkit/docs/SearchRoutes.java#sse-query -->
 ```java
 @Sse("/search/stream")
 public Stream<SseEvent> stream() {
@@ -1086,7 +1086,7 @@ compiled.
 <!-- languages: scala, java, kotlin; an ACL that inspects the request (`AllowIf`) is the Scala, Java and Kotlin SDKs'; a Python, TypeScript, Rust or Go endpoint's rule is one of the declared kinds, applied by the runtime beside it -->
 /// tab | Scala
 
-<!-- include: modules/testkit/src/test/scala/com/thinkmorestupidless/ankka/testkit/QueryEndpoint.scala#gated -->
+<!-- include: modules/testkit/src/test/scala/ankka/testkit/QueryEndpoint.scala#gated -->
 ```scala
 /** An endpoint whose ACL inspects the request — the same context the handler sees. */
 final class GatedEndpoint extends HttpEndpoint("/gated"):
@@ -1102,7 +1102,7 @@ final class GatedEndpoint extends HttpEndpoint("/gated"):
 
 /// tab | Java
 
-<!-- include: modules/testkit-java/src/test/java/com/thinkmorestupidless/ankka/javasdk/testkit/docs/GatedRoutes.java#gated -->
+<!-- include: modules/testkit-java/src/test/java/ankka/javasdk/testkit/docs/GatedRoutes.java#gated -->
 ```java
 /** An endpoint whose ACL inspects the request: the same request the handler sees. */
 public class GatedRoutes extends HttpEndpoint {
@@ -1161,7 +1161,7 @@ admits a request only when it carries a token one of them signed. Add the module
 
 <!-- untested: a dependency line for the reader's own build; this repository's build depends on the module's source instead -->
 ```scala
-"com.thinkmorestupidless" %% "ankka-auth-oidc" % ankkaVersion
+"cloud.ankka" %% "ankka-auth-oidc" % ankkaVersion
 ```
 
 ///
@@ -1172,7 +1172,7 @@ by name, and the issuer that verified it.
 
 /// tab | Scala
 
-<!-- include: modules/auth-oidc/src/test/scala/com/thinkmorestupidless/ankka/http/OidcAclSuite.scala#endpoint -->
+<!-- include: modules/auth-oidc/src/test/scala/ankka/http/OidcAclSuite.scala#endpoint -->
 ```scala
 /** An endpoint whose users sign in with an identity provider the service lists. */
 final class AccountEndpoint(val acl: Acl = Oidc.authenticate()) extends HttpEndpoint("/account"):
@@ -1188,7 +1188,7 @@ final class AccountEndpoint(val acl: Acl = Oidc.authenticate()) extends HttpEndp
 
 /// tab | Java
 
-<!-- include: modules/testkit-java/src/test/java/com/thinkmorestupidless/ankka/javasdk/testkit/docs/AccountRoutes.java#oidc -->
+<!-- include: modules/testkit-java/src/test/java/ankka/javasdk/testkit/docs/AccountRoutes.java#oidc -->
 ```java
 /** An endpoint whose users sign in with an identity provider the service lists. */
 public class AccountRoutes extends HttpEndpoint {
@@ -1377,7 +1377,7 @@ withAcl(Acl.allowCallers(Callers.self)) {
 
 /// tab | Java
 
-<!-- include: modules/testkit-java/src/test/java/com/thinkmorestupidless/ankka/javasdk/testkit/docs/CallerRoutes.java#allow-callers -->
+<!-- include: modules/testkit-java/src/test/java/ankka/javasdk/testkit/docs/CallerRoutes.java#allow-callers -->
 ```java
 /**
  * Only the internet and the orders service in this project; any other caller is refused 403. An
@@ -1528,7 +1528,7 @@ get("/whoami")(() => whoIsCalling)
 
 /// tab | Java
 
-<!-- include: modules/testkit-java/src/test/java/com/thinkmorestupidless/ankka/javasdk/testkit/docs/CallerRoutes.java#who-is-calling -->
+<!-- include: modules/testkit-java/src/test/java/ankka/javasdk/testkit/docs/CallerRoutes.java#who-is-calling -->
 ```java
 /** The caller is always present: the platform established it before any ACL ran. */
 @Get("/callers/whoami")
@@ -1684,7 +1684,7 @@ final class WalletEndpoint(client: ComponentClient) extends HttpEndpoint("/v1/wa
 
 /// tab | Java
 
-<!-- include: modules/testkit-java/src/test/java/com/thinkmorestupidless/ankka/javasdk/testkit/docs/WalletRoutes.java#granted-callers -->
+<!-- include: modules/testkit-java/src/test/java/ankka/javasdk/testkit/docs/WalletRoutes.java#granted-callers -->
 ```java
 /**
  * A player's wallet, which another project may be granted. The endpoint's ACL admits granted
@@ -1915,7 +1915,7 @@ test("the orders service is admitted and the payments service is not") {
 
 /// tab | Java
 
-<!-- include: modules/testkit-java/src/test/java/com/thinkmorestupidless/ankka/javasdk/testkit/docs/CallerChecks.java#test-as-caller -->
+<!-- include: modules/testkit-java/src/test/java/ankka/javasdk/testkit/docs/CallerChecks.java#test-as-caller -->
 ```java
 /** The status of a GET made as {@code caller}: the kit's header names the caller. */
 public static int statusAs(AnkkaTestKit kit, String path, Caller caller) throws Exception {
@@ -1973,7 +1973,7 @@ and a closed one can open a single route, without either being split in two at a
 <!-- languages: scala, kotlin, python, typescript, rust, go; the Java SDK has no per-route ACL: an endpoint's `acl()` covers every route it declares -->
 /// tab | Scala
 
-<!-- include: modules/testkit/src/test/scala/com/thinkmorestupidless/ankka/testkit/QueryEndpoint.scala#route-acl -->
+<!-- include: modules/testkit/src/test/scala/ankka/testkit/QueryEndpoint.scala#route-acl -->
 ```scala
 /**
  * One endpoint, two audiences: reading a cart is public, purging one is not.
@@ -2171,7 +2171,7 @@ val served = HttpServer
 
 /// tab | Java
 
-<!-- include: modules/testkit-java/src/test/java/com/thinkmorestupidless/ankka/javasdk/testkit/docs/OpenApiDocs.java#served -->
+<!-- include: modules/testkit-java/src/test/java/ankka/javasdk/testkit/docs/OpenApiDocs.java#served -->
 ```java
 public static ServiceBuilder service() {
   return Ankka.service("greetings")
@@ -2395,7 +2395,7 @@ get("/{cartId}/rows") { (cartId: String) =>
 
 /// tab | Java
 
-<!-- include: modules/testkit-java/src/test/java/com/thinkmorestupidless/ankka/javasdk/testkit/docs/CartRoutes.java#problem -->
+<!-- include: modules/testkit-java/src/test/java/ankka/javasdk/testkit/docs/CartRoutes.java#problem -->
 ```java
 @Get("/{cartId}/checkout-row")
 public CheckoutRows.Row checkoutRow(String cartId) {
@@ -2497,7 +2497,7 @@ takes an `acl` of its own, which replaces the endpoint's for that route exactly 
 <!-- languages: scala, python, typescript, rust, go; a Java or Kotlin endpoint holds one ACL and a route has none of its own, so routes under one path that admit different callers are separate endpoint classes -->
 /// tab | Scala
 
-<!-- include: modules/testkit/src/test/scala/com/thinkmorestupidless/ankka/testkit/QueryEndpoint.scala#route-acl -->
+<!-- include: modules/testkit/src/test/scala/ankka/testkit/QueryEndpoint.scala#route-acl -->
 ```scala
 /**
  * One endpoint, two audiences: reading a cart is public, purging one is not.
@@ -2629,7 +2629,7 @@ is asked anything, and hands the handler the caller:
 
 /// tab | Scala
 
-<!-- include: sidecar/src/test/scala/com/thinkmorestupidless/ankka/sidecar/conformance/ConformanceReference.scala#callers -->
+<!-- include: sidecar/src/test/scala/ankka/sidecar/conformance/ConformanceReference.scala#callers -->
 ```scala
 final class CallersEndpoint extends HttpEndpoint("/callers"):
   val acl: Acl = Acl.allowCallers(Callers.internet, Callers.service("orders"))
@@ -2652,7 +2652,7 @@ final class CallersEndpoint extends HttpEndpoint("/callers"):
 
 /// tab | Java
 
-<!-- include: modules/testkit-java/src/test/java/com/thinkmorestupidless/ankka/javasdk/testkit/docs/CallerRoutes.java#allow-callers -->
+<!-- include: modules/testkit-java/src/test/java/ankka/javasdk/testkit/docs/CallerRoutes.java#allow-callers -->
 ```java
 /**
  * Only the internet and the orders service in this project; any other caller is refused 403. An

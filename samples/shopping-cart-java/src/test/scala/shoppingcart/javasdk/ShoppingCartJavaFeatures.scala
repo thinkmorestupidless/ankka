@@ -1,7 +1,7 @@
 package shoppingcart.javasdk
 
-import com.thinkmorestupidless.ankka.javasdk.testkit.{AnkkaTestKit, Settings}
-import com.thinkmorestupidless.ankka.testkit.{GherkinSuite, LogCapturing}
+import ankka.javasdk.testkit.{AnkkaTestKit, Settings}
+import ankka.testkit.{GherkinSuite, LogCapturing}
 
 import java.net.http.{HttpRequest as JdkRequest, HttpResponse as JdkResponse}
 import java.time.Duration

@@ -60,7 +60,7 @@ what is ankka's own; the ones that bite:
 - **Giter8 reads `$` as template syntax**, so the skill's copy in the template is written with every
   `$` escaped (`\$`); `TemplateSuite` expands the template and would catch a miss.
 - **A new page goes in `mkdocs.yml`'s `nav` and in at least one skill's `pages:` list**, or `docs check`
-  fails. `marketplace/` is ankka's part of the Claude Code marketplace, `thinkmorestupidless/ankka-marketplace`,
+  fails. `marketplace/` is ankka's part of the Claude Code marketplace, `ankka-cloud/ankka-marketplace`,
   which holds one plugin per project (ankka's, satisfactory's, ankka-flow's) plus `pr-review`, the code
   review skills, which this repository owns and which need nothing from ankka (hand-written under
   `marketplace/plugins/pr-review/`, not rendered from `docs/`; its `README.md` is the user's

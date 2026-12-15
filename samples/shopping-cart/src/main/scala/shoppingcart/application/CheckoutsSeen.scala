@@ -1,7 +1,7 @@
 package shoppingcart.application
 
-import com.thinkmorestupidless.ankka.core.{Codecs, ComponentId}
-import com.thinkmorestupidless.ankka.sdk.*
+import ankka.core.{Codecs, ComponentId}
+import ankka.sdk.*
 
 /** The topic checkout notices are published to, and read from. */
 object CheckoutTopic:

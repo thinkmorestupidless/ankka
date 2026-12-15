@@ -23,10 +23,10 @@ Fastest signal first. These are the runs a reviewer performs; implementation det
 Port resolution, validation and rendering are total functions over data.
 
 ```bash
-sbt 'controlPlaneApi/testOnly com.thinkmorestupidless.ankka.controlplane.api.DescriptorSuite'
-sbt 'controlPlane/testOnly com.thinkmorestupidless.ankka.controlplane.ServiceProjectionSuite'
-sbt 'operator/testOnly com.thinkmorestupidless.ankka.operator.RenderingSuite'
-sbt 'operator/testOnly com.thinkmorestupidless.ankka.operator.ServiceRenderingSuite'
+sbt 'controlPlaneApi/testOnly ankka.controlplane.api.DescriptorSuite'
+sbt 'controlPlane/testOnly ankka.controlplane.ServiceProjectionSuite'
+sbt 'operator/testOnly ankka.operator.RenderingSuite'
+sbt 'operator/testOnly ankka.operator.ServiceRenderingSuite'
 ```
 
 | Suite | Proves |
@@ -44,7 +44,7 @@ Deployment's is a service that reports `Ready` and accepts no connections.
 ## Tier 2 — The operator against a real cluster (minutes, Docker)
 
 ```bash
-sbt 'operator/testOnly com.thinkmorestupidless.ankka.operator.OperatorClusterSuite'
+sbt 'operator/testOnly ankka.operator.OperatorClusterSuite'
 ```
 
 Existing suite, extended:
@@ -62,7 +62,7 @@ Existing suite, extended:
 ## Tier 3 — A real ankka application, end to end (slowest)
 
 ```bash
-sbt 'controlPlane/testOnly com.thinkmorestupidless.ankka.controlplane.SampleDeploymentClusterSuite'
+sbt 'controlPlane/testOnly ankka.controlplane.SampleDeploymentClusterSuite'
 ```
 
 The point of the feature. Builds the shopping cart image, imports it into a throwaway k3s cluster,

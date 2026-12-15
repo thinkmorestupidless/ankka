@@ -1,25 +1,25 @@
 package shoppingcart.kotlin.samples
 
-import com.thinkmorestupidless.ankka.javasdk.Done
-import com.thinkmorestupidless.ankka.javasdk.annotations.Command
-import com.thinkmorestupidless.ankka.javasdk.annotations.ComponentId
-import com.thinkmorestupidless.ankka.javasdk.annotations.Query
-import com.thinkmorestupidless.ankka.javasdk.annotations.Step
-import com.thinkmorestupidless.ankka.javasdk.codec.Manifest
-import com.thinkmorestupidless.ankka.javasdk.component.Workflow
-import com.thinkmorestupidless.ankka.javasdk.effect.Effect
-import com.thinkmorestupidless.ankka.javasdk.effect.ReadOnlyEffect
-import com.thinkmorestupidless.ankka.javasdk.effect.StepEffect
-import com.thinkmorestupidless.ankka.javasdk.http.Acl
-import com.thinkmorestupidless.ankka.javasdk.http.HttpEndpoint
-import com.thinkmorestupidless.ankka.javasdk.http.Problem
-import com.thinkmorestupidless.ankka.javasdk.http.ProblemException
-import com.thinkmorestupidless.ankka.javasdk.spi.RouteRegistrar
-import com.thinkmorestupidless.ankka.kotlin.dsl.effects
-import com.thinkmorestupidless.ankka.kotlin.dsl.routes
-import com.thinkmorestupidless.ankka.kotlin.dsl.stepEffects
-import com.thinkmorestupidless.ankka.kotlin.getOrNull
-import com.thinkmorestupidless.ankka.kotlin.stepRef
+import ankka.javasdk.Done
+import ankka.javasdk.annotations.Command
+import ankka.javasdk.annotations.ComponentId
+import ankka.javasdk.annotations.Query
+import ankka.javasdk.annotations.Step
+import ankka.javasdk.codec.Manifest
+import ankka.javasdk.component.Workflow
+import ankka.javasdk.effect.Effect
+import ankka.javasdk.effect.ReadOnlyEffect
+import ankka.javasdk.effect.StepEffect
+import ankka.javasdk.http.Acl
+import ankka.javasdk.http.HttpEndpoint
+import ankka.javasdk.http.Problem
+import ankka.javasdk.http.ProblemException
+import ankka.javasdk.spi.RouteRegistrar
+import ankka.kotlin.dsl.effects
+import ankka.kotlin.dsl.routes
+import ankka.kotlin.dsl.stepEffects
+import ankka.kotlin.getOrNull
+import ankka.kotlin.stepRef
 
 data class KeepSecret(val name: String, val value: String)
 

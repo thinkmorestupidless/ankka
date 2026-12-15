@@ -57,7 +57,7 @@ No volume, mount, Secret or `Certificate` is added.
 The control plane writes one `AnkkaProject` into the project's namespace:
 
 ```yaml
-apiVersion: ankka.thinkmorestupidless.com/v1
+apiVersion: ankka.cloud/v1
 kind: AnkkaProject
 metadata:
   name: money

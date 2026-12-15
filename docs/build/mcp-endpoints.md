@@ -120,7 +120,7 @@ public class CartMcpEndpoint extends McpEndpoint {
 
 /// tab | Kotlin
 
-<!-- include: sdks/kotlin/samples/reference/src/main/kotlin/com/thinkmorestupidless/ankka/kotlin/reference/CartMcp.kt#mcp-endpoint -->
+<!-- include: sdks/kotlin/samples/reference/src/main/kotlin/ankka/kotlin/reference/CartMcp.kt#mcp-endpoint -->
 ```kotlin
 class CartMcp : McpEndpoint() {
 
@@ -838,7 +838,7 @@ final class CartKeysEndpoint(keys: ClientKeys) extends HttpEndpoint("/mcp-keys")
 
 /// tab | Java
 
-<!-- include: modules/sdk-java/src/test/java/com/thinkmorestupidless/ankka/javasdk/reference/McpKeysEndpoint.java#mcp-keys -->
+<!-- include: modules/sdk-java/src/test/java/ankka/javasdk/reference/McpKeysEndpoint.java#mcp-keys -->
 ```java
 public class McpKeysEndpoint extends HttpEndpoint {
 
@@ -882,7 +882,7 @@ public class McpKeysEndpoint extends HttpEndpoint {
 
 /// tab | Kotlin
 
-<!-- include: sdks/kotlin/samples/reference/src/main/kotlin/com/thinkmorestupidless/ankka/kotlin/reference/McpKeysEndpoint.kt#mcp-keys -->
+<!-- include: sdks/kotlin/samples/reference/src/main/kotlin/ankka/kotlin/reference/McpKeysEndpoint.kt#mcp-keys -->
 ```kotlin
 class McpKeysEndpoint : HttpEndpoint() {
 

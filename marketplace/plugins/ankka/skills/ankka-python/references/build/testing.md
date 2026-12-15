@@ -744,7 +744,7 @@ an agent, and every call without it, is refused as unavailable.
 
 ### What a Go kit gives you
 
-The package `github.com/thinkmorestupidless/ankka-go/testkit` holds a kit for each kind. They run under
+The package `github.com/ankka-cloud/ankka-go/testkit` holds a kit for each kind. They run under
 `go test` with no sidecar, database or network, and every call takes the test's `context.Context`:
 
 | Kit | Drives |
@@ -1409,7 +1409,7 @@ fails. Mix `LogCapturing` into a munit suite to hold that log back:
 **Scala**
 
 ```scala
-import com.thinkmorestupidless.ankka.testkit.LogCapturing
+import ankka.testkit.LogCapturing
 
 class QuietCartSuite extends munit.FunSuite with LogCapturing:
 ```
@@ -2253,8 +2253,8 @@ streams when asked, and records every request as JSON:
 **Scala**
 
 ```scala
-import com.thinkmorestupidless.ankka.agent.{ModelResponse, ModelStandIn}
-import com.thinkmorestupidless.ankka.agent.openai.OpenAiProvider
+import ankka.agent.{ModelResponse, ModelStandIn}
+import ankka.agent.openai.OpenAiProvider
 
 val standIn = ModelStandIn.start()
 standIn.answer(ModelResponse("Paris"))

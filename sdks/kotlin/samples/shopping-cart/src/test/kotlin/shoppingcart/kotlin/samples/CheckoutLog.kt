@@ -1,14 +1,14 @@
 package shoppingcart.kotlin.samples
 
-import com.thinkmorestupidless.ankka.javasdk.Done
-import com.thinkmorestupidless.ankka.javasdk.annotations.Command
-import com.thinkmorestupidless.ankka.javasdk.annotations.ComponentId
-import com.thinkmorestupidless.ankka.javasdk.annotations.Query
-import com.thinkmorestupidless.ankka.javasdk.codec.Manifest
-import com.thinkmorestupidless.ankka.javasdk.component.KeyValueEntity
-import com.thinkmorestupidless.ankka.javasdk.effect.Effect
-import com.thinkmorestupidless.ankka.javasdk.effect.ReadOnlyEffect
-import com.thinkmorestupidless.ankka.kotlin.dsl.effects
+import ankka.javasdk.Done
+import ankka.javasdk.annotations.Command
+import ankka.javasdk.annotations.ComponentId
+import ankka.javasdk.annotations.Query
+import ankka.javasdk.codec.Manifest
+import ankka.javasdk.component.KeyValueEntity
+import ankka.javasdk.effect.Effect
+import ankka.javasdk.effect.ReadOnlyEffect
+import ankka.kotlin.dsl.effects
 
 /** When a cart was checked out, and whether the notice went out. */
 @Manifest("checkout-record")

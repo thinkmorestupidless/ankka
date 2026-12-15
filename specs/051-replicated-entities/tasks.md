@@ -25,7 +25,7 @@ read the failure.
   documentation)
 
 Paths are repository-relative. Abbreviations, each followed by
-`…/com/thinkmorestupidless/ankka/<module>` where it is a Scala tree: `CORE`/`CORET` =
+`…/ankka/<module>` where it is a Scala tree: `CORE`/`CORET` =
 `modules/core/src/{main,test}/scala/…/core`; `SDK`/`SDKT` = `modules/sdk/src/{main,test}/scala/…/sdk`;
 `RT`/`RTT` = `modules/runtime/src/{main,test}/scala/…/runtime`; `REPL` = `RT/replication`;
 `TK`/`TKT` = `modules/testkit/src/{main,test}/scala/…/testkit`; `SC`/`SCT` =

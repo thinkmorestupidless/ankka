@@ -1,9 +1,9 @@
 package shoppingcart
 
-import com.thinkmorestupidless.ankka.http.HttpServer
-import com.thinkmorestupidless.ankka.testkit.{AnkkaTestKit, GherkinSuite, LogCapturing}
-import com.thinkmorestupidless.ankka.runtime.{InMemoryBroker, ProjectionRuntime}
-import com.thinkmorestupidless.ankka.mcp.McpRuntime
+import ankka.http.HttpServer
+import ankka.testkit.{AnkkaTestKit, GherkinSuite, LogCapturing}
+import ankka.runtime.{InMemoryBroker, ProjectionRuntime}
+import ankka.mcp.McpRuntime
 import shoppingcart.api.{
   CartKeysEndpoint,
   CartMcpEndpoint,

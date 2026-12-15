@@ -2,7 +2,7 @@
 
 **Feature**: [../spec.md](../spec.md) | **Plan**: [../plan.md](../plan.md) | **Research**: R9, R11
 
-Referenced as `thinkmorestupidless/ankka-action@v1` (a major tag the release moves) or
+Referenced as `ankka-cloud/ankka-action@v1` (a major tag the release moves) or
 `@v1.2.3`. Held in this repository at `action/`, pushed to its own repository on every tag.
 
 ## `action/action.yml`
@@ -64,7 +64,7 @@ runs:
 ::error::Java 21 or later is required on PATH and none was found. Add before this step:
   - uses: actions/setup-java@v4
     with: { distribution: temurin, java-version: "21" }
-::error::ankka CLI 0.5.0 could not be fetched from https://github.com/thinkmorestupidless/ankka/releases/download/v0.5.0/ankka-cli-0.5.0.zip
+::error::ankka CLI 0.5.0 could not be fetched from https://github.com/ankka-cloud/ankka/releases/download/v0.5.0/ankka-cli-0.5.0.zip
 ::error::the downloaded ankka-cli-0.5.0.zip does not match its published checksum
 ::error::input 'token' is required: a deploy token from `ankka organizations tokens create`
 ```
@@ -77,12 +77,12 @@ siblings:
 
 1. `sed -i 's/default: "0.0.0"/default: "<version>"/' action/action.yml`; `grep` it back.
 2. `git commit`, `git subtree split --prefix action -b ankka-action`.
-3. `git push --force <token>@github.com/thinkmorestupidless/ankka-action.git ankka-action:main`.
+3. `git push --force <token>@github.com/ankka-cloud/ankka-action.git ankka-action:main`.
 4. Tag `v<version>` and move `v<major>` (`git tag -f v1`), push both with `--force`.
 
 `ActionSuite` (`cli/src/test`) parses `action/action.yml` and asserts: the `version` default is
 `0.0.0`; the download URL in the install step is
-`https://github.com/thinkmorestupidless/ankka/releases/download/v${ANKKA_VERSION}/ankka-cli-${ANKKA_VERSION}.zip`
+`https://github.com/ankka-cloud/ankka/releases/download/v${ANKKA_VERSION}/ankka-cli-${ANKKA_VERSION}.zip`
 and the checksum file is that plus `.sha256`; every input above exists with the stated `required`.
 A `README.md` in `action/` shows the three-line usage and the Java prerequisite.
 
@@ -91,7 +91,7 @@ A `README.md` in `action/` shows the three-line usage and the Java prerequisite.
 ```yaml
 - uses: actions/setup-java@v4
   with: { distribution: temurin, java-version: "21" }
-- uses: thinkmorestupidless/ankka-action@v1
+- uses: ankka-cloud/ankka-action@v1
   with:
     url: ${{ secrets.ANKKA_URL }}
     token: ${{ secrets.ANKKA_TOKEN }}

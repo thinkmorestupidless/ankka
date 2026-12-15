@@ -23,10 +23,10 @@ Fastest signal first. These are the runs a reviewer performs; implementation det
 Provisioning decisions, rendering and phase classification are total functions over data.
 
 ```bash
-sbt 'operator/testOnly com.thinkmorestupidless.ankka.operator.ProvisioningSuite'
-sbt 'operator/testOnly com.thinkmorestupidless.ankka.operator.CnpgRenderingSuite'
-sbt 'operator/testOnly com.thinkmorestupidless.ankka.operator.SchemaInitSuite'
-sbt 'controlPlane/testOnly com.thinkmorestupidless.ankka.controlplane.ServiceProjectionSuite'
+sbt 'operator/testOnly ankka.operator.ProvisioningSuite'
+sbt 'operator/testOnly ankka.operator.CnpgRenderingSuite'
+sbt 'operator/testOnly ankka.operator.SchemaInitSuite'
+sbt 'controlPlane/testOnly ankka.controlplane.ServiceProjectionSuite'
 ```
 
 | Suite | Proves |
@@ -41,7 +41,7 @@ sbt 'controlPlane/testOnly com.thinkmorestupidless.ankka.controlplane.ServicePro
 ## Tier 2 — The control plane, with Postgres and a fake cluster (minutes, Docker)
 
 ```bash
-sbt 'controlPlane/testOnly com.thinkmorestupidless.ankka.controlplane.ProjectorSuite'
+sbt 'controlPlane/testOnly ankka.controlplane.ProjectorSuite'
 ```
 
 Mostly a regression check — the control plane's own behaviour barely changes — plus:
@@ -55,7 +55,7 @@ Mostly a regression check — the control plane's own behaviour barely changes �
 ## Tier 3 — The operator against a real cluster (slower, Docker)
 
 ```bash
-sbt 'operator/testOnly com.thinkmorestupidless.ankka.operator.OperatorClusterSuite'
+sbt 'operator/testOnly ankka.operator.OperatorClusterSuite'
 ```
 
 Installs CNPG into the throwaway k3s cluster, waits for its controller, then exercises what only a
@@ -83,7 +83,7 @@ real API server and a real Postgres can show:
 ## Tier 4 — Both halves, end to end (slowest)
 
 ```bash
-sbt 'controlPlane/testOnly com.thinkmorestupidless.ankka.controlplane.EndToEndClusterSuite'
+sbt 'controlPlane/testOnly ankka.controlplane.EndToEndClusterSuite'
 ```
 
 Postgres, k3s, CNPG, the real control plane, the real operator, driven through the CLI. Walks the

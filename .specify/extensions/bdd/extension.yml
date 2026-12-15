@@ -5,8 +5,8 @@ extension:
   name: "Behaviour-Driven Specs"
   version: "0.2.0"
   description: "Living Gherkin features and a project glossary beside spec-kit's specs, checked for undefined terms, refused synonyms, contradictions and untraced requirements."
-  author: thinkmorestupidless
-  repository: https://github.com/thinkmorestupidless/speckit-bdd
+  author: ankka
+  repository: https://github.com/ankka-cloud/speckit-bdd
   license: Apache-2.0
 
 requires:

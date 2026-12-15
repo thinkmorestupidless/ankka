@@ -17,14 +17,14 @@ the protocol) is how every runtime-side behaviour is proven *before* the Python 
   US3 (every component kind), US4 (agents), US5 (a second SDK can prove itself)
 
 Paths are repository-relative. Abbreviations: `PROTO` = `protocol/src/main/protobuf/ankka/protocol/v1`;
-`RT` = `modules/runtime/src/main/scala/com/thinkmorestupidless/ankka/runtime`; `SC` =
-`sidecar/src/main/scala/com/thinkmorestupidless/ankka/sidecar`, `SCT` its test twin
-`sidecar/src/test/scala/com/thinkmorestupidless/ankka/sidecar`; `PY` = `sdks/python/src/ankka`,
+`RT` = `modules/runtime/src/main/scala/ankka/runtime`; `SC` =
+`sidecar/src/main/scala/ankka/sidecar`, `SCT` its test twin
+`sidecar/src/test/scala/ankka/sidecar`; `PY` = `sdks/python/src/ankka`,
 `PYT` = `sdks/python/tests`, `PYX` = `sdks/python/examples/shopping_cart`; `OP` =
-`operator/src/main/scala/com/thinkmorestupidless/ankka/operator`, `OPT` its test twin; `API` =
-`controlplane-api/src/main/scala/com/thinkmorestupidless/ankka/controlplane/api`; `CP` =
-`controlplane/src/main/scala/com/thinkmorestupidless/ankka/controlplane`; `CRD` =
-`crd/src/main/scala/com/thinkmorestupidless/ankka/crd`.
+`operator/src/main/scala/ankka/operator`, `OPT` its test twin; `API` =
+`controlplane-api/src/main/scala/ankka/controlplane/api`; `CP` =
+`controlplane/src/main/scala/ankka/controlplane`; `CRD` =
+`crd/src/main/scala/ankka/crd`.
 
 ---
 
@@ -64,14 +64,14 @@ on Linux, T049 and T047 carry it.
 ### The encoding (research R13, data-model.md "Encoding")
 
 - [X] T014 Write `protocol/ENCODING.md`: the table from [data-model.md](./data-model.md#encoding-protocolencodingmd-r13) with one worked example per row taken from the shopping cart (`ItemAdded`, `CheckedOut`, `ShoppingCart` with an empty `items`), the control plane (`Instant` fields, an `Option` that is `None`) and the primitives (`int`, `done`, `option[int]`, `duration-millis`).
-- [X] T015 Create `modules/core/src/test/scala/com/thinkmorestupidless/ankka/core/EncodingFixturesSuite.scala`: for each shape in `ENCODING.md`, encode a value with the real codec (`Codecs.make` / `Serializers`) and write `protocol/fixtures/<name>.json` = `{manifest, content_type, bytes_base64, value}`; the suite **fails** when a regenerated file differs from the committed one. Domain types come from the samples' and the control plane's own case classes compiled into the test (a `core` test may depend on nothing else, so copy the minimal shapes into `EncodingShapes.scala` beside it and say why). Commit the generated fixtures.
+- [X] T015 Create `modules/core/src/test/scala/ankka/core/EncodingFixturesSuite.scala`: for each shape in `ENCODING.md`, encode a value with the real codec (`Codecs.make` / `Serializers`) and write `protocol/fixtures/<name>.json` = `{manifest, content_type, bytes_base64, value}`; the suite **fails** when a regenerated file differs from the committed one. Domain types come from the samples' and the control plane's own case classes compiled into the test (a `core` test may depend on nothing else, so copy the minimal shapes into `EncodingShapes.scala` beside it and say why). Commit the generated fixtures.
 
 ### The remote seam in `runtime` (research R6, data-model.md "Runtime")
 
 - [X] T016 Create `RT/remote/RemoteDescriptors.scala`: `RemoteHandler`, `RemoteSource`, and `RemoteEventSourcedDescriptor`, `RemoteKeyValueDescriptor`, `RemoteWorkflowDescriptor`, `RemoteViewDescriptor`, `RemoteConsumerDescriptor`, `RemoteTimedActionDescriptor`, each extending `ComponentDescriptor` and carrying no functions.
 - [X] T017 [P] Create `RT/remote/Conversation.scala`: the trait per data-model.md (`open`, `InstanceSession.{command, runStep, close}`, `handleView`, `handleConsumer`, `invokeTimedAction`, `handleHttp`, `handleHttpStream`, `reachable`), with a `ProtocolViolation(message)` exception and the `Init`, `Command`, `Reply`, `StepReply`, `HttpForward`, `HttpResult` plain case classes it speaks in (Scala values, not generated messages: `runtime` does not see `protocol`).
 - [X] T018 [P] Create `RT/remote/RemoteEffect.scala`: `materialise(reply: Reply, handler: RemoteHandler, snapshotRequested: Boolean): Either[ProtocolViolation, Materialised]` where `Materialised` is `(events: Vector[Payload], retention, outcome: Either[CommandError, Option[(Payload, Metadata)]], snapshot: Option[Payload])`, refusing events on a read-only handler, events beside an `error` outcome, a snapshot not requested, and a `command_id` mismatch; the same `Outcome` rules as `EventSourcedEffect.materialise`, stated in a comment beside it.
-- [X] T019 [P] Write `modules/runtime/src/test/scala/com/thinkmorestupidless/ankka/runtime/remote/RemoteEffectSuite.scala`: every rule in T018, both directions.
+- [X] T019 [P] Write `modules/runtime/src/test/scala/ankka/runtime/remote/RemoteEffectSuite.scala`: every rule in T018, both directions.
 
 ### The sidecar skeleton (contracts/sidecar.md)
 
@@ -155,7 +155,7 @@ walk the commands; `SidecarClusterSuite` on k3s from an empty cluster.
 - [X] T050 [US2] In `API/descriptors.scala` add `hosting: String = "embedded"` and `protocol: Option[String] = None` to `ServiceSpec` with the refusals from the contract (`hosting must be…`, `protocol must be declared for process hosting`, `protocol is meaningful only for process hosting`, and `ANKKA_PROCESS_PORT`/`ANKKA_PROCESS_ADDRESS`/`ANKKA_SIDECAR_PORT`/`ANKKA_SIDECAR_ADDRESS` `is set by the platform`); add `Protocol.version` and `Compatibility.supportsProtocol` in `API/Compatibility.scala`.
 - [X] T051 [P] [US2] Extend `controlplane-api/src/test/scala/.../api/DescriptorSuite.scala` and `CompatibilitySuite.scala`: every refusal in T050; `2.0` vs `1.x` unsupported; `1.0` vs `1.1` supported; `1.1` vs `1.0` not.
 - [X] T052 [US2] In `CP/deploy/ServiceProjector.scala` apply `supportsProtocol` where `runtime` is checked, refusing as `ClusterView.Refused` → `Unavailable` with both versions; carry `hosting` into the `AnkkaServiceSpec` it writes; in `CP/application/ServiceRows.scala` and `API/descriptors.scala`'s service detail add `hosting` and `protocol` for display.
-- [X] T053 [P] [US2] In `cli/src/main/scala/com/thinkmorestupidless/ankka/cli/Output.scala` print `hosting` and `protocol` after `image` in `services get`, and warn on `apply` when `runtime` is declared with `hosting: process`; extend `cli`'s `OutputSuite`.
+- [X] T053 [P] [US2] In `cli/src/main/scala/ankka/cli/Output.scala` print `hosting` and `protocol` after `image` in `services get`, and warn on `apply` when `runtime` is declared with `hosting: process`; extend `cli`'s `OutputSuite`.
 - [X] T054 [US2] Extend `controlplane/src/test/scala/.../ProjectorSuite.scala` (or the suite that covers the runtime check today): an unsupported protocol is `Unavailable` with both versions before any resource is written; a supported one projects `hosting: process`.
 
 ### The resource and the operator (research R8)

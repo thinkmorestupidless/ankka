@@ -84,8 +84,8 @@ shape, so the cart's own event type stays free to change without breaking anyone
 ```scala
 package shoppingcart.application
 
-import com.thinkmorestupidless.ankka.core.{Codecs, ComponentId, Serializer}
-import com.thinkmorestupidless.ankka.sdk.*
+import ankka.core.{Codecs, ComponentId, Serializer}
+import ankka.sdk.*
 import shoppingcart.domain.ShoppingCartEvent
 import shoppingcart.domain.ShoppingCartEvent.*
 
@@ -131,12 +131,12 @@ object CheckoutNotifier
 ```java
 package shoppingcart.javasdk;
 
-import com.thinkmorestupidless.ankka.javasdk.annotations.ComponentId;
-import com.thinkmorestupidless.ankka.javasdk.codec.Manifest;
-import com.thinkmorestupidless.ankka.javasdk.component.ChangeSource;
-import com.thinkmorestupidless.ankka.javasdk.component.Consumer;
-import com.thinkmorestupidless.ankka.javasdk.component.Publication;
-import com.thinkmorestupidless.ankka.javasdk.effect.ConsumerEffect;
+import ankka.javasdk.annotations.ComponentId;
+import ankka.javasdk.codec.Manifest;
+import ankka.javasdk.component.ChangeSource;
+import ankka.javasdk.component.Consumer;
+import ankka.javasdk.component.Publication;
+import ankka.javasdk.effect.ConsumerEffect;
 import java.util.Optional;
 
 /**
@@ -379,7 +379,7 @@ with a header; it answers an item added with no messages at all, and an item rem
 
 /// tab | Scala
 
-<!-- include: sidecar/src/test/scala/com/thinkmorestupidless/ankka/sidecar/conformance/ConformanceReference.scala#fanout -->
+<!-- include: sidecar/src/test/scala/ankka/sidecar/conformance/ConformanceReference.scala#fanout -->
 ```scala
 /** What `checkout-fanout` publishes: the n-th message of a change. */
 final case class Fanned(n: Int)
@@ -420,7 +420,7 @@ object CheckoutFanout
 
 /// tab | Java
 
-<!-- include: modules/sdk-java/src/test/java/com/thinkmorestupidless/ankka/javasdk/reference/CheckoutFanout.java#consumer -->
+<!-- include: modules/sdk-java/src/test/java/ankka/javasdk/reference/CheckoutFanout.java#consumer -->
 ```java
 @ComponentId("checkout-fanout")
 public class CheckoutFanout extends Consumer<CartEvent, Fanned> {
@@ -457,7 +457,7 @@ public class CheckoutFanout extends Consumer<CartEvent, Fanned> {
 
 /// tab | Kotlin
 
-<!-- include: sdks/kotlin/samples/reference/src/main/kotlin/com/thinkmorestupidless/ankka/kotlin/reference/CheckoutConsumers.kt#fanout -->
+<!-- include: sdks/kotlin/samples/reference/src/main/kotlin/ankka/kotlin/reference/CheckoutConsumers.kt#fanout -->
 ```kotlin
 @ComponentId("checkout-fanout")
 class CheckoutFanout : Consumer<CartEvent, Fanned>() {
@@ -673,8 +673,8 @@ Kotlin ones on the entity the reference service records its cases on:
 
 <!-- include: samples/shopping-cart/src/test/scala/shoppingcart/application/CheckoutRecorder.scala#checkout-recorder -->
 ```scala
-import com.thinkmorestupidless.ankka.core.{ComponentId, EntityId}
-import com.thinkmorestupidless.ankka.sdk.*
+import ankka.core.{ComponentId, EntityId}
+import ankka.sdk.*
 import shoppingcart.domain.ShoppingCartEvent
 import shoppingcart.domain.ShoppingCartEvent.*
 
@@ -701,7 +701,7 @@ object CheckoutRecorder
 
 /// tab | Java
 
-<!-- include: modules/sdk-java/src/test/java/com/thinkmorestupidless/ankka/javasdk/reference/CheckoutRecorder.java#calls-components -->
+<!-- include: modules/sdk-java/src/test/java/ankka/javasdk/reference/CheckoutRecorder.java#calls-components -->
 ```java
 @ComponentId("checkout-recorder")
 public class CheckoutRecorder extends Consumer<CartEvent, Void> {
@@ -727,7 +727,7 @@ public class CheckoutRecorder extends Consumer<CartEvent, Void> {
 
 /// tab | Kotlin
 
-<!-- include: sdks/kotlin/samples/reference/src/main/kotlin/com/thinkmorestupidless/ankka/kotlin/reference/CheckoutConsumers.kt#calls-components -->
+<!-- include: sdks/kotlin/samples/reference/src/main/kotlin/ankka/kotlin/reference/CheckoutConsumers.kt#calls-components -->
 ```kotlin
 @ComponentId("checkout-recorder")
 class CheckoutRecorder : Consumer<CartEvent, Void>() {
@@ -906,7 +906,7 @@ This one records each checkout that completed or failed, and nothing else:
 
 /// tab | Scala
 
-<!-- include: sidecar/src/test/scala/com/thinkmorestupidless/ankka/sidecar/conformance/ConformanceReference.scala#workflow-consumer -->
+<!-- include: sidecar/src/test/scala/ankka/sidecar/conformance/ConformanceReference.scala#workflow-consumer -->
 ```scala
 /** Records each checkout that ended, completed or failed, and nothing else. */
 final class CheckoutEnds(client: ComponentClient) extends Consumer[CheckoutState, Nothing]:
@@ -934,7 +934,7 @@ object CheckoutEnds
 
 /// tab | Java
 
-<!-- include: modules/sdk-java/src/test/java/com/thinkmorestupidless/ankka/javasdk/reference/CheckoutEnds.java#workflow-consumer -->
+<!-- include: modules/sdk-java/src/test/java/ankka/javasdk/reference/CheckoutEnds.java#workflow-consumer -->
 ```java
 @ComponentId("checkout-ends")
 public class CheckoutEnds extends Consumer<Checkout.CheckoutState, Void> {
@@ -964,7 +964,7 @@ public class CheckoutEnds extends Consumer<Checkout.CheckoutState, Void> {
 
 /// tab | Kotlin
 
-<!-- include: sdks/kotlin/samples/reference/src/main/kotlin/com/thinkmorestupidless/ankka/kotlin/reference/CheckoutConsumers.kt#workflow-consumer -->
+<!-- include: sdks/kotlin/samples/reference/src/main/kotlin/ankka/kotlin/reference/CheckoutConsumers.kt#workflow-consumer -->
 ```kotlin
 @ComponentId("checkout-ends")
 class CheckoutEnds : Consumer<Checkout.CheckoutState, Void>() {
@@ -1110,7 +1110,7 @@ decides.
 
 /// tab | Scala
 
-<!-- include: modules/testkit/src/test/scala/com/thinkmorestupidless/ankka/testkit/replication/FleetComponents.scala#mirrored-change -->
+<!-- include: modules/testkit/src/test/scala/ankka/testkit/replication/FleetComponents.scala#mirrored-change -->
 ```scala
 def onMessage(message: VehicleEvent): Effect =
   val change = messageContext
@@ -1127,7 +1127,7 @@ def onMessage(message: VehicleEvent): Effect =
 
 /// tab | Java
 
-<!-- include: modules/testkit-java/src/test/java/com/thinkmorestupidless/ankka/javasdk/testkit/docs/LedgerFeed.java#mirrored-change -->
+<!-- include: modules/testkit-java/src/test/java/ankka/javasdk/testkit/docs/LedgerFeed.java#mirrored-change -->
 ```java
 @Override
 protected ConsumerEffect<Entry> onChange(Ledger.Entered event) {
@@ -1472,7 +1472,7 @@ sequence number and gives back what it would publish.
 
 /// tab | Scala
 
-<!-- include: sidecar/src/test/scala/com/thinkmorestupidless/ankka/sidecar/conformance/CheckoutFanoutSuite.scala#consumer-test -->
+<!-- include: sidecar/src/test/scala/ankka/sidecar/conformance/CheckoutFanoutSuite.scala#consumer-test -->
 ```scala
 test("a checkout is answered with three messages, the second under a key of its own") {
   val kit    = ConsumerTestKit.of(CheckoutFanout)
@@ -1490,7 +1490,7 @@ test("a checkout is answered with three messages, the second under a key of its 
 
 /// tab | Java
 
-<!-- include: modules/testkit-java/src/test/java/com/thinkmorestupidless/ankka/javasdk/testkit/docs/KitSamples.java#consumer-test -->
+<!-- include: modules/testkit-java/src/test/java/ankka/javasdk/testkit/docs/KitSamples.java#consumer-test -->
 ```java
 public static ConsumerResult<Fanned> fanout() {
   var kit = ConsumerTestKit.of(CheckoutFanout.class);

@@ -8,15 +8,15 @@ Documentation: <https://docs.ankka.cloud/>. Start with *Your first service in Go
 reference.
 
 ```bash
-go get github.com/thinkmorestupidless/ankka-go
+go get github.com/ankka-cloud/ankka-go
 ```
 
 Go 1.26 or later. A service runs with the standard toolchain, `go run .`, and builds to one static
 executable with `CGO_ENABLED=0`. The test kits are the package
-`github.com/thinkmorestupidless/ankka-go/testkit`.
+`github.com/ankka-cloud/ankka-go/testkit`.
 
 This repository is produced from `sdks/go` in
-[thinkmorestupidless/ankka](https://github.com/thinkmorestupidless/ankka) by each release, and is
+[ankka-cloud/ankka](https://github.com/ankka-cloud/ankka) by each release, and is
 never edited here. Issues and changes go to that repository.
 
 ## Developing the SDK

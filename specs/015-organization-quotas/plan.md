@@ -91,10 +91,10 @@ specs/015-organization-quotas/
 ### Source Code (repository root)
 
 ```text
-controlplane-api/src/main/scala/com/thinkmorestupidless/ankka/controlplane/api/
+controlplane-api/src/main/scala/ankka/controlplane/api/
 └── descriptors.scala                  # Quota (+ problems), Usage; OrganizationDetail/Summary gain quota, usage; codecs in Wire
 
-controlplane/src/main/scala/com/thinkmorestupidless/ankka/controlplane/
+controlplane/src/main/scala/ankka/controlplane/
 ├── domain/events.scala                # QuotaSet, QuotaCleared, ProjectReserved, ProjectReleased,
 │                                      #   ServiceReserved, ServiceReleased, UsageReconciled; SetQuota, ReserveService, RecordService
 ├── domain/model.scala                 # UsageRecord (the shared fold); Organization.quota, .record, .usage
@@ -104,12 +104,12 @@ controlplane/src/main/scala/com/thinkmorestupidless/ankka/controlplane/
 ├── api/ProjectEndpoint.scala          # create: reserve → create → release on failure; delete: delete → release
 └── api/ServiceEndpoint.scala          # apply: reserve → apply → restore on failure; delete: delete → release
 
-cli/src/main/scala/com/thinkmorestupidless/ankka/cli/
+cli/src/main/scala/ankka/cli/
 ├── Main.scala                         # organizations quota set|clear
 ├── ControlPlaneClient.scala           # setQuota, clearQuota
 └── Output.scala                       # QUOTA column, usage in the table
 
-controlplane/src/test/scala/com/thinkmorestupidless/ankka/controlplane/
+controlplane/src/test/scala/ankka/controlplane/
 ├── QuotaSuite.scala                   # NEW: US1–US3 over HTTP, with a restart
 ├── TenancyEntitySuite.scala           # entity cases
 ├── AuthorizationMatrixSuite.scala     # case 11: who may set a quota

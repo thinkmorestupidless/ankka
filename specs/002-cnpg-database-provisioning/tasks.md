@@ -44,7 +44,7 @@ kustomization/components/postgres/                    REPLACED — Deployment+Se
 
 - [X] T001 Create `kustomization/components/cnpg/kustomization.yaml` referencing the pinned CNPG 1.30.0 release manifest by URL (see [contracts/rbac-and-install.md](./contracts/rbac-and-install.md)); add it to `kustomization/overlays/local/kustomization.yaml`'s `components` list, ordered before `operator` and `controlplane`
 - [X] T002 [P] Add `cnpg-controller-manager` rollout-wait to `kustomization/deploy-local.sh`, after installing the new component and before applying anything that references a CNPG kind
-- [X] T003 [P] `operator/src/main/scala/ankka/operator/cnpg/CnpgDefinitions.scala`: group/version (`postgresql.cnpg.io/v1`) constants and shared serialization config, mirroring `com.thinkmorestupidless.ankka.crd.AnkkaServiceDefinition`'s shape
+- [X] T003 [P] `operator/src/main/scala/ankka/operator/cnpg/CnpgDefinitions.scala`: group/version (`postgresql.cnpg.io/v1`) constants and shared serialization config, mirroring `ankka.crd.AnkkaServiceDefinition`'s shape
 
 **Checkpoint**: `./kustomization/deploy-local.sh` installs CNPG and waits for it; `kubectl get crd | grep cnpg` shows all eleven CRDs.
 
@@ -212,7 +212,7 @@ vars and confirm the platform provisions nothing for it.
 
 - [X] T049 [US4] `controlplane/src/main/scala/ankka/controlplane/deploy/ServiceProjection.scala`: implement the escape-hatch rule from [research R11](./research.md) — inspect the descriptor's `env` names, not values, and set `provisionDatabase` accordingly
 - [X] T050 [US4] `controlplane-api/src/main/scala/ankka/controlplane/api/descriptors.scala` and `cli/src/main/scala/ankka/cli/Output.scala`: surface `ServiceStatus.database` (from T011) in `ankka services get`, one short phrase per phase (`provisioned`, `supplied`, `recovered existing data`, `waiting for database`)
-  - Threaded the operator's reported phase end to end: `com.thinkmorestupidless.ankka.crd.DatabaseStatus.phase` → `StatusIngest` → `ServiceObservation`/`ServiceEvent.ServiceObserved` → `Service.database` → `Service.toStatus` (via `Service.databasePhrase`) → `ServiceStatus.database` → `Output.service`'s field list.
+  - Threaded the operator's reported phase end to end: `ankka.crd.DatabaseStatus.phase` → `StatusIngest` → `ServiceObservation`/`ServiceEvent.ServiceObserved` → `Service.database` → `Service.toStatus` (via `Service.databasePhrase`) → `ServiceStatus.database` → `Output.service`'s field list.
 - [X] T051 [US4] Ensure `Provisioning.decide`'s reported phase (T016) and `LifecycleRules`' `DatabaseStatus` (T024) agree on wording for `Supplied`, so the CR's status and the CLI's phrase are the same concept surfaced twice, not two independently-invented vocabularies
   - Already held by construction: `LifecycleRules.databaseStatus` sets `phase = plan.reportedPhase` directly, never restating it — see the comment at `LifecycleRules.scala:102`. `Service.databasePhrase` (T050) is a pure lookup keyed on exactly those tokens, so the CLI's phrase can only reword the CR's phase, never disagree with it.
 

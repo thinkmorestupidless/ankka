@@ -14,7 +14,7 @@ and the agent loop. The two talk over gRPC on loopback, and the SDK hides that e
 ## The sidecar
 
 Running the service locally and the integration test both start the ankka sidecar in Docker:
-`ghcr.io/thinkmorestupidless/ankka-sidecar`, public, at the same version as the SDK this project
+`ghcr.io/ankka-cloud/ankka-sidecar`, public, at the same version as the SDK this project
 depends on, pulled the first time it is needed. `ANKKA_SIDECAR_IMAGE` names another image — one built
 from a checkout of the ankka repository with `sbt sidecar/Docker/publishLocal`, say.
 

@@ -243,7 +243,7 @@ val added = componentClient
 
 /// tab | Java
 
-<!-- include: modules/testkit-java/src/test/java/com/thinkmorestupidless/ankka/javasdk/testkit/docs/CartCalls.java#addressing -->
+<!-- include: modules/testkit-java/src/test/java/ankka/javasdk/testkit/docs/CartCalls.java#addressing -->
 ```java
 public static CartState addAndRead(ComponentClient client) {
   var cart = client.forEventSourcedEntity("cart-1");

@@ -5,7 +5,7 @@ import (
 	"io"
 	"strings"
 
-	ankka "github.com/thinkmorestupidless/ankka-go"
+	ankka "github.com/ankka-cloud/ankka-go"
 )
 
 // docs:start listing

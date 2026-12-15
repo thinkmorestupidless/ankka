@@ -1,7 +1,7 @@
 package shoppingcart.javasdk;
 
-import com.thinkmorestupidless.ankka.javasdk.Ankka;
-import com.thinkmorestupidless.ankka.javasdk.ServiceBuilder;
+import ankka.javasdk.Ankka;
+import ankka.javasdk.ServiceBuilder;
 
 /** The shopping cart service, started as the deployed image starts it. */
 public final class Main {

@@ -54,7 +54,7 @@ of an organization:
 
 ```text
 $ ankka installation
-platform   0.17.0
+platform   0.20.1
 provider   gcp
 account    acme-production
 location   europe-west2
@@ -88,7 +88,7 @@ The operator's grant is the other half: `get`, `list`, `watch`, `create` and `pa
 ## A cloud request
 
 ```yaml
-apiVersion: ankka.thinkmorestupidless.com/v1alpha1
+apiVersion: ankka.cloud/v1alpha1
 kind: CloudResource
 metadata:
   name: reports-bucket

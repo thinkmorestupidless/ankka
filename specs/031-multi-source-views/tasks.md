@@ -19,7 +19,7 @@ is named with that scenario's name, so the two can be found from each other; a f
   to date), US3 (a view that reads entities is rebuilt when its version is raised)
 
 Paths are repository-relative. Abbreviations, each followed by
-`…/com/thinkmorestupidless/ankka/<module>` where it is a Scala tree: `CORE`/`CORET` =
+`…/ankka/<module>` where it is a Scala tree: `CORE`/`CORET` =
 `modules/core/src/{main,test}/scala/…/core`; `SDK` = `modules/sdk/src/main/scala/…/sdk`;
 `RT`/`RTT` = `modules/runtime/src/{main,test}/scala/…/runtime`; `TK`/`TKT` =
 `modules/testkit/src/{main,test}/scala/…/testkit`; `SC`/`SCT` =

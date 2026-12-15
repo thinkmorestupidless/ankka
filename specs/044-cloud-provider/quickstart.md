@@ -84,7 +84,7 @@ just docs                  # every page builds; docs/platform/cloud-provider.md 
 
 ```bash
 just cluster-create && just deploy
-kubectl get crd cloudresources.ankka.thinkmorestupidless.com
+kubectl get crd cloudresources.ankka.cloud
 kubectl -n ankka-cloud-provider get sa,cm                      # the identity and ankka-cloud, provider none
 ankka installation                                            # provider   none
 ```

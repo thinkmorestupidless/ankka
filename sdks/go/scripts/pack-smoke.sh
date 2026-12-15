@@ -37,9 +37,9 @@ module example.com/smoke
 
 go 1.26
 
-require github.com/thinkmorestupidless/ankka-go v0.0.0
+require github.com/ankka-cloud/ankka-go v0.0.0
 
-replace github.com/thinkmorestupidless/ankka-go => $mirror
+replace github.com/ankka-cloud/ankka-go => $mirror
 EOF
 
 cat > "$smoke/main.go" <<'EOF'
@@ -48,7 +48,7 @@ package main
 import (
 	"fmt"
 
-	ankka "github.com/thinkmorestupidless/ankka-go"
+	ankka "github.com/ankka-cloud/ankka-go"
 )
 
 func main() { fmt.Println(ankka.Version()) }
@@ -60,7 +60,7 @@ package main
 import (
 	"testing"
 
-	"github.com/thinkmorestupidless/ankka-go/testkit"
+	"github.com/ankka-cloud/ankka-go/testkit"
 )
 
 func TestTheKitIsReachable(t *testing.T) {

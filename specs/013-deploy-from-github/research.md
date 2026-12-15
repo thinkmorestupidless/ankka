@@ -255,7 +255,7 @@ than in a later step. `GITHUB_ENV` is scoped to the job and cleared with the run
 is what FR-014 allows; nothing is written to the checkout. The release's `cli` job additionally
 attaches `ankka-cli-<version>.zip.sha256`, which closes the supply-chain item the clarification
 session deferred. A new `action` job in the release: `sed` the version into `action.yml`, commit,
-`subtree split --prefix action`, push to `thinkmorestupidless/ankka-action` and move both `vX.Y.Z`
+`subtree split --prefix action`, push to `ankka-cloud/ankka-action` and move both `vX.Y.Z`
 and the major tag `vX`. `ActionSuite` (in `cli`, beside `HomebrewFormulaSuite`) parses `action.yml`
 and pins the download URL pattern and the `0.0.0` placeholder.
 
@@ -287,7 +287,7 @@ needs.check.outputs.deploy == 'true'`; GHCR accepts the job's own `GITHUB_TOKEN`
   `ANKKA_TOKEN` is non-empty, else prints why it is skipping. Job `deploy` (`needs: check`, the `if`
   above): checkout, `setup-java`, `setup-sbt`, `docker/login-action` to `ghcr.io` with the job's
   token, `SERVICE_VERSION=<tag without v>` and `DOCKER_REPOSITORY=ghcr.io/<owner>` in the
-  environment, `sbt Docker/publish`, then `thinkmorestupidless/ankka-action@v<major>` with the
+  environment, `sbt Docker/publish`, then `ankka-cloud/ankka-action@v<major>` with the
   secrets, then `ankka services deploy <name> ghcr.io/<owner>/<name>:<version>` and `ankka services
   get <name>` (FR-020, FR-021). The three secrets are `ANKKA_URL`, `ANKKA_TOKEN`, `ANKKA_PROJECT`
   (URL and project are not secrets, but one screen to fill in is the promise SC-002 makes); `ANKKA_CA`

@@ -1,6 +1,6 @@
 # Contract: the Scala surface
 
-Packages are under `com.thinkmorestupidless.ankka`. Signatures are the contract; bodies are not.
+Packages are under `ankka`. Signatures are the contract; bodies are not.
 The rules behind the graph types are in [graph-builder.md](graph-builder.md).
 
 ## Several messages — `core.effect`

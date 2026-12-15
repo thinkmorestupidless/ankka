@@ -945,7 +945,7 @@ regardless.
 
 A handler takes zero or one argument. The argument and the reply each need a serializer: in Scala the
 state and event serializers are in scope inside the companion, primitives come from
-`com.thinkmorestupidless.ankka.core.Serializers.given`, and any other type needs a `given`, declared
+`ankka.core.Serializers.given`, and any other type needs a `given`, declared
 before the handlers that use it, as the sample does for `LineItem`. See
 [Serialization and evolution](serialization.md).
 

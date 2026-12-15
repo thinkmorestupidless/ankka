@@ -29,7 +29,7 @@ answer.
 
 /// tab | Scala
 
-<!-- include: modules/testkit/src/test/scala/com/thinkmorestupidless/ankka/testkit/TriageAgent.scala#questions -->
+<!-- include: modules/testkit/src/test/scala/ankka/testkit/TriageAgent.scala#questions -->
 ```scala
 val route: ChoiceQuestion[Team] =
   Question.choice[Team]("route", "Which team should handle this ticket?")(
@@ -59,7 +59,7 @@ val urgent: YesNoQuestion =
 
 /// tab | Java
 
-<!-- include: modules/testkit-java/src/test/java/com/thinkmorestupidless/ankka/javasdk/testkit/docs/TriageAgent.java#questions -->
+<!-- include: modules/testkit-java/src/test/java/ankka/javasdk/testkit/docs/TriageAgent.java#questions -->
 ```java
 public static final ChoiceQuestion<Team> ROUTE =
     Question.choice(
@@ -90,7 +90,7 @@ public static final YesNoQuestion URGENT =
 
 /// tab | Kotlin
 
-<!-- include: sdks/kotlin/ankka-kotlin-agent/src/test/kotlin/com/thinkmorestupidless/ankka/kotlin/agent/samples/TriageAgent.kt#questions -->
+<!-- include: sdks/kotlin/ankka-kotlin-agent/src/test/kotlin/ankka/kotlin/agent/samples/TriageAgent.kt#questions -->
 ```kotlin
 val ROUTE: ChoiceQuestion<Team> =
     Question.choice(
@@ -142,7 +142,7 @@ text model:
 
 /// tab | Scala
 
-<!-- include: modules/testkit/src/test/scala/com/thinkmorestupidless/ankka/testkit/TriageAgent.scala#triage -->
+<!-- include: modules/testkit/src/test/scala/ankka/testkit/TriageAgent.scala#triage -->
 ```scala
 def triage(ticket: Ticket): Effect[Judgment] =
   effects.judgment
@@ -155,7 +155,7 @@ def triage(ticket: Ticket): Effect[Judgment] =
 
 /// tab | Java
 
-<!-- include: modules/testkit-java/src/test/java/com/thinkmorestupidless/ankka/javasdk/testkit/docs/TriageAgent.java#triage -->
+<!-- include: modules/testkit-java/src/test/java/ankka/javasdk/testkit/docs/TriageAgent.java#triage -->
 ```java
 @Command("triage")
 public AgentEffect<Judgment> triage(Ticket ticket) {
@@ -171,7 +171,7 @@ public AgentEffect<Judgment> triage(Ticket ticket) {
 
 /// tab | Kotlin
 
-<!-- include: sdks/kotlin/ankka-kotlin-agent/src/test/kotlin/com/thinkmorestupidless/ankka/kotlin/agent/samples/TriageAgent.kt#triage -->
+<!-- include: sdks/kotlin/ankka-kotlin-agent/src/test/kotlin/ankka/kotlin/agent/samples/TriageAgent.kt#triage -->
 ```kotlin
 @Command("triage")
 fun triage(ticket: Ticket): AgentEffect<Judgment> = effects {
@@ -187,7 +187,7 @@ typed:
 
 /// tab | Scala
 
-<!-- include: modules/testkit/src/test/scala/com/thinkmorestupidless/ankka/testkit/TriageAgent.scala#reading -->
+<!-- include: modules/testkit/src/test/scala/ankka/testkit/TriageAgent.scala#reading -->
 ```scala
 /** Where a ticket goes: each answer is read through the question that asked it, typed. */
 def dispatch(client: ComponentClient, ticket: Ticket): String =
@@ -203,7 +203,7 @@ def dispatch(client: ComponentClient, ticket: Ticket): String =
 
 /// tab | Java
 
-<!-- include: modules/testkit-java/src/test/java/com/thinkmorestupidless/ankka/javasdk/testkit/docs/TriageCalls.java#reading -->
+<!-- include: modules/testkit-java/src/test/java/ankka/javasdk/testkit/docs/TriageCalls.java#reading -->
 ```java
 /** Where a ticket goes: each answer is read through the question that asked it, typed. */
 public static String dispatch(ComponentClient client, TriageAgent.Ticket ticket) {
@@ -220,7 +220,7 @@ public static String dispatch(ComponentClient client, TriageAgent.Ticket ticket)
 
 /// tab | Kotlin
 
-<!-- include: sdks/kotlin/ankka-kotlin-agent/src/test/kotlin/com/thinkmorestupidless/ankka/kotlin/agent/samples/TriageAgent.kt#read-answers -->
+<!-- include: sdks/kotlin/ankka-kotlin-agent/src/test/kotlin/ankka/kotlin/agent/samples/TriageAgent.kt#read-answers -->
 ```kotlin
 /** What a caller does with a judgment: reads each answer through the question that asked it. */
 fun dispatch(judgment: Judgment, ticket: Ticket, toAPerson: (Ticket) -> Unit, queue: (Team, Boolean) -> Unit) {
@@ -243,7 +243,7 @@ structured data:
 
 /// tab | Scala
 
-<!-- include: modules/testkit/src/test/scala/com/thinkmorestupidless/ankka/testkit/TriageAgent.scala#routing -->
+<!-- include: modules/testkit/src/test/scala/ankka/testkit/TriageAgent.scala#routing -->
 ```scala
 /**
  * Judges the whole ticket, and replies with the service's own decision rather than the judgment.
@@ -265,7 +265,7 @@ def routing(ticket: Ticket): Effect[Routing] =
 
 /// tab | Java
 
-<!-- include: modules/testkit-java/src/test/java/com/thinkmorestupidless/ankka/javasdk/testkit/docs/TriageAgent.java#routing -->
+<!-- include: modules/testkit-java/src/test/java/ankka/javasdk/testkit/docs/TriageAgent.java#routing -->
 ```java
 /** Judges the whole ticket, and replies with the service's own decision, not the judgment. */
 @Command("routing")
@@ -288,7 +288,7 @@ public AgentEffect<Routing> routing(Ticket ticket) {
 
 /// tab | Kotlin
 
-<!-- include: sdks/kotlin/ankka-kotlin-agent/src/test/kotlin/com/thinkmorestupidless/ankka/kotlin/agent/samples/TriageAgent.kt#routing -->
+<!-- include: sdks/kotlin/ankka-kotlin-agent/src/test/kotlin/ankka/kotlin/agent/samples/TriageAgent.kt#routing -->
 ```kotlin
 /** Judges the whole ticket, and replies with the service's own decision rather than the judgment. */
 @Command("routing")
@@ -347,7 +347,7 @@ val service = Ankka.service
 
 /// tab | Java
 
-<!-- include: modules/testkit-java/src/test/java/com/thinkmorestupidless/ankka/javasdk/testkit/docs/TriageCalls.java#provider -->
+<!-- include: modules/testkit-java/src/test/java/ankka/javasdk/testkit/docs/TriageCalls.java#provider -->
 ```java
 /**
  * The judgment provider is configured on the agent module, beside the text model; a deployed
@@ -365,7 +365,7 @@ public static ServiceBuilder service(ModelProvider model, JudgmentProvider judge
 
 /// tab | Kotlin
 
-<!-- include: sdks/kotlin/ankka-kotlin-agent/src/test/kotlin/com/thinkmorestupidless/ankka/kotlin/agent/samples/TriageAgent.kt#configure -->
+<!-- include: sdks/kotlin/ankka-kotlin-agent/src/test/kotlin/ankka/kotlin/agent/samples/TriageAgent.kt#configure -->
 ```kotlin
 /** The service's judgment provider is configured on the agent module, beside its text model. */
 fun triageService(): ServiceBuilder =
@@ -416,7 +416,7 @@ the interaction when an answer meets a rule:
 
 /// tab | Scala
 
-<!-- include: modules/testkit/src/test/scala/com/thinkmorestupidless/ankka/testkit/TriageAgent.scala#guardrail -->
+<!-- include: modules/testkit/src/test/scala/ankka/testkit/TriageAgent.scala#guardrail -->
 ```scala
 val safety: Guardrail =
   Guardrail
@@ -433,7 +433,7 @@ val safety: Guardrail =
 
 /// tab | Java
 
-<!-- include: modules/testkit-java/src/test/java/com/thinkmorestupidless/ankka/javasdk/testkit/docs/TriageAgent.java#guardrail -->
+<!-- include: modules/testkit-java/src/test/java/ankka/javasdk/testkit/docs/TriageAgent.java#guardrail -->
 ```java
 public static final Guardrail SAFETY =
     Guardrail.judged("safety")
@@ -448,7 +448,7 @@ public static final Guardrail SAFETY =
 
 /// tab | Kotlin
 
-<!-- include: sdks/kotlin/ankka-kotlin-agent/src/test/kotlin/com/thinkmorestupidless/ankka/kotlin/agent/samples/TriageAgent.kt#guardrail -->
+<!-- include: sdks/kotlin/ankka-kotlin-agent/src/test/kotlin/ankka/kotlin/agent/samples/TriageAgent.kt#guardrail -->
 ```kotlin
 val SAFETY: Guardrail =
     Guardrail.judged("safety")
@@ -472,7 +472,7 @@ It goes in the same list as the deterministic guardrails:
 
 /// tab | Scala
 
-<!-- include: modules/testkit/src/test/scala/com/thinkmorestupidless/ankka/testkit/TriageAgent.scala#guarded -->
+<!-- include: modules/testkit/src/test/scala/ankka/testkit/TriageAgent.scala#guarded -->
 ```scala
 /** A support conversation, checked going in and coming out. */
 def guarded(message: String): Effect[String] =
@@ -487,7 +487,7 @@ def guarded(message: String): Effect[String] =
 
 /// tab | Java
 
-<!-- include: modules/testkit-java/src/test/java/com/thinkmorestupidless/ankka/javasdk/testkit/docs/TriageAgent.java#guarded -->
+<!-- include: modules/testkit-java/src/test/java/ankka/javasdk/testkit/docs/TriageAgent.java#guarded -->
 ```java
 /** A support conversation, checked going in and coming out. */
 @Command("guarded")
@@ -504,7 +504,7 @@ public AgentEffect<String> guarded(String message) {
 
 /// tab | Kotlin
 
-<!-- include: sdks/kotlin/ankka-kotlin-agent/src/test/kotlin/com/thinkmorestupidless/ankka/kotlin/agent/samples/TriageAgent.kt#guarded -->
+<!-- include: sdks/kotlin/ankka-kotlin-agent/src/test/kotlin/ankka/kotlin/agent/samples/TriageAgent.kt#guarded -->
 ```kotlin
 /** A support conversation, checked going in and coming out. */
 @Command("guarded")
@@ -576,7 +576,7 @@ text. Give it to the test service through the agent runtime:
 <!-- languages: scala; the Java SDK cannot script a judgment, and a Kotlin agent is tested with the Java kits -->
 /// tab | Scala
 
-<!-- include: modules/testkit/src/test/scala/com/thinkmorestupidless/ankka/testkit/JudgmentAgentSuite.scala#test-service -->
+<!-- include: modules/testkit/src/test/scala/ankka/testkit/JudgmentAgentSuite.scala#test-service -->
 ```scala
 private val model = TestModelProvider()
 private val judge = TestJudgmentProvider()
@@ -597,7 +597,7 @@ guardrail asked on every request needs:
 <!-- languages: scala; the Java SDK cannot script a judgment, and a Kotlin agent is tested with the Java kits -->
 /// tab | Scala
 
-<!-- include: modules/testkit/src/test/scala/com/thinkmorestupidless/ankka/testkit/JudgmentAgentSuite.scala#testing -->
+<!-- include: modules/testkit/src/test/scala/ankka/testkit/JudgmentAgentSuite.scala#testing -->
 ```scala
 // Standing answers for the guardrail, asked on every request.
 judge.always(

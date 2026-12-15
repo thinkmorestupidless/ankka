@@ -1,6 +1,6 @@
 package shoppingcart
 
-import com.thinkmorestupidless.ankka.sdk.Publication
+import ankka.sdk.Publication
 import shoppingcart.application.CheckoutTopic
 
 /**

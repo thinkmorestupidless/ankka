@@ -128,7 +128,7 @@ three polyglot templates, `ankka.service.name` in `application.conf` for Scala.
 ```bash
 sbt -Dankka.cluster.tests=off test     # about a minute more than before this feature
 just docs
-uvx --from "git+https://github.com/thinkmorestupidless/speckit-bdd@v0.2.0#subdirectory=checker" \
+uvx --from "git+https://github.com/ankka-cloud/speckit-bdd@v0.2.0#subdirectory=checker" \
   speckit-bdd check --root . --glossary GLOSSARY.md --features features --specs specs --specs-from 019
 ```
 

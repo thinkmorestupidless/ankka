@@ -1,13 +1,13 @@
 package shoppingcart.kotlin
 
-import com.thinkmorestupidless.ankka.javasdk.Ankka
-import com.thinkmorestupidless.ankka.javasdk.ServiceBuilder
-import com.thinkmorestupidless.ankka.javasdk.annotations.Describe
-import com.thinkmorestupidless.ankka.javasdk.http.Acl
-import com.thinkmorestupidless.ankka.javasdk.mcp.McpEndpoint
-import com.thinkmorestupidless.ankka.kotlin.call
-import com.thinkmorestupidless.ankka.kotlin.dsl.handling
-import com.thinkmorestupidless.ankka.kotlin.suspend.invokeSuspending
+import ankka.javasdk.Ankka
+import ankka.javasdk.ServiceBuilder
+import ankka.javasdk.annotations.Describe
+import ankka.javasdk.http.Acl
+import ankka.javasdk.mcp.McpEndpoint
+import ankka.kotlin.call
+import ankka.kotlin.dsl.handling
+import ankka.kotlin.suspend.invokeSuspending
 
 // docs:start tools
 /**

@@ -6,7 +6,7 @@ package main
 import (
 	"context"
 
-	ankka "github.com/thinkmorestupidless/ankka-go"
+	ankka "github.com/ankka-cloud/ankka-go"
 )
 
 var _ = ankka.NewEndpoint("/open",

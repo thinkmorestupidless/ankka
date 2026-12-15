@@ -3,8 +3,8 @@ package $package$
 import $package$.application.{AddItem, ItemEntity}
 import $package$.domain.*
 import $package$.domain.ItemEvent.*
-import com.thinkmorestupidless.ankka.core.Done
-import com.thinkmorestupidless.ankka.testkit.EventSourcedTestKit
+import ankka.core.Done
+import ankka.testkit.EventSourcedTestKit
 
 /**
  * The entity with no runtime, cluster or database: effects are values, so this is milliseconds.

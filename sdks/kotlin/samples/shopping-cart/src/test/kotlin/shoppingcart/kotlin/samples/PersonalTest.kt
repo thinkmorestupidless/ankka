@@ -1,8 +1,8 @@
 package shoppingcart.kotlin.samples
 
-import com.thinkmorestupidless.ankka.javasdk.Ankka
-import com.thinkmorestupidless.ankka.kotlin.testkit.ankkaTestKit
-import com.thinkmorestupidless.ankka.kotlin.testkit.eventually
+import ankka.javasdk.Ankka
+import ankka.kotlin.testkit.ankkaTestKit
+import ankka.kotlin.testkit.eventually
 import kotlin.test.Test
 import kotlin.test.assertContains
 import kotlin.test.assertEquals

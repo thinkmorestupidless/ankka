@@ -13,7 +13,7 @@ trait RuntimeExtensionProvider:
   def extension(config: Config): Option[RuntimeExtension]
 ```
 
-- Declared in `META-INF/services/com.thinkmorestupidless.ankka.runtime.RuntimeExtensionProvider`.
+- Declared in `META-INF/services/ankka.runtime.RuntimeExtensionProvider`.
 - `ServiceBuilder` loads providers in `start` and `startWith`, and appends their extensions after
   the service's own, so they start last and stop first.
 - A provider that throws fails the start, naming the provider. A provider that returns `None`
@@ -131,7 +131,7 @@ The platform's own configurations end a line with the ids when it has them:
 A service's build names it; no code does.
 
 ```scala
-libraryDependencies += "com.thinkmorestupidless" %% "ankka-telemetry-otlp" % ankkaVersion
+libraryDependencies += "cloud.ankka" %% "ankka-telemetry-otlp" % ankkaVersion
 ```
 
 Its one public type is the provider. Its configuration is `ankka.telemetry.*` (data-model). With

@@ -5,7 +5,7 @@ import (
 	"fmt"
 	"sort"
 
-	"github.com/thinkmorestupidless/ankka-go/internal/pb"
+	"github.com/ankka-cloud/ankka-go/internal/pb"
 )
 
 // ReadsSince is the first protocol whose runtime answers a workflow's standing and how a copy stands;

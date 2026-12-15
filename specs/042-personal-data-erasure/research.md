@@ -1,8 +1,8 @@
 # Research: Personal Data Erasure
 
 Decisions, each with what it rests on. File references are to `main` at the plan's date (2026-11-04).
-`CORE`, `SDK`, `RT`, `HTTP`, `AG`, `TK` are `modules/{core,sdk,runtime,http,agent,testkit}/src/main/scala/com/thinkmorestupidless/ankka/<module>/`;
-`CP` is `controlplane/src/main/scala/com/thinkmorestupidless/ankka/controlplane/`; `OP` the operator's;
+`CORE`, `SDK`, `RT`, `HTTP`, `AG`, `TK` are `modules/{core,sdk,runtime,http,agent,testkit}/src/main/scala/ankka/<module>/`;
+`CP` is `controlplane/src/main/scala/ankka/controlplane/`; `OP` the operator's;
 `SC` the sidecar's.
 
 The survey found six things the spec did not know. Each is decided below and written back into the

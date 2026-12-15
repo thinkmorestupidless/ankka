@@ -14,10 +14,10 @@ tier. The multi-instance suite runs several JVMs in one k3s container — allow 
 ## Tier 1 — Pure logic (seconds, no Docker)
 
 ```bash
-sbt 'runtime/testOnly com.thinkmorestupidless.ankka.runtime.ClusterConfigSuite'
-sbt 'operator/testOnly com.thinkmorestupidless.ankka.operator.RenderingSuite com.thinkmorestupidless.ankka.operator.IdentityRenderingSuite'
-sbt 'operator/testOnly com.thinkmorestupidless.ankka.operator.LifecycleRulesSuite'
-sbt 'controlPlaneApi/testOnly com.thinkmorestupidless.ankka.controlplane.api.DescriptorSuite'
+sbt 'runtime/testOnly ankka.runtime.ClusterConfigSuite'
+sbt 'operator/testOnly ankka.operator.RenderingSuite ankka.operator.IdentityRenderingSuite'
+sbt 'operator/testOnly ankka.operator.LifecycleRulesSuite'
+sbt 'controlPlaneApi/testOnly ankka.controlplane.api.DescriptorSuite'
 ```
 
 | Suite | Proves |
@@ -44,7 +44,7 @@ Add an item through `:9000`, read it through `:9001`.
 ## Tier 3 — The operator against a real cluster
 
 ```bash
-sbt 'operator/testOnly com.thinkmorestupidless.ankka.operator.OperatorClusterSuite'
+sbt 'operator/testOnly ankka.operator.OperatorClusterSuite'
 ```
 
 Extended: the three identity objects exist, owned, and go with the service; **the operator's real
@@ -55,7 +55,7 @@ wedging.
 ## Tier 4 — A real multi-node ankka service
 
 ```bash
-sbt 'controlPlane/testOnly com.thinkmorestupidless.ankka.controlplane.MultiNodeClusterSuite'
+sbt 'controlPlane/testOnly ankka.controlplane.MultiNodeClusterSuite'
 ```
 
 The shopping cart at three instances, through the real CLI. How it measures "one cluster" is in
@@ -77,7 +77,7 @@ read from every pod.
 ## Tier 5 — The control plane at three instances
 
 ```bash
-sbt 'controlPlane/testOnly com.thinkmorestupidless.ankka.controlplane.ControlPlaneClusterSuite'
+sbt 'controlPlane/testOnly ankka.controlplane.ControlPlaneClusterSuite'
 ```
 
 Apply services while one control-plane instance is replaced: every command accepted; each service

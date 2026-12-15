@@ -15,8 +15,8 @@ Declare a topic as the source, with the serializer that decodes its messages:
 **Scala**
 
 ```scala
-import com.thinkmorestupidless.ankka.core.*
-import com.thinkmorestupidless.ankka.sdk.*
+import ankka.core.*
+import ankka.sdk.*
 
 /** What arrives on the topic. */
 final case class StockEvent(sku: String, delta: Int, warehouse: String)
@@ -44,12 +44,12 @@ object StockLevels
 **Java**
 
 ```java
-package com.thinkmorestupidless.ankka.javasdk.reference;
+package ankka.javasdk.reference;
 
-import com.thinkmorestupidless.ankka.javasdk.annotations.ComponentId;
-import com.thinkmorestupidless.ankka.javasdk.component.ChangeSource;
-import com.thinkmorestupidless.ankka.javasdk.component.View;
-import com.thinkmorestupidless.ankka.javasdk.effect.ViewEffect;
+import ankka.javasdk.annotations.ComponentId;
+import ankka.javasdk.component.ChangeSource;
+import ankka.javasdk.component.View;
+import ankka.javasdk.effect.ViewEffect;
 import java.util.OptionalInt;
 
 /** The latest message about each subject. Declares no start, so it reads from the earliest. */
@@ -307,12 +307,12 @@ The start position is the third argument of `ChangeSource.fromTopic`: `StartFrom
 **Java**
 
 ```java
-package com.thinkmorestupidless.ankka.javasdk.reference;
+package ankka.javasdk.reference;
 
-import com.thinkmorestupidless.ankka.javasdk.annotations.ComponentId;
-import com.thinkmorestupidless.ankka.javasdk.component.ChangeSource;
-import com.thinkmorestupidless.ankka.javasdk.component.View;
-import com.thinkmorestupidless.ankka.javasdk.effect.ViewEffect;
+import ankka.javasdk.annotations.ComponentId;
+import ankka.javasdk.component.ChangeSource;
+import ankka.javasdk.component.View;
+import ankka.javasdk.effect.ViewEffect;
 import java.util.OptionalInt;
 
 /** The latest message about each subject. Declares no start, so it reads from the earliest. */
@@ -956,14 +956,14 @@ object WalletRelay
 **Java**
 
 ```java
-package com.thinkmorestupidless.ankka.javasdk.reference;
+package ankka.javasdk.reference;
 
-import com.thinkmorestupidless.ankka.javasdk.annotations.ComponentId;
-import com.thinkmorestupidless.ankka.javasdk.component.ChangeSource;
-import com.thinkmorestupidless.ankka.javasdk.component.Consumer;
-import com.thinkmorestupidless.ankka.javasdk.component.Contract;
-import com.thinkmorestupidless.ankka.javasdk.component.Publication;
-import com.thinkmorestupidless.ankka.javasdk.effect.ConsumerEffect;
+import ankka.javasdk.annotations.ComponentId;
+import ankka.javasdk.component.ChangeSource;
+import ankka.javasdk.component.Consumer;
+import ankka.javasdk.component.Contract;
+import ankka.javasdk.component.Publication;
+import ankka.javasdk.effect.ConsumerEffect;
 import java.nio.charset.StandardCharsets;
 import java.util.Optional;
 
@@ -1173,14 +1173,14 @@ object WalletRelay
 **Java**
 
 ```java
-package com.thinkmorestupidless.ankka.javasdk.reference;
+package ankka.javasdk.reference;
 
-import com.thinkmorestupidless.ankka.javasdk.annotations.ComponentId;
-import com.thinkmorestupidless.ankka.javasdk.component.ChangeSource;
-import com.thinkmorestupidless.ankka.javasdk.component.Consumer;
-import com.thinkmorestupidless.ankka.javasdk.component.Contract;
-import com.thinkmorestupidless.ankka.javasdk.component.Publication;
-import com.thinkmorestupidless.ankka.javasdk.effect.ConsumerEffect;
+import ankka.javasdk.annotations.ComponentId;
+import ankka.javasdk.component.ChangeSource;
+import ankka.javasdk.component.Consumer;
+import ankka.javasdk.component.Contract;
+import ankka.javasdk.component.Publication;
+import ankka.javasdk.effect.ConsumerEffect;
 import java.nio.charset.StandardCharsets;
 import java.util.Optional;
 
@@ -1446,14 +1446,14 @@ object ContractRelay
 **Java**
 
 ```java
-package com.thinkmorestupidless.ankka.javasdk.reference;
+package ankka.javasdk.reference;
 
-import com.thinkmorestupidless.ankka.javasdk.annotations.ComponentId;
-import com.thinkmorestupidless.ankka.javasdk.component.ChangeSource;
-import com.thinkmorestupidless.ankka.javasdk.component.Consumer;
-import com.thinkmorestupidless.ankka.javasdk.component.Contract;
-import com.thinkmorestupidless.ankka.javasdk.component.Publication;
-import com.thinkmorestupidless.ankka.javasdk.effect.ConsumerEffect;
+import ankka.javasdk.annotations.ComponentId;
+import ankka.javasdk.component.ChangeSource;
+import ankka.javasdk.component.Consumer;
+import ankka.javasdk.component.Contract;
+import ankka.javasdk.component.Publication;
+import ankka.javasdk.effect.ConsumerEffect;
 import java.nio.charset.StandardCharsets;
 import java.util.Optional;
 
@@ -1668,13 +1668,13 @@ override def produces = produceTo("spinvibe", "payments.deposits")
 **Java**
 
 ```java
-package com.thinkmorestupidless.ankka.javasdk.reference;
+package ankka.javasdk.reference;
 
-import com.thinkmorestupidless.ankka.javasdk.annotations.ComponentId;
-import com.thinkmorestupidless.ankka.javasdk.component.ChangeSource;
-import com.thinkmorestupidless.ankka.javasdk.component.Consumer;
-import com.thinkmorestupidless.ankka.javasdk.component.Publication;
-import com.thinkmorestupidless.ankka.javasdk.effect.ConsumerEffect;
+import ankka.javasdk.annotations.ComponentId;
+import ankka.javasdk.component.ChangeSource;
+import ankka.javasdk.component.Consumer;
+import ankka.javasdk.component.Publication;
+import ankka.javasdk.effect.ConsumerEffect;
 import java.util.Optional;
 
 /** Reads project {@code partner}'s {@code conformance-shared} and republishes to its other. */
@@ -1871,14 +1871,14 @@ object ContractRelay
 **Java**
 
 ```java
-package com.thinkmorestupidless.ankka.javasdk.reference;
+package ankka.javasdk.reference;
 
-import com.thinkmorestupidless.ankka.javasdk.annotations.ComponentId;
-import com.thinkmorestupidless.ankka.javasdk.component.ChangeSource;
-import com.thinkmorestupidless.ankka.javasdk.component.Consumer;
-import com.thinkmorestupidless.ankka.javasdk.component.Contract;
-import com.thinkmorestupidless.ankka.javasdk.component.Publication;
-import com.thinkmorestupidless.ankka.javasdk.effect.ConsumerEffect;
+import ankka.javasdk.annotations.ComponentId;
+import ankka.javasdk.component.ChangeSource;
+import ankka.javasdk.component.Consumer;
+import ankka.javasdk.component.Contract;
+import ankka.javasdk.component.Publication;
+import ankka.javasdk.effect.ConsumerEffect;
 import java.nio.charset.StandardCharsets;
 import java.util.Optional;
 
@@ -2208,7 +2208,7 @@ publication to a topic fail, to test what a consumer does when the broker refuse
 `recordKey`.
 
 Other brokers plug in through the same two interfaces, `MessagePublisher` and `MessageSubscriber`, in
-`com.thinkmorestupidless.ankka.runtime`; pass implementations to `ProjectionRuntime.withBroker`. A
+`ankka.runtime`; pass implementations to `ProjectionRuntime.withBroker`. A
 subscriber implements `subscribe(subscription, handle)`, where the subscription names the topic, the group
 and the start position, and `earliestRetained(topic)`, which says when the oldest message on each partition
 was published. A

@@ -116,7 +116,7 @@ names a model.
 - The `pr-review` plugin in the session, for the review's reviewer:
 
   ```text
-  /plugin marketplace add thinkmorestupidless/ankka-marketplace
+  /plugin marketplace add ankka-cloud/ankka-marketplace
   /plugin install pr-review@ankka
   ```
 

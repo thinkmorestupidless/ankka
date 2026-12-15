@@ -1,8 +1,8 @@
 package shoppingcart
 
-import com.thinkmorestupidless.ankka.core.EntityId
-import com.thinkmorestupidless.ankka.runtime.ProjectionRuntime
-import com.thinkmorestupidless.ankka.testkit.{AnkkaTestKit, LogCapturing}
+import ankka.core.EntityId
+import ankka.runtime.ProjectionRuntime
+import ankka.testkit.{AnkkaTestKit, LogCapturing}
 import shoppingcart.application.{CheckoutLog, CheckoutRecorder, ShoppingCartEntity}
 import shoppingcart.domain.LineItem
 

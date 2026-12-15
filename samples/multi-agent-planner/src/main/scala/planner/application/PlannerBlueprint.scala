@@ -1,9 +1,9 @@
 package planner.application
 
-import com.thinkmorestupidless.ankka.agent.FunctionTool
-import com.thinkmorestupidless.ankka.agent.blueprint.*
-import com.thinkmorestupidless.ankka.core.EntityId
-import com.thinkmorestupidless.ankka.sdk.ComponentClient
+import ankka.agent.FunctionTool
+import ankka.agent.blueprint.*
+import ankka.core.EntityId
+import ankka.sdk.ComponentClient
 
 /**
  * The planner's three steps as a blueprint, beside the workflow that does the same by hand: select

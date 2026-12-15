@@ -52,7 +52,7 @@ tested sources: `samples/` and the modules' tests for Scala, `samples/shopping-c
 SDK's tests for Java, `sdks/kotlin` for Kotlin, and `sdks/python`, `sdks/typescript`, `sdks/rust` and
 `sdks/go`, each with an `examples/` shopping cart and a conformance service, for the rest. A sample that
 has no home there yet gets one before it gets a tab. A link to a source file uses its address on
-`https://github.com/thinkmorestupidless/ankka/blob/main/`.
+`https://github.com/ankka-cloud/ankka/blob/main/`.
 
 ## Generated blocks
 
@@ -92,6 +92,6 @@ Show a deliberately invalid descriptor with no title.
 
 ankka's skills are curated under `tools/docs/skill/` and rendered in two places, both committed and
 checked: the `ankka` plugin under `marketplace/plugins/ankka/`, which the release workflow pushes to the
-`thinkmorestupidless/ankka-marketplace` repository on every tag, and the template's `.claude/skills/`,
+`ankka-cloud/ankka-marketplace` repository on every tag, and the template's `.claude/skills/`,
 whose copy escapes every `$` for Giter8. The `pr-review` plugin beside it is hand-written, not rendered
 from pages, and is pushed by the same job.

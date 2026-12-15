@@ -9,7 +9,7 @@
 ## Blocking
 
 - `tools/docs/src/ankka_docs/setup.py:276-280` — issue (blocking): the "Left for a person" list leaves out one step: allowing `v*` tags to deploy to the `github-pages` environment. Without it, the first release tag of every repository set up with this command fails at the deploy job.
-  - When Pages is turned on with "GitHub Actions" as its source, GitHub creates `github-pages` with a deployment policy that allows the default branch only. `gh api repos/thinkmorestupidless/<repo>/environments/github-pages/deployment-branch-policies` gives:
+  - When Pages is turned on with "GitHub Actions" as its source, GitHub creates `github-pages` with a deployment policy that allows the default branch only. `gh api repos/ankka-cloud/<repo>/environments/github-pages/deployment-branch-policies` gives:
     - ankka: `main` (branch) and `v*` (tag)
     - ankka-flow: `main` (branch) and `v*` (tag)
     - ankka-surface: `main` (branch) only. This is the repository T027 proved the job on.

@@ -5,8 +5,8 @@
 site_name: ankka
 site_description: A serverless application platform for agentic AI on the actor model, in Scala 3 on Apache Pekko, with services in Scala, Java, Kotlin, Python, TypeScript, Go or Rust.
 site_url: https://docs.ankka.cloud/
-repo_url: https://github.com/thinkmorestupidless/ankka
-repo_name: thinkmorestupidless/ankka
+repo_url: https://github.com/ankka-cloud/ankka
+repo_name: ankka-cloud/ankka
 edit_uri: edit/main/docs/
 docs_dir: docs
 site_dir: target/docs-site
@@ -145,11 +145,9 @@ extra:
       fences: {typescript: [ts]}
       # And each tab's code is an include of a tested file, or says in `<!-- untested: <reason> -->` why not.
       tested: true
-    # Files outside docs/ that link to the site. The site's first home, GitHub Pages' project address,
-    # is dead; a link to it reads as correct and goes nowhere, so it is refused wherever the site is
-    # linked from.
+    # Files outside docs/ that link to the site. A host the site has left goes in `retired-hosts`.
     site-links:
-      retired-hosts: [thinkmorestupidless.github.io]
+      retired-hosts: []
       files:
         - README.md
         - sdks/python/README.md

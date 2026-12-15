@@ -100,16 +100,16 @@ specs/047-streaming-view-queries/
 ### Source Code (repository root)
 
 ```text
-modules/sdk/src/main/scala/com/thinkmorestupidless/ankka/sdk/
+modules/sdk/src/main/scala/ankka/sdk/
 ├── DeclaredQuery.scala              # + watched: Boolean = false; .watched on the companion's query(...)
 ├── View.scala, KeyedView.scala      # query(name)(statement) returns a DeclaredQuery that can be .watched
 └── WatchEvent.scala                 # NEW: WatchEvent, Watching, Overflow, WatchEnded, WatchEnd
 
-modules/core/src/main/scala/com/thinkmorestupidless/ankka/core/PlatformVariables.scala   # + ANKKA_VIEW_, ANKKA_SSE_
+modules/core/src/main/scala/ankka/core/PlatformVariables.scala   # + ANKKA_VIEW_, ANKKA_SSE_
 modules/core/src/test/.../PlatformVariablesSuite.scala
 
 modules/runtime/src/main/resources/reference.conf      # ankka.view.{watch-bound, unread-bound, fetch-size}, listener-backoff
-modules/runtime/src/main/scala/com/thinkmorestupidless/ankka/runtime/
+modules/runtime/src/main/scala/ankka/runtime/
 ├── Database.scala                   # + stream(timeout)(statement): Source — connection for the stream's life
 ├── ViewStore.scala                  # + announce(table, key), announceRebuilt(table)
 ├── ViewWrites.scala                 # NEW: a write and its announcement, as one pair of fragments
@@ -127,12 +127,12 @@ modules/runtime/src/main/scala/com/thinkmorestupidless/ankka/runtime/
 modules/runtime/src/test/.../{KeyedBufferSuite, QueryCheckSuite}.scala
 
 modules/http/src/main/resources/reference.conf         # ankka.http.sse.heartbeat
-modules/http/src/main/scala/com/thinkmorestupidless/ankka/http/
+modules/http/src/main/scala/ankka/http/
 ├── HttpServer.scala                 # dispatchStream: keepAlive(heartbeat); SseSettings.problems at start
 ├── SseEvent.scala                   # + the WatchEvent.asSse extension (names row, removed, caught-up, ended)
 └── (RemoteEndpoint in sidecar gets the heartbeat through the same dispatch)
 
-modules/testkit/src/test/scala/com/thinkmorestupidless/ankka/testkit/
+modules/testkit/src/test/scala/ankka/testkit/
 ├── views/ViewStreamSteps.scala      # NEW: RowStreamFeatures, WatchingFeatures, WatchRulesFeatures
 ├── views/ViewsKit.scala             # + a watched query, a slow (pg_sleep) query, an aggregate and a limited one
 ├── views/{DatabaseStreamSuite, ViewAnnounceSuite, ViewListenerSuite}.scala   # NEW
@@ -145,7 +145,7 @@ protocol/src/main/protobuf/ankka/protocol/v1/
 protocol/README.md                   # 1.17
 protocol/WASM-ABI.md                 # a module reads a view whole; no stream import
 
-sidecar/src/main/scala/com/thinkmorestupidless/ankka/sidecar/
+sidecar/src/main/scala/ankka/sidecar/
 ├── ClientService.scala              # the two rpcs, ready-aware loop
 ├── ClientLogic.scala                # queryStream, watch; WatchedSince = 17 refusals
 ├── Discovery.scala                  # watched → QueryCheck; the version gate; the comment

@@ -3,11 +3,11 @@ package shoppingcart
 import com.fasterxml.jackson.databind.node.ObjectNode
 import com.fasterxml.jackson.databind.{JsonNode, ObjectMapper}
 import com.networknt.schema.{InputFormat, JsonSchemaFactory, SpecVersion}
-import com.thinkmorestupidless.ankka.grpc.GrpcClients
-import com.thinkmorestupidless.ankka.http.{Acl, EndpointClients, HttpEndpoint, HttpServer}
-import com.thinkmorestupidless.ankka.mcp.McpRuntime
-import com.thinkmorestupidless.ankka.runtime.ProjectionRuntime
-import com.thinkmorestupidless.ankka.testkit.{AnkkaTestKit, LogCapturing}
+import ankka.grpc.GrpcClients
+import ankka.http.{Acl, EndpointClients, HttpEndpoint, HttpServer}
+import ankka.mcp.McpRuntime
+import ankka.runtime.ProjectionRuntime
+import ankka.testkit.{AnkkaTestKit, LogCapturing}
 import io.swagger.parser.OpenAPIParser
 import io.swagger.v3.parser.core.models.ParseOptions
 import shoppingcart.api.*

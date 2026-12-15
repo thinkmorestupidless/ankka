@@ -8,9 +8,9 @@ import (
 	"strings"
 	"time"
 
-	ankka "github.com/thinkmorestupidless/ankka-go"
-	"github.com/thinkmorestupidless/ankka-go/internal/pb"
-	"github.com/thinkmorestupidless/ankka-go/internal/server"
+	ankka "github.com/ankka-cloud/ankka-go"
+	"github.com/ankka-cloud/ankka-go/internal/pb"
+	"github.com/ankka-cloud/ankka-go/internal/server"
 )
 
 // Message is one message of a model call: who said it (user, assistant or tool) and what.

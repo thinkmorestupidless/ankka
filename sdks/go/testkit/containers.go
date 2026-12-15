@@ -10,19 +10,19 @@ import (
 	"strconv"
 	"time"
 
+	ankka "github.com/ankka-cloud/ankka-go"
 	"github.com/moby/moby/api/types/container"
 	"github.com/testcontainers/testcontainers-go"
 	"github.com/testcontainers/testcontainers-go/modules/postgres"
 	"github.com/testcontainers/testcontainers-go/network"
 	"github.com/testcontainers/testcontainers-go/wait"
-	ankka "github.com/thinkmorestupidless/ankka-go"
 )
 
 const (
 	// PostgresImage is the database the kit starts, unless told otherwise.
 	PostgresImage = "postgres:17-alpine"
 	// PublishedSidecar is the repository a release publishes the sidecar to.
-	PublishedSidecar = "ghcr.io/thinkmorestupidless/ankka-sidecar"
+	PublishedSidecar = "ghcr.io/ankka-cloud/ankka-sidecar"
 
 	httpPort     = 9000
 	callbackPort = 9011
@@ -70,7 +70,7 @@ func databaseEnv() map[string]string {
 // RunLabel is the label on every container a kit starts, its value the same for one kit and
 // different for every other: what a kit started can be told from what other tests on the same
 // engine started, which share testcontainers' session when go test runs packages at once.
-const RunLabel = "com.thinkmorestupidless.ankka.testkit.run"
+const RunLabel = "ankka.testkit.run"
 
 func runID() string {
 	b := make([]byte, 8)

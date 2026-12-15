@@ -1,9 +1,9 @@
 package shoppingcart.kotlin.samples
 
-import com.thinkmorestupidless.ankka.javasdk.Ankka
-import com.thinkmorestupidless.ankka.javasdk.Done
-import com.thinkmorestupidless.ankka.javasdk.testkit.KeyValueEntityTestKit
-import com.thinkmorestupidless.ankka.kotlin.testkit.ankkaTestKit
+import ankka.javasdk.Ankka
+import ankka.javasdk.Done
+import ankka.javasdk.testkit.KeyValueEntityTestKit
+import ankka.kotlin.testkit.ankkaTestKit
 import kotlin.test.Test
 import kotlin.test.assertEquals
 

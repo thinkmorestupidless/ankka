@@ -119,7 +119,7 @@ Ran `git symbolic-ref --short refs/remotes/origin/HEAD` in this worktree.
   afterwards.
   Resolved: step 4 adds two lines under `installed:` and one hook beside bdd's, keeping what bdd wrote; skill copies re-rendered, ace30f488
 
-- `modules/testkit/src/test/scala/com/thinkmorestupidless/ankka/testkit/DesignAndBuildExtensionSuite.scala:114`
+- `modules/testkit/src/test/scala/ankka/testkit/DesignAndBuildExtensionSuite.scala:114`
   — issue (non-blocking): several tests carry a behavioural scenario's name but check only a file
   fact, so the living feature reads as proven when it is not:
   - "the whole build runs on the build model" (line 121) passes for any `model:` line at all.
@@ -193,7 +193,7 @@ Ran `git symbolic-ref --short refs/remotes/origin/HEAD` in this worktree.
 
 ## Praise
 
-- `modules/testkit/src/test/scala/com/thinkmorestupidless/ankka/testkit/DesignAndBuildExtensionSuite.scala:175`
+- `modules/testkit/src/test/scala/ankka/testkit/DesignAndBuildExtensionSuite.scala:175`
   — praise: holding each command file's body byte-equal to its skill's is the right way to keep two
   copies the renderer forces on us from drifting. It was broken once on purpose (T017, T039) to show
   the checks can fail.
@@ -356,7 +356,7 @@ is marked ready; the nits are optional.
 - `.specify/extensions/design-build/commands/speckit.build.md:139` — praise: the watching section now
   matches FR-022/FR-022a, the contracts and the two flake scenarios exactly. It also says why
   `--fail-fast` is gone, so it does not come back.
-- `modules/testkit/src/test/scala/com/thinkmorestupidless/ankka/testkit/DesignAndBuildExtensionSuite.scala:117`
+- `modules/testkit/src/test/scala/ankka/testkit/DesignAndBuildExtensionSuite.scala:117`
   — praise: the merged test now holds the build to the question rule as well as the design. The class
   comment and quickstart §4 name the scenarios only a recorded run can prove, which is the honest
   split the testing rules ask for.

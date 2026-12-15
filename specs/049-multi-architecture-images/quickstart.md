@@ -72,7 +72,7 @@ platforms on ghcr.io and on the installations' cache:
 
 ```bash
 for i in ankka-operator ankka-controlplane ankka-sidecar ankka-proxy ankka-storage-mover sample-shopping-cart ankka-console; do
-  docker buildx imagetools inspect ghcr.io/thinkmorestupidless/$i:<version> --format '{{range .Manifest.Manifests}}{{.Platform.OS}}/{{.Platform.Architecture}} {{end}}'
+  docker buildx imagetools inspect ghcr.io/ankka-cloud/$i:<version> --format '{{range .Manifest.Manifests}}{{.Platform.OS}}/{{.Platform.Architecture}} {{end}}'
 done
 ```
 

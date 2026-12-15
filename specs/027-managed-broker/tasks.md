@@ -17,7 +17,7 @@ test that fails without the feature. The scenarios are in `features/broker/`; wh
   broker), US4 (nothing is destroyed), US5 (the local installation has a broker)
 
 Paths are repository-relative. Abbreviations, each followed by
-`…/com/thinkmorestupidless/ankka/<module>` where it is a Scala tree: `RT` =
+`…/ankka/<module>` where it is a Scala tree: `RT` =
 `modules/runtime/src/main/scala/…/runtime`; `TKT` = `modules/testkit/src/test/scala/…/testkit`;
 `SCT` = `sidecar/src/test/scala/…/sidecar`; `OP`/`OPT` = `operator/src/{main,test}/scala/…/operator`;
 `CRD`/`CRDT` = `crd/src/{main,test}/scala/…/crd`; `API`/`APIT` =

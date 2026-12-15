@@ -1,9 +1,9 @@
 package shoppingcart.application
 
 import com.github.plokhotnyuk.jsoniter_scala.core.JsonValueCodec
-import com.thinkmorestupidless.ankka.agent.{FunctionTool, Guardrail}
-import com.thinkmorestupidless.ankka.agent.autonomous.*
-import com.thinkmorestupidless.ankka.core.*
+import ankka.agent.{FunctionTool, Guardrail}
+import ankka.agent.autonomous.*
+import ankka.core.*
 
 // docs:start task-type
 /** An answer, and what the agent looked at to reach it. */

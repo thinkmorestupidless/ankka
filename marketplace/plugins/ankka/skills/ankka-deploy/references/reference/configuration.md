@@ -633,7 +633,7 @@ integration testkit generates one, passes it to the sidecar it starts, and puts 
 the header is not read.
 
 The Python and TypeScript integration testkits read `ANKKA_SIDECAR_IMAGE` to choose the sidecar image they
-start. Without it, a released SDK starts `ghcr.io/thinkmorestupidless/ankka-sidecar` at its own version, and an
+start. Without it, a released SDK starts `ghcr.io/ankka-cloud/ankka-sidecar` at its own version, and an
 unreleased one (version `0.0.0`, from a checkout of the repository) starts `ankka-sidecar:latest`.
 
 ### Web-hosted services

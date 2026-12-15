@@ -124,7 +124,7 @@ jobs:
           esac
           echo "IMAGE=$image" >> "$GITHUB_ENV"
 
-      - uses: thinkmorestupidless/ankka-action@v1
+      - uses: ankka-cloud/ankka-action@v1
         with:
           url: ${{ secrets.ANKKA_URL }}
           token: ${{ secrets.ANKKA_TOKEN }}

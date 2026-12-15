@@ -1,6 +1,6 @@
 package shoppingcart
 
-import com.thinkmorestupidless.ankka.testkit.LogCapturing
+import ankka.testkit.LogCapturing
 import shoppingcart.domain.*
 
 /** Domain rules, with nothing running. */

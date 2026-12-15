@@ -1,15 +1,15 @@
 package shoppingcart.kotlin.samples
 
-import com.thinkmorestupidless.ankka.javasdk.annotations.ComponentId
-import com.thinkmorestupidless.ankka.javasdk.component.ChangeSource
-import com.thinkmorestupidless.ankka.javasdk.component.Consumer
-import com.thinkmorestupidless.ankka.javasdk.component.GraphConsumer
-import com.thinkmorestupidless.ankka.javasdk.component.Publication
-import com.thinkmorestupidless.ankka.javasdk.effect.ConsumerEffect
-import com.thinkmorestupidless.ankka.javasdk.effect.GraphEffect
-import com.thinkmorestupidless.ankka.javasdk.effect.GraphElement
-import com.thinkmorestupidless.ankka.javasdk.effect.Outgoing
-import com.thinkmorestupidless.ankka.kotlin.dsl.effects
+import ankka.javasdk.annotations.ComponentId
+import ankka.javasdk.component.ChangeSource
+import ankka.javasdk.component.Consumer
+import ankka.javasdk.component.GraphConsumer
+import ankka.javasdk.component.Publication
+import ankka.javasdk.effect.ConsumerEffect
+import ankka.javasdk.effect.GraphEffect
+import ankka.javasdk.effect.GraphElement
+import ankka.javasdk.effect.Outgoing
+import ankka.kotlin.dsl.effects
 import java.util.Optional
 import shoppingcart.kotlin.CartEvent
 import shoppingcart.kotlin.ShoppingCart

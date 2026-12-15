@@ -61,7 +61,7 @@ goes red.
 
 ```bash
 rm -rf /tmp/ankka-go-mirror && cp -R . /tmp/ankka-go-mirror && (cd /tmp/ankka-go-mirror && GOFLAGS=-mod=mod go build ./... && go vet ./...)
-mkdir -p /tmp/smoke && cd /tmp/smoke && go mod init smoke && go mod edit -replace github.com/thinkmorestupidless/ankka-go=/tmp/ankka-go-mirror
+mkdir -p /tmp/smoke && cd /tmp/smoke && go mod init smoke && go mod edit -replace github.com/ankka-cloud/ankka-go=/tmp/ankka-go-mirror
 # a main.go printing ankka.Version(), a x_test.go importing ankka/testkit
 go mod tidy && go build ./... && go test -count=1 ./... && go list -deps . | grep -c testcontainers   # expect 0
 ```
@@ -144,4 +144,4 @@ sections and the language lists; 100% of the Go code blocks are includes; the fe
 - [ ] Every Go code block in `docs/` is an include from `sdks/go`; `languages:` carries `go` where a Go sample is shown; every `## Rust differences` has a `## Go differences` beside it.
 - [ ] Every language list named in `contracts/ci-and-release.md` names Go; `docs/reference/limitations.md` says five languages.
 - [ ] `.claude/rules/sdk-go.md` exists and carries the traps the implementation met, dated.
-- [ ] `thinkmorestupidless/ankka-go` exists and the token can push to it before the tag that first carries the SDK.
+- [ ] `ankka-cloud/ankka-go` exists and the token can push to it before the tag that first carries the SDK.

@@ -23,9 +23,9 @@ The SDK is on Maven Central, published by every ankka release at the release's v
 
 | Artifact | Holds |
 |---|---|
-| `com.thinkmorestupidless:ankka-kotlin` | the Kotlin layer, bringing `ankka-java` with it |
-| `com.thinkmorestupidless:ankka-kotlin-testkit` | the test kits' Kotlin forms, bringing `ankka-java-testkit` |
-| `com.thinkmorestupidless:ankka-kotlin-agent` | agents, for a service that declares them |
+| `cloud.ankka:ankka-kotlin` | the Kotlin layer, bringing `ankka-java` with it |
+| `cloud.ankka:ankka-kotlin-testkit` | the test kits' Kotlin forms, bringing `ankka-java-testkit` |
+| `cloud.ankka:ankka-kotlin-agent` | agents, for a service that declares them |
 
 The template's Gradle build, from `ankka init cart --language kotlin`, sets the two compiler options the SDK
 needs, on JDK 21:
@@ -110,7 +110,7 @@ Kotlin SDK has a form that answers a nullable: `Request.principalOrNull`, `query
 `headerOrNull(name)`, `Response.bodyOrNull`, `EntityContext.attributionOrNull`, `installationOrNull`,
 `metadataOrNull(key)`, `ViewQueries.getOrNull(key)`, `ViewRows.getOrNull(key)`,
 `CommandException.workflowFailureOrNull`, `SecretStore.getOrNull(name)`, `Bucket.getOrNull(name)` and
-the others in `com.thinkmorestupidless.ankka.kotlin`. A protected method of a base class —
+the others in `ankka.kotlin`. A protected method of a base class —
 `principal()` in an endpoint, `rowState()` in a view — keeps its `Optional`; `.orNull()` turns any
 `Optional` into a nullable.
 
@@ -245,7 +245,7 @@ See [Error codes](error-codes.md).
 | Base class | `KeyValueEntity<S>` |
 | Effects | `effects { updateState(s).thenReply(r) }`, `updateState(s).thenReply { state -> … }`, `deleteEntity()`, `reply(r)`, `error(...)` |
 
-<!-- include: sdks/kotlin/samples/reference/src/main/kotlin/com/thinkmorestupidless/ankka/kotlin/reference/Profile.kt#key-value-entity -->
+<!-- include: sdks/kotlin/samples/reference/src/main/kotlin/ankka/kotlin/reference/Profile.kt#key-value-entity -->
 ```kotlin
 /** A key value entity holding a name. */
 @ComponentId("profile")
@@ -318,7 +318,7 @@ class CartRows : View<CartEvent, CartRows.CartRow>() {
 
 A view with a recursive declared query, and a watchable one, in its companion object:
 
-<!-- include: sdks/kotlin/samples/reference/src/main/kotlin/com/thinkmorestupidless/ankka/kotlin/reference/Tree.kt#view -->
+<!-- include: sdks/kotlin/samples/reference/src/main/kotlin/ankka/kotlin/reference/Tree.kt#view -->
 ```kotlin
 @ComponentId("tree-rows")
 class TreeRows : View<TreeNode.TreeEvent, TreeRows.TreeRow>() {
@@ -364,7 +364,7 @@ See [Views](../build/views.md).
 `KeyedView<Row>`, with a function annotated `@Source(...)` for each source, taking the change and its
 `KeyedChange<Row>`; `effects { updateRow(key, row) }` and the rest of the Java keyed view's effects.
 
-<!-- include: sdks/kotlin/samples/reference/src/main/kotlin/com/thinkmorestupidless/ankka/kotlin/reference/Joined.kt#keyed-view -->
+<!-- include: sdks/kotlin/samples/reference/src/main/kotlin/ankka/kotlin/reference/Joined.kt#keyed-view -->
 ```kotlin
 @ComponentId("joined-rows")
 class JoinedRows : KeyedView<JoinedRows.JoinedRow>() {
@@ -407,7 +407,7 @@ class JoinedRows : KeyedView<JoinedRows.JoinedRow>() {
 signature, an `Optional<Publication>`. Effects: `effects { publish(message) }`, `publish(message, key)`,
 `publishAll(messages)`, `publishMessages(outgoings)`, `done()`, `ignore()`.
 
-<!-- include: sdks/kotlin/samples/reference/src/main/kotlin/com/thinkmorestupidless/ankka/kotlin/reference/CheckoutConsumers.kt#fanout -->
+<!-- include: sdks/kotlin/samples/reference/src/main/kotlin/ankka/kotlin/reference/CheckoutConsumers.kt#fanout -->
 ```kotlin
 @ComponentId("checkout-fanout")
 class CheckoutFanout : Consumer<CartEvent, Fanned>() {
@@ -442,7 +442,7 @@ Delivery is at least once, so what a handler does must be safe to do twice. See
 `GraphConsumer<Src>`, with `source()`, `topic()`, and `onChange` building its deltas in an `effects { }`
 block from `graph()`'s nodes, edges and tombstones.
 
-<!-- include: sdks/kotlin/samples/reference/src/main/kotlin/com/thinkmorestupidless/ankka/kotlin/reference/Graphs.kt#graph-consumer -->
+<!-- include: sdks/kotlin/samples/reference/src/main/kotlin/ankka/kotlin/reference/Graphs.kt#graph-consumer -->
 ```kotlin
 @ComponentId("cart-graph")
 class CartGraph : GraphConsumer<CartEvent>() {
@@ -517,7 +517,7 @@ See [Workflows](../build/workflows.md).
 `TimedAction`, with a function annotated `@Action` for each handler, plain or `suspend`, returning
 `effects { done() }`, or `error(...)`, which has the timer retried.
 
-<!-- include: sdks/kotlin/samples/reference/src/main/kotlin/com/thinkmorestupidless/ankka/kotlin/reference/Reminder.kt#action -->
+<!-- include: sdks/kotlin/samples/reference/src/main/kotlin/ankka/kotlin/reference/Reminder.kt#action -->
 ```kotlin
 @ComponentId("reminder")
 class Reminder : TimedAction() {
@@ -548,7 +548,7 @@ Scheduling is `timers().schedule(name, delay, Reminder::remind, input)`, as in J
 
 Agents are the Java SDK's (`Agent`, `AutonomousAgent`, the agents module, every builder and client in
 [the Java SDK](java-sdk.md#agent)), with `ankka-kotlin-agent`'s extensions in
-`com.thinkmorestupidless.ankka.kotlin.agent` so that they read as Kotlin:
+`ankka.kotlin.agent` so that they read as Kotlin:
 
 | Part | Kotlin form |
 |---|---|
@@ -560,7 +560,7 @@ Agents are the Java SDK's (`Agent`, `AutonomousAgent`, the agents module, every 
 
 An agent written with suspend handlers and a suspend tool taking a data class:
 
-<!-- include: sdks/kotlin/ankka-kotlin-agent/src/test/kotlin/com/thinkmorestupidless/ankka/kotlin/agent/Forecaster.kt#agent -->
+<!-- include: sdks/kotlin/ankka-kotlin-agent/src/test/kotlin/ankka/kotlin/agent/Forecaster.kt#agent -->
 ```kotlin
 data class Place(@Describe("the city to forecast") val city: String, val days: Int = 1)
 
@@ -600,7 +600,7 @@ class Forecaster : Agent() {
 
 The service gives the module its default model, as a Java service does:
 
-<!-- include: sdks/kotlin/ankka-kotlin-agent/src/test/kotlin/com/thinkmorestupidless/ankka/kotlin/agent/Guide.kt#registration -->
+<!-- include: sdks/kotlin/ankka-kotlin-agent/src/test/kotlin/ankka/kotlin/agent/Guide.kt#registration -->
 ```kotlin
 fun guideService(model: ModelProvider): ServiceBuilder =
     Ankka.service("guide")
@@ -609,7 +609,7 @@ fun guideService(model: ModelProvider): ServiceBuilder =
         .register(Forecaster::class.java)
 ```
 
-<!-- include: sdks/kotlin/ankka-kotlin-agent/src/test/kotlin/com/thinkmorestupidless/ankka/kotlin/agent/GuideTest.kt#call-agent -->
+<!-- include: sdks/kotlin/ankka-kotlin-agent/src/test/kotlin/ankka/kotlin/agent/GuideTest.kt#call-agent -->
 ```kotlin
 val reply = runBlocking {
     kit.componentClient().forAgent("s-1").call(Forecaster::ask).invokeSuspending("How warm is Oslo?")
@@ -619,7 +619,7 @@ val reply = runBlocking {
 The Java SDK's `AgentTestKit` and `TestModelProvider` drive one turn with no runtime; `agentRef` names a
 suspend handler to it:
 
-<!-- include: sdks/kotlin/ankka-kotlin-agent/src/test/kotlin/com/thinkmorestupidless/ankka/kotlin/agent/DslTest.kt#test -->
+<!-- include: sdks/kotlin/ankka-kotlin-agent/src/test/kotlin/ankka/kotlin/agent/DslTest.kt#test -->
 ```kotlin
 val model =
     TestModelProvider()
@@ -640,7 +640,7 @@ See [Agents](../build/agents.md).
 
 A task type's result is a data class, whose properties are the schema the model is shown:
 
-<!-- include: sdks/kotlin/ankka-kotlin-agent/src/test/kotlin/com/thinkmorestupidless/ankka/kotlin/agent/Guide.kt#task-type -->
+<!-- include: sdks/kotlin/ankka-kotlin-agent/src/test/kotlin/ankka/kotlin/agent/Guide.kt#task-type -->
 ```kotlin
 /** An answer, and the pages the agent read to reach it. */
 data class Answer(val answer: String, val sources: List<String>)
@@ -655,7 +655,7 @@ val ANSWER: TaskType<Answer> =
         }
 ```
 
-<!-- include: sdks/kotlin/ankka-kotlin-agent/src/test/kotlin/com/thinkmorestupidless/ankka/kotlin/agent/Guide.kt#agent -->
+<!-- include: sdks/kotlin/ankka-kotlin-agent/src/test/kotlin/ankka/kotlin/agent/Guide.kt#agent -->
 ```kotlin
 /** The guide's pages, read by a suspending tool. */
 class GuideTools {
@@ -680,7 +680,7 @@ Tasks and instances are reached through the Java SDK's `AgentClients`: `runSingl
 `forTask` and `forAutonomousAgent`, as [the Java SDK](java-sdk.md#autonomous-agent) lists them. In the
 whole-service kit the scripted model is the module's default, and a task is worked to its end:
 
-<!-- include: sdks/kotlin/ankka-kotlin-agent/src/test/kotlin/com/thinkmorestupidless/ankka/kotlin/agent/GuideTest.kt#test -->
+<!-- include: sdks/kotlin/ankka-kotlin-agent/src/test/kotlin/ankka/kotlin/agent/GuideTest.kt#test -->
 ```kotlin
 val model =
     TestModelProvider()
@@ -863,7 +863,7 @@ on an endpoint or a consumer, `ErasureAsk.inProject(project)` for another projec
 `services().of(name)` or `of(project, name)` answers the Java SDK's `ServiceClient`; its raw `request` takes
 a nullable body and content type.
 
-<!-- include: sdks/kotlin/samples/reference/src/main/kotlin/com/thinkmorestupidless/ankka/kotlin/reference/ConformanceEndpoint.kt#service-call -->
+<!-- include: sdks/kotlin/samples/reference/src/main/kotlin/ankka/kotlin/reference/ConformanceEndpoint.kt#service-call -->
 ```kotlin
     val client = services().of(service)
     return try {
@@ -920,7 +920,7 @@ listing every declaration problem before anything listens.
 
 ## Testing
 
-The Java SDK's kits, with Kotlin entry points in `com.thinkmorestupidless.ankka.kotlin.testkit`:
+The Java SDK's kits, with Kotlin entry points in `ankka.kotlin.testkit`:
 
 | Kit | Drives |
 |---|---|

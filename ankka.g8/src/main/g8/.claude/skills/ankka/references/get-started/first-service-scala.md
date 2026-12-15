@@ -16,7 +16,7 @@ ankka init orders
 cd orders
 ```
 
-`sbt new thinkmorestupidless/ankka.g8 --name=orders` does the same without the CLI. The name becomes
+`sbt new ankka-cloud/ankka.g8 --name=orders` does the same without the CLI. The name becomes
 the project's directory, the image name, the descriptor's name and, once the service is exposed, part
 of its hostname. It must be lowercase letters, digits and hyphens, starting with a letter, and at most
 63 characters.

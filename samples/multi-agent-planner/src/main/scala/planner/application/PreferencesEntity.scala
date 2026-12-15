@@ -1,8 +1,8 @@
 package planner.application
 
-import com.thinkmorestupidless.ankka.core.*
-import com.thinkmorestupidless.ankka.core.Serializers.given
-import com.thinkmorestupidless.ankka.sdk.*
+import ankka.core.*
+import ankka.core.Serializers.given
+import ankka.sdk.*
 import planner.domain.Preferences
 
 /** A user's stated preferences, so an agent can be given context it did not ask for. */

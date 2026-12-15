@@ -102,7 +102,7 @@ specs/007-observability-console/
 ### Source Code (repository root)
 
 ```text
-modules/runtime/src/main/scala/com/thinkmorestupidless/ankka/runtime/
+modules/runtime/src/main/scala/ankka/runtime/
 ├── Recorder.scala              # NEW: the ring, the spans, the bounds
 ├── Trace.scala                 # NEW: identifiers, propagation via Metadata, assembly for readers
 ├── ObservabilityEndpoint.scala # NEW: the local exposure (jdk.httpserver, ephemeral port)
@@ -115,7 +115,7 @@ modules/runtime/src/main/scala/com/thinkmorestupidless/ankka/runtime/
 modules/http/src/main/scala/.../http/HttpServer.scala     # mint a trace at the entry point
 modules/agent/src/main/scala/.../agent/AgentLoop.scala    # record model usage, incl. failed calls
 
-cli/src/main/scala/com/thinkmorestupidless/ankka/cli/
+cli/src/main/scala/ankka/cli/
 ├── Main.scala                  # + `local console`, + `services logs`
 ├── console/ConsoleServer.scala # NEW: jdk.httpserver, static assets, aggregation API
 ├── console/Source.scala        # NEW: the seam — where console data comes from

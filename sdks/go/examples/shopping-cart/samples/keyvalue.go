@@ -3,7 +3,7 @@ package samples
 import (
 	"context"
 
-	ankka "github.com/thinkmorestupidless/ankka-go"
+	ankka "github.com/ankka-cloud/ankka-go"
 )
 
 // CheckoutRecord is a checkout log's value: when the cart was checked out, and whether the

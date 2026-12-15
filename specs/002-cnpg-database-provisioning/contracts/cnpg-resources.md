@@ -16,7 +16,7 @@ metadata:
   namespace: ankka-checkout         # the project's own namespace
   labels:
     app.kubernetes.io/managed-by: ankka
-    ankka.thinkmorestupidless.com/project: checkout
+    ankka.cloud/project: checkout
 spec:
   instances: 1
   storage:

@@ -32,8 +32,8 @@ dependencies = [
 [project.urls]
 Homepage = "https://docs.ankka.cloud/"
 Documentation = "https://docs.ankka.cloud/reference/python-sdk/"
-Repository = "https://github.com/thinkmorestupidless/ankka"
-Changelog = "https://github.com/thinkmorestupidless/ankka/releases"
+Repository = "https://github.com/ankka-cloud/ankka"
+Changelog = "https://github.com/ankka-cloud/ankka/releases"
 
 [project.optional-dependencies]
 testkit = ["testcontainers>=4.15,<5", "httpx>=0.27"]

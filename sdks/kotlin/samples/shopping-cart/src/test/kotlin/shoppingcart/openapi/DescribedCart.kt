@@ -1,10 +1,10 @@
 package shoppingcart.openapi
 
-import com.thinkmorestupidless.ankka.javasdk.Ankka
-import com.thinkmorestupidless.ankka.javasdk.http.Acl
-import com.thinkmorestupidless.ankka.javasdk.http.HttpEndpoint
-import com.thinkmorestupidless.ankka.javasdk.spi.RouteRegistrar
-import com.thinkmorestupidless.ankka.kotlin.dsl.routes
+import ankka.javasdk.Ankka
+import ankka.javasdk.http.Acl
+import ankka.javasdk.http.HttpEndpoint
+import ankka.javasdk.spi.RouteRegistrar
+import ankka.kotlin.dsl.routes
 
 /** One route described in Kotlin's own form, for features/openapi-documents/languages.feature. */
 class DescribedCartEndpoint : HttpEndpoint(), RouteRegistrar {

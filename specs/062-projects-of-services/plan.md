@@ -101,15 +101,15 @@ specs/062-projects-of-services/
 ### Source Code (repository root)
 
 ```text
-modules/core/src/main/scala/com/thinkmorestupidless/ankka/core/
+modules/core/src/main/scala/ankka/core/
 └── ContextMap.scala                     # the file's types, strict codec, static checks, rendering (R4, R5)
 modules/core/src/test/scala/…/ContextMapSuite.scala
-modules/testkit/src/main/scala/com/thinkmorestupidless/ankka/testkit/
+modules/testkit/src/main/scala/ankka/testkit/
 └── ContextMapCheck.scala                # a service's stated topics and contracts against the map (R7)
 modules/testkit/src/test/scala/…/
 ├── ContextMapCheckSuite.scala
 └── ProjectsDocumentationSuite.scala     # designing, specifying and documentation/projects scenarios (R11)
-cli/src/main/scala/com/thinkmorestupidless/ankka/cli/
+cli/src/main/scala/ankka/cli/
 ├── Init.scala                           # --project, --services, --add; project detection; the next free port; specify
 ├── Scaffold.scala                       # {{project}}, {{service}}, {{services_json}} tokens; a language's service files without the project-owned parts
 ├── ContextMapCommand.scala              # `ankka context-map check|render`

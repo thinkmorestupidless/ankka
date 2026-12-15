@@ -19,7 +19,7 @@ is named with that scenario's name, so the two can be found from each other.
   documented)
 
 Paths are repository-relative. Abbreviations, each followed by
-`…/com/thinkmorestupidless/ankka/<module>` where it is a Scala tree: `SDK` =
+`…/ankka/<module>` where it is a Scala tree: `SDK` =
 `modules/sdk/src/main/scala/…/sdk`; `RT`/`RTT` = `modules/runtime/src/{main,test}/scala/…/runtime`;
 `TK`/`TKT` = `modules/testkit/src/{main,test}/scala/…/testkit`; `SC`/`SCT` =
 `sidecar/src/{main,test}/scala/…/sidecar`; `CONF` = `SCT/conformance`; `CPA`/`CPAT` =

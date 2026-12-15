@@ -1,8 +1,8 @@
 package shoppingcart.application
 
 // docs:start checkout-recorder
-import com.thinkmorestupidless.ankka.core.{ComponentId, EntityId}
-import com.thinkmorestupidless.ankka.sdk.*
+import ankka.core.{ComponentId, EntityId}
+import ankka.sdk.*
 import shoppingcart.domain.ShoppingCartEvent
 import shoppingcart.domain.ShoppingCartEvent.*
 

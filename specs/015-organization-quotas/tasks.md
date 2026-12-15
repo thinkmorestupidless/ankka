@@ -11,9 +11,9 @@ reference pages are rewritten by their suites.
 ## Format: `[ID] [P?] [Story] Description`
 
 Paths are repository-relative. `API` =
-`controlplane-api/src/main/scala/com/thinkmorestupidless/ankka/controlplane/api`; `CP` =
-`controlplane/src/main/scala/com/thinkmorestupidless/ankka/controlplane`, `CPT` its test twin;
-`CLI` = `cli/src/main/scala/com/thinkmorestupidless/ankka/cli`.
+`controlplane-api/src/main/scala/ankka/controlplane/api`; `CP` =
+`controlplane/src/main/scala/ankka/controlplane`, `CPT` its test twin;
+`CLI` = `cli/src/main/scala/ankka/cli`.
 
 ---
 

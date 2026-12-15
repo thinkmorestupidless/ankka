@@ -36,7 +36,7 @@
 
 - `specs/069-merge-policy/contracts/gate.md:26` — nitpick (non-blocking): the contract's example prints `(altered)`, but the script prints the verb form `(alters)`, `(adds)`, `(renames)`, `(removes)` (`gate.py:107`, `208`), as `gate.feature` does. Align the contract.
   Resolved: the contract says `(alters)`, 7919ed84f
-- `modules/testkit/src/test/scala/com/thinkmorestupidless/ankka/testkit/MergeGateSuite.scala:129` — nitpick (non-blocking): `FunFixture[Repo](_ => makeRepo(), _ => ())` leaves every temporary repository, with its private test keys, in the temp directory. Delete the fixture's directory on teardown.
+- `modules/testkit/src/test/scala/ankka/testkit/MergeGateSuite.scala:129` — nitpick (non-blocking): `FunFixture[Repo](_ => makeRepo(), _ => ())` leaves every temporary repository, with its private test keys, in the temp directory. Delete the fixture's directory on teardown.
   Resolved: the fixture's teardown removes the test's directory, keys included, 3cafe5140
 - `.specify/extensions/design-build/scripts/gate.py:131,352,458,592` — nitpick (non-blocking): `open()` without `encoding=` where the rest of the script names `utf-8`. An event payload with a non-ASCII login read under a non-UTF-8 locale would raise. A malformed event JSON also escapes `main` as a traceback with exit 1 ("held") rather than exit 2 ("cannot decide"). That fails safe, but differs from the contract's exit table.
   Resolved: every text `open()` names `utf-8`, and an event payload that is not JSON cannot be decided (exit 2), 3cafe5140, f2560aae3
@@ -54,7 +54,7 @@
 
 - `.specify/extensions/design-build/scripts/gate.py:86-87, 687-689` — praise: "cannot decide" is its own exit code and never reads as passed. `ProjectTemplateSuite` proves it on a template with no `origin/main`. This is the project's "could this check pass while false" rule built into the script.
 - `.specify/extensions/design-build/scripts/gate.py:441-472` — praise: each signer is written into `allowed_signers` under a principal of its position, not its name. This closes the pattern-matching trap (a signer named `*`) that a direct name would have opened, and `research.md` records why.
-- `modules/testkit/src/test/scala/com/thinkmorestupidless/ankka/testkit/MergeGateSuite.scala:679-695` — praise: the review parser is held against every real `review.md` under `specs/`, not a fixture written to match it. The suite clears `GITHUB_*` from the environment, so CI cannot leak into a case.
+- `modules/testkit/src/test/scala/ankka/testkit/MergeGateSuite.scala:679-695` — praise: the review parser is held against every real `review.md` under `specs/`, not a fixture written to match it. The suite clears `GITHUB_*` from the environment, so CI cannot leak into a case.
 - `specs/069-merge-policy/research.md` "Found during implementation" — praise: the recorded runs on a scratch repository found three real defects that no offline test could (the label re-triggering the required check, a required review waiting for ever, duplicate push and pull request checks). The skill was fixed for each.
 - `docs/get-started/design-and-build.md` "What `gated` gives up" — praise: the page states plainly that nobody read the code and that a sign-off is only as good as the key. `DesignAndBuildDocumentationSuite` holds the page's reason list to `gate.py reasons` both ways.
 
@@ -137,7 +137,7 @@ None.
 ### Praise
 
 - `.specify/extensions/design-build/scripts/gate.py:198-212` — praise: the fix follows the first round's suggestion and goes one better. Pinning the default branch into the judged repository under a ref of the gate's own (`refs/gate/default`) means every later git call reads one commit, with no second remote to mix up. The docstring says why.
-- `modules/testkit/src/test/scala/com/thinkmorestupidless/ankka/testkit/MergeGateSuite.scala` fork case — praise: it reproduces the job's layout (a bare fork, the fork's `main` stating `reviewed`, and the head cloned beneath the default branch's checkout). It asserts the policy line as well as the hold, so it is red against the old script for the right reason.
+- `modules/testkit/src/test/scala/ankka/testkit/MergeGateSuite.scala` fork case — praise: it reproduces the job's layout (a bare fork, the fork's `main` stating `reviewed`, and the head cloned beneath the default branch's checkout). It asserts the policy line as well as the hold, so it is red against the old script for the right reason.
 
 ### Checks applied
 

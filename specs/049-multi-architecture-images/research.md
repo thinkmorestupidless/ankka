@@ -74,9 +74,9 @@ commands and a manifest the job assembles by hand where buildx does it in one.
 manifest list:
 
 ```bash
-platforms="$(docker buildx imagetools inspect "ghcr.io/thinkmorestupidless/$image:$version" --format '{{range .Manifest.Manifests}}{{.Platform.OS}}/{{.Platform.Architecture}} {{end}}')"
+platforms="$(docker buildx imagetools inspect "ghcr.io/ankka-cloud/$image:$version" --format '{{range .Manifest.Manifests}}{{.Platform.OS}}/{{.Platform.Architecture}} {{end}}')"
 for want in linux/amd64 linux/arm64; do
-  case " $platforms " in *" $want "*) ;; *) echo "::error::ghcr.io/thinkmorestupidless/$image:$version has no $want build (has: $platforms)"; exit 1 ;; esac
+  case " $platforms " in *" $want "*) ;; *) echo "::error::ghcr.io/ankka-cloud/$image:$version has no $want build (has: $platforms)"; exit 1 ;; esac
 done
 ```
 

@@ -78,7 +78,7 @@ jobs:
           rust:   rust toolchain, `cargo module`, then as python
           java:   `./mvnw -B -DskipTests package jib:build -Dimage=$IMAGE -Djib.from.platforms=linux/amd64,linux/arm64`
           kotlin: `./gradlew --no-daemon installDist`; `docker buildx build --platform … --push -t $IMAGE .`
-      - uses: thinkmorestupidless/ankka-action@v1 with url, token, project, ca from the four ANKKA_* secrets
+      - uses: ankka-cloud/ankka-action@v1 with url, token, project, ca from the four ANKKA_* secrets
       - `ankka services deploy "$SERVICE" "$IMAGE" -f "services/$SERVICE/service.json"`; `ankka services get "$SERVICE"`
 ```
 

@@ -5,8 +5,8 @@ import (
 	"slices"
 	"testing"
 
-	ankka "github.com/thinkmorestupidless/ankka-go"
-	"github.com/thinkmorestupidless/ankka-go/testkit"
+	ankka "github.com/ankka-cloud/ankka-go"
+	"github.com/ankka-cloud/ankka-go/testkit"
 )
 
 func TestTheChatStreamsItsAnswer(t *testing.T) {

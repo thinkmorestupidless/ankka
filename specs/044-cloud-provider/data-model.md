@@ -9,7 +9,7 @@ What exists, who writes it, and what each state means. Decisions are in
 
 | | |
 |---|---|
-| Group, version, kind | `ankka.thinkmorestupidless.com/v1alpha1`, `CloudResource`, plural `cloudresources`, short name `cres` |
+| Group, version, kind | `ankka.cloud/v1alpha1`, `CloudResource`, plural `cloudresources`, short name `cres` |
 | Scope | namespaced; in the project's namespace |
 | Name | `<service>-<suffix>` for a service's, `<project>.<suffix>` for a project's (`Names.cloudRequest`, R3) |
 | Labels | the subject's identity labels (`Labels.identity`): managed-by, project, service |

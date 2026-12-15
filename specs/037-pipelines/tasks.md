@@ -20,7 +20,7 @@ the Gherkin step definitions a `GherkinSuite` runs the feature file through.
   descriptor, a stage needs no database), US7 (a service says how far behind each topic source is)
 
 Paths are repository-relative. Abbreviations, each followed by
-`…/com/thinkmorestupidless/ankka/<module>` where it is a Scala tree: `CORE`/`CORET` =
+`…/ankka/<module>` where it is a Scala tree: `CORE`/`CORET` =
 `modules/core/src/{main,test}/scala/…/core`; `SDK` = `modules/sdk/src/main/scala/…/sdk`; `RT`/`RTT`
 = `modules/runtime/src/{main,test}/scala/…/runtime`; `TKT` = `modules/testkit/src/test/scala/…/testkit`;
 `SC`/`SCT` = `sidecar/src/{main,test}/scala/…/sidecar`; `OP`/`OPT` =
@@ -125,7 +125,7 @@ the graph documentation complete without ankka-flow.
 **Revised during implementation** (the sink's home): the platform keeps `GraphSink` over a
 `GraphStore` interface with `InMemoryGraphStore` in `modules/graph-sink` (`ankka-graph-sink`,
 published); the Neo4j store, its carried suites and the image moved to the new repository
-`thinkmorestupidless/ankka-contrib` (`neo4j-graph-store`, `graph-sink-neo4j`, image
+`ankka-cloud/ankka-contrib` (`neo4j-graph-store`, `graph-sink-neo4j`, image
 `ankka-graph-sink-neo4j`), which depends on the published `ankka-graph-sink`. T042/T043/T046/T047
 were done as written and then moved; T045 is contrib's cluster proof, not the platform's.
 

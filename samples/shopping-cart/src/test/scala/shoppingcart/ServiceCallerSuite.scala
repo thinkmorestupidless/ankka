@@ -1,9 +1,9 @@
 package shoppingcart
 
-import com.thinkmorestupidless.ankka.agent.AgentRuntime
-import com.thinkmorestupidless.ankka.http.HttpServer
-import com.thinkmorestupidless.ankka.testkit.{AnkkaTestKit, LogCapturing, ScriptedService}
-import com.thinkmorestupidless.ankka.sdk.ServiceResponse
+import ankka.agent.AgentRuntime
+import ankka.http.HttpServer
+import ankka.testkit.{AnkkaTestKit, LogCapturing, ScriptedService}
+import ankka.sdk.ServiceResponse
 import shoppingcart.api.ServiceCallerEndpoint
 import shoppingcart.application.{RelayModel, ServiceCaller}
 

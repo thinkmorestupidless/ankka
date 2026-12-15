@@ -1,9 +1,9 @@
 package shoppingcart.api
 
 import com.github.plokhotnyuk.jsoniter_scala.core.JsonValueCodec
-import com.thinkmorestupidless.ankka.core.{Codecs, CommandError, ErrorCode}
-import com.thinkmorestupidless.ankka.http.*
-import com.thinkmorestupidless.ankka.runtime.ViewClient
+import ankka.core.{Codecs, CommandError, ErrorCode}
+import ankka.http.*
+import ankka.runtime.ViewClient
 import shoppingcart.application.{CheckoutSeen, CheckoutsSeen}
 
 /** The checkouts this service has read from the topic, by cart. */

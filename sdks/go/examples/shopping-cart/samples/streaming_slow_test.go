@@ -5,8 +5,8 @@ import (
 	"strings"
 	"testing"
 
-	ankka "github.com/thinkmorestupidless/ankka-go"
-	"github.com/thinkmorestupidless/ankka-go/testkit"
+	ankka "github.com/ankka-cloud/ankka-go"
+	"github.com/ankka-cloud/ankka-go/testkit"
 )
 
 // The streaming routes against a real sidecar: a stream read whole in a handler, and one served as

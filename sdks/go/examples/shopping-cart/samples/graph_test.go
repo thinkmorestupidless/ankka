@@ -5,9 +5,9 @@ import (
 	"reflect"
 	"testing"
 
-	"github.com/thinkmorestupidless/ankka-go/examples/shopping-cart/cart"
-	"github.com/thinkmorestupidless/ankka-go/examples/shopping-cart/conformance"
-	"github.com/thinkmorestupidless/ankka-go/testkit"
+	"github.com/ankka-cloud/ankka-go/examples/shopping-cart/cart"
+	"github.com/ankka-cloud/ankka-go/examples/shopping-cart/conformance"
+	"github.com/ankka-cloud/ankka-go/testkit"
 )
 
 func TestTheContentsNodeIsReadFromTheCart(t *testing.T) {

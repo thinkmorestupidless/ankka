@@ -6,7 +6,7 @@
 // cluster and HTTP, and asks the program to run its handlers over the sidecar protocol. Handlers
 // return effects: inert descriptions of what should happen, which the sidecar interprets.
 //
-// The test kits are in the package github.com/thinkmorestupidless/ankka-go/testkit.
+// The test kits are in the package github.com/ankka-cloud/ankka-go/testkit.
 package ankka
 
 // ProtocolVersion is the sidecar protocol this SDK speaks, declared in discovery.

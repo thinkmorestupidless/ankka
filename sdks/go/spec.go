@@ -7,9 +7,9 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/thinkmorestupidless/ankka-go/internal/kit"
-	"github.com/thinkmorestupidless/ankka-go/internal/pb"
-	"github.com/thinkmorestupidless/ankka-go/internal/server"
+	"github.com/ankka-cloud/ankka-go/internal/kit"
+	"github.com/ankka-cloud/ankka-go/internal/pb"
+	"github.com/ankka-cloud/ankka-go/internal/server"
 )
 
 // A Declaration is a component or an endpoint, built by its constructor and handed to NewService.

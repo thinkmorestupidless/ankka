@@ -4,7 +4,7 @@
 // has, is not a declaration the platform can host, so handing one to NewService does not compile.
 package main
 
-import ankka "github.com/thinkmorestupidless/ankka-go"
+import ankka "github.com/ankka-cloud/ankka-go"
 
 type Ledger struct{}
 

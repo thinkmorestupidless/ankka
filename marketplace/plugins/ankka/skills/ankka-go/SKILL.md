@@ -1,6 +1,6 @@
 ---
 name: ankka-go
-description: Write, run, test or deploy an ankka service in Go — components as values built by generic constructors (ankka.EventSourced, KeyValue, Workflow, View, Consumer, TimedAction, Agent, NewEndpoint) from parts such as Command, Query, Step, OnChange and Get/Post, explicit registration with ankka.NewService, refusals returned as errors, ReadOnlyEffect for queries, struct json tags as the stored format and ankka.Cases for sum types, the context.Context every handler is given and every call takes, the testkit package and its kits, the sidecar that hosts the process, the gRPC protocol and discovery, the shared JSON encoding with Scala, Python and TypeScript, and the descriptor fields of a process-hosted service. Use when the task involves Go, golang, go.mod, go test, the ankka Go SDK (github.com/thinkmorestupidless/ankka-go), or a service in a language other than Scala.
+description: Write, run, test or deploy an ankka service in Go — components as values built by generic constructors (ankka.EventSourced, KeyValue, Workflow, View, Consumer, TimedAction, Agent, NewEndpoint) from parts such as Command, Query, Step, OnChange and Get/Post, explicit registration with ankka.NewService, refusals returned as errors, ReadOnlyEffect for queries, struct json tags as the stored format and ankka.Cases for sum types, the context.Context every handler is given and every call takes, the testkit package and its kits, the sidecar that hosts the process, the gRPC protocol and discovery, the shared JSON encoding with Scala, Python and TypeScript, and the descriptor fields of a process-hosted service. Use when the task involves Go, golang, go.mod, go test, the ankka Go SDK (github.com/ankka-cloud/ankka-go), or a service in a language other than Scala.
 ---
 
 # ankka in Go
@@ -9,7 +9,7 @@ A Go service runs as its own process with the ankka runtime beside it as a sidec
 everything durable and distributed (sharding, the journal, projections, timers, the workflow engine, the
 agent loop and the model's key, HTTP binding and ACLs, cluster membership); the process owns the
 decisions: which events for this command, what a step does, an agent's plan and tools. The module
-`github.com/thinkmorestupidless/ankka-go` speaks the gRPC protocol so your code never does. Every
+`github.com/ankka-cloud/ankka-go` speaks the gRPC protocol so your code never does. Every
 component guide in the other ankka skills applies; this skill holds what differs.
 
 ## Rules
@@ -112,7 +112,7 @@ component guide in the other ankka skills applies; this skill holds what differs
 ## Development loop
 
 Go 1.26 or later. `ankka init <name> --language go` makes a project; `go get
-github.com/thinkmorestupidless/ankka-go` adds the SDK to one. `go vet ./...`; `go test ./...` runs the
+github.com/ankka-cloud/ankka-go` adds the SDK to one. `go vet ./...`; `go test ./...` runs the
 unit kits with no Docker; `ANKKA_SLOW=1 go test ./...` adds the tests that start the sidecar;
 `docker compose up -d && go run .` runs the service, its routes on port 9000. `ANKKA_SIDECAR_IMAGE` names
 a sidecar image other than the SDK's own version. In the SDK's own checkout, `sdks/go`: the same three

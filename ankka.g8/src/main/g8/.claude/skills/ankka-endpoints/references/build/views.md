@@ -62,8 +62,8 @@ row for its source id, and returns what should happen to the row:
 ```scala
 package shoppingcart.application
 
-import com.thinkmorestupidless.ankka.core.{Codecs, ComponentId}
-import com.thinkmorestupidless.ankka.sdk.*
+import ankka.core.{Codecs, ComponentId}
+import ankka.sdk.*
 import shoppingcart.domain.ShoppingCartEvent
 import shoppingcart.domain.ShoppingCartEvent.*
 
@@ -974,7 +974,7 @@ The view client is `testKit.service.viewClient` in a test, `clients.viewClient` 
 Each has an `…Async` variant returning a `Future`, for fanning several queries out at once.
 
 Conditions are built with the `sql"…"` interpolator and a few helpers that reach into the row's JSON, all
-from `com.thinkmorestupidless.ankka.runtime.SqlSyntax`:
+from `ankka.runtime.SqlSyntax`:
 
 **Scala**
 
@@ -1574,7 +1574,7 @@ declaration. Each answers a `Source[WatchEvent[Row], NotUsed]`:
 | `WatchEvent.Removed(key)` | The row under `key`, given earlier, no longer matches or was deleted. |
 
 An HTTP endpoint serves a watch as server-sent events with `asSse` (from
-`com.thinkmorestupidless.ankka.http`), which names each event `row`, `caught-up` or `removed`, its data the
+`ankka.http`), which names each event `row`, `caught-up` or `removed`, its data the
 key and the row as JSON:
 
 **Scala**
@@ -2284,15 +2284,15 @@ object Rebuilt
 **Java**
 
 ```java
-package com.thinkmorestupidless.ankka.javasdk.testkit.kinds;
+package ankka.javasdk.testkit.kinds;
 
-import com.thinkmorestupidless.ankka.javasdk.annotations.ComponentId;
-import com.thinkmorestupidless.ankka.javasdk.cart.CartEvent;
-import com.thinkmorestupidless.ankka.javasdk.cart.ShoppingCart;
-import com.thinkmorestupidless.ankka.javasdk.client.ViewQuery;
-import com.thinkmorestupidless.ankka.javasdk.component.ChangeSource;
-import com.thinkmorestupidless.ankka.javasdk.component.View;
-import com.thinkmorestupidless.ankka.javasdk.effect.ViewEffect;
+import ankka.javasdk.annotations.ComponentId;
+import ankka.javasdk.cart.CartEvent;
+import ankka.javasdk.cart.ShoppingCart;
+import ankka.javasdk.client.ViewQuery;
+import ankka.javasdk.component.ChangeSource;
+import ankka.javasdk.component.View;
+import ankka.javasdk.effect.ViewEffect;
 import java.util.OptionalInt;
 
 /** One row per cart from the cart's events, at version 2. */

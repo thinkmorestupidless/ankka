@@ -23,7 +23,7 @@ The decisions the plan rests on. Each is numbered; `tasks.md` names them.
 a fifth word of the same entry point. The first run in a repository is
 
 ```bash
-uvx --from "git+https://github.com/thinkmorestupidless/ankka@v<release>#subdirectory=tools/docs" docs init …
+uvx --from "git+https://github.com/ankka-cloud/ankka@v<release>#subdirectory=tools/docs" docs init …
 ```
 
 and every later one is `uv run --project tools/docs docs init`, which needs no arguments because
@@ -83,7 +83,7 @@ on:
   workflow_dispatch:
 jobs:
   docs:
-    uses: thinkmorestupidless/ankka/.github/workflows/documentation.yml@v<release>
+    uses: ankka-cloud/ankka/.github/workflows/documentation.yml@v<release>
     permissions:
       contents: read
       pages: write
@@ -250,7 +250,7 @@ The pull request's "Left out", once a release carries `docs init`:
   unchanged and the run was not repeated.
 - T027: ankka-surface#4 (draft, closed unmerged, branch deleted) replaced its `docs.yml` with the kept
   caller naming this branch's head, `c4e728af1`. Run
-  https://github.com/thinkmorestupidless/ankka-surface/actions/runs/46130691515: `docs / build` ran
+  https://github.com/ankka-cloud/ankka-surface/actions/runs/46130691515: `docs / build` ran
   checkout, `setup-uv@v10.4.0` and `docs build`, skipped the release build and the Pages artifact, and
   `docs / deploy` was skipped. The tag's path is proved by a sibling's first tag after the release.
 

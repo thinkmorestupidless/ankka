@@ -1,6 +1,6 @@
 # $name;format="norm"$
 
-A [ankka](https://github.com/thinkmorestupidless/ankka) service. The stub domain is an `Item` with a
+A [ankka](https://github.com/ankka-cloud/ankka) service. The stub domain is an `Item` with a
 name and a count: one event sourced entity (`application/ItemEntity.scala`), one HTTP endpoint
 (`api/ItemEndpoint.scala`), one view for listing (`application/ItemRows.scala`), and a test at each
 level. Replace the domain; keep the shape.
@@ -69,7 +69,7 @@ The service's documentation is set up with ankka's documentation tool, from the 
 was made with, at the root of the repository once it has an `origin` on GitHub:
 
 ```bash
-uvx --from "git+https://github.com/thinkmorestupidless/ankka@v$ankka_version$#subdirectory=tools/docs" \
+uvx --from "git+https://github.com/ankka-cloud/ankka@v$ankka_version$#subdirectory=tools/docs" \
   docs init --description "<one sentence>." --site-url https://<the site's address>/
 ```
 

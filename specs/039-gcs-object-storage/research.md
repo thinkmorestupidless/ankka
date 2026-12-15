@@ -1,8 +1,8 @@
 # Research: Object Storage on Google Cloud Storage
 
 Decisions, each with what it rests on. File references are to the worktree at the plan's date;
-`OP` is `operator/src/main/scala/com/thinkmorestupidless/ankka/operator/`, `CP` is
-`controlplane/src/main/scala/com/thinkmorestupidless/ankka/controlplane/`.
+`OP` is `operator/src/main/scala/ankka/operator/`, `CP` is
+`controlplane/src/main/scala/ankka/controlplane/`.
 
 ## R1. Feature 044 is the contract, and it is not built yet
 
@@ -168,7 +168,7 @@ entity, remembered in history as `storage-credential-reissued`, and projects
 
 Either way the operator writes the generation in place into `status.objectStorage.
 credentialGeneration` and puts that value on the pod template as the annotation
-`ankka.thinkmorestupidless.com/storage-credential-generation`, which rolls the service once the new
+`ankka.cloud/storage-credential-generation`, which rolls the service once the new
 key is in the Secret and never before. The grace is 044's rotation grace (one hour) on both stores.
 Re-issue is refused by the control plane (409, "storage is moving") while the service's move is in
 any state before `Switched` or `Failed`, and ignored by the operator for a service in a pause.
@@ -300,7 +300,7 @@ need the operator's powers).
 from the installation and the project the first time, and on every later pass from the request's
 own current spec — it may read the `CloudResource` it wrote — unless `spec.objectStorageSettingsGeneration`
 (a counter; `POST /services/{p}/{n}/storage/settings`, history `storage-settings-reapplied`) is
-higher than the generation recorded on the request's `ankka.thinkmorestupidless.com/settings-generation`
+higher than the generation recorded on the request's `ankka.cloud/settings-generation`
 annotation, when it rewrites `softDeleteDays` and `kmsKey` from the installation and stamps the
 new generation. `location` is never rewritten: the provider refuses a changed location as `Failed`
 "made in another location" (044 FR-017), and the status shows the location the bucket is in.

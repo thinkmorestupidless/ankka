@@ -135,7 +135,7 @@ specs/019-service-topology/
 ### Source Code (repository root)
 
 ```text
-modules/runtime/src/main/scala/com/thinkmorestupidless/ankka/runtime/
+modules/runtime/src/main/scala/ankka/runtime/
 ├── Trace.scala                    # thread-local gains Caller; within(traceId, spanId, caller)
 ├── Caller.scala                   # NEW: Caller, ankka-caller codec, validation against the registry
 ├── CallCounts.scala               # NEW: packed-key windowed buckets, histogram, snapshot

@@ -1,8 +1,8 @@
 package shoppingcart.kotlin
 
-import com.thinkmorestupidless.ankka.javasdk.testkit.AnkkaTestKit
-import com.thinkmorestupidless.ankka.javasdk.testkit.Settings
-import com.thinkmorestupidless.ankka.kotlin.testkit.eventually
+import ankka.javasdk.testkit.AnkkaTestKit
+import ankka.javasdk.testkit.Settings
+import ankka.kotlin.testkit.eventually
 import io.cucumber.java.AfterAll
 import io.cucumber.java.Before
 import io.cucumber.java.BeforeAll

@@ -6,9 +6,9 @@ Everything below is public unless marked `private[ankka]`.
 ## Declaring an MCP endpoint
 
 ```scala
-import com.thinkmorestupidless.ankka.http.{Acl, Callers, EndpointClients, HttpServer}
-import com.thinkmorestupidless.ankka.auth.oidc.Oidc
-import com.thinkmorestupidless.ankka.mcp.{ClientKeys, McpEndpoint, McpRuntime}
+import ankka.http.{Acl, Callers, EndpointClients, HttpServer}
+import ankka.auth.oidc.Oidc
+import ankka.mcp.{ClientKeys, McpEndpoint, McpRuntime}
 
 final class CartMcp(clients: EndpointClients) extends McpEndpoint("/mcp"):
   def acl = Acl.anyOf(ClientKeys.authenticate(), Oidc.authenticate())

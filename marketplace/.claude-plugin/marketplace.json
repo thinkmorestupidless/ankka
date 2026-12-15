@@ -1,8 +1,8 @@
 {
   "name": "ankka",
   "owner": {
-    "name": "thinkmorestupidless",
-    "url": "https://github.com/thinkmorestupidless/ankka-marketplace"
+    "name": "ankka",
+    "url": "https://github.com/ankka-cloud/ankka-marketplace"
   },
   "metadata": {
     "description": "Plugins for building, deploying and operating services on ankka."

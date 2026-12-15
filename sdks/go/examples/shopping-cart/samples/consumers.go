@@ -4,9 +4,9 @@ import (
 	"context"
 	"time"
 
-	ankka "github.com/thinkmorestupidless/ankka-go"
-	"github.com/thinkmorestupidless/ankka-go/examples/shopping-cart/cart"
-	"github.com/thinkmorestupidless/ankka-go/examples/shopping-cart/conformance"
+	ankka "github.com/ankka-cloud/ankka-go"
+	"github.com/ankka-cloud/ankka-go/examples/shopping-cart/cart"
+	"github.com/ankka-cloud/ankka-go/examples/shopping-cart/conformance"
 )
 
 // docs:start checkout-notifier

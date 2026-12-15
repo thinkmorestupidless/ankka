@@ -1,11 +1,11 @@
 package shoppingcart.javasdk;
 
-import com.thinkmorestupidless.ankka.javasdk.annotations.Get;
-import com.thinkmorestupidless.ankka.javasdk.annotations.Refuses;
-import com.thinkmorestupidless.ankka.javasdk.http.Acl;
-import com.thinkmorestupidless.ankka.javasdk.http.HttpEndpoint;
-import com.thinkmorestupidless.ankka.javasdk.http.Problem;
-import com.thinkmorestupidless.ankka.javasdk.http.ProblemException;
+import ankka.javasdk.annotations.Get;
+import ankka.javasdk.annotations.Refuses;
+import ankka.javasdk.http.Acl;
+import ankka.javasdk.http.HttpEndpoint;
+import ankka.javasdk.http.Problem;
+import ankka.javasdk.http.ProblemException;
 
 /** The checkouts this service has read back from the topic, by cart id. */
 public class CheckoutsSeenEndpoint extends HttpEndpoint {

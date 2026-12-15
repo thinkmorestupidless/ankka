@@ -1,6 +1,6 @@
 # Contract: the Scala API
 
-Everything a Scala service sees, under `com.thinkmorestupidless.ankka.agent`: `AnthropicProvider`,
+Everything a Scala service sees, under `ankka.agent`: `AnthropicProvider`,
 `TestModelProvider`, `ModelStandIn` and the messages in that package itself, `OpenAiProvider` in
 `agent.openai`, and the factory in `agent.providers`. Existing signatures keep working; every addition
 has a default.
@@ -8,7 +8,7 @@ has a default.
 ## Providers
 
 ```scala
-package com.thinkmorestupidless.ankka.agent
+package ankka.agent
 
 object AnthropicProvider:
   val DefaultModel: String = "claude-opus-5"
@@ -23,7 +23,7 @@ object AnthropicProvider:
   def at(name: String, address: String, modelName: String, key: Option[String] = None,
          defaults: Defaults = Defaults(), quirks: Quirks = Quirks.compatibleAnthropic): AnthropicProvider
 
-package com.thinkmorestupidless.ankka.agent.openai
+package ankka.agent.openai
 
 object OpenAiProvider:
   val DefaultModel: String = "gpt-6.1-sol"
@@ -60,7 +60,7 @@ short body summary, never from the SDK exception's class or text.
 ## The factory
 
 ```scala
-package com.thinkmorestupidless.ankka.agent.providers
+package ankka.agent.providers
 
 enum ModelProtocol: case Anthropic, OpenAi          // wireName "anthropic", "openai"
 enum Shape: case Responses, ChatCompletions         // wireName "responses", "chat-completions"

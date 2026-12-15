@@ -24,7 +24,7 @@ A view or consumer may read a Kafka topic instead of an entity, declared as
 `ChangeSource.fromTopic(topic, serializer)` in Scala, `topic = "..."` in Python and TypeScript,
 and `Source::topic("...")` in Rust.
 `KafkaSubscriber.subscribe(topic, groupId, handle)` in
-`modules/runtime/src/main/scala/com/thinkmorestupidless/ankka/runtime/Kafka.scala` reads with a
+`modules/runtime/src/main/scala/ankka/runtime/Kafka.scala` reads with a
 committable source, hands each record to the handler one at a time, commits the offset to Kafka
 after the handler returns, and restarts with backoff on failure. It sets `auto.offset.reset` to
 `earliest`, which Kafka applies only when a group has no committed offset. Delivery is at least

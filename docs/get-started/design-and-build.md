@@ -210,12 +210,12 @@ the project's root:
    specify init --here --ai claude --ai-skills
    ```
 
-2. Add [speckit-bdd](https://github.com/thinkmorestupidless/speckit-bdd), which keeps the living
+2. Add [speckit-bdd](https://github.com/ankka-cloud/speckit-bdd), which keeps the living
    features and the glossary, from its release, then copy its configuration into place:
 
    ```text
-   specify extension add bdd --from https://github.com/thinkmorestupidless/speckit-bdd/releases/download/v0.2.0/speckit-bdd-extension-0.2.0.zip
-   specify preset add bdd --from https://github.com/thinkmorestupidless/speckit-bdd/releases/download/v0.2.0/speckit-bdd-preset-0.2.0.zip
+   specify extension add bdd --from https://github.com/ankka-cloud/speckit-bdd/releases/download/v0.2.0/speckit-bdd-extension-0.2.0.zip
+   specify preset add bdd --from https://github.com/ankka-cloud/speckit-bdd/releases/download/v0.2.0/speckit-bdd-preset-0.2.0.zip
    cp .specify/extensions/bdd/config-template.yml .specify/extensions/bdd/bdd-config.yml
    ```
 
@@ -226,7 +226,7 @@ the project's root:
    the same paths:
 
    ```text
-   git clone --depth 1 https://github.com/thinkmorestupidless/ankka /tmp/ankka
+   git clone --depth 1 https://github.com/ankka-cloud/ankka /tmp/ankka
    cp -R /tmp/ankka/.specify/extensions/review /tmp/ankka/.specify/extensions/design-build .specify/extensions/
    cp -R /tmp/ankka/.claude/skills/speckit-review /tmp/ankka/.claude/skills/speckit-design /tmp/ankka/.claude/skills/speckit-build .claude/skills/
    ```
@@ -255,7 +255,7 @@ the project's root:
 5. Install the reviewer the build uses, once per machine, in Claude Code:
 
    ```text
-   /plugin marketplace add thinkmorestupidless/ankka-marketplace
+   /plugin marketplace add ankka-cloud/ankka-marketplace
    /plugin install pr-review@ankka
    ```
 

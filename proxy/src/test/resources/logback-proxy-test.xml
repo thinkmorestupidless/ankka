@@ -6,6 +6,6 @@
     <encoder><pattern>%d{HH:mm:ss.SSS} %-5level %logger{20} - %msg%n</pattern></encoder>
   </appender>
   <logger name="ankka.proxy" level="DEBUG"/>
-  <logger name="com.thinkmorestupidless.ankka.proxy" level="DEBUG"/>
+  <logger name="ankka.proxy" level="DEBUG"/>
   <root level="INFO"><appender-ref ref="STDOUT"/></root>
 </configuration>

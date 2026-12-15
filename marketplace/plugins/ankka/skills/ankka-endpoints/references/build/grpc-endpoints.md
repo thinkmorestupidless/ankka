@@ -79,7 +79,7 @@ lazy val api = project
 
 lazy val service = project
   .dependsOn(api)
-  .settings(libraryDependencies += "com.thinkmorestupidless" %% "ankka-grpc" % ankkaVersion)
+  .settings(libraryDependencies += "cloud.ankka" %% "ankka-grpc" % ankkaVersion)
 ```
 
 `ankka-grpc` brings grpc-java itself. A service that serves no gRPC does not depend on it and carries

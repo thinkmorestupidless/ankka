@@ -178,7 +178,7 @@ start its runtime and start another image on its database (`stop_runtime`, `star
 
 `Module::build()` runs `cargo build --release --target wasm32-unknown-unknown` for the current
 package; `Module::at(path)` takes a built one. The kit takes the sidecar image from
-`ANKKA_SIDECAR_IMAGE`, else `ghcr.io/thinkmorestupidless/ankka-sidecar:<the crate's version>`, else
+`ANKKA_SIDECAR_IMAGE`, else `ghcr.io/ankka-cloud/ankka-sidecar:<the crate's version>`, else
 `ankka-sidecar:latest` for the `0.0.0` tree, as the other testkits do.
 
 ## Conformance

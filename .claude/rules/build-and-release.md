@@ -19,7 +19,7 @@ paths:
 
 ## Publishing
 
-Twelve modules are published as `com.thinkmorestupidless:ankka-<module>_3`. Eleven are libraries a
+Twelve modules are published as `cloud.ankka:ankka-<module>_3`. Eleven are libraries a
 *service* depends on — `core`, `sdk`, `runtime`, `http`, `grpc`, `auth-oidc`, `agent`, `mcp`, `testkit`,
 `telemetry-otlp`, and `graph-sink`, the graph sink a service registers to keep a `GraphStore` in step
 with a delta topic, with the in-memory reference store (a store over a database, and a deployable
@@ -102,7 +102,7 @@ timestamp and `-SNAPSHOT`, and `ci-release` then takes the snapshot path, so a t
 snapshot and no release. That is what the first `v0.1.0` did — and the tree was not really dirty,
 `git describe --dirty` was reporting stale index stat info after the runner's forced checkout.
 The workflow runs `git update-index --refresh` and refuses to build from a tree that is still
-dirty, rather than shipping a snapshot named like a release. `com.thinkmorestupidless.ankka.core.BuildInfo.version` carries the same value into code
+dirty, rather than shipping a snapshot named like a release. `ankka.core.BuildInfo.version` carries the same value into code
 — the CLI prints it, the control plane compares an application's declared runtime against it.
 
 **The template** is `ankka.g8/` — a Giter8 template, tested by `cli`'s `TemplateSuite`, which
@@ -116,7 +116,7 @@ nothing (`TemplateSwitch.skip`). For Scala `ankka init` shells out to `sbt new` 
 no template of its own; it passes its `BuildInfo.version` as `--ankka_version`. The directory is
 named `ankka.g8` because sbt's Giter8 resolver only accepts `owner/repo.g8` and
 `file://…/x.g8` — a template in a subdirectory of another repository cannot be reached by `sbt
-new` at all, which is why the release workflow subtree-pushes it to `thinkmorestupidless/ankka.g8`.
+new` at all, which is why the release workflow subtree-pushes it to `ankka-cloud/ankka.g8`.
 
 **The Python, TypeScript and Rust templates are the CLI's own**, in `cli/src/main/templates/{python,
 typescript,rust,common}`, rendered by `ankka init --language` (`Scaffold`). The Rust template's
@@ -138,7 +138,7 @@ project holds no DDL to fall out of step with its sidecar. `PythonTemplateSuite`
 `TypeScriptTemplateSuite` render through `Main.run`, assert the pin names the CLI's version, point it at
 this repository's SDK, and run the project's own type check and tests — insisting nothing skipped. A
 released SDK's testkit, and a generated project's compose file, start
-`ghcr.io/thinkmorestupidless/ankka-sidecar:<version>`; an unreleased SDK (0.0.0) starts
+`ghcr.io/ankka-cloud/ankka-sidecar:<version>`; an unreleased SDK (0.0.0) starts
 `ankka-sidecar:latest`, so the suites and the SDK jobs test against the sidecar of the same commit. `-Dankka.template.tests` takes `off`, or a list of
 languages (`python`, `typescript,scala`); only `scala` pays for the local publish, which is how each SDK
 job in CI runs its own template's suite against the SDK and sidecar it just built. **A list naming
@@ -171,17 +171,17 @@ modules it is built from, or the docs and skills its jar carries (its `cli-nativ
 `cli-native` summary), so a defect only the native image has fails the pull request, not the tag.
 
 **The GitHub Action ships as its own repository.** `action/` is a composite action, subtree-pushed to
-`thinkmorestupidless/ankka-action` by the release workflow's `action` job exactly as `ankka.g8/`,
+`ankka-cloud/ankka-action` by the release workflow's `action` job exactly as `ankka.g8/`,
 `marketplace/` and `homebrew/` are pushed, and the job then moves the `v<version>` and `v<major>` tags
-so `uses: thinkmorestupidless/ankka-action@v1` resolves. It installs the native build for the runner,
+so `uses: ankka-cloud/ankka-action@v1` resolves. It installs the native build for the runner,
 chosen from `RUNNER_OS`/`RUNNER_ARCH` (a Windows runner is refused before any download), and
 **refuses to install without a published checksum** — an action that silently skipped verification when
 the `.sha256` was missing would verify nothing on exactly the release where something went wrong. It
 needs no Java. The job waits for `cli-native`, so no action is published pointing at assets that do
 not exist yet.
 
-**The CLI ships through Homebrew**, from `thinkmorestupidless/homebrew-tap` (`brew install
-thinkmorestupidless/tap/ankka`). The formula is canonical in `homebrew/Formula/ankka.rb` with version
+**The CLI ships through Homebrew**, from `ankka-cloud/homebrew-tap` (`brew install
+ankka-cloud/tap/ankka`). The formula is canonical in `homebrew/Formula/ankka.rb` with version
 `0.0.0` and four checksums of zeros, one per platform in `on_macos`/`on_linux` × `on_arm`/`on_intel`
 blocks, each line ending in a comment naming its platform — deliberate, like the plugin's `0.0.0`. The
 release workflow's `homebrew` job waits for every leg of `cli-native`, reads each `.sha256` from the
@@ -195,7 +195,7 @@ local tap (`brew tap-new`) pointed at a locally built tarball by `file://` URL �
 renamed and `keg_only` if a real `ankka` is installed, and `HOMEBREW_NO_AUTOREMOVE=1` on the uninstall:
 removing a test formula once auto-removed the JDK an installed `ankka` from an untapped tap needed.
 
-**The images ship through GitHub Container Registry**, public: `ghcr.io/thinkmorestupidless/<image>`
+**The images ship through GitHub Container Registry**, public: `ghcr.io/ankka-cloud/<image>`
 for the operator, the control plane, the sidecar, the proxy, the storage mover (feature 039), the
 console and the shopping cart sample, from the release
 workflow's `images` job, pushed with the workflow's own token (each image's
@@ -264,7 +264,7 @@ mkdir -p dist-pack && npm pack --pack-destination dist-pack && npm publish ./dis
 git checkout -- package.json package-lock.json src/version.ts   # all three are 0.0.0 in the tree; CI packs ankka-0.0.0.tgz
 ```
 
-Then on npmjs.com, package settings → Trusted Publisher → GitHub Actions: owner `thinkmorestupidless`,
+Then on npmjs.com, package settings → Trusted Publisher → GitHub Actions: owner `ankka-cloud`,
 repository `ankka`, workflow `release.yml`, environment `npm`, with `npm publish` allowed (a new configuration
 defaults to stage-only since September 2026); and "Require two-factor authentication and disallow tokens".
 From the next tag the job publishes, and its `npm view` guard makes a re-run of a tag finish what a cancelled
@@ -289,11 +289,11 @@ cargo publish -p ankka --allow-dirty          # a crates.io token with the publi
 git checkout -- ankka/Cargo.toml Cargo.lock
 ```
 
-Then on crates.io, the crate's settings → Trusted Publishing → GitHub: owner `thinkmorestupidless`,
+Then on crates.io, the crate's settings → Trusted Publishing → GitHub: owner `ankka-cloud`,
 repository `ankka`, workflow `release.yml`, environment `crates-io`. From the next tag the job publishes,
 and its guard, which asks crates.io's API (`cargo info` inside the workspace answers from the local package, so it reported every version as published and v0.9.0 uploaded nothing), makes a re-run of a tag finish what a cancelled run left.
 
-**The Go SDK ships as its own repository**, `thinkmorestupidless/ankka-go`, which is the module's path,
+**The Go SDK ships as its own repository**, `ankka-cloud/ankka-go`, which is the module's path,
 from the release workflow's `sdk-go` job. Go has no registry to upload to: a release is a tag on that
 repository, and the module proxy fetches it the first time anyone asks. The job builds the module alone,
 asks the mirror whether the tag is there (`git ls-remote --tags`; a re-run of a tag then finishes with
@@ -305,7 +305,7 @@ the version from the build's record of its dependencies, `0.0.0` in a developmen
 never moved and never deleted.** The checksum database records what the proxy first served for a version,
 for ever, so a moved tag fails every later download with a checksum mismatch. A broken version is withdrawn
 by a `retract` directive in a later release's `go.mod`. **Before the first tag that carries the SDK**,
-create `thinkmorestupidless/ankka-go` (public, empty, default branch `main`) and give
+create `ankka-cloud/ankka-go` (public, empty, default branch `main`) and give
 `TEMPLATE_REPO_TOKEN` push access to it, as for `ankka.g8`, `ankka-action` and `homebrew-tap`. Until then
 the job fails at its push and every other job of the release is unaffected.
 
@@ -323,7 +323,7 @@ git checkout -- package.json ../package-lock.json
 
 Then attach the trusted publisher to `ankka-console` exactly as for `ankka`.
 
-**Compatibility** (`com.thinkmorestupidless.ankka.controlplane.api.Compatibility`): a descriptor's declared `runtime` is
+**Compatibility** (`ankka.controlplane.api.Compatibility`): a descriptor's declared `runtime` is
 checked against `BuildInfo.version` when the control plane *projects* the service — same major,
 minor equal or one below — and an unsupported one takes the existing "cannot project" path as
 `ClusterView.Refused` → `Unavailable` with both versions in the detail, before any resource is

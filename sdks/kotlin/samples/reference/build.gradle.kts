@@ -17,7 +17,7 @@ val javaSdks: Configuration by configurations.creating {
 }
 
 dependencies {
-    javaSdks("com.thinkmorestupidless:ankka-java-agent:$ankkaVersion")
+    javaSdks("cloud.ankka:ankka-java-agent:$ankkaVersion")
 }
 
 val conformanceClasspath = tasks.register("conformanceClasspath") {
@@ -56,7 +56,7 @@ tasks.register<Exec>("conformance") {
         "sbt",
         "-Dankka.cluster.tests=off",
         "-Dankka.template.tests=off",
-        "-Dankka.conformance.reference=classpath:$listing:com.thinkmorestupidless.ankka.kotlin.reference.KotlinReference",
+        "-Dankka.conformance.reference=classpath:$listing:ankka.kotlin.reference.KotlinReference",
         "sidecar/testOnly *.ConformanceSuite",
     )
 }

@@ -40,7 +40,7 @@ Per restore entry: `Cluster <name>` with `bootstrap.recovery` (research R12), it
 
 Per rehearsal entry: the namespace's authority objects, `ankka-db-backups` (read only, key
 `platform.backups.<project>.rehearsal`), `ObjectStore ankka-backups`, `Cluster <name>` annotated
-`ankka.thinkmorestupidless.com/expires-at`. Then `DeleteCluster(ns, name)` when the verification
+`ankka.cloud/expires-at`. Then `DeleteCluster(ns, name)` when the verification
 is reported or the expiry passes: the one deleting action, refused by the API server anywhere but a
 rehearsal namespace.
 

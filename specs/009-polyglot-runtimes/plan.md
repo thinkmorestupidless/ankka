@@ -164,7 +164,7 @@ protocol/                                   # NEW sbt project, no ankka dependen
 
 modules/core/src/test/scala/.../core/EncodingFixturesSuite.scala   # regenerates protocol/fixtures; fails on drift
 
-modules/runtime/src/main/scala/com/thinkmorestupidless/ankka/runtime/
+modules/runtime/src/main/scala/ankka/runtime/
 ├── remote/
 │   ├── RemoteDescriptors.scala             # RemoteEventSourced/KeyValue/Workflow/View/Consumer/
 │   │                                       #   TimedActionDescriptor: data from discovery (R6)
@@ -179,7 +179,7 @@ modules/runtime/src/main/scala/com/thinkmorestupidless/ankka/runtime/
 └── ProjectionRuntime.scala, TimerRuntime.scala   # accept remote view/consumer/timed-action descriptors
 
 sidecar/                                    # NEW sbt project: an application, an image, publish / skip
-├── src/main/scala/com/thinkmorestupidless/ankka/sidecar/
+├── src/main/scala/ankka/sidecar/
 │   ├── Main.scala                          # discover → registry → Ankka.service.registerAll(...).start()
 │   ├── Settings.scala                      # ANKKA_PROCESS_ADDRESS, ANKKA_SIDECAR_PORT, timeouts
 │   ├── Discovery.scala                     # dials the process, validates the Spec, builds descriptors and endpoints
@@ -189,7 +189,7 @@ sidecar/                                    # NEW sbt project: an application, a
 │   ├── RemoteAgent.scala                   # AgentDescriptor whose plan and tools cross the protocol (R10)
 │   └── SidecarExtension.scala              # RuntimeExtension: readiness = discovered && process reachable
 ├── src/main/resources/{application.conf, logback.xml}
-└── src/test/scala/com/thinkmorestupidless/ankka/sidecar/
+└── src/test/scala/ankka/sidecar/
     ├── ProcessDouble.scala                 # a Scala process speaking the protocol, scriptable
     ├── ProtocolSuite.scala                 # every conversation, both ends in one JVM
     ├── RemoteEntitySuite.scala             # AnkkaTestKit + double: persist, recover, snapshot, passivate,

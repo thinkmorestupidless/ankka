@@ -21,7 +21,7 @@ someone says which.
 
 ## Traps
 
-- **The packages are `javasdk`, never `java`** (2026-10-23). A package `com.thinkmorestupidless.ankka.java`
+- **The packages are `javasdk`, never `java`** (2026-10-23). A package `ankka.java`
   shadows the root `java` package for every Scala file in an ankka package compiled beside it, so
   `java.util.List` stops resolving across the whole build.
 - **Nothing Scala on the public surface.** A public signature naming a Scala type (an `Option`, a

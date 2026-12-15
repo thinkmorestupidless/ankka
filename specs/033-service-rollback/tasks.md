@@ -20,7 +20,7 @@ scenario's own sentence** so the two can be found from each other.
   US3 (a rollback beyond the kept descriptors is refused clearly)
 
 Paths are repository-relative. Abbreviations, each followed by
-`…/com/thinkmorestupidless/ankka/<module>` where it is a Scala tree: `API`/`APIT` =
+`…/ankka/<module>` where it is a Scala tree: `API`/`APIT` =
 `controlplane-api/src/{main,test}/scala/…/controlplane/api`; `CP`/`CPT` =
 `controlplane/src/{main,test}/scala/…/controlplane`; `CLI`/`CLIT` =
 `cli/src/{main,test}/scala/…/cli`; `CON` = `console/package`; `DOCS` = `docs`. "R*n*" is a section

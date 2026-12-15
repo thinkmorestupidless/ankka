@@ -1,6 +1,6 @@
 package {{package}};
 
-import com.thinkmorestupidless.ankka.javasdk.codec.Manifest;
+import ankka.javasdk.codec.Manifest;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;

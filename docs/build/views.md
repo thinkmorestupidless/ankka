@@ -69,8 +69,8 @@ row for its source id, and returns what should happen to the row:
 ```scala
 package shoppingcart.application
 
-import com.thinkmorestupidless.ankka.core.{Codecs, ComponentId}
-import com.thinkmorestupidless.ankka.sdk.*
+import ankka.core.{Codecs, ComponentId}
+import ankka.sdk.*
 import shoppingcart.domain.ShoppingCartEvent
 import shoppingcart.domain.ShoppingCartEvent.*
 
@@ -486,7 +486,7 @@ A declared query lists the rows of one standing.
 
 /// tab | Scala
 
-<!-- include: sidecar/src/test/scala/com/thinkmorestupidless/ankka/sidecar/conformance/ConformanceReference.scala#workflow-view -->
+<!-- include: sidecar/src/test/scala/ankka/sidecar/conformance/ConformanceReference.scala#workflow-view -->
 ```scala
 /** A checkout's row: its state's status, and where the workflow stood when it recorded it. */
 final case class CheckoutRow(
@@ -528,7 +528,7 @@ object CheckoutRows
 
 /// tab | Java
 
-<!-- include: modules/sdk-java/src/test/java/com/thinkmorestupidless/ankka/javasdk/reference/CheckoutRows.java#workflow-view -->
+<!-- include: modules/sdk-java/src/test/java/ankka/javasdk/reference/CheckoutRows.java#workflow-view -->
 ```java
 @ComponentId("checkout-rows")
 public class CheckoutRows extends View<Checkout.CheckoutState, CheckoutRows.CheckoutRow> {
@@ -577,7 +577,7 @@ public class CheckoutRows extends View<Checkout.CheckoutState, CheckoutRows.Chec
 
 /// tab | Kotlin
 
-<!-- include: sdks/kotlin/samples/reference/src/main/kotlin/com/thinkmorestupidless/ankka/kotlin/reference/CheckoutRows.kt#workflow-view -->
+<!-- include: sdks/kotlin/samples/reference/src/main/kotlin/ankka/kotlin/reference/CheckoutRows.kt#workflow-view -->
 ```kotlin
 @ComponentId("checkout-rows")
 class CheckoutRows : View<Checkout.CheckoutState, CheckoutRows.CheckoutRow>() {
@@ -989,7 +989,7 @@ private def rows = testKit.service.viewClient.forView(CartRows)
 
 /// tab | Java
 
-<!-- include: modules/testkit-java/src/test/java/com/thinkmorestupidless/ankka/javasdk/testkit/docs/CartRoutes.java#view-client -->
+<!-- include: modules/testkit-java/src/test/java/ankka/javasdk/testkit/docs/CartRoutes.java#view-client -->
 ```java
 @Get("/checkouts")
 public List<CheckoutRows.Row> checkouts() {
@@ -1062,7 +1062,7 @@ The view client is `testKit.service.viewClient` in a test, `clients.viewClient` 
 Each has an `…Async` variant returning a `Future`, for fanning several queries out at once.
 
 Conditions are built with the `sql"…"` interpolator and a few helpers that reach into the row's JSON, all
-from `com.thinkmorestupidless.ankka.runtime.SqlSyntax`:
+from `ankka.runtime.SqlSyntax`:
 
 <!-- languages: scala, kotlin, go; conditions written at the call with `sql"…"` are the Scala view client's; a Java, Python, TypeScript or Rust client reads a view by key, whole, or through a query declared on the view -->
 /// tab | Scala
@@ -1226,7 +1226,7 @@ val everyRow = rows.all()   // every row, up to 1000
 
 /// tab | Java
 
-<!-- include: modules/testkit-java/src/test/java/com/thinkmorestupidless/ankka/javasdk/testkit/docs/ViewCalls.java#get-and-all -->
+<!-- include: modules/testkit-java/src/test/java/ankka/javasdk/testkit/docs/ViewCalls.java#get-and-all -->
 ```java
 public static Optional<CartRows.Row> row(ViewClient views, String cartId) {
   return views.forView(CartRows.class).get(cartId); // one row, or empty
@@ -1325,7 +1325,7 @@ never part of the statement's text, so nothing a caller gives can change what th
 
 Declare a query as a `val` of the view's companion, naming the view's table with `table`:
 
-<!-- include: modules/testkit/src/test/scala/com/thinkmorestupidless/ankka/testkit/views/ViewsKit.scala#declared-recursive-query -->
+<!-- include: modules/testkit/src/test/scala/ankka/testkit/views/ViewsKit.scala#declared-recursive-query -->
 ```scala
 /** Every row under the row `row`, to any depth. */
 val under = query("under")(s"""
@@ -1350,7 +1350,7 @@ val first = clients.viewClient.forView(Nodes).ask(Nodes.under, 100, "row" -> nod
 
 Declare a query as a `public static final ViewQuery` field of the view, naming the view's table with `ViewQuery.tableOf`:
 
-<!-- include: modules/sdk-java/src/test/java/com/thinkmorestupidless/ankka/javasdk/reference/TreeRows.java#declared-recursive-query -->
+<!-- include: modules/sdk-java/src/test/java/ankka/javasdk/reference/TreeRows.java#declared-recursive-query -->
 ```java
 /** Every row under the row {@code row}, to any depth, by key: the same in every language. */
 public static final ViewQuery UNDER =
@@ -1370,7 +1370,7 @@ public static final ViewQuery UNDER =
 
 Ask it through the view client, with each value it takes by name:
 
-<!-- include: modules/sdk-java/src/test/java/com/thinkmorestupidless/ankka/javasdk/reference/TreeEndpoint.java#declared-recursive-query -->
+<!-- include: modules/sdk-java/src/test/java/ankka/javasdk/reference/TreeEndpoint.java#declared-recursive-query -->
 ```java
 @Get("/tree/{nodeId}/below")
 public List<String> below(String nodeId) {
@@ -1386,7 +1386,7 @@ public List<String> below(String nodeId) {
 
 Declare a query as a `ViewQuery` in the view's companion object, naming the view's table with `ViewQuery.tableOf`:
 
-<!-- include: sdks/kotlin/samples/reference/src/main/kotlin/com/thinkmorestupidless/ankka/kotlin/reference/Tree.kt#declared-recursive-query -->
+<!-- include: sdks/kotlin/samples/reference/src/main/kotlin/ankka/kotlin/reference/Tree.kt#declared-recursive-query -->
 ```kotlin
 /** Every row under the row `row`, to any depth, by key: the same in every language. */
 val UNDER: ViewQuery =
@@ -1405,7 +1405,7 @@ val UNDER: ViewQuery =
 
 Ask it through the view client, with each value it takes by name:
 
-<!-- include: sdks/kotlin/samples/reference/src/main/kotlin/com/thinkmorestupidless/ankka/kotlin/reference/TreeEndpoint.kt#declared-recursive-query -->
+<!-- include: sdks/kotlin/samples/reference/src/main/kotlin/ankka/kotlin/reference/TreeEndpoint.kt#declared-recursive-query -->
 ```kotlin
 @Get("/tree/{nodeId}/below")
 fun below(nodeId: String): List<String> =
@@ -1598,7 +1598,7 @@ val everyCart = rows.allStream().runWith(Sink.seq)
 
 `askStream(query, values)` answers a `Flow.Publisher` of the rows, which an `@Sse` route serves as it is:
 
-<!-- include: modules/sdk-java/src/test/java/com/thinkmorestupidless/ankka/javasdk/reference/TreeEndpoint.java#stream -->
+<!-- include: modules/sdk-java/src/test/java/ankka/javasdk/reference/TreeEndpoint.java#stream -->
 ```java
 // Every row's key, as the database yields the rows: one event each, then the end.
 @Sse("/tree/streamed")
@@ -1614,7 +1614,7 @@ public Flow.Publisher<SseEvent> streamed() {
 
 `askFlow(query, values)` answers a cold `Flow` of the rows; `asPublisher()` hands it to an `@Sse` route:
 
-<!-- include: sdks/kotlin/samples/reference/src/main/kotlin/com/thinkmorestupidless/ankka/kotlin/reference/TreeEndpoint.kt#stream -->
+<!-- include: sdks/kotlin/samples/reference/src/main/kotlin/ankka/kotlin/reference/TreeEndpoint.kt#stream -->
 ```kotlin
 // Every row's key, as the database yields the rows: one event each, then the end.
 @Sse("/tree/streamed")
@@ -1716,7 +1716,7 @@ val openCarts = query("open-carts")(
 
 /// tab | Java
 
-<!-- include: modules/sdk-java/src/test/java/com/thinkmorestupidless/ankka/javasdk/reference/TreeRows.java#watched-query -->
+<!-- include: modules/sdk-java/src/test/java/ankka/javasdk/reference/TreeRows.java#watched-query -->
 ```java
 /** Every row, by key, watchable: the same statement in every language. */
 public static final ViewQuery ALL_ROWS =
@@ -1728,7 +1728,7 @@ public static final ViewQuery ALL_ROWS =
 
 /// tab | Kotlin
 
-<!-- include: sdks/kotlin/samples/reference/src/main/kotlin/com/thinkmorestupidless/ankka/kotlin/reference/Tree.kt#watched-query -->
+<!-- include: sdks/kotlin/samples/reference/src/main/kotlin/ankka/kotlin/reference/Tree.kt#watched-query -->
 ```kotlin
 /** Every row, by key, watchable: the same statement in every language. */
 val ALL_ROWS: ViewQuery = ViewQuery.declare("all-rows", "SELECT row_key, payload FROM $TABLE ORDER BY row_key").watched()
@@ -1773,7 +1773,7 @@ declaration. Each answers a `Source[WatchEvent[Row], NotUsed]`:
 | `WatchEvent.Removed(key)` | The row under `key`, given earlier, no longer matches or was deleted. |
 
 An HTTP endpoint serves a watch as server-sent events with `asSse` (from
-`com.thinkmorestupidless.ankka.http`), which names each event `row`, `caught-up` or `removed`, its data the
+`ankka.http`), which names each event `row`, `caught-up` or `removed`, its data the
 key and the row as JSON:
 
 <!-- languages: scala, java, kotlin, python, typescript, go; a module reads a view whole: it cannot ask a query as a stream or watch one -->
@@ -1790,7 +1790,7 @@ sseEvents("/")(() => views.forView(CartRows).watch(CartRows.openCarts).asSse)
 
 `watch(query, values)` and `watchRow(key)` answer a `ViewWatch`, whose `asSse()` an `@Sse` route returns:
 
-<!-- include: modules/sdk-java/src/test/java/com/thinkmorestupidless/ankka/javasdk/reference/TreeEndpoint.java#watch -->
+<!-- include: modules/sdk-java/src/test/java/ankka/javasdk/reference/TreeEndpoint.java#watch -->
 ```java
 // The rows now, `caught-up`, then each row as it is written, as named events.
 @Sse("/tree/watched")
@@ -1805,7 +1805,7 @@ public Flow.Publisher<SseEvent> watched() {
 
 The Java SDK's `ViewWatch`, served by an `@Sse` route through `asSse()`:
 
-<!-- include: sdks/kotlin/samples/reference/src/main/kotlin/com/thinkmorestupidless/ankka/kotlin/reference/TreeEndpoint.kt#watch -->
+<!-- include: sdks/kotlin/samples/reference/src/main/kotlin/ankka/kotlin/reference/TreeEndpoint.kt#watch -->
 ```kotlin
 // The rows now, `caught-up`, then each row as it is written, as named events.
 @Sse("/tree/watched")
@@ -1926,7 +1926,7 @@ right's handler finds every row holding it by asking the view's own declared que
 
 /// tab | Scala
 
-<!-- include: sidecar/src/test/scala/com/thinkmorestupidless/ankka/sidecar/conformance/ConformanceReference.scala#keyed-view -->
+<!-- include: sidecar/src/test/scala/ankka/sidecar/conformance/ConformanceReference.scala#keyed-view -->
 ```scala
 /** A row the left writes under the key it names, holding a right entity's id. */
 final case class JoinedRow(key: String, holding: String, notes: Vector[String])
@@ -1963,7 +1963,7 @@ object JoinedRows
 
 /// tab | Java
 
-<!-- include: modules/sdk-java/src/test/java/com/thinkmorestupidless/ankka/javasdk/reference/JoinedRows.java#keyed-view -->
+<!-- include: modules/sdk-java/src/test/java/ankka/javasdk/reference/JoinedRows.java#keyed-view -->
 ```java
 @ComponentId("joined-rows")
 public class JoinedRows extends KeyedView<JoinedRows.JoinedRow> {
@@ -2011,7 +2011,7 @@ public class JoinedRows extends KeyedView<JoinedRows.JoinedRow> {
 
 /// tab | Kotlin
 
-<!-- include: sdks/kotlin/samples/reference/src/main/kotlin/com/thinkmorestupidless/ankka/kotlin/reference/Joined.kt#keyed-view -->
+<!-- include: sdks/kotlin/samples/reference/src/main/kotlin/ankka/kotlin/reference/Joined.kt#keyed-view -->
 ```kotlin
 @ComponentId("joined-rows")
 class JoinedRows : KeyedView<JoinedRows.JoinedRow>() {
@@ -2217,7 +2217,7 @@ answer `ankka.UpdateRowAt`, `ankka.DeleteRowAt` and `ankka.AllRows`:
 
 /// tab | Scala
 
-<!-- include: sidecar/src/test/scala/com/thinkmorestupidless/ankka/sidecar/conformance/ConformanceReference.scala#keyed-view -->
+<!-- include: sidecar/src/test/scala/ankka/sidecar/conformance/ConformanceReference.scala#keyed-view -->
 ```scala
 /** A row the left writes under the key it names, holding a right entity's id. */
 final case class JoinedRow(key: String, holding: String, notes: Vector[String])
@@ -2254,7 +2254,7 @@ object JoinedRows
 
 /// tab | Java
 
-<!-- include: modules/sdk-java/src/test/java/com/thinkmorestupidless/ankka/javasdk/reference/JoinedRows.java#keyed-view -->
+<!-- include: modules/sdk-java/src/test/java/ankka/javasdk/reference/JoinedRows.java#keyed-view -->
 ```java
 @ComponentId("joined-rows")
 public class JoinedRows extends KeyedView<JoinedRows.JoinedRow> {
@@ -2302,7 +2302,7 @@ public class JoinedRows extends KeyedView<JoinedRows.JoinedRow> {
 
 /// tab | Kotlin
 
-<!-- include: sdks/kotlin/samples/reference/src/main/kotlin/com/thinkmorestupidless/ankka/kotlin/reference/Joined.kt#keyed-view -->
+<!-- include: sdks/kotlin/samples/reference/src/main/kotlin/ankka/kotlin/reference/Joined.kt#keyed-view -->
 ```kotlin
 @ComponentId("joined-rows")
 class JoinedRows : KeyedView<JoinedRows.JoinedRow>() {
@@ -2529,7 +2529,7 @@ never rebuilt.
 
 /// tab | Scala
 
-<!-- include: modules/testkit/src/test/scala/com/thinkmorestupidless/ankka/testkit/views/EntityViewVersionSuite.scala#version -->
+<!-- include: modules/testkit/src/test/scala/ankka/testkit/views/EntityViewVersionSuite.scala#version -->
 ```scala
 object Rebuilt
     extends KeyedView.Companion[RebuiltView, VersionRow](
@@ -2546,17 +2546,17 @@ object Rebuilt
 
 /// tab | Java
 
-<!-- include: modules/testkit-java/src/test/java/com/thinkmorestupidless/ankka/javasdk/testkit/kinds/CartRows.java -->
+<!-- include: modules/testkit-java/src/test/java/ankka/javasdk/testkit/kinds/CartRows.java -->
 ```java
-package com.thinkmorestupidless.ankka.javasdk.testkit.kinds;
+package ankka.javasdk.testkit.kinds;
 
-import com.thinkmorestupidless.ankka.javasdk.annotations.ComponentId;
-import com.thinkmorestupidless.ankka.javasdk.cart.CartEvent;
-import com.thinkmorestupidless.ankka.javasdk.cart.ShoppingCart;
-import com.thinkmorestupidless.ankka.javasdk.client.ViewQuery;
-import com.thinkmorestupidless.ankka.javasdk.component.ChangeSource;
-import com.thinkmorestupidless.ankka.javasdk.component.View;
-import com.thinkmorestupidless.ankka.javasdk.effect.ViewEffect;
+import ankka.javasdk.annotations.ComponentId;
+import ankka.javasdk.cart.CartEvent;
+import ankka.javasdk.cart.ShoppingCart;
+import ankka.javasdk.client.ViewQuery;
+import ankka.javasdk.component.ChangeSource;
+import ankka.javasdk.component.View;
+import ankka.javasdk.effect.ViewEffect;
 import java.util.OptionalInt;
 
 /** One row per cart from the cart's events, at version 2. */
@@ -2603,7 +2603,7 @@ public class CartRows extends View<CartEvent, CartRows.Row> {
 
 /// tab | Kotlin
 
-<!-- include: sdks/kotlin/samples/reference/src/main/kotlin/com/thinkmorestupidless/ankka/kotlin/reference/Topics.kt#version -->
+<!-- include: sdks/kotlin/samples/reference/src/main/kotlin/ankka/kotlin/reference/Topics.kt#version -->
 ```kotlin
 // Raised from 1 once: every reference declares 2, which names the group it reads under.
 override fun version(): OptionalInt = OptionalInt.of(2)
@@ -2702,7 +2702,7 @@ compared by equality with a value the caller gives, which the runtime answers fr
 <!-- languages: scala; lookup fields are declared in the Scala SDK only -->
 /// tab | Scala
 
-<!-- include: modules/testkit/src/test/scala/com/thinkmorestupidless/ankka/testkit/LookupTokenSuite.scala#lookup -->
+<!-- include: modules/testkit/src/test/scala/ankka/testkit/LookupTokenSuite.scala#lookup -->
 ```scala
 lookup(_.email)
 val byEmail =
@@ -2760,7 +2760,7 @@ test("an added item writes the cart's row, and a deletion removes it") {
 
 /// tab | Java
 
-<!-- include: modules/testkit-java/src/test/java/com/thinkmorestupidless/ankka/javasdk/testkit/docs/ViewKits.java#view-test -->
+<!-- include: modules/testkit-java/src/test/java/ankka/javasdk/testkit/docs/ViewKits.java#view-test -->
 ```java
 /** One change to a view's handler, and the row it wrote, with no runtime. */
 public static Optional<CartRows.Row> cartRow() {
@@ -2879,7 +2879,7 @@ test, naming the query. Building the kit checks the view's declared statements a
 
 /// tab | Scala
 
-<!-- include: sidecar/src/test/scala/com/thinkmorestupidless/ankka/sidecar/conformance/JoinedRowsSuite.scala#keyed-view-test -->
+<!-- include: sidecar/src/test/scala/ankka/sidecar/conformance/JoinedRowsSuite.scala#keyed-view-test -->
 ```scala
 test("the right's change notes every row holding it, found by the view's own query") {
   val kit = KeyedViewTestKit(JoinedRows)
@@ -2901,7 +2901,7 @@ test("the right's change notes every row holding it, found by the view's own que
 
 /// tab | Java
 
-<!-- include: modules/testkit-java/src/test/java/com/thinkmorestupidless/ankka/javasdk/testkit/docs/ViewKits.java#keyed-view-test -->
+<!-- include: modules/testkit-java/src/test/java/ankka/javasdk/testkit/docs/ViewKits.java#keyed-view-test -->
 ```java
 /** The right's change notes every row holding it, found by the view's own query. */
 public static KeyedViewTestKit<JoinedRows.JoinedRow> rightNotesEveryRow() {
@@ -3069,7 +3069,7 @@ testKit = AnkkaTestKit.start(
 
 /// tab | Java
 
-<!-- include: modules/testkit-java/src/test/java/com/thinkmorestupidless/ankka/javasdk/testkit/docs/ViewKits.java#service-kit -->
+<!-- include: modules/testkit-java/src/test/java/ankka/javasdk/testkit/docs/ViewKits.java#service-kit -->
 ```java
 /** The whole service, with its view projected into a real database. */
 public static AnkkaTestKit cartService() {

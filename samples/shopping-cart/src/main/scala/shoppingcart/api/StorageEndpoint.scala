@@ -1,9 +1,9 @@
 package shoppingcart.api
 
 import com.github.plokhotnyuk.jsoniter_scala.core.JsonValueCodec
-import com.thinkmorestupidless.ankka.core.{Codecs, Done}
-import com.thinkmorestupidless.ankka.http.*
-import com.thinkmorestupidless.ankka.sdk.{Bucket, ObjectRules, ObjectStorage, SignedAccess}
+import ankka.core.{Codecs, Done}
+import ankka.http.*
+import ankka.sdk.{Bucket, ObjectRules, ObjectStorage, SignedAccess}
 
 import java.nio.charset.StandardCharsets.UTF_8
 import scala.concurrent.duration.*

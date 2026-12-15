@@ -87,7 +87,7 @@ it, and that a `Project` snapshot written before this feature decodes with no se
 ## The cluster
 
 - The Secret is in the project's namespace, type `Opaque`, labelled
-  `app.kubernetes.io/managed-by: ankka` and `ankka.thinkmorestupidless.com/project-secret: "true"`.
+  `app.kubernetes.io/managed-by: ankka` and `ankka.cloud/project-secret: "true"`.
 - Written by a merge patch, then by a create when the patch answers `404`. Never read. Never
   deleted: a secret with no entry stays, empty.
 - A Secret left with no entry takes a new one by the same merge patch, and is then listed again.

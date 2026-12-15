@@ -59,7 +59,7 @@ impl Agent for Triage {
 }
 ```
 
-`ModelProviders` is in `com.thinkmorestupidless.ankka.agent.providers`. The name is yours: logs, failures and the session's model usage say `local`. Nothing is detected: the
+`ModelProviders` is in `ankka.agent.providers`. The name is yours: logs, failures and the session's model usage say `local`. Nothing is detected: the
 provider exists because it was built, and a server that is not running fails the first call
 `Unavailable`, naming `local`.
 

@@ -6,8 +6,8 @@ import (
 	"slices"
 	"time"
 
-	ankka "github.com/thinkmorestupidless/ankka-go"
-	"github.com/thinkmorestupidless/ankka-go/examples/shopping-cart/cart"
+	ankka "github.com/ankka-cloud/ankka-go"
+	"github.com/ankka-cloud/ankka-go/examples/shopping-cart/cart"
 )
 
 // ── profile: a key value entity ──

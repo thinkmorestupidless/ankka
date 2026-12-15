@@ -13,7 +13,7 @@ Several agents work on one task by being called from a workflow, each step consu
 them, with every agent addressed by the same session id so they share one conversation. This page shows
 three ways to coordinate them — sequential, parallel and dynamic — using the multi-agent planner sample,
 which uses all three in one workflow. The whole sample is in
-[samples/multi-agent-planner](https://github.com/thinkmorestupidless/ankka/tree/main/samples/multi-agent-planner).
+[samples/multi-agent-planner](https://github.com/ankka-cloud/ankka/tree/main/samples/multi-agent-planner).
 
 ## A workflow, or an autonomous agent
 
@@ -80,7 +80,7 @@ def selectSpecialistsStep(destination: String): StepEffect =
 
 /// tab | Java
 
-<!-- include: modules/testkit-java/src/test/java/com/thinkmorestupidless/ankka/javasdk/testkit/docs/PlannerWorkflow.java#select -->
+<!-- include: modules/testkit-java/src/test/java/ankka/javasdk/testkit/docs/PlannerWorkflow.java#select -->
 ```java
 /** Asks the selector which specialists this request needs. */
 @Step("select")
@@ -112,7 +112,7 @@ public StepEffect selectSpecialists(String destination) {
 
 /// tab | Kotlin
 
-<!-- include: sdks/kotlin/ankka-kotlin-agent/src/test/kotlin/com/thinkmorestupidless/ankka/kotlin/agent/samples/planner/PlannerWorkflow.kt#select -->
+<!-- include: sdks/kotlin/ankka-kotlin-agent/src/test/kotlin/ankka/kotlin/agent/samples/planner/PlannerWorkflow.kt#select -->
 ```kotlin
 /** Asks the selector which specialists this request needs. */
 @Step("select-specialists")
@@ -278,7 +278,7 @@ override def settings: WorkflowSettings =
 
 /// tab | Java
 
-<!-- include: modules/testkit-java/src/test/java/com/thinkmorestupidless/ankka/javasdk/testkit/docs/PlannerWorkflow.java#settings -->
+<!-- include: modules/testkit-java/src/test/java/ankka/javasdk/testkit/docs/PlannerWorkflow.java#settings -->
 ```java
 @Override
 protected WorkflowSettings settings() {
@@ -295,7 +295,7 @@ protected WorkflowSettings settings() {
 
 /// tab | Kotlin
 
-<!-- include: sdks/kotlin/ankka-kotlin-agent/src/test/kotlin/com/thinkmorestupidless/ankka/kotlin/agent/samples/planner/PlannerWorkflow.kt#settings -->
+<!-- include: sdks/kotlin/ankka-kotlin-agent/src/test/kotlin/ankka/kotlin/agent/samples/planner/PlannerWorkflow.kt#settings -->
 ```kotlin
 override fun settings(): WorkflowSettings =
     WorkflowSettings.builder()
@@ -417,7 +417,7 @@ def consultSpecialistsStep: StepEffect =
 
 /// tab | Java
 
-<!-- include: modules/testkit-java/src/test/java/com/thinkmorestupidless/ankka/javasdk/testkit/docs/PlannerWorkflow.java#parallel -->
+<!-- include: modules/testkit-java/src/test/java/ankka/javasdk/testkit/docs/PlannerWorkflow.java#parallel -->
 ```java
 /**
  * Consults every chosen specialist at once.
@@ -480,7 +480,7 @@ public StepEffect consultSpecialists() {
 
 /// tab | Kotlin
 
-<!-- include: sdks/kotlin/ankka-kotlin-agent/src/test/kotlin/com/thinkmorestupidless/ankka/kotlin/agent/samples/planner/PlannerWorkflow.kt#parallel -->
+<!-- include: sdks/kotlin/ankka-kotlin-agent/src/test/kotlin/ankka/kotlin/agent/samples/planner/PlannerWorkflow.kt#parallel -->
 ```kotlin
 /**
  * Consults every chosen specialist at once.
@@ -719,7 +719,7 @@ object SelectorAgent extends Agent.Companion[SelectorAgent](ComponentId("selecto
 
 /// tab | Java
 
-<!-- include: modules/testkit-java/src/test/java/com/thinkmorestupidless/ankka/javasdk/testkit/docs/SelectorAgent.java#selector -->
+<!-- include: modules/testkit-java/src/test/java/ankka/javasdk/testkit/docs/SelectorAgent.java#selector -->
 ```java
 /** Routes a planning request to the specialists it needs. */
 @ComponentId("selector-agent")
@@ -749,7 +749,7 @@ public class SelectorAgent extends Agent {
 
 /// tab | Kotlin
 
-<!-- include: sdks/kotlin/ankka-kotlin-agent/src/test/kotlin/com/thinkmorestupidless/ankka/kotlin/agent/samples/planner/Specialists.kt#selector -->
+<!-- include: sdks/kotlin/ankka-kotlin-agent/src/test/kotlin/ankka/kotlin/agent/samples/planner/Specialists.kt#selector -->
 ```kotlin
 @ComponentId("selector-agent")
 class SelectorAgent : Agent() {
@@ -929,7 +929,7 @@ private val session = SessionId(context.workflowId)
 
 /// tab | Java
 
-<!-- include: modules/testkit-java/src/test/java/com/thinkmorestupidless/ankka/javasdk/testkit/docs/PlannerWorkflow.java#session -->
+<!-- include: modules/testkit-java/src/test/java/ankka/javasdk/testkit/docs/PlannerWorkflow.java#session -->
 ```java
 /** Every agent in a plan is addressed with the same session id: the workflow's own id. */
 private AgentRef agents() {
@@ -941,7 +941,7 @@ private AgentRef agents() {
 
 /// tab | Kotlin
 
-<!-- include: sdks/kotlin/ankka-kotlin-agent/src/test/kotlin/com/thinkmorestupidless/ankka/kotlin/agent/samples/planner/PlannerWorkflow.kt#session -->
+<!-- include: sdks/kotlin/ankka-kotlin-agent/src/test/kotlin/ankka/kotlin/agent/samples/planner/PlannerWorkflow.kt#session -->
 ```kotlin
 /** Every agent in a plan is addressed with the same session id: the workflow's own id. */
 private val session: String
@@ -1037,7 +1037,7 @@ final class SummaryAgent extends Agent:
 
 /// tab | Java
 
-<!-- include: modules/testkit-java/src/test/java/com/thinkmorestupidless/ankka/javasdk/testkit/docs/SummaryAgent.java#summary -->
+<!-- include: modules/testkit-java/src/test/java/ankka/javasdk/testkit/docs/SummaryAgent.java#summary -->
 ```java
 /** Combines what the specialists said, reading it back from the session they all wrote to. */
 @ComponentId("summary-agent")
@@ -1154,7 +1154,7 @@ def summariseStep: StepEffect =
 
 /// tab | Java
 
-<!-- include: modules/testkit-java/src/test/java/com/thinkmorestupidless/ankka/javasdk/testkit/docs/PlannerWorkflow.java#summarise -->
+<!-- include: modules/testkit-java/src/test/java/ankka/javasdk/testkit/docs/PlannerWorkflow.java#summarise -->
 ```java
 /** Combines the contributions, reading them back from the shared session. */
 @Step("summarise")
@@ -1179,7 +1179,7 @@ public StepEffect summarise() {
 
 /// tab | Kotlin
 
-<!-- include: sdks/kotlin/ankka-kotlin-agent/src/test/kotlin/com/thinkmorestupidless/ankka/kotlin/agent/samples/planner/PlannerWorkflow.kt#summarise -->
+<!-- include: sdks/kotlin/ankka-kotlin-agent/src/test/kotlin/ankka/kotlin/agent/samples/planner/PlannerWorkflow.kt#summarise -->
 ```kotlin
 /** Combines the contributions, reading them back from the shared session. */
 @Step("summarise")
@@ -1300,7 +1300,7 @@ final class ActivityAgent extends Agent:
 
 /// tab | Java
 
-<!-- include: modules/testkit-java/src/test/java/com/thinkmorestupidless/ankka/javasdk/testkit/docs/ActivityAgent.java#activity -->
+<!-- include: modules/testkit-java/src/test/java/ankka/javasdk/testkit/docs/ActivityAgent.java#activity -->
 ```java
 /** Suggests activities for a destination, reading the traveller's preferences itself. */
 @ComponentId("activity-agent")
@@ -1333,7 +1333,7 @@ public class ActivityAgent extends Agent {
 
 /// tab | Kotlin
 
-<!-- include: sdks/kotlin/ankka-kotlin-agent/src/test/kotlin/com/thinkmorestupidless/ankka/kotlin/agent/samples/planner/Specialists.kt#activity -->
+<!-- include: sdks/kotlin/ankka-kotlin-agent/src/test/kotlin/ankka/kotlin/agent/samples/planner/Specialists.kt#activity -->
 ```kotlin
 @ComponentId("activity-agent")
 class ActivityAgent : Agent() {
@@ -1536,7 +1536,7 @@ def selectSpecialistsStep(destination: String): StepEffect =
 
 /// tab | Java
 
-<!-- include: modules/testkit-java/src/test/java/com/thinkmorestupidless/ankka/javasdk/testkit/docs/PlannerWorkflow.java#select -->
+<!-- include: modules/testkit-java/src/test/java/ankka/javasdk/testkit/docs/PlannerWorkflow.java#select -->
 ```java
 /** Asks the selector which specialists this request needs. */
 @Step("select")
@@ -1568,7 +1568,7 @@ public StepEffect selectSpecialists(String destination) {
 
 /// tab | Kotlin
 
-<!-- include: sdks/kotlin/ankka-kotlin-agent/src/test/kotlin/com/thinkmorestupidless/ankka/kotlin/agent/samples/planner/PlannerWorkflow.kt#select -->
+<!-- include: sdks/kotlin/ankka-kotlin-agent/src/test/kotlin/ankka/kotlin/agent/samples/planner/PlannerWorkflow.kt#select -->
 ```kotlin
 /** Asks the selector which specialists this request needs. */
 @Step("select-specialists")
@@ -1744,7 +1744,7 @@ get("/{planId}/lifecycle") { (planId: String) =>
 
 /// tab | Java
 
-<!-- include: modules/testkit-java/src/test/java/com/thinkmorestupidless/ankka/javasdk/testkit/docs/PlannerCalls.java#observe -->
+<!-- include: modules/testkit-java/src/test/java/ankka/javasdk/testkit/docs/PlannerCalls.java#observe -->
 ```java
 /** The domain state: what the workflow itself keeps. */
 public static PlannerWorkflow.Plan plan(ComponentClient client, String planId) {
@@ -1761,7 +1761,7 @@ public static WorkflowLifecycle lifecycle(ComponentClient client, String planId)
 
 /// tab | Kotlin
 
-<!-- include: sdks/kotlin/ankka-kotlin-agent/src/test/kotlin/com/thinkmorestupidless/ankka/kotlin/agent/samples/planner/PlannerTest.kt#observe -->
+<!-- include: sdks/kotlin/ankka-kotlin-agent/src/test/kotlin/ankka/kotlin/agent/samples/planner/PlannerTest.kt#observe -->
 ```kotlin
 @Test
 fun `a plan's own state and the engine's lifecycle are read apart`() {
@@ -1873,7 +1873,7 @@ private def scriptPlan(specialists: List[String], summary: String): Unit =
 
 /// tab | Java
 
-<!-- include: modules/testkit-java/src/test/java/com/thinkmorestupidless/ankka/javasdk/testkit/docs/PlannerChecks.java#script -->
+<!-- include: modules/testkit-java/src/test/java/ankka/javasdk/testkit/docs/PlannerChecks.java#script -->
 ```java
 /** Scripts the selector's structured reply plus one answer per specialist, and the summary. */
 static void scriptPlan(
@@ -1902,7 +1902,7 @@ static void scriptPlan(
 
 /// tab | Kotlin
 
-<!-- include: sdks/kotlin/ankka-kotlin-agent/src/test/kotlin/com/thinkmorestupidless/ankka/kotlin/agent/samples/planner/PlannerTest.kt#script -->
+<!-- include: sdks/kotlin/ankka-kotlin-agent/src/test/kotlin/ankka/kotlin/agent/samples/planner/PlannerTest.kt#script -->
 ```kotlin
 /** Scripts the selector's structured reply plus one answer per specialist. */
 private fun scriptPlan(specialists: List<String>, summary: String) {
@@ -2107,7 +2107,7 @@ test("the selector decides which specialists run, and only those run") {
 
 /// tab | Java
 
-<!-- include: modules/testkit-java/src/test/java/com/thinkmorestupidless/ankka/javasdk/testkit/docs/PlannerChecks.java#assert -->
+<!-- include: modules/testkit-java/src/test/java/ankka/javasdk/testkit/docs/PlannerChecks.java#assert -->
 ```java
 /** The selector decides which specialists run, and only those run. */
 static PlannerWorkflow.Plan selectorDecides(AnkkaTestKit kit, TestModelProvider model) {
@@ -2138,7 +2138,7 @@ static PlannerWorkflow.Plan selectorDecides(AnkkaTestKit kit, TestModelProvider 
 
 /// tab | Kotlin
 
-<!-- include: sdks/kotlin/ankka-kotlin-agent/src/test/kotlin/com/thinkmorestupidless/ankka/kotlin/agent/samples/planner/PlannerTest.kt#assert -->
+<!-- include: sdks/kotlin/ankka-kotlin-agent/src/test/kotlin/ankka/kotlin/agent/samples/planner/PlannerTest.kt#assert -->
 ```kotlin
 @Test
 fun `the selector decides which specialists run, and only those run`() {
@@ -2253,7 +2253,7 @@ val _ = completedPlan("p-twice")
 
 /// tab | Java
 
-<!-- include: modules/testkit-java/src/test/java/com/thinkmorestupidless/ankka/javasdk/testkit/docs/PlannerChecks.java#drain -->
+<!-- include: modules/testkit-java/src/test/java/ankka/javasdk/testkit/docs/PlannerChecks.java#drain -->
 ```java
 // Let the first plan finish before the test ends. A workflow left mid-flight keeps
 // consuming the shared scripted model, which would starve the next test.
@@ -2264,7 +2264,7 @@ completedPlan(kit, "p-twice");
 
 /// tab | Kotlin
 
-<!-- include: sdks/kotlin/ankka-kotlin-agent/src/test/kotlin/com/thinkmorestupidless/ankka/kotlin/agent/samples/planner/PlannerTest.kt#drain -->
+<!-- include: sdks/kotlin/ankka-kotlin-agent/src/test/kotlin/ankka/kotlin/agent/samples/planner/PlannerTest.kt#drain -->
 ```kotlin
 // Let the first plan finish before the test ends. A workflow left mid-flight keeps
 // consuming the shared scripted model, which would starve the next test.

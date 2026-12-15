@@ -52,7 +52,7 @@ Replacements: `baseDomain` → `HTTPRoute/ankka-console` `spec.hostnames.0` (del
 
 The cloud overlay additionally: `$patch: delete` on `ankka-console-secrets`; a patch setting the
 realm client's `secret` to `SET` and its `redirectUris` to `["https://CONSOLE_AUTHORITY/*"]` (no
-`localhost`); `images:` entry `ankka-console` → `ghcr.io/thinkmorestupidless/ankka-console:0.0.0 # SET`.
+`localhost`); `images:` entry `ankka-console` → `ghcr.io/ankka-cloud/ankka-console:0.0.0 # SET`.
 
 ## The realm client (`realm-import.json`)
 

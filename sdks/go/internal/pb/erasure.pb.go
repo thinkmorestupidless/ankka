@@ -171,8 +171,8 @@ const file_ankka_protocol_v1_erasure_proto_rawDesc = "" +
 	"\x05error\x18\x03 \x01(\v2\x18.ankka.protocol.v1.ErrorH\x00R\x05error\x88\x01\x01B\b\n" +
 	"\x06_error2T\n" +
 	"\aErasure\x12I\n" +
-	"\x06Invoke\x12\x1e.ankka.protocol.v1.ErasureCall\x1a\x1f.ankka.protocol.v1.ErasureReplyB\xc0\x01\n" +
-	"\x15com.ankka.protocol.v1B\fErasureProtoP\x01Z3github.com/thinkmorestupidless/ankka-go/internal/pb\xa2\x02\x03APX\xaa\x02\x11Ankka.Protocol.V1\xca\x02\x11Ankka\\Protocol\\V1\xe2\x02\x1dAnkka\\Protocol\\V1\\GPBMetadata\xea\x02\x13Ankka::Protocol::V1b\x06proto3"
+	"\x06Invoke\x12\x1e.ankka.protocol.v1.ErasureCall\x1a\x1f.ankka.protocol.v1.ErasureReplyB\xb8\x01\n" +
+	"\x15com.ankka.protocol.v1B\fErasureProtoP\x01Z+github.com/ankka-cloud/ankka-go/internal/pb\xa2\x02\x03APX\xaa\x02\x11Ankka.Protocol.V1\xca\x02\x11Ankka\\Protocol\\V1\xe2\x02\x1dAnkka\\Protocol\\V1\\GPBMetadata\xea\x02\x13Ankka::Protocol::V1b\x06proto3"
 
 var (
 	file_ankka_protocol_v1_erasure_proto_rawDescOnce sync.Once

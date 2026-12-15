@@ -16,7 +16,7 @@ function withEnv(value: string | undefined, run: () => void): void {
 }
 
 test("a released SDK uses the sidecar published with it", () => {
-  withEnv(undefined, () => assert.equal(sidecarImage("0.7.0"), "ghcr.io/thinkmorestupidless/ankka-sidecar:0.7.0"))
+  withEnv(undefined, () => assert.equal(sidecarImage("0.7.0"), "ghcr.io/ankka-cloud/ankka-sidecar:0.7.0"))
 })
 
 test("an unreleased SDK uses the sidecar built from the same checkout", () => {

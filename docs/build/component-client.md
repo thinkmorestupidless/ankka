@@ -37,7 +37,7 @@ cart.call(ShoppingCartEntity.getCart).invoke()                            // Sho
 
 /// tab | Java
 
-<!-- include: modules/testkit-java/src/test/java/com/thinkmorestupidless/ankka/javasdk/testkit/docs/CartCalls.java#addressing -->
+<!-- include: modules/testkit-java/src/test/java/ankka/javasdk/testkit/docs/CartCalls.java#addressing -->
 ```java
 public static CartState addAndRead(ComponentClient client) {
   var cart = client.forEventSourcedEntity("cart-1");
@@ -169,7 +169,7 @@ component by its id and the handler by its wire name, and every call is awaited.
 | an event sourced entity instance | `forEventSourcedEntity(entityId)`; `replication(companion)` for how a replicated copy stands | `for_event_sourced_entity(component_id, entity_id)`; `replication()` for how a replicated copy stands | `of(Entity, entityId)`; `replication()` for how a replicated copy stands |
 | a key value entity instance | `forKeyValueEntity(entityId)` | `for_key_value_entity(component_id, entity_id)` | `of(Entity, entityId)` |
 | a workflow instance | `forWorkflow(workflowId)`; `lifecycle(companion)` for the engine's state; `awaitEnd(companion, timeout)` and `call(command).thenAwaitEnd(timeout)` to wait for its end | `for_workflow(component_id, workflow_id)`; `lifecycle()` for the engine's state; `await_end(timeout, reply=…)` and `call(name).then_await_end(timeout)` | `of(Workflow, workflowId)`; `lifecycle()` for the engine's state; `awaitEnd(timeoutMillis)` and `call(handler).thenAwaitEnd(timeoutMillis)` |
-| an agent session | `forAgent(sessionId)`, with `import com.thinkmorestupidless.ankka.agent.*` | `for_agent(component_id, session_id)` | `of(Agent, sessionId)` |
+| an agent session | `forAgent(sessionId)`, with `import ankka.agent.*` | `for_agent(component_id, session_id)` | `of(Agent, sessionId)` |
 | a view's rows | the view client; see [Views](views.md) | `views.get(view_id, key, Row)`, `views.all(view_id, Row)` | `views.get(viewId, key, Row)`, `views.all(viewId, Row)` |
 | timers | the timer scheduler; see [Timers](timers.md) | `timers.schedule(...)`, `timers.cancel(timer_id)` | `timers.schedule(...)`, `timers.cancel(timerId)` |
 
@@ -221,7 +221,7 @@ val totals = pending.map(ComponentClient.await(_, 10.seconds))
 
 /// tab | Java
 
-<!-- include: modules/testkit-java/src/test/java/com/thinkmorestupidless/ankka/javasdk/testkit/docs/CartCalls.java#fan-out -->
+<!-- include: modules/testkit-java/src/test/java/ankka/javasdk/testkit/docs/CartCalls.java#fan-out -->
 ```java
 public static List<Integer> totals(ComponentClient client, List<String> cartIds) {
   var pending =
@@ -321,7 +321,7 @@ catch case e: CommandError if e.code == ErrorCode.BadRequest => Done
 
 /// tab | Java
 
-<!-- include: modules/testkit-java/src/test/java/com/thinkmorestupidless/ankka/javasdk/testkit/docs/CartCalls.java#refusal -->
+<!-- include: modules/testkit-java/src/test/java/ankka/javasdk/testkit/docs/CartCalls.java#refusal -->
 ```java
 public static int addNothing(ComponentClient client) {
   try {
@@ -476,7 +476,7 @@ val rows = clients.viewClient.forView(CartRows)
 
 /// tab | Java
 
-<!-- include: modules/testkit-java/src/test/java/com/thinkmorestupidless/ankka/javasdk/testkit/docs/CartRoutes.java#view-client -->
+<!-- include: modules/testkit-java/src/test/java/ankka/javasdk/testkit/docs/CartRoutes.java#view-client -->
 ```java
 @Get("/checkouts")
 public List<CheckoutRows.Row> checkouts() {
@@ -585,7 +585,7 @@ postBody("/{cartId}/checkouts") { (cartId: String, mode: String) =>
 
 /// tab | Java
 
-<!-- include: modules/testkit-java/src/test/java/com/thinkmorestupidless/ankka/javasdk/testkit/docs/CartRoutes.java#start-workflow -->
+<!-- include: modules/testkit-java/src/test/java/ankka/javasdk/testkit/docs/CartRoutes.java#start-workflow -->
 ```java
 /** The body is how long the checkout waits for a confirmation, in milliseconds. */
 @Post("/{cartId}/checkouts")

@@ -1,7 +1,7 @@
 package shoppingcart
 
-import com.thinkmorestupidless.ankka.http.{Caller, GrantEntry, GrantTarget, Grants, HttpServer}
-import com.thinkmorestupidless.ankka.testkit.{AnkkaTestKit, EventSourcedTestKit, LogCapturing}
+import ankka.http.{Caller, GrantEntry, GrantTarget, Grants, HttpServer}
+import ankka.testkit.{AnkkaTestKit, EventSourcedTestKit, LogCapturing}
 import shoppingcart.api.WalletEndpoint
 import shoppingcart.application.WalletEntity
 import shoppingcart.domain.Deposit

@@ -1,8 +1,8 @@
 package shoppingcart.javasdk;
 
-import com.thinkmorestupidless.ankka.javasdk.annotations.Describe;
-import com.thinkmorestupidless.ankka.javasdk.http.Acl;
-import com.thinkmorestupidless.ankka.javasdk.mcp.McpEndpoint;
+import ankka.javasdk.annotations.Describe;
+import ankka.javasdk.http.Acl;
+import ankka.javasdk.mcp.McpEndpoint;
 
 // docs:start endpoint
 /**

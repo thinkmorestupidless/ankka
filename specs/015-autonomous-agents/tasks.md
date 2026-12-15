@@ -19,16 +19,16 @@ named suite; Python cases are `pytest` functions in the named file.
   documented)
 
 Paths are repository-relative. Abbreviations: `AG` =
-`modules/agent/src/main/scala/com/thinkmorestupidless/ankka/agent`, `AGT` its test twin, `AUTO` =
+`modules/agent/src/main/scala/ankka/agent`, `AGT` its test twin, `AUTO` =
 `AG/autonomous`, `AUTOT` = `AGT/autonomous` (offline suites that need nothing but `agent`); `TKA` =
-`modules/testkit/src/test/scala/com/thinkmorestupidless/ankka/testkit/autonomous` (every suite that
+`modules/testkit/src/test/scala/ankka/testkit/autonomous` (every suite that
 needs `EventSourcedTestKit`, `TestTransport` or `AnkkaTestKit`, since `testkit` depends on `agent`); `CORE` =
-`modules/core/src/main/scala/com/thinkmorestupidless/ankka/core`; `RT` =
-`modules/runtime/src/main/scala/com/thinkmorestupidless/ankka/runtime`; `TK` =
-`modules/testkit/src/main/scala/com/thinkmorestupidless/ankka/testkit`, `TKT` its test twin;
-`SC` = `sidecar/src/main/scala/com/thinkmorestupidless/ankka/sidecar`, `SCT` its test twin;
+`modules/core/src/main/scala/ankka/core`; `RT` =
+`modules/runtime/src/main/scala/ankka/runtime`; `TK` =
+`modules/testkit/src/main/scala/ankka/testkit`, `TKT` its test twin;
+`SC` = `sidecar/src/main/scala/ankka/sidecar`, `SCT` its test twin;
 `PROTO` = `protocol/src/main/protobuf/ankka/protocol/v1`; `API` =
-`controlplane-api/src/main/scala/com/thinkmorestupidless/ankka/controlplane/api`; `PY` =
+`controlplane-api/src/main/scala/ankka/controlplane/api`; `PY` =
 `sdks/python/src/ankka`, `PYX` = `sdks/python/examples/shopping_cart`, `PYT` = `sdks/python/tests`;
 `TS` = `sdks/typescript/src`, `TSX` = `sdks/typescript/examples/shopping-cart`; `SAMPLE` =
 `samples/shopping-cart/src/main/scala/shoppingcart`, `SAMPLET` =

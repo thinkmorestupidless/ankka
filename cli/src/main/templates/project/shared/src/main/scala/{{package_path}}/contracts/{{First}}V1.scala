@@ -1,6 +1,6 @@
 package {{package}}.contracts
 
-import com.thinkmorestupidless.ankka.core.{Codecs, Contract, Serializer}
+import ankka.core.{Codecs, Contract, Serializer}
 
 /**
  * The contract `{{first}}.v1`: what {{first}} publishes to the declared topic `{{first}}-events`, and

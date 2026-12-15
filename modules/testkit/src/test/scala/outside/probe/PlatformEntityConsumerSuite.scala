@@ -1,17 +1,12 @@
 package outside.probe
 
-import com.thinkmorestupidless.ankka.agent.{AgentRuntime, Json, TestModelProvider}
-import com.thinkmorestupidless.ankka.agent.autonomous.{
-  forAutonomousAgent,
-  TaskEntity,
-  TaskEvent,
-  TaskStatus
-}
-import com.thinkmorestupidless.ankka.core.ComponentId
-import com.thinkmorestupidless.ankka.runtime.ProjectionRuntime
-import com.thinkmorestupidless.ankka.sdk.*
-import com.thinkmorestupidless.ankka.testkit.autonomous.{Answer, Answerer, Tasks}
-import com.thinkmorestupidless.ankka.testkit.{AnkkaTestKit, LogCapturing}
+import ankka.agent.{AgentRuntime, Json, TestModelProvider}
+import ankka.agent.autonomous.{forAutonomousAgent, TaskEntity, TaskEvent, TaskStatus}
+import ankka.core.ComponentId
+import ankka.runtime.ProjectionRuntime
+import ankka.sdk.*
+import ankka.testkit.autonomous.{Answer, Answerer, Tasks}
+import ankka.testkit.{AnkkaTestKit, LogCapturing}
 
 import java.util.concurrent.CopyOnWriteArrayList
 import scala.concurrent.duration.*

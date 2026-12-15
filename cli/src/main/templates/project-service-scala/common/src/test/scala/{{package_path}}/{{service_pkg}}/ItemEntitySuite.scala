@@ -2,7 +2,7 @@ package {{package}}.{{service_pkg}}
 
 import {{package}}.{{service_pkg}}.application.{AddItem, ItemEntity, RecordItem}
 import {{package}}.{{service_pkg}}.domain.ItemEvent
-import com.thinkmorestupidless.ankka.testkit.EventSourcedTestKit
+import ankka.testkit.EventSourcedTestKit
 
 /** The entity alone: no actor system, no database, milliseconds. */
 class ItemEntitySuite extends munit.FunSuite:

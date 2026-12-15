@@ -89,7 +89,7 @@ renders with `ObjectStorage.cloudRequests` and observes before deciding.
 6. the bucket's route, as today, only when `Ready`.
 
 A changed `status.credentialGeneration` reaches the pod template as the annotation
-`ankka.thinkmorestupidless.com/storage-credential-generation`, which rolls the pods and nothing
+`ankka.cloud/storage-credential-generation`, which rolls the pods and nothing
 else; the annotation is absent on the Garage path, so `RenderingUnchangedSuite` stays pinned.
 
 ## The developer's container

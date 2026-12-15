@@ -5,7 +5,7 @@ description: Write, run, test or deploy an ankka service in Java, hosted by the 
 
 # ankka in Java
 
-A Java service runs in one JVM with the ankka runtime: the SDK (`com.thinkmorestupidless:ankka-java`) is a
+A Java service runs in one JVM with the ankka runtime: the SDK (`cloud.ankka:ankka-java`) is a
 facade over the runtime the Scala SDK uses, so there is no sidecar and no protocol between the code and
 the platform. The runtime owns everything durable and distributed (sharding, the journal, projections,
 timers, the workflow engine, HTTP binding and ACLs, cluster membership); the classes own the decisions.

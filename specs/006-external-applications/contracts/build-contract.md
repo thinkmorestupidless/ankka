@@ -7,11 +7,11 @@
 ```scala
 val ankkaVersion = "0.2.0"
 libraryDependencies ++= Seq(
-  "com.thinkmorestupidless" %% "ankka-sdk"     % ankkaVersion,
-  "com.thinkmorestupidless" %% "ankka-runtime" % ankkaVersion,
-  "com.thinkmorestupidless" %% "ankka-http"    % ankkaVersion,
-  "com.thinkmorestupidless" %% "ankka-agent"   % ankkaVersion,   // only if the service has agents
-  "com.thinkmorestupidless" %% "ankka-testkit" % ankkaVersion % Test
+  "cloud.ankka" %% "ankka-sdk"     % ankkaVersion,
+  "cloud.ankka" %% "ankka-runtime" % ankkaVersion,
+  "cloud.ankka" %% "ankka-http"    % ankkaVersion,
+  "cloud.ankka" %% "ankka-agent"   % ankkaVersion,   // only if the service has agents
+  "cloud.ankka" %% "ankka-testkit" % ankkaVersion % Test
 )
 ```
 
@@ -34,7 +34,7 @@ to resolve, by design.
   application never sets it.
 - `ankka/ddl/*.sql` on the classpath is the schema the runtime needs, in apply order.
 - The management endpoint on 7626 serves `/ready` and `/ankka/version` in a pod.
-- `com.thinkmorestupidless.ankka.core.BuildInfo.version` is the runtime's version.
+- `ankka.core.BuildInfo.version` is the runtime's version.
 
 ## What the platform promises an application
 

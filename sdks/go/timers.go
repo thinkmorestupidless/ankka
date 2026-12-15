@@ -6,7 +6,7 @@ import (
 	"fmt"
 	"time"
 
-	"github.com/thinkmorestupidless/ankka-go/internal/pb"
+	"github.com/ankka-cloud/ankka-go/internal/pb"
 )
 
 // TimerTarget is what a timer calls when it is due: a handler of one of this service's components,

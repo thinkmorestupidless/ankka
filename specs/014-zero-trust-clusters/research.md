@@ -282,7 +282,7 @@ rather than trusting this paragraph.
 
 ## R9. The one non-rolling transition
 
-**Decision**: The pod template gains the label `ankka.thinkmorestupidless.com/transport: tls`
+**Decision**: The pod template gains the label `ankka.cloud/transport: tls`
 (`Labels.TransportKey`), added to the contact-point selector beside the formation label and — like
 it — never to the Deployment's immutable `spec.selector`. When the operator finds an existing
 ankka-managed Deployment whose template lacks the label, it executes `Action.Transition`: delete

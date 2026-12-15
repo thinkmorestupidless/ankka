@@ -12,7 +12,7 @@ the build can re-read them.
   `{{ankka_version}}`, `{{protocol_version}}`, `{{package}}`…). Every template has one
   `service.json`, one `ci.yml` (`sbt test` or the language's equivalent, no path filters) and one
   `deploy.yml` on `v*` tags that builds one image, pushes it to GHCR and runs `ankka services
-  deploy <name> "$IMAGE"` after `thinkmorestupidless/ankka-action@v1`. No template derives a version
+  deploy <name> "$IMAGE"` after `ankka-cloud/ankka-action@v1`. No template derives a version
   from git: Scala's `build.sbt` reads `SERVICE_VERSION`, set by the job from the tag.
 - **Three JVM build tools.** Scala is sbt, Java is Maven (`mvnw`, Jib), Kotlin is Gradle.
 - **Nothing ships spec-kit.** `ankka init` writes `.claude/skills`, `.mcp.json`, the hooks and the
@@ -156,7 +156,7 @@ a service is wired in by being there.
 the map, or `<project>/<service>` for a service of another project (the cross-project edge
 case). `owns` and `why` are free text and may be empty; the design skill fills them, `ankka init`
 leaves them empty for a service it adds. The parser and the static checks live in `core`
-(`com.thinkmorestupidless.ankka.core.ContextMap`, jsoniter, no other dependency) so the CLI, the
+(`ankka.core.ContextMap`, jsoniter, no other dependency) so the CLI, the
 testkit and the inspect skill read one definition.
 
 **Rationale**: The person chose a structured file. JSON is what every other ankka file is
@@ -548,14 +548,14 @@ is not on Maven Central; that is why its tests module, which uses this feature's
 
 | What | Run | Result |
 |---|---|---|
-| A pull request changing `services/orders/` only | https://github.com/thinkmorestupidless/ankka-062-scratch-project/actions/runs/41255803972 | `changes` printed `{"services":[{"service":"orders","language":"scala"}],"tests":true}`; one `checks` job, orders, green; `tests` ran (red only on the 0.14.2 pin) |
-| The tag `orders/v0.1.0` | https://github.com/thinkmorestupidless/ankka-062-scratch-project/actions/runs/41255812820 | `resolve` named orders; `checks / orders` green; `deploy` skipped with the notice "No ANKKA_TOKEN secret is configured, so nothing is deployed" |
-| The tag `shipping/v0.1.0` | https://github.com/thinkmorestupidless/ankka-062-scratch-project/actions/runs/41255820226 | `resolve` failed with "shop has no service shipping"; `checks` and `deploy` skipped |
+| A pull request changing `services/orders/` only | run 41255803972 of a scratch project | `changes` printed `{"services":[{"service":"orders","language":"scala"}],"tests":true}`; one `checks` job, orders, green; `tests` ran (red only on the 0.14.2 pin) |
+| The tag `orders/v0.1.0` | run 41255812820 of a scratch project | `resolve` named orders; `checks / orders` green; `deploy` skipped with the notice "No ANKKA_TOKEN secret is configured, so nothing is deployed" |
+| The tag `shipping/v0.1.0` | run 41255820226 of a scratch project | `resolve` failed with "shop has no service shipping"; `checks` and `deploy` skipped |
 
 **Found:** the project's `ci.yml` ran on `push` with no filter, so each tag also started a full run
 of every service's checks beside the deploy. It now runs on branch pushes only
 (`branches: ["**"]`); with that file, the tag `orders/v0.1.1` started the deploy alone
-(https://github.com/thinkmorestupidless/ankka-062-scratch-project/actions/runs/41256055102). `ProjectsDocumentationSuite` holds the trigger.
+(run 41256055102 of a scratch project). `ProjectsDocumentationSuite` holds the trigger.
 
 The repository is to be deleted; the CLI's token here lacks the `delete_repo` scope.
 - **A change to a Scala service runs the whole tests module** (review, 2026-11-01). FR-009 asks for

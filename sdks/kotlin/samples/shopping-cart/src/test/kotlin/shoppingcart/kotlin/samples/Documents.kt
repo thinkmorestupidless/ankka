@@ -1,16 +1,16 @@
 package shoppingcart.kotlin.samples
 
-import com.thinkmorestupidless.ankka.javasdk.Ankka
-import com.thinkmorestupidless.ankka.javasdk.ServiceBuilder
-import com.thinkmorestupidless.ankka.javasdk.http.Acl
-import com.thinkmorestupidless.ankka.javasdk.http.HttpEndpoint
-import com.thinkmorestupidless.ankka.javasdk.http.Problem
-import com.thinkmorestupidless.ankka.javasdk.http.ProblemException
-import com.thinkmorestupidless.ankka.javasdk.spi.RouteRegistrar
-import com.thinkmorestupidless.ankka.javasdk.testkit.AnkkaTestKit
-import com.thinkmorestupidless.ankka.javasdk.testkit.Settings
-import com.thinkmorestupidless.ankka.kotlin.dsl.routes
-import com.thinkmorestupidless.ankka.kotlin.testkit.ankkaTestKit
+import ankka.javasdk.Ankka
+import ankka.javasdk.ServiceBuilder
+import ankka.javasdk.http.Acl
+import ankka.javasdk.http.HttpEndpoint
+import ankka.javasdk.http.Problem
+import ankka.javasdk.http.ProblemException
+import ankka.javasdk.spi.RouteRegistrar
+import ankka.javasdk.testkit.AnkkaTestKit
+import ankka.javasdk.testkit.Settings
+import ankka.kotlin.dsl.routes
+import ankka.kotlin.testkit.ankkaTestKit
 import java.net.http.HttpRequest
 import java.net.http.HttpResponse
 

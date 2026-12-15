@@ -1172,9 +1172,9 @@ const file_ankka_protocol_v1_agent_proto_rawDesc = "" +
 	"\n" +
 	"InvokeTool\x12\x1e.ankka.protocol.v1.ToolRequest\x1a\x1d.ankka.protocol.v1.ToolResult\x12Y\n" +
 	"\x0eCheckGuardrail\x12#.ankka.protocol.v1.GuardrailRequest\x1a\".ankka.protocol.v1.GuardrailResult\x12]\n" +
-	"\x0fCheckTaskResult\x12$.ankka.protocol.v1.TaskResultRequest\x1a$.ankka.protocol.v1.TaskResultVerdictB\xbe\x01\n" +
+	"\x0fCheckTaskResult\x12$.ankka.protocol.v1.TaskResultRequest\x1a$.ankka.protocol.v1.TaskResultVerdictB\xb6\x01\n" +
 	"\x15com.ankka.protocol.v1B\n" +
-	"AgentProtoP\x01Z3github.com/thinkmorestupidless/ankka-go/internal/pb\xa2\x02\x03APX\xaa\x02\x11Ankka.Protocol.V1\xca\x02\x11Ankka\\Protocol\\V1\xe2\x02\x1dAnkka\\Protocol\\V1\\GPBMetadata\xea\x02\x13Ankka::Protocol::V1b\x06proto3"
+	"AgentProtoP\x01Z+github.com/ankka-cloud/ankka-go/internal/pb\xa2\x02\x03APX\xaa\x02\x11Ankka.Protocol.V1\xca\x02\x11Ankka\\Protocol\\V1\xe2\x02\x1dAnkka\\Protocol\\V1\\GPBMetadata\xea\x02\x13Ankka::Protocol::V1b\x06proto3"
 
 var (
 	file_ankka_protocol_v1_agent_proto_rawDescOnce sync.Once

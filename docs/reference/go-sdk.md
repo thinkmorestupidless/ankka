@@ -9,7 +9,7 @@ related: [concepts/polyglot.md, get-started/first-service-go.md, reference/types
 
 # Go SDK
 
-The Go SDK is the module `github.com/thinkmorestupidless/ankka-go`, for Go 1.26 and later. A Go service
+The Go SDK is the module `github.com/ankka-cloud/ankka-go`, for Go 1.26 and later. A Go service
 is a program that the ankka sidecar hosts: the sidecar owns the journal, sharding, projections, timers,
 HTTP and the agent loop, and your functions decide what each command does. This page lists what each
 component kind is made of. [Services in other languages](../concepts/polyglot.md) explains the model.
@@ -20,7 +20,7 @@ The module is published at the same version as every ankka release, so pin the v
 you deploy to:
 
 ```bash
-go get github.com/thinkmorestupidless/ankka-go@v0.17.0
+go get github.com/ankka-cloud/ankka-go@v0.20.1
 ```
 
 The floor is Go 1.26. A service runs with the standard toolchain, `go run .`, and builds to one static
@@ -38,8 +38,8 @@ retracted in a later release's `go.mod`.
 
 | Import | Holds |
 |---|---|
-| `github.com/thinkmorestupidless/ankka-go`, imported as `ankka` | every component constructor, the effects, the codecs, the request context, the client calls, the service and its options |
-| `github.com/thinkmorestupidless/ankka-go/testkit` | the component test kits, which run under `go test` with nothing else, and the integration test kit, which starts the sidecar and Postgres in Docker |
+| `github.com/ankka-cloud/ankka-go`, imported as `ankka` | every component constructor, the effects, the codecs, the request context, the client calls, the service and its options |
+| `github.com/ankka-cloud/ankka-go/testkit` | the component test kits, which run under `go test` with nothing else, and the integration test kit, which starts the sidecar and Postgres in Docker |
 
 ## Values and codecs
 

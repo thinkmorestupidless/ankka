@@ -212,7 +212,7 @@ val served = HttpServer
 
 /// tab | Java
 
-<!-- include: modules/testkit-java/src/test/java/com/thinkmorestupidless/ankka/javasdk/testkit/docs/OpenApiDocs.java#served -->
+<!-- include: modules/testkit-java/src/test/java/ankka/javasdk/testkit/docs/OpenApiDocs.java#served -->
 ```java
 public static ServiceBuilder service() {
   return Ankka.service("greetings")
@@ -271,7 +271,7 @@ baseUrl = s"http://127.0.0.1:${server.boundPort.getOrElse(fail("server did not b
 
 /// tab | Java
 
-<!-- include: modules/testkit-java/src/test/java/com/thinkmorestupidless/ankka/javasdk/testkit/docs/OpenApiDocs.java#held -->
+<!-- include: modules/testkit-java/src/test/java/ankka/javasdk/testkit/docs/OpenApiDocs.java#held -->
 ```java
 /** Two calls of a test, each answer checked against the service's document. */
 public static void held() throws Exception {

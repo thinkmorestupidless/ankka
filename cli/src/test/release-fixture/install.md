@@ -5,6 +5,6 @@ kind: reference
 ---
 
 ```bash
-go get github.com/thinkmorestupidless/ankka-go@v0.1.0
+go get github.com/ankka-cloud/ankka-go@v0.1.0
 uv add "ankka==0.1.0"
 ```

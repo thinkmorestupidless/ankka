@@ -59,7 +59,7 @@ Transition(namespace, name)                // delete the Deployment, wait for it
 Rendered objects and names: see `data-model.md` §5. Rendering rules the suites assert:
 
 1. The Deployment's `spec.selector` is byte-identical to today's (`ServiceRenderingSuite`).
-2. The pod template carries `ankka.thinkmorestupidless.com/transport: tls`, and
+2. The pod template carries `ankka.cloud/transport: tls`, and
    `ANKKA_CLUSTER_POD_SELECTOR` includes it beside the formation label.
 3. Every volume is a whole-Secret projection (no `subPath`); `ankka-database-ca` projects only the
    `ca.crt` item of `<cluster>-ca`.

@@ -8,7 +8,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/thinkmorestupidless/ankka-go/internal/pb"
+	"github.com/ankka-cloud/ankka-go/internal/pb"
 )
 
 // TimedActionComponent is a timed action's declaration: the calls a timer makes later. Timers are

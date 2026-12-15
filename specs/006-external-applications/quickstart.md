@@ -5,17 +5,17 @@ How to prove the feature, cheapest first.
 ## Tier 1 — Pure (seconds)
 
 ```bash
-sbt 'controlPlaneApi/testOnly com.thinkmorestupidless.ankka.controlplane.api.CompatibilitySuite'   # the range rule, version parsing, describe()
-sbt 'controlPlaneApi/testOnly com.thinkmorestupidless.ankka.controlplane.api.DescriptorSuite'      # service.runtime round-trips; a malformed one is a problem
-sbt 'controlPlane/testOnly com.thinkmorestupidless.ankka.controlplane.ServiceProjectionSuite'      # unsupported runtime → Left naming both versions; absent → projects
-sbt 'cli/testOnly com.thinkmorestupidless.ankka.cli.MainSuite'                                     # ankka version prints BuildInfo.version; init argument handling
+sbt 'controlPlaneApi/testOnly ankka.controlplane.api.CompatibilitySuite'   # the range rule, version parsing, describe()
+sbt 'controlPlaneApi/testOnly ankka.controlplane.api.DescriptorSuite'      # service.runtime round-trips; a malformed one is a problem
+sbt 'controlPlane/testOnly ankka.controlplane.ServiceProjectionSuite'      # unsupported runtime → Left naming both versions; absent → projects
+sbt 'cli/testOnly ankka.cli.MainSuite'                                     # ankka version prints BuildInfo.version; init argument handling
 ```
 
 ## Tier 2 — The build itself (a minute)
 
 ```bash
 sbt publishLocal
-ls ~/.ivy2/local/com.thinkmorestupidless/            # exactly: ankka-core_3 ankka-sdk_3 ankka-runtime_3 ankka-http_3 ankka-agent_3 ankka-testkit_3
+ls ~/.ivy2/local/cloud.ankka/            # exactly: ankka-core_3 ankka-sdk_3 ankka-runtime_3 ankka-http_3 ankka-agent_3 ankka-testkit_3
 sbt 'show version'                                    # dynver: 0.1.0+N-sha-SNAPSHOT untagged; 0.2.0 on tag v0.2.0
 sbt 'cli/run version'
 ```
@@ -23,7 +23,7 @@ sbt 'cli/run version'
 ## Tier 3 — The template, automated (~4 minutes, needs sbt on PATH and Docker)
 
 ```bash
-sbt 'cli/testOnly com.thinkmorestupidless.ankka.cli.TemplateSuite'
+sbt 'cli/testOnly ankka.cli.TemplateSuite'
 ```
 
 Publishes locally, expands the template with `ankka init --template file://…` into a temp
@@ -35,7 +35,7 @@ the expanded project's `sbt test` and `sbt Docker/publishLocal` as subprocesses.
 ```bash
 gpg --batch --gen-key <<EOF …throwaway… EOF
 sbt -Dankka.release.local=/tmp/ankka-repo publishSigned
-ls /tmp/ankka-repo/com/thinkmorestupidless/                 # six, each with .asc, -sources, -javadoc
+ls /tmp/ankka-repo/cloud/ankka/                 # six, each with .asc, -sources, -javadoc
 git stash && sbt 'show version'                              # ends in -SNAPSHOT: not releasable
 ```
 
@@ -63,7 +63,7 @@ Then the negative: edit `service.json`'s `runtime` to `9.0.0`, `apply`, `service
 
 ## Reviewer's checklist
 
-- [ ] `grep -rn "thinkmorestupidless/ankka\|modules/runtime\|../.." <expanded project>` finds
+- [ ] `grep -rn "ankka-cloud/ankka\|modules/runtime\|../.." <expanded project>` finds
       only the template's own git URL in the README (SC-003).
 - [ ] `grep -rn "my-service\|myservice\|MyService" <expanded project>` finds nothing (FR-014).
 - [ ] `ThisBuild / version` no longer exists in `build.sbt`.

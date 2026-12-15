@@ -5,8 +5,8 @@ extension:
   name: "Review before the pull request"
   version: "0.1.0"
   description: "After implement, a reviewer with a fresh context reads the branch against the repository's rules and the pr-review checklists; every finding is fixed or answered, and the outcome is recorded for the pull request."
-  author: thinkmorestupidless
-  repository: https://github.com/thinkmorestupidless/ankka
+  author: ankka
+  repository: https://github.com/ankka-cloud/ankka
   license: Apache-2.0
 
 requires:

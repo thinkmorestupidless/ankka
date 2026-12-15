@@ -270,20 +270,20 @@ pushed to `origin main` in the same step (the brains are the sync channel).
 
   | Repository | Base | Pull request |
   |---|---|---|
-  | voice | main | thinkmorestupidless/voice#3 |
-  | ankka-flow | main | thinkmorestupidless/ankka-flow#19 |
-  | ankka-reasoning | main | thinkmorestupidless/ankka-reasoning#16 |
-  | ankka-predictions | main | thinkmorestupidless/ankka-predictions#1 |
-  | ankka-projects | main | thinkmorestupidless/ankka-projects#2 |
-  | ankka-for-trades | main | thinkmorestupidless/ankka-for-trades#2 |
-  | programme | 001-programme-planning-system | thinkmorestupidless/programme#1 |
-  | ankka-for-plumbers | main | thinkmorestupidless/ankka-for-plumbers#3 |
-  | ankka-for-plumbers-android | main | thinkmorestupidless/ankka-for-plumbers-android#3 |
-  | ankka-for-plumbers-ios | main | thinkmorestupidless/ankka-for-plumbers-ios#1 |
-  | ankka-modules | main | thinkmorestupidless/ankka-modules#8 |
-  | satisfactory | main | thinkmorestupidless/ankka-satisfaction#6 |
-  | ankka-vendor | main | thinkmorestupidless/ankka-vendor#19 |
-  | ankka-replication | main | thinkmorestupidless/ankka-replication#3 |
+  | voice | main | voice#3 |
+  | ankka-flow | main | ankka-cloud/ankka-flow#19 |
+  | ankka-reasoning | main | ankka-cloud/ankka-reasoning#16 |
+  | ankka-predictions | main | ankka-predictions#1 |
+  | ankka-projects | main | ankka-projects#2 |
+  | ankka-for-trades | main | ankka-for-trades#2 |
+  | programme | 001-programme-planning-system | programme#1 |
+  | ankka-for-plumbers | main | ankka-for-plumbers#3 |
+  | ankka-for-plumbers-android | main | ankka-for-plumbers-android#3 |
+  | ankka-for-plumbers-ios | main | ankka-for-plumbers-ios#1 |
+  | ankka-modules | main | ankka-modules#8 |
+  | satisfactory | main | ankka-cloud/ankka-satisfaction#6 |
+  | ankka-vendor | main | ankka-cloud/ankka-vendor#19 |
+  | ankka-replication | main | ankka-cloud/ankka-replication#3 |
 
   Without spec-kit, and so untouched: ankka-contrib, ankka-deployments, cloudflow, ankka-forge,
   forge-application, voice-website. The eitheror brain's line for ankka-modules is edited but not

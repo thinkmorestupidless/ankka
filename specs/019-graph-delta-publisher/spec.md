@@ -13,7 +13,7 @@ sequence number."
 
 ## Context
 
-[ankka-flow](https://github.com/thinkmorestupidless/ankka-flow) keeps a graph database in step with
+[ankka-flow](https://github.com/ankka-cloud/ankka-flow) keeps a graph database in step with
 a topic of **graph deltas**. A delta is one element's whole state — a node, an edge, or a tombstone
 for either — with a version, under the contract `ankka.graph-delta.v1`. Its built-in merge sink
 reads a delta topic and applies each delta if its version is newer than what the graph holds. Since

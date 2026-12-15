@@ -8,7 +8,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/thinkmorestupidless/ankka-go/internal/pb"
+	"github.com/ankka-cloud/ankka-go/internal/pb"
 )
 
 // FR-032 (feature 042): a replicated entity's keys are its home's. A copy at a follower tracks the

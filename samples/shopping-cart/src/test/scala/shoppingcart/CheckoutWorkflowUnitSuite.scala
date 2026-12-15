@@ -1,6 +1,6 @@
 package shoppingcart
 
-import com.thinkmorestupidless.ankka.testkit.{TestTransport, WorkflowTestKit}
+import ankka.testkit.{TestTransport, WorkflowTestKit}
 import shoppingcart.application.{CheckoutWorkflow, ShoppingCartEntity}
 import shoppingcart.domain.ShoppingCart
 

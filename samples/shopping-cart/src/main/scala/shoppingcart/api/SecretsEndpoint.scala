@@ -1,9 +1,9 @@
 package shoppingcart.api
 
 import com.github.plokhotnyuk.jsoniter_scala.core.JsonValueCodec
-import com.thinkmorestupidless.ankka.core.{Codecs, Done}
-import com.thinkmorestupidless.ankka.http.*
-import com.thinkmorestupidless.ankka.sdk.SecretStore
+import ankka.core.{Codecs, Done}
+import ankka.http.*
+import ankka.sdk.SecretStore
 
 /**
  * A service secret the service keeps, and whether it holds one (feature 038).

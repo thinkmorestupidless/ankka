@@ -145,7 +145,7 @@ loop.
 
 ## Java differences
 
-Agents live in `ankka-java-agent` (package `com.thinkmorestupidless.ankka.agent.javasdk`) and run in the
+Agents live in `ankka-java-agent` (package `ankka.agent.javasdk`) and run in the
 service's own JVM, as Scala's do.
 
 - **The module is required.** `Ankka.service(...).withModule(Agents.module().withModelProvider(p))`; an

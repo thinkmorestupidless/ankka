@@ -98,10 +98,10 @@ specs/052-model-providers/
 ### Source Code (repository root)
 
 ```text
-modules/core/src/main/scala/com/thinkmorestupidless/ankka/core/
+modules/core/src/main/scala/ankka/core/
 └── PlatformVariables.scala            # "OPENAI_" joins RuntimeOnlyPrefixes
 
-modules/agent/src/main/scala/com/thinkmorestupidless/ankka/agent/
+modules/agent/src/main/scala/ankka/agent/
 ├── ModelProvider.scala                # unchanged trait; + ProviderState
 ├── messages.scala                     # + ChatMessage.Assistant.providerState, ModelResponse.providerState
 ├── AnthropicProvider.scala            # name parameter, `at(...)` builder, quirks for a compatible address
@@ -123,7 +123,7 @@ modules/agent/src/main/scala/com/thinkmorestupidless/ankka/agent/
 ├── PromptReplay.scala                 # unchanged shape; state never comes from history
 └── autonomous/IterationLoop.scala     # records provider + model; carries state in memory between iterations
 
-modules/agent/src/test/scala/com/thinkmorestupidless/ankka/agent/
+modules/agent/src/test/scala/ankka/agent/
 ├── openai/OpenAiProviderSuite.scala         # offline, against ModelStandIn: both shapes
 ├── openai/OpenAiProviderLiveSuite.scala     # OPENAI_API_KEY-gated
 ├── AnthropicCompatibleSuite.scala           # Messages at a loopback address, keyless
@@ -133,17 +133,17 @@ modules/agent/src/test/scala/com/thinkmorestupidless/ankka/agent/
 ├── LocalModelServerSuite.scala              # ANKKA_LOCAL_MODEL_URL-gated plumbing check
 └── ModelPresetsReferenceSuite.scala         # writes the generated preset table (docs)
 
-modules/testkit/src/test/scala/com/thinkmorestupidless/ankka/testkit/
+modules/testkit/src/test/scala/ankka/testkit/
 ├── ModelProvidersSuite.scala                # US1, US4, US5, US6 scenarios with scripted providers
 ├── ModelProvidersDocumentationSuite.scala   # features/documentation/model-providers.feature
 └── SessionMemoryCompatibilitySuite.scala    # golden JSON gains provider/model fields
 
-sidecar/src/main/scala/com/thinkmorestupidless/ankka/sidecar/
+sidecar/src/main/scala/ankka/sidecar/
 ├── Models.scala                       # fromEnv: shorthands, family, presets, default rule, refusals
 ├── RemoteAgent.scala                  # "no default" refusal names ANKKA_MODEL_DEFAULT and providers
 └── RemoteAutonomousAgent.scala        # same for a definition naming none
 
-sidecar/src/test/scala/com/thinkmorestupidless/ankka/sidecar/
+sidecar/src/test/scala/ankka/sidecar/
 ├── ModelsSuite.scala                  # fromEnv: every FR-009/FR-010 refusal by message
 ├── RemoteAgentSuite.scala             # plans naming each configured name and nothing
 ├── ProcessDouble.scala                # plan(model = Some(...))

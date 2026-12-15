@@ -17,4 +17,4 @@ spec:
         - name: ankka-operator
           env:
             - name: ANKKA_SIDECAR_IMAGE
-              value: ghcr.io/thinkmorestupidless/ankka-sidecar:0.0.0 # SET
+              value: ghcr.io/ankka-cloud/ankka-sidecar:0.0.0 # SET

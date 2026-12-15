@@ -3,11 +3,11 @@
 **Satisfies**: FR-005 to FR-011, FR-037
 
 The only interface between the control plane and the cluster. `io.fabric8` types **must not appear**
-in this signature, and only `com.thinkmorestupidless.ankka.controlplane.deploy.Fabric8AnkkaServiceClient` may import
+in this signature, and only `ankka.controlplane.deploy.Fabric8AnkkaServiceClient` may import
 fabric8 — checkable with one `grep`.
 
 ```scala
-package com.thinkmorestupidless.ankka.controlplane.deploy
+package ankka.controlplane.deploy
 
 /**
  * Access to AnkkaService resources, and nothing else in the cluster.

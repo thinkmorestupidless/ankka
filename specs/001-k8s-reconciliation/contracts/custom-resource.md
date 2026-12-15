@@ -6,7 +6,7 @@ The entire interface between the control plane and the operator. Neither side ma
 anything else about the other. Owned by the `crd` module, which depends on nothing from ankka.
 
 ```
-group:    ankka.thinkmorestupidless.com
+group:    ankka.cloud
 version:  v1alpha1
 kind:     AnkkaService
 plural:   ankkaservices
@@ -22,7 +22,7 @@ structural (R6, R10).
 ## Example
 
 ```yaml
-apiVersion: ankka.thinkmorestupidless.com/v1alpha1
+apiVersion: ankka.cloud/v1alpha1
 kind: AnkkaService
 metadata:
   namespace: ankka-checkout

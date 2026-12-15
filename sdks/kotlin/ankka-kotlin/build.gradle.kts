@@ -1,7 +1,7 @@
 val ankkaVersion = extra["ankkaVersion"] as String
 
 dependencies {
-    api("com.thinkmorestupidless:ankka-java:$ankkaVersion")
+    api("cloud.ankka:ankka-java:$ankkaVersion")
     api("org.jetbrains.kotlinx:kotlinx-coroutines-core:1.11.0")
     implementation(kotlin("reflect"))
     // java.util.concurrent.Flow.Publisher to and from a kotlinx Flow

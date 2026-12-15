@@ -6,7 +6,7 @@ import (
 	"testing"
 	"time"
 
-	ankka "github.com/thinkmorestupidless/ankka-go"
+	ankka "github.com/ankka-cloud/ankka-go"
 )
 
 var orders = ankka.NewEndpoint("/orders", ankka.Authenticate(ankka.Issuer("customers")),

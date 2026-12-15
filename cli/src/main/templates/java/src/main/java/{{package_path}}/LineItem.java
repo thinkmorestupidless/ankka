@@ -1,6 +1,6 @@
 package {{package}};
 
-import com.thinkmorestupidless.ankka.javasdk.codec.Manifest;
+import ankka.javasdk.codec.Manifest;
 
 // docs:start line-item
 /** A quantity of one product in a cart. */

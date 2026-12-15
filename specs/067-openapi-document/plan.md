@@ -94,7 +94,7 @@ specs/067-openapi-document/
 ### Source Code (repository root)
 
 ```text
-modules/core/src/main/scala/com/thinkmorestupidless/ankka/core/shape/
+modules/core/src/main/scala/ankka/core/shape/
 ├── Shape.scala                 # the model
 ├── ShapeOf.scala               # the typeclass, its instances, Maybe
 └── ShapeMacro.scala            # products, sums, defaults, the companion rule
@@ -102,7 +102,7 @@ modules/core/src/test/scala/.../core/shape/
 ├── ShapeSuite.scala
 └── ShapeAgreesSuite.scala
 
-modules/http/src/main/scala/com/thinkmorestupidless/ankka/http/
+modules/http/src/main/scala/ankka/http/
 ├── HttpEndpoint.scala          # described, description; route recorders fill RouteShape
 ├── codecs.scala                # FromBody.json, ToResponse.json take a ShapeOf.Maybe
 ├── RequestContext.scala        # QueryParams reports a read to the request's check
@@ -137,7 +137,7 @@ modules/sdk-java/src/main/scala/.../javasdk/bridge/
 modules/testkit-java/src/main/java/.../Settings.java, AnkkaTestKit.java
 sdks/kotlin/ankka-kotlin/src/main/kotlin/.../dsl/Routes.kt   # described { } { }
 
-cli/src/main/scala/com/thinkmorestupidless/ankka/cli/
+cli/src/main/scala/ankka/cli/
 ├── Main.scala                  # the word, builtIn
 └── openapi/OpenApiCommand.scala
 cli/src/test/scala/.../cli/openapi/OpenApiCommandSuite.scala

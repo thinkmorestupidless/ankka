@@ -3,9 +3,9 @@ package {{package}}.{{service_pkg}}.api
 import {{package}}.{{service_pkg}}.application.{AddItem, ItemEntity, ItemRow, ItemRows}
 import {{package}}.{{service_pkg}}.domain.Item
 import com.github.plokhotnyuk.jsoniter_scala.core.JsonValueCodec
-import com.thinkmorestupidless.ankka.core.{Codecs, EntityId}
-import com.thinkmorestupidless.ankka.http.*
-import com.thinkmorestupidless.ankka.runtime.SqlSyntax.{jsonText, sql}
+import ankka.core.{Codecs, EntityId}
+import ankka.http.*
+import ankka.runtime.SqlSyntax.{jsonText, sql}
 
 /**
  * {{service}}'s HTTP surface. Handlers run on virtual threads, so calling an entity, or another
@@ -42,7 +42,7 @@ final class {{Service}}Endpoint(clients: EndpointClients) extends HttpEndpoint("
   // `ankka.local-services`; deployed, by the platform. Unreachable, the call fails and this answers 503.
   get("/{id}/{{second}}") { (id: String) =>
     try clients.services("{{second}}").get[Item](s"/{{second}}/$id")
-    catch case e: com.thinkmorestupidless.ankka.sdk.ServiceUnresolvable => throw HttpProblem(503, e.getMessage)
+    catch case e: ankka.sdk.ServiceUnresolvable => throw HttpProblem(503, e.getMessage)
   }
 
   private def item(id: String) = clients.componentClient.forEventSourcedEntity(EntityId(id))

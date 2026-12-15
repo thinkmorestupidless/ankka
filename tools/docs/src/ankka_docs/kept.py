@@ -30,9 +30,9 @@ MARK = "# Kept by ankka's documentation tool"
 TEMPLATES = {SETTINGS: "pyproject.toml.tmpl", JOB: "docs.yml.tmpl"}
 
 DEPENDENCY = re.compile(
-    r'"ankka-docs @ git\+https://github\.com/thinkmorestupidless/ankka@(?P<ref>[^#"]*)#subdirectory=tools/docs"'
+    r'"ankka-docs @ git\+https://github\.com/ankka-cloud/ankka@(?P<ref>[^#"]*)#subdirectory=tools/docs"'
 )
-CALLER = re.compile(r"uses: thinkmorestupidless/ankka/\.github/workflows/documentation\.yml@v(?P<release>\d+\.\d+\.\d+)\s*$", re.MULTILINE)
+CALLER = re.compile(r"uses: ankka-cloud/ankka/\.github/workflows/documentation\.yml@v(?P<release>\d+\.\d+\.\d+)\s*$", re.MULTILINE)
 NAME = re.compile(r'^name = "(?P<name>[a-z0-9-]+)-docs"$', re.MULTILINE)
 VERSION = re.compile(r"^v(?P<release>\d+\.\d+\.\d+)$")
 

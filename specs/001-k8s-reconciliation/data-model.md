@@ -48,7 +48,7 @@ A namespaced custom resource. **This is the only thing both sides know about.** 
 [contracts/custom-resource.md](./contracts/custom-resource.md).
 
 ```
-apiVersion: ankka.thinkmorestupidless.com/v1alpha1
+apiVersion: ankka.cloud/v1alpha1
 kind: AnkkaService
 metadata:
   namespace: ankka-{projectId}
@@ -132,7 +132,7 @@ implementations: `Fabric8AnkkaServiceClient` and `FakeAnkkaServiceClient`. Contr
 
 ---
 
-## 4. Operator pure values (`com.thinkmorestupidless.ankka.operator`)
+## 4. Operator pure values (`ankka.operator`)
 
 ### `Action` — inert cluster mutations
 

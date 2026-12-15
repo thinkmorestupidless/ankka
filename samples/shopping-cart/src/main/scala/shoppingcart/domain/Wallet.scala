@@ -1,7 +1,7 @@
 package shoppingcart.domain
 
 import com.github.plokhotnyuk.jsoniter_scala.core.JsonValueCodec
-import com.thinkmorestupidless.ankka.core.Codecs
+import ankka.core.Codecs
 
 /**
  * A player's wallet: a balance per currency, and the idempotency keys of every deposit applied.

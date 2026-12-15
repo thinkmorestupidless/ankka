@@ -7,7 +7,7 @@ import (
 	"testing"
 	"time"
 
-	ankka "github.com/thinkmorestupidless/ankka-go"
+	ankka "github.com/ankka-cloud/ankka-go"
 )
 
 // The documentation's samples of personal data: a personal field, a session and an instance about a

@@ -1,7 +1,7 @@
 # Research: Blueprints
 
 Decisions for [spec.md](spec.md), from `main` at `afb840b7` (feature 029 merged). Paths are under
-`modules/` unless they start elsewhere; `agent/` is `modules/agent/src/main/scala/com/thinkmorestupidless/ankka/agent/`,
+`modules/` unless they start elsewhere; `agent/` is `modules/agent/src/main/scala/ankka/agent/`,
 `runtime/` and `sdk/` likewise. Words are the glossary's: blueprint, blueprint version, worker,
 pattern, run, run status, schedule, due time, period. *Verify first* marks a claim read from the code
 and not yet run.

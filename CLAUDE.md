@@ -93,7 +93,7 @@ sbt 'sidecar/testOnly *WasmHostSuite'   # the module mode's host; its end-to-end
 sbt 'cli/testOnly *ActionSuite'   # the GitHub Action's install and configure steps, run as bash
 sbt -Dankka.template.tests=python 'cli/testOnly *PythonTemplateSuite'   # `ankka init --language python`
                                    # (typescript, rust, go likewise); needs uv, node and npm, cargo, or go
-sbt 'agent/testOnly com.thinkmorestupidless.ankka.agent.CompactionSuite -- *transcript*'   # one case (munit glob)
+sbt 'agent/testOnly ankka.agent.CompactionSuite -- *transcript*'   # one case (munit glob)
 sbt compile                       # warning-free by construction: -Werror (compile only, not doc), -Wunused is on
 just features                     # speckit-bdd check: the living features, the glossary and the specs that name them
 just models                       # every Quint model under models/, and that the code each mirrors is unchanged

@@ -1,6 +1,6 @@
-import com.thinkmorestupidless.ankka.agent.{AgentRuntime, AnthropicProvider}
-import com.thinkmorestupidless.ankka.http.HttpServer
-import com.thinkmorestupidless.ankka.runtime.Ankka
+import ankka.agent.{AgentRuntime, AnthropicProvider}
+import ankka.http.HttpServer
+import ankka.runtime.Ankka
 import planner.api.PlannerEndpoint
 import planner.application.*
 

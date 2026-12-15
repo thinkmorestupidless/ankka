@@ -77,8 +77,8 @@ shape, so the cart's own event type stays free to change without breaking anyone
 ```scala
 package shoppingcart.application
 
-import com.thinkmorestupidless.ankka.core.{Codecs, ComponentId, Serializer}
-import com.thinkmorestupidless.ankka.sdk.*
+import ankka.core.{Codecs, ComponentId, Serializer}
+import ankka.sdk.*
 import shoppingcart.domain.ShoppingCartEvent
 import shoppingcart.domain.ShoppingCartEvent.*
 
@@ -121,12 +121,12 @@ object CheckoutNotifier
 ```java
 package shoppingcart.javasdk;
 
-import com.thinkmorestupidless.ankka.javasdk.annotations.ComponentId;
-import com.thinkmorestupidless.ankka.javasdk.codec.Manifest;
-import com.thinkmorestupidless.ankka.javasdk.component.ChangeSource;
-import com.thinkmorestupidless.ankka.javasdk.component.Consumer;
-import com.thinkmorestupidless.ankka.javasdk.component.Publication;
-import com.thinkmorestupidless.ankka.javasdk.effect.ConsumerEffect;
+import ankka.javasdk.annotations.ComponentId;
+import ankka.javasdk.codec.Manifest;
+import ankka.javasdk.component.ChangeSource;
+import ankka.javasdk.component.Consumer;
+import ankka.javasdk.component.Publication;
+import ankka.javasdk.effect.ConsumerEffect;
 import java.util.Optional;
 
 /**
@@ -624,8 +624,8 @@ Kotlin ones on the entity the reference service records its cases on:
 **Scala**
 
 ```scala
-import com.thinkmorestupidless.ankka.core.{ComponentId, EntityId}
-import com.thinkmorestupidless.ankka.sdk.*
+import ankka.core.{ComponentId, EntityId}
+import ankka.sdk.*
 import shoppingcart.domain.ShoppingCartEvent
 import shoppingcart.domain.ShoppingCartEvent.*
 

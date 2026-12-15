@@ -41,7 +41,7 @@ review was skipped and why, and stops here.
    is listed, stop and say how to install it:
 
    ```text
-   /plugin marketplace add thinkmorestupidless/ankka-marketplace
+   /plugin marketplace add ankka-cloud/ankka-marketplace
    /plugin install pr-review@ankka
    ```
 

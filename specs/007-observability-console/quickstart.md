@@ -5,19 +5,19 @@ How to prove the feature, cheapest first.
 ## Tier 1 — Pure (seconds)
 
 ```bash
-sbt 'runtime/testOnly com.thinkmorestupidless.ankka.runtime.RecorderSuite'
+sbt 'runtime/testOnly ankka.runtime.RecorderSuite'
 # the ring bounds; oldest overwritten; a partial trace is labelled, not silently truncated
-sbt 'runtime/testOnly com.thinkmorestupidless.ankka.runtime.TraceSuite'
+sbt 'runtime/testOnly ankka.runtime.TraceSuite'
 # nesting from flat records; unattributed time is reported and never redistributed;
 # an orphan span stays at the root with an unknown parent
-sbt 'cli/testOnly com.thinkmorestupidless.ankka.cli.DiscoverySuite'
+sbt 'cli/testOnly ankka.cli.DiscoverySuite'
 # a stale registry entry is dropped and its file removed; -D override keeps $HOME out of it
 ```
 
 ## Tier 2 — The budget (a minute, and it is a gate)
 
 ```bash
-sbt 'runtime/testOnly com.thinkmorestupidless.ankka.runtime.RecorderBenchmark'
+sbt 'runtime/testOnly ankka.runtime.RecorderBenchmark'
 ```
 
 Throughput and median latency, recording on versus off, same workload. **Within 5% (SC-003) or the
@@ -102,7 +102,7 @@ Two halves, because neither alone proves it.
 **What the manifest says**, in CI, in milliseconds:
 
 ```bash
-sbt 'controlPlane/testOnly com.thinkmorestupidless.ankka.controlplane.LogsRbacSuite'
+sbt 'controlPlane/testOnly ankka.controlplane.LogsRbacSuite'
 ```
 
 Catches a later edit that adds `delete` to make a cleanup easier, or `pods/exec` to make debugging

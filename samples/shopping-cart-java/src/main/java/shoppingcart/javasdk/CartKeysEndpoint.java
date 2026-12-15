@@ -1,14 +1,14 @@
 package shoppingcart.javasdk;
 
-import com.thinkmorestupidless.ankka.javasdk.annotations.Body;
-import com.thinkmorestupidless.ankka.javasdk.annotations.Delete;
-import com.thinkmorestupidless.ankka.javasdk.annotations.Post;
-import com.thinkmorestupidless.ankka.javasdk.codec.Manifest;
-import com.thinkmorestupidless.ankka.javasdk.http.Acl;
-import com.thinkmorestupidless.ankka.javasdk.http.HttpEndpoint;
-import com.thinkmorestupidless.ankka.javasdk.mcp.ClientKeyRequest;
-import com.thinkmorestupidless.ankka.javasdk.mcp.Expiry;
-import com.thinkmorestupidless.ankka.javasdk.mcp.IssuedClientKey;
+import ankka.javasdk.annotations.Body;
+import ankka.javasdk.annotations.Delete;
+import ankka.javasdk.annotations.Post;
+import ankka.javasdk.codec.Manifest;
+import ankka.javasdk.http.Acl;
+import ankka.javasdk.http.HttpEndpoint;
+import ankka.javasdk.mcp.ClientKeyRequest;
+import ankka.javasdk.mcp.Expiry;
+import ankka.javasdk.mcp.IssuedClientKey;
 import java.time.Duration;
 import java.util.Map;
 import java.util.Optional;

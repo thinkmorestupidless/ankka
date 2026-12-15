@@ -18,7 +18,7 @@
     ".":         { "types": "./dist/index.d.ts",         "default": "./dist/index.js" },
     "./testkit": { "types": "./dist/testkit/index.d.ts", "default": "./dist/testkit/index.js" }
   },
-  "repository": { "type": "git", "url": "git+https://github.com/thinkmorestupidless/ankka.git", "directory": "sdks/typescript" },
+  "repository": { "type": "git", "url": "git+https://github.com/ankka-cloud/ankka.git", "directory": "sdks/typescript" },
   "license": "Apache-2.0",
   "scripts": {
     "proto": "node scripts/proto.ts",
@@ -111,7 +111,7 @@ say so).
     # No token: npm trusts this workflow directly (trusted publishing, OIDC), the same shape as the PyPI job.
     # Unlike PyPI, npm cannot create a package this way: the FIRST publish of `ankka` was made by hand, at the
     # tag's version, after that tag's `publish` job succeeded (CLAUDE.md, Publishing), and the trusted
-    # publisher was attached afterwards — owner `thinkmorestupidless`, repository `ankka`, workflow
+    # publisher was attached afterwards — owner `ankka-cloud`, repository `ankka`, workflow
     # `release.yml`, environment `npm`, with `npm publish` allowed (new configurations default to stage-only).
     #
     # It waits for the publish job for the reason the Python job does: a release that never reached Maven
@@ -171,7 +171,7 @@ npm pack --pack-destination /tmp && npm publish /tmp/ankka-X.Y.Z.tgz --access pu
 git checkout -- package.json package-lock.json
 ```
 
-Then on npmjs.com: package settings → Trusted Publisher → GitHub Actions: `thinkmorestupidless` /
+Then on npmjs.com: package settings → Trusted Publisher → GitHub Actions: `ankka-cloud` /
 `ankka` / `release.yml` / environment `npm`, allow `npm publish`; and enable "Require two-factor
 authentication and disallow tokens". From the next tag the job above publishes. The `npm`
 environment on the repository is where a required reviewer goes if a release ever wants a Publish

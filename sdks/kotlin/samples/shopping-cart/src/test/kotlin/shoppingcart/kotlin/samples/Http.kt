@@ -1,7 +1,7 @@
 package shoppingcart.kotlin.samples
 
-import com.thinkmorestupidless.ankka.javasdk.http.Caller
-import com.thinkmorestupidless.ankka.javasdk.testkit.AnkkaTestKit
+import ankka.javasdk.http.Caller
+import ankka.javasdk.testkit.AnkkaTestKit
 import java.net.URI
 import java.net.http.HttpRequest
 import java.net.http.HttpResponse

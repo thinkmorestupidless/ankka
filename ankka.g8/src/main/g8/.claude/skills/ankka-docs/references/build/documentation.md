@@ -14,7 +14,7 @@ Set up first, before any page is written, with `docs init` from a release of the
 repository:
 
 ```bash
-uvx --from "git+https://github.com/thinkmorestupidless/ankka@v<release>#subdirectory=tools/docs" \
+uvx --from "git+https://github.com/ankka-cloud/ankka@v<release>#subdirectory=tools/docs" \
   docs init --description "Carts that customers fill and check out." --site-url https://docs.cart.example/
 uv run --project tools/docs docs sync
 uv run --project tools/docs docs build
@@ -22,7 +22,7 @@ uv run --project tools/docs docs build
 
 `<release>` is a release of ankka that carries `docs init`: the one a service's `ankka` dependency
 names, which the README of a service made from the template writes out in full, or the newest of
-https://github.com/thinkmorestupidless/ankka/releases. A release from before the command existed
+https://github.com/ankka-cloud/ankka/releases. A release from before the command existed
 answers `docs init` with the tool's usage text and exit code 2, and writes nothing: take a later one.
 The repository builds with the release chosen until `docs init` is run from a later one.
 

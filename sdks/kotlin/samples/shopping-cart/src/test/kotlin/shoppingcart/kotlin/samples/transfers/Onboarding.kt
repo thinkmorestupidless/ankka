@@ -1,19 +1,19 @@
 package shoppingcart.kotlin.samples.transfers
 
-import com.thinkmorestupidless.ankka.javasdk.Done
-import com.thinkmorestupidless.ankka.javasdk.annotations.Command
-import com.thinkmorestupidless.ankka.javasdk.annotations.ComponentId
-import com.thinkmorestupidless.ankka.javasdk.annotations.Query
-import com.thinkmorestupidless.ankka.javasdk.annotations.Step
-import com.thinkmorestupidless.ankka.javasdk.codec.Manifest
-import com.thinkmorestupidless.ankka.javasdk.component.Workflow
-import com.thinkmorestupidless.ankka.javasdk.component.WorkflowSettings
-import com.thinkmorestupidless.ankka.javasdk.effect.Effect
-import com.thinkmorestupidless.ankka.javasdk.effect.ReadOnlyEffect
-import com.thinkmorestupidless.ankka.javasdk.effect.StepEffect
-import com.thinkmorestupidless.ankka.kotlin.dsl.effects
-import com.thinkmorestupidless.ankka.kotlin.dsl.stepEffects
-import com.thinkmorestupidless.ankka.kotlin.stepRef
+import ankka.javasdk.Done
+import ankka.javasdk.annotations.Command
+import ankka.javasdk.annotations.ComponentId
+import ankka.javasdk.annotations.Query
+import ankka.javasdk.annotations.Step
+import ankka.javasdk.codec.Manifest
+import ankka.javasdk.component.Workflow
+import ankka.javasdk.component.WorkflowSettings
+import ankka.javasdk.effect.Effect
+import ankka.javasdk.effect.ReadOnlyEffect
+import ankka.javasdk.effect.StepEffect
+import ankka.kotlin.dsl.effects
+import ankka.kotlin.dsl.stepEffects
+import ankka.kotlin.stepRef
 import java.time.Duration
 
 @Manifest("kyc")

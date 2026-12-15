@@ -1942,31 +1942,31 @@ A service may have any number of providers. Each has a name, which logs, failure
 usage carry: `anthropic` and `openai` for the two vendors' own APIs, and whatever the service chooses for
 the rest. `ModelProviders.named` builds a provider for any server speaking either protocol, from a
 protocol, an address, a model and a key, or from a preset that names a tested endpoint. `AnthropicProvider`
-is in `com.thinkmorestupidless.ankka.agent`, `OpenAiProvider` in its `openai` package and `ModelProviders`
+is in `ankka.agent`, `OpenAiProvider` in its `openai` package and `ModelProviders`
 in its `providers` package:
 
 **Scala**
 
 ```scala
-import com.thinkmorestupidless.ankka.agent.* // AnthropicProvider, AgentRuntime
-import com.thinkmorestupidless.ankka.agent.openai.OpenAiProvider
-import com.thinkmorestupidless.ankka.agent.providers.ModelProviders
+import ankka.agent.* // AnthropicProvider, AgentRuntime
+import ankka.agent.openai.OpenAiProvider
+import ankka.agent.providers.ModelProviders
 ```
 
 **Java**
 
 ```java
-import com.thinkmorestupidless.ankka.agent.javasdk.AgentModule;
-import com.thinkmorestupidless.ankka.agent.javasdk.Agents; // the module every agent is hosted by
-import com.thinkmorestupidless.ankka.agent.javasdk.ModelProvider;
-import com.thinkmorestupidless.ankka.agent.javasdk.ModelProviders;
+import ankka.agent.javasdk.AgentModule;
+import ankka.agent.javasdk.Agents; // the module every agent is hosted by
+import ankka.agent.javasdk.ModelProvider;
+import ankka.agent.javasdk.ModelProviders;
 ```
 
 **Kotlin**
 
 ```kotlin
-import com.thinkmorestupidless.ankka.agent.javasdk.Agents // the agents module
-import com.thinkmorestupidless.ankka.agent.javasdk.ModelProviders // every provider
+import ankka.agent.javasdk.Agents // the agents module
+import ankka.agent.javasdk.ModelProviders // every provider
 ```
 
 **Scala**

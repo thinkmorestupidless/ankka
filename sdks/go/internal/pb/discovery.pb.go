@@ -3274,8 +3274,8 @@ const file_ankka_protocol_v1_discovery_proto_rawDesc = "" +
 	"\x10AUTONOMOUS_AGENT\x10\a2\x95\x01\n" +
 	"\tDiscovery\x12C\n" +
 	"\bDiscover\x12\x1e.ankka.protocol.v1.SidecarInfo\x1a\x17.ankka.protocol.v1.Spec\x12C\n" +
-	"\vReportError\x12\x1a.ankka.protocol.v1.Problem\x1a\x18.ankka.protocol.v1.EmptyB\xc2\x01\n" +
-	"\x15com.ankka.protocol.v1B\x0eDiscoveryProtoP\x01Z3github.com/thinkmorestupidless/ankka-go/internal/pb\xa2\x02\x03APX\xaa\x02\x11Ankka.Protocol.V1\xca\x02\x11Ankka\\Protocol\\V1\xe2\x02\x1dAnkka\\Protocol\\V1\\GPBMetadata\xea\x02\x13Ankka::Protocol::V1b\x06proto3"
+	"\vReportError\x12\x1a.ankka.protocol.v1.Problem\x1a\x18.ankka.protocol.v1.EmptyB\xba\x01\n" +
+	"\x15com.ankka.protocol.v1B\x0eDiscoveryProtoP\x01Z+github.com/ankka-cloud/ankka-go/internal/pb\xa2\x02\x03APX\xaa\x02\x11Ankka.Protocol.V1\xca\x02\x11Ankka\\Protocol\\V1\xe2\x02\x1dAnkka\\Protocol\\V1\\GPBMetadata\xea\x02\x13Ankka::Protocol::V1b\x06proto3"
 
 var (
 	file_ankka_protocol_v1_discovery_proto_rawDescOnce sync.Once

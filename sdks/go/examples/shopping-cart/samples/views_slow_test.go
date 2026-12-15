@@ -4,8 +4,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/thinkmorestupidless/ankka-go/examples/shopping-cart/cart"
-	"github.com/thinkmorestupidless/ankka-go/testkit"
+	"github.com/ankka-cloud/ankka-go/examples/shopping-cart/cart"
+	"github.com/ankka-cloud/ankka-go/testkit"
 )
 
 // docs:start view-integration

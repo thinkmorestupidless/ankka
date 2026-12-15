@@ -21,7 +21,7 @@ says "case", it means a `test(...)` in the named suite, named for the scenario o
   database is restored), US7 (objects on Garage survive the loss of a node)
 
 Paths are repository-relative. Abbreviations, each followed by
-`…/com/thinkmorestupidless/ankka/<module>` where it is a Scala tree: `CRD`/`CRDT` =
+`…/ankka/<module>` where it is a Scala tree: `CRD`/`CRDT` =
 `crd/src/{main,test}/scala/…/crd`; `CORE` = `modules/core/src/main/scala/…/core`; `RT`/`RTT` =
 `modules/runtime/src/{main,test}/scala/…/runtime`; `TK`/`TKT` =
 `modules/testkit/src/{main,test}/scala/…/testkit`; `TEL` = `modules/telemetry-otlp/src/main/scala/…/telemetry`;

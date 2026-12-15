@@ -90,7 +90,7 @@ The older-runtime case, which no suite can run because a suite may not name an i
 ```bash
 # a release from before this feature, as the mounted service
 ankka services apply -f - -p shop <<'EOF'
-{ "name": "old-cart", "service": { "image": "ghcr.io/thinkmorestupidless/sample-shopping-cart:<previous release>" } }
+{ "name": "old-cart", "service": { "image": "ghcr.io/ankka-cloud/sample-shopping-cart:<previous release>" } }
 EOF
 # mount it under the interface, then:
 curl … https://cart-web-shop.127.0.0.1.sslip.io:8443/api/old-cart/carts/c1

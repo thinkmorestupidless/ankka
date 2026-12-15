@@ -1,6 +1,6 @@
 package shoppingcart
 
-import com.thinkmorestupidless.ankka.testkit.{ConsumerTestKit, TestTransport}
+import ankka.testkit.{ConsumerTestKit, TestTransport}
 import shoppingcart.application.{CartContentsGraph, ShoppingCartEntity}
 import shoppingcart.domain.ShoppingCartEvent.*
 import shoppingcart.domain.{LineItem, ShoppingCart}

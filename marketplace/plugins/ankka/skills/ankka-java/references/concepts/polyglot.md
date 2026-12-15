@@ -61,7 +61,7 @@ Stored data does not record which language wrote it. The Java, Kotlin, Python, T
 JSON the Scala SDK does: records with every field present, sum types with a `"type"` discriminator
 naming the case, `null` for an absent optional value, and primitives such as a string or an integer as
 plain text. The mapping is written down in the protocol's
-[ENCODING.md](https://github.com/thinkmorestupidless/ankka/blob/main/protocol/ENCODING.md) and checked by
+[ENCODING.md](https://github.com/ankka-cloud/ankka/blob/main/protocol/ENCODING.md) and checked by
 shared fixtures that every SDK must pass.
 
 So a cart written by a Scala service can be read by a Java, Kotlin, Python, TypeScript, Go or Rust service on the same database,

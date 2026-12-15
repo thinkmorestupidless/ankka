@@ -4,8 +4,8 @@ import (
 	"context"
 	"testing"
 
-	ankka "github.com/thinkmorestupidless/ankka-go"
-	"github.com/thinkmorestupidless/ankka-go/testkit"
+	ankka "github.com/ankka-cloud/ankka-go"
+	"github.com/ankka-cloud/ankka-go/testkit"
 )
 
 func TestTheStockLevelsFollowTheTopic(t *testing.T) {

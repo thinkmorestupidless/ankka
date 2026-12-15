@@ -1,10 +1,10 @@
 package shoppingcart
 
-import com.thinkmorestupidless.ankka.core.{CommandError, Done, EntityId, ErrorCode}
-import com.thinkmorestupidless.ankka.http.HttpServer
-import com.thinkmorestupidless.ankka.runtime.ProjectionRuntime
-import com.thinkmorestupidless.ankka.sdk.ComponentClient
-import com.thinkmorestupidless.ankka.testkit.{AnkkaTestKit, LogCapturing}
+import ankka.core.{CommandError, Done, EntityId, ErrorCode}
+import ankka.http.HttpServer
+import ankka.runtime.ProjectionRuntime
+import ankka.sdk.ComponentClient
+import ankka.testkit.{AnkkaTestKit, LogCapturing}
 import shoppingcart.application.{CartRows, CheckoutWorkflow, ShoppingCartEntity}
 import shoppingcart.domain.{LineItem, ShoppingCart}
 

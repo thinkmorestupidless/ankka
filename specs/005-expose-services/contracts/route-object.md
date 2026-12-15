@@ -17,7 +17,7 @@ metadata:
     app.kubernetes.io/part-of: checkout
     app.kubernetes.io/managed-by: ankka
   ownerReferences:
-    - apiVersion: ankka.thinkmorestupidless.com/v1alpha1
+    - apiVersion: ankka.cloud/v1alpha1
       kind: AnkkaService
       name: cart
       uid: …

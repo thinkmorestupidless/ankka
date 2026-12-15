@@ -17,9 +17,9 @@ The SDK is on Maven Central, published by every ankka release at the release's v
 
 | Artifact | Holds |
 |---|---|
-| `com.thinkmorestupidless:ankka-kotlin` | the Kotlin layer, bringing `ankka-java` with it |
-| `com.thinkmorestupidless:ankka-kotlin-testkit` | the test kits' Kotlin forms, bringing `ankka-java-testkit` |
-| `com.thinkmorestupidless:ankka-kotlin-agent` | agents, for a service that declares them |
+| `cloud.ankka:ankka-kotlin` | the Kotlin layer, bringing `ankka-java` with it |
+| `cloud.ankka:ankka-kotlin-testkit` | the test kits' Kotlin forms, bringing `ankka-java-testkit` |
+| `cloud.ankka:ankka-kotlin-agent` | agents, for a service that declares them |
 
 The template's Gradle build, from `ankka init cart --language kotlin`, sets the two compiler options the SDK
 needs, on JDK 21:
@@ -103,7 +103,7 @@ Kotlin SDK has a form that answers a nullable: `Request.principalOrNull`, `query
 `headerOrNull(name)`, `Response.bodyOrNull`, `EntityContext.attributionOrNull`, `installationOrNull`,
 `metadataOrNull(key)`, `ViewQueries.getOrNull(key)`, `ViewRows.getOrNull(key)`,
 `CommandException.workflowFailureOrNull`, `SecretStore.getOrNull(name)`, `Bucket.getOrNull(name)` and
-the others in `com.thinkmorestupidless.ankka.kotlin`. A protected method of a base class —
+the others in `ankka.kotlin`. A protected method of a base class —
 `principal()` in an endpoint, `rowState()` in a view — keeps its `Optional`; `.orNull()` turns any
 `Optional` into a nullable.
 
@@ -532,7 +532,7 @@ Scheduling is `timers().schedule(name, delay, Reminder::remind, input)`, as in J
 
 Agents are the Java SDK's (`Agent`, `AutonomousAgent`, the agents module, every builder and client in
 [the Java SDK](java-sdk.md#agent)), with `ankka-kotlin-agent`'s extensions in
-`com.thinkmorestupidless.ankka.kotlin.agent` so that they read as Kotlin:
+`ankka.kotlin.agent` so that they read as Kotlin:
 
 | Part | Kotlin form |
 |---|---|
@@ -892,7 +892,7 @@ listing every declaration problem before anything listens.
 
 ## Testing
 
-The Java SDK's kits, with Kotlin entry points in `com.thinkmorestupidless.ankka.kotlin.testkit`:
+The Java SDK's kits, with Kotlin entry points in `ankka.kotlin.testkit`:
 
 | Kit | Drives |
 |---|---|

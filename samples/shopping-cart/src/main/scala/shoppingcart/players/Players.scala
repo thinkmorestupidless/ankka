@@ -1,11 +1,11 @@
 package shoppingcart.players
 
 import com.github.plokhotnyuk.jsoniter_scala.core.JsonValueCodec
-import com.thinkmorestupidless.ankka.core.*
-import com.thinkmorestupidless.ankka.core.Serializers.given
-import com.thinkmorestupidless.ankka.http.{Acl, EndpointClients, HttpEndpoint, HttpServer}
-import com.thinkmorestupidless.ankka.runtime.{Ankka, ProjectionRuntime}
-import com.thinkmorestupidless.ankka.sdk.*
+import ankka.core.*
+import ankka.core.Serializers.given
+import ankka.http.{Acl, EndpointClients, HttpEndpoint, HttpServer}
+import ankka.runtime.{Ankka, ProjectionRuntime}
+import ankka.sdk.*
 
 /**
  * Players with personal fields, which the cart image runs instead of the cart when the descriptor

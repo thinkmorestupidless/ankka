@@ -1,7 +1,7 @@
 package {{package}}
 
-import com.thinkmorestupidless.ankka.core.{ComponentDescriptor, ContextMap}
-import com.thinkmorestupidless.ankka.testkit.ContextMapCheck
+import ankka.core.{ComponentDescriptor, ContextMap}
+import ankka.testkit.ContextMapCheck
 
 import java.nio.file.{Files, Path}
 

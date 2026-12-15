@@ -21,7 +21,7 @@ the timer lives in the runtime."
 ## Context
 
 A timer in ankka is a call the runtime makes later. A component schedules it by name through
-`TimerScheduler` in `modules/sdk/src/main/scala/com/thinkmorestupidless/ankka/sdk/TimedAction.scala`,
+`TimerScheduler` in `modules/sdk/src/main/scala/ankka/sdk/TimedAction.scala`,
 which has three methods: `createSingleTimer(name, delay, call)`, `delete(name)` and
 `exists(name)`. The call is a `DeferredCall` to a timed action handler. The Python SDK's
 `client.timers.schedule(timer_id, delay, component_id, name, input)` and the TypeScript SDK's

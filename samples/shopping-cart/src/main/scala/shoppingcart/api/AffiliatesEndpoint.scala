@@ -1,6 +1,6 @@
 package shoppingcart.api
 
-import com.thinkmorestupidless.ankka.http.{Acl, Callers, HttpEndpoint}
+import ankka.http.{Acl, Callers, HttpEndpoint}
 
 /**
  * What an affiliate platform outside the installation reads (feature 040): attribution, to a

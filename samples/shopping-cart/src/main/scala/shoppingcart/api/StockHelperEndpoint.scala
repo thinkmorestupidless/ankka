@@ -1,9 +1,9 @@
 package shoppingcart.api
 
-import com.thinkmorestupidless.ankka.agent.*
-import com.thinkmorestupidless.ankka.core.SessionId
-import com.thinkmorestupidless.ankka.http.*
-import com.thinkmorestupidless.ankka.sdk.ComponentClient
+import ankka.agent.*
+import ankka.core.SessionId
+import ankka.http.*
+import ankka.sdk.ComponentClient
 import shoppingcart.application.StockHelper
 
 import java.util.UUID

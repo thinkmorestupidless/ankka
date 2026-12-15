@@ -8,8 +8,8 @@ import (
 	"regexp"
 	"strings"
 
-	"github.com/thinkmorestupidless/ankka-go/internal/kit"
-	"github.com/thinkmorestupidless/ankka-go/internal/pb"
+	"github.com/ankka-cloud/ankka-go/internal/kit"
+	"github.com/ankka-cloud/ankka-go/internal/pb"
 )
 
 // ViewComponent is a view's declaration: a queryable projection of one source's changes, one row

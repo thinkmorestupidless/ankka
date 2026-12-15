@@ -1,7 +1,7 @@
 package shoppingcart
 
-import com.thinkmorestupidless.ankka.core.effect.ViewEffect
-import com.thinkmorestupidless.ankka.testkit.ViewTestKit
+import ankka.core.effect.ViewEffect
+import ankka.testkit.ViewTestKit
 import shoppingcart.application.{CartRow, CartRows}
 import shoppingcart.domain.LineItem
 import shoppingcart.domain.ShoppingCartEvent.*

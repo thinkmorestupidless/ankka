@@ -29,7 +29,7 @@ descriptor and GitHub workflows, and its README says how to run each. To follow 
 ```bash
 mkdir cart && cd cart
 go mod init example.com/cart
-go get github.com/thinkmorestupidless/ankka-go@v0.17.0     # the version of the platform you will deploy to
+go get github.com/ankka-cloud/ankka-go@v0.20.1     # the version of the platform you will deploy to
 ```
 
 The module has two packages: `ankka`, which a service imports, and `ankka/testkit`, which only its tests
@@ -44,7 +44,7 @@ An event sourced entity keeps its state as the fold of the events it persisted. 
 import (
 	"context"
 
-	ankka "github.com/thinkmorestupidless/ankka-go"
+	ankka "github.com/ankka-cloud/ankka-go"
 )
 
 type LineItem struct {
@@ -145,7 +145,7 @@ An endpoint is the service's HTTP edge. Create `api.go`:
 import (
 	"context"
 
-	ankka "github.com/thinkmorestupidless/ankka-go"
+	ankka "github.com/ankka-cloud/ankka-go"
 )
 
 var ShoppingCartEndpoint = ankka.NewEndpoint("/carts", ankka.AllowAll(),
@@ -181,7 +181,7 @@ import (
 	"fmt"
 	"os"
 
-	ankka "github.com/thinkmorestupidless/ankka-go"
+	ankka "github.com/ankka-cloud/ankka-go"
 )
 
 func service() *ankka.Service { return ankka.NewService(ShoppingCartEntity, ShoppingCartEndpoint) }

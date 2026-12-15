@@ -1,6 +1,6 @@
 package shoppingcart
 
-import com.thinkmorestupidless.ankka.runtime.ClusterConfig
+import ankka.runtime.ClusterConfig
 import com.typesafe.config.ConfigFactory
 
 /**

@@ -210,7 +210,7 @@ test("recording a checkout replaces the value and acknowledges") {
 
 /// tab | Java
 
-<!-- include: modules/testkit-java/src/test/java/com/thinkmorestupidless/ankka/javasdk/testkit/docs/KitSamples.java#key-value-test -->
+<!-- include: modules/testkit-java/src/test/java/ankka/javasdk/testkit/docs/KitSamples.java#key-value-test -->
 ```java
 public static Result<Done> recordCheckout() {
   var kit = KeyValueEntityTestKit.of(CheckoutLog.class, "c1");
@@ -313,7 +313,7 @@ test, naming it:
 
 /// tab | Scala
 
-<!-- include: modules/testkit/src/test/scala/com/thinkmorestupidless/ankka/testkit/views/KeyedViewTestKitSuite.scala#keyed-view-test -->
+<!-- include: modules/testkit/src/test/scala/ankka/testkit/views/KeyedViewTestKitSuite.scala#keyed-view-test -->
 ```scala
 val kit = KeyedViewTestKit(Shipments)
 kit.change(Shipments.shipments, "s1", script(Scripts.Op.Touch(Vector("s1"), Some("c1"))))
@@ -328,7 +328,7 @@ kit.change(Shipments.customers, "c1", script(Scripts.Op.TouchHolding("c1")))
 
 /// tab | Java
 
-<!-- include: modules/testkit-java/src/test/java/com/thinkmorestupidless/ankka/javasdk/testkit/docs/ViewKits.java#keyed-view-test -->
+<!-- include: modules/testkit-java/src/test/java/ankka/javasdk/testkit/docs/ViewKits.java#keyed-view-test -->
 ```java
 /** The right's change notes every row holding it, found by the view's own query. */
 public static KeyedViewTestKit<JoinedRows.JoinedRow> rightNotesEveryRow() {
@@ -531,7 +531,7 @@ test("a declined charge is retried once, then fails over to compensation") {
 
 /// tab | Java
 
-<!-- include: modules/testkit-java/src/test/java/com/thinkmorestupidless/ankka/javasdk/testkit/docs/WorkflowKits.java#workflow-test -->
+<!-- include: modules/testkit-java/src/test/java/ankka/javasdk/testkit/docs/WorkflowKits.java#workflow-test -->
 ```java
 /** A command and the steps it runs, by hand, until the workflow pauses. */
 public static StepResult<Checkout.State, Done> startCheckout() {
@@ -686,7 +686,7 @@ test("the assistant plans a lookup, and the tool reads the cart") {
 
 /// tab | Java
 
-<!-- include: modules/testkit-java/src/test/java/com/thinkmorestupidless/ankka/javasdk/testkit/kinds/AgentSamples.java#unit-test -->
+<!-- include: modules/testkit-java/src/test/java/ankka/javasdk/testkit/kinds/AgentSamples.java#unit-test -->
 ```java
 var model =
     new TestModelProvider()
@@ -709,7 +709,7 @@ var result = kit.call(CartHelper::ask, "How full is c-1?");
 
 /// tab | Kotlin
 
-<!-- include: sdks/kotlin/ankka-kotlin-agent/src/test/kotlin/com/thinkmorestupidless/ankka/kotlin/agent/samples/WeatherAgentTest.kt#scripted-model -->
+<!-- include: sdks/kotlin/ankka-kotlin-agent/src/test/kotlin/ankka/kotlin/agent/samples/WeatherAgentTest.kt#scripted-model -->
 ```kotlin
 val model =
     TestModelProvider()
@@ -855,7 +855,7 @@ an agent, and every call without it, is refused as unavailable.
 
 ### What a Go kit gives you
 
-The package `github.com/thinkmorestupidless/ankka-go/testkit` holds a kit for each kind. They run under
+The package `github.com/ankka-cloud/ankka-go/testkit` holds a kit for each kind. They run under
 `go test` with no sidecar, database or network, and every call takes the test's `context.Context`:
 
 | Kit | Drives |
@@ -886,7 +886,7 @@ own:
 
 /// tab | Scala
 
-<!-- include: sidecar/src/test/scala/com/thinkmorestupidless/ankka/sidecar/conformance/CheckoutFanoutSuite.scala#consumer-test -->
+<!-- include: sidecar/src/test/scala/ankka/sidecar/conformance/CheckoutFanoutSuite.scala#consumer-test -->
 ```scala
 test("a checkout is answered with three messages, the second under a key of its own") {
   val kit    = ConsumerTestKit.of(CheckoutFanout)
@@ -904,7 +904,7 @@ test("a checkout is answered with three messages, the second under a key of its 
 
 /// tab | Java
 
-<!-- include: modules/testkit-java/src/test/java/com/thinkmorestupidless/ankka/javasdk/testkit/docs/KitSamples.java#consumer-test -->
+<!-- include: modules/testkit-java/src/test/java/ankka/javasdk/testkit/docs/KitSamples.java#consumer-test -->
 ```java
 public static ConsumerResult<Fanned> fanout() {
   var kit = ConsumerTestKit.of(CheckoutFanout.class);
@@ -1517,7 +1517,7 @@ baseUrl = s"http://127.0.0.1:${server.boundPort.getOrElse(fail("server did not b
 
 /// tab | Java
 
-<!-- include: modules/testkit-java/src/test/java/com/thinkmorestupidless/ankka/javasdk/testkit/docs/OpenApiDocs.java#held -->
+<!-- include: modules/testkit-java/src/test/java/ankka/javasdk/testkit/docs/OpenApiDocs.java#held -->
 ```java
 /** Two calls of a test, each answer checked against the service's document. */
 public static void held() throws Exception {
@@ -1594,7 +1594,7 @@ fails. Mix `LogCapturing` into a munit suite to hold that log back:
 
 <!-- include: samples/shopping-cart/src/test/scala/shoppingcart/QuietCartSuite.scala#log-capturing -->
 ```scala
-import com.thinkmorestupidless.ankka.testkit.LogCapturing
+import ankka.testkit.LogCapturing
 
 class QuietCartSuite extends munit.FunSuite with LogCapturing:
 ```
@@ -1627,7 +1627,7 @@ runtime's own replication transport. `stopAll()` stops every installation and gi
 <!-- languages: scala, java, kotlin; `AnkkaTestKit.installations` is the JVM kits'; a Python, TypeScript or Go integration kit starts one installation, and a module has none -->
 /// tab | Scala
 
-<!-- include: modules/testkit/src/test/scala/com/thinkmorestupidless/ankka/testkit/replication/ReplicationSmokeSuite.scala#several-installations -->
+<!-- include: modules/testkit/src/test/scala/ankka/testkit/replication/ReplicationSmokeSuite.scala#several-installations -->
 ```scala
 val fleet = AnkkaTestKit.installations("smoke-a", "smoke-b")
 try
@@ -1657,7 +1657,7 @@ finally fleet.stopAll()
 
 /// tab | Java
 
-<!-- include: modules/testkit-java/src/test/java/com/thinkmorestupidless/ankka/javasdk/testkit/docs/FleetKits.java#several-installations -->
+<!-- include: modules/testkit-java/src/test/java/ankka/javasdk/testkit/docs/FleetKits.java#several-installations -->
 ```java
 /** Writes at the home and reads the mirrored copy at the follower. */
 public static Ledger.State mirrored() {
@@ -1746,7 +1746,7 @@ the test replays into it:
 <!-- languages: scala, java, kotlin, python, typescript, rust; the Go entity test kit has no follower mode: a replicated entity is tested as its home only -->
 /// tab | Scala
 
-<!-- include: modules/testkit/src/test/scala/com/thinkmorestupidless/ankka/testkit/replication/ReplicationSteps.scala#follower-kit -->
+<!-- include: modules/testkit/src/test/scala/ankka/testkit/replication/ReplicationSteps.scala#follower-kit -->
 ```scala
 val kit = EventSourcedTestKit.of(
   Fleet.vehicles,
@@ -1762,7 +1762,7 @@ kit.replay(VehicleEvent.Created("v1"), VehicleEvent.StepAdded("frame"))
 
 /// tab | Java
 
-<!-- include: modules/testkit-java/src/test/java/com/thinkmorestupidless/ankka/javasdk/testkit/docs/KitSamples.java#follower-kit -->
+<!-- include: modules/testkit-java/src/test/java/ankka/javasdk/testkit/docs/KitSamples.java#follower-kit -->
 ```java
 public static Ledger.State followerState() {
   var kit = EventSourcedTestKit.follower(Ledger.class, "l1", "leipzig", "bratislava");
@@ -2022,7 +2022,7 @@ test whose model quietly returned a default would no longer be testing what it s
 
 /// tab | Scala
 
-<!-- include: modules/testkit/src/test/scala/com/thinkmorestupidless/ankka/testkit/AgentTestKitSuite.scala#model-script -->
+<!-- include: modules/testkit/src/test/scala/ankka/testkit/AgentTestKitSuite.scala#model-script -->
 ```scala
 val model = TestModelProvider()
   .expectToolCall("get_weather", Json.obj("location" -> Json.str("Oslo")))
@@ -2033,7 +2033,7 @@ val model = TestModelProvider()
 
 /// tab | Java
 
-<!-- include: modules/testkit-java/src/test/java/com/thinkmorestupidless/ankka/javasdk/testkit/docs/ModelChecks.java#model-script -->
+<!-- include: modules/testkit-java/src/test/java/ankka/javasdk/testkit/docs/ModelChecks.java#model-script -->
 ```java
 var model =
     new TestModelProvider()
@@ -2045,7 +2045,7 @@ var model =
 
 /// tab | Kotlin
 
-<!-- include: sdks/kotlin/ankka-kotlin-agent/src/test/kotlin/com/thinkmorestupidless/ankka/kotlin/agent/samples/WeatherAgentTest.kt#scripted-model -->
+<!-- include: sdks/kotlin/ankka-kotlin-agent/src/test/kotlin/ankka/kotlin/agent/samples/WeatherAgentTest.kt#scripted-model -->
 ```kotlin
 val model =
     TestModelProvider()
@@ -2165,7 +2165,7 @@ override def beforeEach(context: BeforeEach): Unit = model.reset()
 
 /// tab | Java
 
-<!-- include: modules/testkit-java/src/test/java/com/thinkmorestupidless/ankka/javasdk/testkit/docs/ModelChecks.java#start-with-model -->
+<!-- include: modules/testkit-java/src/test/java/ankka/javasdk/testkit/docs/ModelChecks.java#start-with-model -->
 ```java
 try (var kit = AnkkaTestKit.start(PlannerCalls.service(model))) {
 ```
@@ -2174,7 +2174,7 @@ try (var kit = AnkkaTestKit.start(PlannerCalls.service(model))) {
 
 /// tab | Kotlin
 
-<!-- include: sdks/kotlin/ankka-kotlin-agent/src/test/kotlin/com/thinkmorestupidless/ankka/kotlin/agent/samples/StreamingTest.kt#start-with-model -->
+<!-- include: sdks/kotlin/ankka-kotlin-agent/src/test/kotlin/ankka/kotlin/agent/samples/StreamingTest.kt#start-with-model -->
 ```kotlin
 val model = TestModelProvider().expectText("Oslo reaches 21")
 val service =
@@ -2286,7 +2286,7 @@ test("the assistant plans a lookup, and the tool reads the cart") {
 
 /// tab | Java
 
-<!-- include: modules/testkit-java/src/test/java/com/thinkmorestupidless/ankka/javasdk/testkit/kinds/AgentSamples.java#unit-test -->
+<!-- include: modules/testkit-java/src/test/java/ankka/javasdk/testkit/kinds/AgentSamples.java#unit-test -->
 ```java
 var model =
     new TestModelProvider()
@@ -2309,7 +2309,7 @@ var result = kit.call(CartHelper::ask, "How full is c-1?");
 
 /// tab | Kotlin
 
-<!-- include: sdks/kotlin/ankka-kotlin-agent/src/test/kotlin/com/thinkmorestupidless/ankka/kotlin/agent/samples/WeatherAgentTest.kt#scripted-model -->
+<!-- include: sdks/kotlin/ankka-kotlin-agent/src/test/kotlin/ankka/kotlin/agent/samples/WeatherAgentTest.kt#scripted-model -->
 ```kotlin
 val model =
     TestModelProvider()
@@ -2441,7 +2441,7 @@ test("the lookup tool reads the real cart and feeds its contents back to the mod
 
 /// tab | Kotlin
 
-<!-- include: sdks/kotlin/ankka-kotlin-agent/src/test/kotlin/com/thinkmorestupidless/ankka/kotlin/agent/samples/StreamingTest.kt#start-with-model -->
+<!-- include: sdks/kotlin/ankka-kotlin-agent/src/test/kotlin/ankka/kotlin/agent/samples/StreamingTest.kt#start-with-model -->
 ```kotlin
 val model = TestModelProvider().expectText("Oslo reaches 21")
 val service =
@@ -2551,10 +2551,10 @@ streams when asked, and records every request as JSON:
 <!-- languages: scala; `ModelStandIn` and the provider wire are the Scala agent module's; a Java or Kotlin service names a provider rather than writing one, and a process's providers are the sidecar's -->
 /// tab | Scala
 
-<!-- include: modules/agent/src/test/scala/com/thinkmorestupidless/ankka/agent/samples/ModelStandInSampleSuite.scala#stand-in -->
+<!-- include: modules/agent/src/test/scala/ankka/agent/samples/ModelStandInSampleSuite.scala#stand-in -->
 ```scala
-import com.thinkmorestupidless.ankka.agent.{ModelResponse, ModelStandIn}
-import com.thinkmorestupidless.ankka.agent.openai.OpenAiProvider
+import ankka.agent.{ModelResponse, ModelStandIn}
+import ankka.agent.openai.OpenAiProvider
 
 val standIn = ModelStandIn.start()
 standIn.answer(ModelResponse("Paris"))

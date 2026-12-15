@@ -32,16 +32,16 @@ lazy val root = project
     name         := serviceNameChecked,
     scalacOptions ++= Seq("-deprecation", "-feature", "-Wunused:all"),
     libraryDependencies ++= Seq(
-      "com.thinkmorestupidless" %% "ankka-sdk"     % ankkaVersion,
-      "com.thinkmorestupidless" %% "ankka-runtime" % ankkaVersion,
-      "com.thinkmorestupidless" %% "ankka-http"    % ankkaVersion,
+      "cloud.ankka" %% "ankka-sdk"     % ankkaVersion,
+      "cloud.ankka" %% "ankka-runtime" % ankkaVersion,
+      "cloud.ankka" %% "ankka-http"    % ankkaVersion,
       // Exports this service's traces and metrics to the collector the installation names; with
       // none named it starts nothing. Nothing in the code names it.
-      "com.thinkmorestupidless" %% "ankka-telemetry-otlp" % ankkaVersion,
-      // "com.thinkmorestupidless" %% "ankka-agent" % ankkaVersion,   // agents: uncomment
-      // "com.thinkmorestupidless" %% "ankka-auth-oidc" % ankkaVersion,   // your users' tokens: uncomment
-      // "com.thinkmorestupidless" %% "ankka-mcp" % ankkaVersion,   // MCP endpoints: uncomment
-      "com.thinkmorestupidless" %% "ankka-testkit" % ankkaVersion % Test,
+      "cloud.ankka" %% "ankka-telemetry-otlp" % ankkaVersion,
+      // "cloud.ankka" %% "ankka-agent" % ankkaVersion,   // agents: uncomment
+      // "cloud.ankka" %% "ankka-auth-oidc" % ankkaVersion,   // your users' tokens: uncomment
+      // "cloud.ankka" %% "ankka-mcp" % ankkaVersion,   // MCP endpoints: uncomment
+      "cloud.ankka" %% "ankka-testkit" % ankkaVersion % Test,
       "org.scalameta"           %% "munit"         % "1.3.6"      % Test
     ),
     // The test kit starts a throwaway Postgres in Docker; a forked JVM keeps its lifecycle out of

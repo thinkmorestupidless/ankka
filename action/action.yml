@@ -1,6 +1,6 @@
 # The ankka CLI, installed and authenticated for the rest of a job.
 #
-# Held in the ankka repository under action/ and pushed to thinkmorestupidless/ankka-action by the
+# Held in the ankka repository under action/ and pushed to ankka-cloud/ankka-action by the
 # release workflow — the same arrangement as ankka.g8, marketplace/ and homebrew/, and for the same
 # reason: a workflow can only reference an action as owner/repo@ref.
 #
@@ -9,7 +9,7 @@
 # checksum published beside it.
 name: ankka
 description: Install the ankka CLI, point it at a control plane, and authenticate it for the rest of the job.
-author: thinkmorestupidless
+author: ankka
 branding:
   icon: upload-cloud
   color: blue
@@ -65,7 +65,7 @@ runs:
             exit 1 ;;
         esac
 
-        base="${ANKKA_CLI_BASE_URL:-https://github.com/thinkmorestupidless/ankka/releases/download/v$ANKKA_VERSION}"
+        base="${ANKKA_CLI_BASE_URL:-https://github.com/ankka-cloud/ankka/releases/download/v$ANKKA_VERSION}"
         archive="ankka-cli-$ANKKA_VERSION-$platform.tar.gz"
         work="$RUNNER_TEMP/ankka-cli"
         mkdir -p "$work"

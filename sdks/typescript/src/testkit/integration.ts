@@ -8,7 +8,7 @@
 //
 // Needs Docker, and `testcontainers` with `@testcontainers/postgresql` installed (optional peers of this
 // package). The image is `$ANKKA_SIDECAR_IMAGE` when that is set. Otherwise a released SDK uses the sidecar
-// published with it, `ghcr.io/thinkmorestupidless/ankka-sidecar:<this SDK's version>` — public, so Docker
+// published with it, `ghcr.io/ankka-cloud/ankka-sidecar:<this SDK's version>` — public, so Docker
 // pulls it on first use — and an unreleased one (version `0.0.0`, a checkout of the ankka repository) uses
 // `ankka-sidecar:latest`, the image `sbt sidecar/Docker/publishLocal` builds.
 
@@ -223,7 +223,7 @@ export interface Beside {
   stop(): Promise<void>
 }
 
-export const PUBLISHED_SIDECAR = "ghcr.io/thinkmorestupidless/ankka-sidecar"
+export const PUBLISHED_SIDECAR = "ghcr.io/ankka-cloud/ankka-sidecar"
 
 /**
  * The sidecar the testkit starts when it is not told: see the top of this file. A release publishes the SDK

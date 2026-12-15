@@ -4,10 +4,10 @@ import (
 	"context"
 	"testing"
 
-	ankka "github.com/thinkmorestupidless/ankka-go"
-	"github.com/thinkmorestupidless/ankka-go/examples/shopping-cart/cart"
-	"github.com/thinkmorestupidless/ankka-go/examples/shopping-cart/conformance"
-	"github.com/thinkmorestupidless/ankka-go/testkit"
+	ankka "github.com/ankka-cloud/ankka-go"
+	"github.com/ankka-cloud/ankka-go/examples/shopping-cart/cart"
+	"github.com/ankka-cloud/ankka-go/examples/shopping-cart/conformance"
+	"github.com/ankka-cloud/ankka-go/testkit"
 )
 
 func TestTheNotifierPublishesCheckoutsOnly(t *testing.T) {

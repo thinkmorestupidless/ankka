@@ -1014,7 +1014,7 @@ regardless.
 
 A handler takes zero or one argument. The argument and the reply each need a serializer: in Scala the
 state and event serializers are in scope inside the companion, primitives come from
-`com.thinkmorestupidless.ankka.core.Serializers.given`, and any other type needs a `given`, declared
+`ankka.core.Serializers.given`, and any other type needs a `given`, declared
 before the handlers that use it, as the sample does for `LineItem`. See
 [Serialization and evolution](serialization.md).
 
@@ -1380,7 +1380,7 @@ val cart = componentClient
 
 /// tab | Java
 
-<!-- include: modules/testkit-java/src/test/java/com/thinkmorestupidless/ankka/javasdk/testkit/docs/CartCalls.java#addressing -->
+<!-- include: modules/testkit-java/src/test/java/ankka/javasdk/testkit/docs/CartCalls.java#addressing -->
 ```java
 public static CartState addAndRead(ComponentClient client) {
   var cart = client.forEventSourcedEntity("cart-1");
@@ -1528,7 +1528,7 @@ changes: the handlers, the events and the wire names are an unreplicated entity'
 
 /// tab | Scala
 
-<!-- include: modules/testkit/src/test/scala/com/thinkmorestupidless/ankka/testkit/replication/FleetComponents.scala#replicated-companion -->
+<!-- include: modules/testkit/src/test/scala/ankka/testkit/replication/FleetComponents.scala#replicated-companion -->
 ```scala
 final class VehicleKind(id: String, replicatedHere: Boolean = true)
     extends EventSourcedEntity.Companion[VehicleEntity, Vehicle, VehicleEvent](
@@ -1555,7 +1555,7 @@ final class VehicleKind(id: String, replicatedHere: Boolean = true)
 
 /// tab | Java
 
-<!-- include: modules/testkit-java/src/test/java/com/thinkmorestupidless/ankka/javasdk/testkit/kinds/Ledger.java#replicated-entity -->
+<!-- include: modules/testkit-java/src/test/java/ankka/javasdk/testkit/kinds/Ledger.java#replicated-entity -->
 ```java
 /**
  * A replicated ledger: each entry records where its event was written, read from the event's
@@ -1733,7 +1733,7 @@ change to the set may add and remove several installations.
 
 /// tab | Scala
 
-<!-- include: modules/testkit/src/test/scala/com/thinkmorestupidless/ankka/testkit/replication/FleetComponents.scala#replicated-effects -->
+<!-- include: modules/testkit/src/test/scala/ankka/testkit/replication/FleetComponents.scala#replicated-effects -->
 ```scala
 /** Ships the vehicle: its home is the dealership's installation from now on. */
 def handOver(installation: String): Effect[Receipt] =
@@ -1752,7 +1752,7 @@ def stopReplicatingTo(installation: String): Effect[Receipt] =
 
 /// tab | Java
 
-<!-- include: modules/testkit-java/src/test/java/com/thinkmorestupidless/ankka/javasdk/testkit/kinds/Ledger.java#replicated-effects -->
+<!-- include: modules/testkit-java/src/test/java/ankka/javasdk/testkit/kinds/Ledger.java#replicated-effects -->
 ```java
 /** Allots the ledger to an installation, which holds it from now on. */
 @Command("share")
@@ -1916,7 +1916,7 @@ the same everywhere.
 
 /// tab | Scala
 
-<!-- include: modules/testkit/src/test/scala/com/thinkmorestupidless/ankka/testkit/replication/FleetComponents.scala#replicated-apply -->
+<!-- include: modules/testkit/src/test/scala/ankka/testkit/replication/FleetComponents.scala#replicated-apply -->
 ```scala
 def applyEvent(event: VehicleEvent): Vehicle =
   val vehicle = event match
@@ -1938,7 +1938,7 @@ def applyEvent(event: VehicleEvent): Vehicle =
 
 /// tab | Java
 
-<!-- include: modules/testkit-java/src/test/java/com/thinkmorestupidless/ankka/javasdk/testkit/kinds/Ledger.java#replicated-apply -->
+<!-- include: modules/testkit-java/src/test/java/ankka/javasdk/testkit/kinds/Ledger.java#replicated-apply -->
 ```java
 @Override
 protected State applyEvent(State state, Entered event) {
@@ -2075,7 +2075,7 @@ handover waiting, a conflict, and the position its history reaches.
 
 /// tab | Scala
 
-<!-- include: modules/testkit/src/test/scala/com/thinkmorestupidless/ankka/testkit/replication/ReplicationSmokeSuite.scala#replication-status -->
+<!-- include: modules/testkit/src/test/scala/ankka/testkit/replication/ReplicationSmokeSuite.scala#replication-status -->
 ```scala
 val status = atB.replication(Fleet.vehicles)
 assertEquals(status.home, Some("smoke-a"))
@@ -2087,7 +2087,7 @@ assert(status.position > 0L) // how many records this copy holds
 
 /// tab | Java
 
-<!-- include: modules/testkit-java/src/test/java/com/thinkmorestupidless/ankka/javasdk/testkit/docs/KitSamples.java#replication-status -->
+<!-- include: modules/testkit-java/src/test/java/ankka/javasdk/testkit/docs/KitSamples.java#replication-status -->
 ```java
 public static ReplicationStatus status(ComponentClient client) {
   var status = client.forEventSourcedEntity("shared").replication(Ledger.class);
@@ -2205,7 +2205,7 @@ replication set is shown on the result, or as a follower, where a command that m
 <!-- languages: scala, java, kotlin, python, typescript, rust; the Go entity test kit has no follower mode: a replicated entity is tested as its home only -->
 /// tab | Scala
 
-<!-- include: modules/testkit/src/test/scala/com/thinkmorestupidless/ankka/testkit/replication/ReplicationSteps.scala#follower-kit -->
+<!-- include: modules/testkit/src/test/scala/ankka/testkit/replication/ReplicationSteps.scala#follower-kit -->
 ```scala
 val kit = EventSourcedTestKit.of(
   Fleet.vehicles,
@@ -2221,7 +2221,7 @@ kit.replay(VehicleEvent.Created("v1"), VehicleEvent.StepAdded("frame"))
 
 /// tab | Java
 
-<!-- include: modules/testkit-java/src/test/java/com/thinkmorestupidless/ankka/javasdk/testkit/docs/KitSamples.java#follower-kit -->
+<!-- include: modules/testkit-java/src/test/java/ankka/javasdk/testkit/docs/KitSamples.java#follower-kit -->
 ```java
 public static Ledger.State followerState() {
   var kit = EventSourcedTestKit.follower(Ledger.class, "l1", "leipzig", "bratislava");
@@ -2337,7 +2337,7 @@ test("adding an item persists exactly one event and acknowledges") {
 
 /// tab | Java
 
-<!-- include: modules/testkit-java/src/test/java/com/thinkmorestupidless/ankka/javasdk/testkit/docs/KitSamples.java#entity-kit -->
+<!-- include: modules/testkit-java/src/test/java/ankka/javasdk/testkit/docs/KitSamples.java#entity-kit -->
 ```java
 public static Result<Done> addItem() {
   var kit = EventSourcedTestKit.of(ShoppingCart.class, "cart-1");

@@ -1,12 +1,12 @@
 # Contract: the replication transport seam
 
 The one interface the private half (`ankka-replication`) implements and the one the runtime's own
-transport implements. In `modules/runtime`, package `com.thinkmorestupidless.ankka.runtime.replication`.
+transport implements. In `modules/runtime`, package `ankka.runtime.replication`.
 Nothing the entity host does depends on anything outside this trait; a change to it is a change to
 this contract and to the private repository's pin.
 
 ```scala
-package com.thinkmorestupidless.ankka.runtime.replication
+package ankka.runtime.replication
 
 trait ReplicationTransport:
   /** For logs and the startup refusal. */

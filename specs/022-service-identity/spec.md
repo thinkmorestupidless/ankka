@@ -23,7 +23,7 @@ callers or deploy tokens are authenticated, and any change to caller identity fr
 An ankka endpoint states an access control list, and one of its five forms is
 `Acl.Authenticate(decide)`: a function from the request context to an `AuthDecision`, which is
 `Allow` with a `Principal`, `Unauthenticated` with a challenge, `Forbidden` with a reason, or
-`Unavailable` with a reason (`modules/http/src/main/scala/com/thinkmorestupidless/ankka/http/HttpEndpoint.scala`).
+`Unavailable` with a reason (`modules/http/src/main/scala/ankka/http/HttpEndpoint.scala`).
 `HttpServer.admit` turns those into a request carrying the principal, a 401 with
 `WWW-Authenticate: Bearer`, a 403, or a 503 with `Retry-After: 5`. A handler reads `principal`
 and gets subject, name, email, verification, roles and a claims map. All of that is real and
@@ -31,7 +31,7 @@ tested. What `ankka-http` never does is build a principal. It has no idea what a
 service author supplies the whole verifier as the function.
 
 The platform has one such verifier, and it is deliberately out of reach. `TokenVerifier` in
-`controlplane/src/main/scala/com/thinkmorestupidless/ankka/controlplane/auth/` verifies a bearer
+`controlplane/src/main/scala/ankka/controlplane/auth/` verifies a bearer
 token offline against the issuer's published keys with nimbus: asymmetric algorithms only, issuer,
 audience, expiry and not-before with skew, a required subject, Keycloak's `typ: Bearer`. Its key
 source caches for five minutes, fetches no more than every thirty seconds, tolerates an outage for
@@ -49,7 +49,7 @@ one. For every other language it is worse than that. The sidecar protocol's `End
 `AUTHENTICATED` form, the Python SDK offers `Acl.AUTHENTICATED` and the TypeScript SDK
 `"authenticated"`, both carry a `principal` on the request context, and the sidecar maps the form
 to an `Acl.Authenticate` whose decision is always `Unavailable("no authenticator is configured on
-this sidecar")` (`sidecar/src/main/scala/com/thinkmorestupidless/ankka/sidecar/RemoteEndpoint.scala`).
+this sidecar")` (`sidecar/src/main/scala/ankka/sidecar/RemoteEndpoint.scala`).
 Every such route answers 503 today, in every language, and nothing refuses the service at start
 for declaring one. The protocol's `Principal` message also carries no claims map where the Scala
 `Principal` does, so a process could not read a custom claim even if the sidecar verified something.

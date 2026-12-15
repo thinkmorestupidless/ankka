@@ -5,8 +5,8 @@ edition = "2024"
 # 1.88, not edition 2024's 1.85: the testkit's container dependencies (time, darling) require it.
 rust-version = "1.88"
 license = "Apache-2.0"
-repository = "https://github.com/thinkmorestupidless/ankka"
-homepage = "https://github.com/thinkmorestupidless/ankka/tree/main/sdks/rust"
+repository = "https://github.com/ankka-cloud/ankka"
+homepage = "https://github.com/ankka-cloud/ankka/tree/main/sdks/rust"
 documentation = "https://docs.rs/ankka"
 description = "Build ankka services in Rust, hosted as WebAssembly modules by the ankka runtime"
 keywords = ["ankka", "wasm", "event-sourcing", "agents", "serverless"]

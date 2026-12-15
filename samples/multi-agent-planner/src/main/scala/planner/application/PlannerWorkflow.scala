@@ -1,9 +1,9 @@
 package planner.application
 
-import com.thinkmorestupidless.ankka.agent.*
-import com.thinkmorestupidless.ankka.core.*
-import com.thinkmorestupidless.ankka.core.Serializers.given
-import com.thinkmorestupidless.ankka.sdk.*
+import ankka.agent.*
+import ankka.core.*
+import ankka.core.Serializers.given
+import ankka.sdk.*
 import planner.domain.*
 
 import scala.concurrent.duration.DurationInt

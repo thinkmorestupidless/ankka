@@ -6,7 +6,7 @@ import (
 	"reflect"
 	"strings"
 
-	"github.com/thinkmorestupidless/ankka-go/internal/pb"
+	"github.com/ankka-cloud/ankka-go/internal/pb"
 )
 
 // Part is one thing a component's constructor is given beside what it cannot do without: a

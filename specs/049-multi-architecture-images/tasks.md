@@ -19,8 +19,8 @@ in the named suite, named for the scenario or the rule it holds.
   deployed to), US4 (the local platform is unchanged), US5 (the documentation says what a cluster
   of one's own machines needs)
 
-Paths are repository-relative. `OP`/`OPT` = `operator/src/{main,test}/scala/com/thinkmorestupidless/ankka/operator`;
-`CLIT` = `cli/src/test/scala/com/thinkmorestupidless/ankka/cli`; `G8` = `ankka.g8/src/main/g8`;
+Paths are repository-relative. `OP`/`OPT` = `operator/src/{main,test}/scala/ankka/operator`;
+`CLIT` = `cli/src/test/scala/ankka/cli`; `G8` = `ankka.g8/src/main/g8`;
 `WF` = `.github/workflows`; `DOCS` = `docs`; `FEAT` = `features/images`. "R*n*" and "V*n*" are
 sections of `research.md`.
 

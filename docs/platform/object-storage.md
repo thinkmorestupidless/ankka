@@ -73,7 +73,7 @@ With the AWS SDK for Java, as the platform's own suite builds it; a service reac
 SDK's storage client instead:
 
 <!-- languages: scala; the client is the AWS SDK for Java as the platform's own suite builds it, not a service's storage client -->
-<!-- include: operator/src/test/scala/com/thinkmorestupidless/ankka/operator/GarageStoreSuite.scala#s3-client -->
+<!-- include: operator/src/test/scala/ankka/operator/GarageStoreSuite.scala#s3-client -->
 ```scala
 private def s3(key: IssuedKey, region: String = "garage"): S3Client =
   S3Client
@@ -334,7 +334,7 @@ and a read or delete of "that version" lands on the current one. Google accepts 
 `versionId` on a read or a delete; only the listing's element needs renaming.
 
 <!-- languages: scala; the interceptor is the platform's own, on the AWS SDK for Java, not something a service writes -->
-<!-- include: controlplane/src/test/scala/com/thinkmorestupidless/ankka/controlplane/GcsCompatibilitySuite.scala#gcs-client -->
+<!-- include: controlplane/src/test/scala/ankka/controlplane/GcsCompatibilitySuite.scala#gcs-client -->
 ```scala
 /** Google lists an object's versions as `<Generation>`; S3 clients read `<VersionId>`. */
 private object GenerationAsVersionId extends ExecutionInterceptor:
@@ -397,7 +397,7 @@ document for as long as a rule requires is the service's own to do. Deleting eve
 removes it once the soft-delete window has passed:
 
 <!-- languages: scala; the platform's own compatibility suite, which drives the store with the AWS SDK for Java -->
-<!-- include: controlplane/src/test/scala/com/thinkmorestupidless/ankka/controlplane/GcsCompatibilitySuite.scala#delete-every-version -->
+<!-- include: controlplane/src/test/scala/ankka/controlplane/GcsCompatibilitySuite.scala#delete-every-version -->
 ```scala
 test("deleting every version of an object leaves none listed") {
   val key = fresh("passport.pdf")

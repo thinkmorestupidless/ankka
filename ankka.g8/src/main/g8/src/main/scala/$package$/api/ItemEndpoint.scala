@@ -3,10 +3,10 @@ package $package$.api
 import $package$.application.{AddItem, ItemEntity, ItemRow, ItemRows}
 import $package$.domain.Item
 import com.github.plokhotnyuk.jsoniter_scala.core.JsonValueCodec
-import com.thinkmorestupidless.ankka.core.{Codecs, EntityId}
-import com.thinkmorestupidless.ankka.http.*
-import com.thinkmorestupidless.ankka.runtime.SqlSyntax.{jsonText, sql}
-import com.thinkmorestupidless.ankka.sdk.ComponentClient
+import ankka.core.{Codecs, EntityId}
+import ankka.http.*
+import ankka.runtime.SqlSyntax.{jsonText, sql}
+import ankka.sdk.ComponentClient
 
 /**
  * The HTTP surface. Handlers run on virtual threads, so calling an entity and waiting for its reply
@@ -19,7 +19,7 @@ import com.thinkmorestupidless.ankka.sdk.ComponentClient
  */
 final class ItemEndpoint(
     client: ComponentClient,
-    views: com.thinkmorestupidless.ankka.runtime.ViewClient
+    views: ankka.runtime.ViewClient
 ) extends HttpEndpoint("/items"):
 
   private given JsonValueCodec[Item]            = Codecs.make[Item]

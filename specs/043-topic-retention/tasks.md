@@ -21,7 +21,7 @@ in research.md.
   longer holds)
 
 Paths are repository-relative. Abbreviations, each followed by
-`…/com/thinkmorestupidless/ankka/<module>` where it is a Scala tree: `RT`/`RTT` =
+`…/ankka/<module>` where it is a Scala tree: `RT`/`RTT` =
 `modules/runtime/src/{main,test}/scala/…/runtime`; `TKT` = `modules/testkit/src/test/scala/…/testkit`;
 `OP`/`OPT` = `operator/src/{main,test}/scala/…/operator`; `CRD` = `crd/src/main/scala/…/crd`;
 `API`/`APIT` = `controlplane-api/src/{main,test}/scala/…/controlplane/api`; `CP`/`CPT` =

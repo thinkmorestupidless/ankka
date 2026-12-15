@@ -5,7 +5,7 @@ import (
 	"fmt"
 	"time"
 
-	"github.com/thinkmorestupidless/ankka-go/internal/pb"
+	"github.com/ankka-cloud/ankka-go/internal/pb"
 )
 
 // The service's own part of an erasure (feature 042): what the platform cannot see, such as the

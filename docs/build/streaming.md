@@ -23,7 +23,7 @@ once:
 
 /// tab | Scala
 
-<!-- include: modules/testkit/src/test/scala/com/thinkmorestupidless/ankka/testkit/WeatherAgent.scala#chat -->
+<!-- include: modules/testkit/src/test/scala/ankka/testkit/WeatherAgent.scala#chat -->
 ```scala
 /** Streams the reply token by token, tools and all. */
 def chat(question: String): StreamEffect =
@@ -38,7 +38,7 @@ def chat(question: String): StreamEffect =
 
 /// tab | Java
 
-<!-- include: modules/testkit-java/src/test/java/com/thinkmorestupidless/ankka/javasdk/testkit/docs/WeatherAgent.java#chat -->
+<!-- include: modules/testkit-java/src/test/java/ankka/javasdk/testkit/docs/WeatherAgent.java#chat -->
 ```java
 /** Streams the reply token by token, tools and all: a stream, not a command. */
 @Stream("chat")
@@ -55,7 +55,7 @@ public StreamEffect chat(String question) {
 
 /// tab | Kotlin
 
-<!-- include: sdks/kotlin/ankka-kotlin-agent/src/test/kotlin/com/thinkmorestupidless/ankka/kotlin/agent/samples/WeatherAgent.kt#chat -->
+<!-- include: sdks/kotlin/ankka-kotlin-agent/src/test/kotlin/ankka/kotlin/agent/samples/WeatherAgent.kt#chat -->
 ```kotlin
 /** Streams the reply token by token, tools and all. */
 @Stream("chat")
@@ -108,7 +108,7 @@ with `stream` rather than `command`:
 
 /// tab | Scala
 
-<!-- include: modules/testkit/src/test/scala/com/thinkmorestupidless/ankka/testkit/WeatherAgent.scala#stream-registration -->
+<!-- include: modules/testkit/src/test/scala/ankka/testkit/WeatherAgent.scala#stream-registration -->
 ```scala
 val chat = stream("chat")(_.chat)
 ```
@@ -117,7 +117,7 @@ val chat = stream("chat")(_.chat)
 
 /// tab | Java
 
-<!-- include: modules/testkit-java/src/test/java/com/thinkmorestupidless/ankka/javasdk/testkit/docs/WeatherAgent.java#chat -->
+<!-- include: modules/testkit-java/src/test/java/ankka/javasdk/testkit/docs/WeatherAgent.java#chat -->
 ```java
 /** Streams the reply token by token, tools and all: a stream, not a command. */
 @Stream("chat")
@@ -134,7 +134,7 @@ public StreamEffect chat(String question) {
 
 /// tab | Kotlin
 
-<!-- include: sdks/kotlin/ankka-kotlin-agent/src/test/kotlin/com/thinkmorestupidless/ankka/kotlin/agent/samples/WeatherAgent.kt#chat -->
+<!-- include: sdks/kotlin/ankka-kotlin-agent/src/test/kotlin/ankka/kotlin/agent/samples/WeatherAgent.kt#chat -->
 ```kotlin
 /** Streams the reply token by token, tools and all. */
 @Stream("chat")
@@ -194,7 +194,7 @@ handler is declared with `stream` in the component's `handlers`. The assistant i
 
 /// tab | Scala
 
-<!-- include: modules/testkit/src/test/scala/com/thinkmorestupidless/ankka/testkit/AgentStreamSuite.scala#consume -->
+<!-- include: modules/testkit/src/test/scala/ankka/testkit/AgentStreamSuite.scala#consume -->
 ```scala
 val tokens: Source[String, NotUsed] =
   componentClient
@@ -206,7 +206,7 @@ val tokens: Source[String, NotUsed] =
 
 /// tab | Java
 
-<!-- include: modules/testkit-java/src/test/java/com/thinkmorestupidless/ankka/javasdk/testkit/docs/ChatCalls.java#consume -->
+<!-- include: modules/testkit-java/src/test/java/ankka/javasdk/testkit/docs/ChatCalls.java#consume -->
 ```java
 /** The reply as it is written: a publisher of tokens, read at the caller's pace. */
 static Flow.Publisher<String> tokens(ComponentClient client, String session, String question) {
@@ -218,7 +218,7 @@ static Flow.Publisher<String> tokens(ComponentClient client, String session, Str
 
 /// tab | Kotlin
 
-<!-- include: sdks/kotlin/ankka-kotlin-agent/src/test/kotlin/com/thinkmorestupidless/ankka/kotlin/agent/samples/StreamingTest.kt#consume -->
+<!-- include: sdks/kotlin/ankka-kotlin-agent/src/test/kotlin/ankka/kotlin/agent/samples/StreamingTest.kt#consume -->
 ```kotlin
 val tokens: Flow<String> =
     kit.componentClient().forAgent("s-1").streamFlow(streamRef(WeatherAgent::chat), "What is the weather?")
@@ -287,7 +287,7 @@ way, from the service; for a connection the client also writes to, declare a soc
 
 /// tab | Scala
 
-<!-- include: modules/testkit/src/test/scala/com/thinkmorestupidless/ankka/testkit/ChatEndpoint.scala#sse -->
+<!-- include: modules/testkit/src/test/scala/ankka/testkit/ChatEndpoint.scala#sse -->
 ```scala
 sse("/{session}") { (session: String) =>
   client
@@ -300,7 +300,7 @@ sse("/{session}") { (session: String) =>
 
 /// tab | Java
 
-<!-- include: modules/testkit-java/src/test/java/com/thinkmorestupidless/ankka/javasdk/testkit/docs/ChatRoutes.java#sse -->
+<!-- include: modules/testkit-java/src/test/java/ankka/javasdk/testkit/docs/ChatRoutes.java#sse -->
 ```java
 /** Each token the agent writes, as one event. */
 @Sse("/chat/{session}")
@@ -344,7 +344,7 @@ private static Flow.Publisher<SseEvent> asEvents(Flow.Publisher<String> tokens) 
 
 /// tab | Kotlin
 
-<!-- include: sdks/kotlin/ankka-kotlin-agent/src/test/kotlin/com/thinkmorestupidless/ankka/kotlin/agent/samples/ChatEndpoint.kt#sse -->
+<!-- include: sdks/kotlin/ankka-kotlin-agent/src/test/kotlin/ankka/kotlin/agent/samples/ChatEndpoint.kt#sse -->
 ```kotlin
 @Sse("/chat/{session}")
 fun chat(session: String): Flow.Publisher<SseEvent> =

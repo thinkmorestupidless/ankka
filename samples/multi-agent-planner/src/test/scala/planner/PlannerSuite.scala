@@ -1,9 +1,9 @@
 package planner
 
-import com.thinkmorestupidless.ankka.testkit.LogCapturing
-import com.thinkmorestupidless.ankka.agent.*
-import com.thinkmorestupidless.ankka.core.{CommandError, Done, EntityId, ErrorCode, SessionId}
-import com.thinkmorestupidless.ankka.testkit.AnkkaTestKit
+import ankka.testkit.LogCapturing
+import ankka.agent.*
+import ankka.core.{CommandError, Done, EntityId, ErrorCode, SessionId}
+import ankka.testkit.AnkkaTestKit
 import planner.application.*
 import planner.domain.*
 

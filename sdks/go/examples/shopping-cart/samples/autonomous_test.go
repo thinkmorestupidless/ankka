@@ -3,8 +3,8 @@ package samples
 import (
 	"testing"
 
-	ankka "github.com/thinkmorestupidless/ankka-go"
-	"github.com/thinkmorestupidless/ankka-go/examples/shopping-cart/cart"
+	ankka "github.com/ankka-cloud/ankka-go"
+	"github.com/ankka-cloud/ankka-go/examples/shopping-cart/cart"
 )
 
 // The Go kit scripts no autonomous agent's model: the agents are proved against a sidecar in the

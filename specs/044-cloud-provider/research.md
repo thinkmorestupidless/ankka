@@ -8,7 +8,7 @@ lands in the code that exists. File references are to the tree as it is before t
 
 **Decision**: `CloudResource` is a fabric8 `CustomResource[CloudResourceSpec, CloudResourceStatus]`
 in `crd`, beside `AnkkaService` and `AnkkaProject`, with the same group and version
-(`ankka.thinkmorestupidless.com/v1alpha1`), plural `cloudresources`, short name `cres`, namespaced,
+(`ankka.cloud/v1alpha1`), plural `cloudresources`, short name `cres`, namespaced,
 with a status subresource. Its YAML is `kustomization/components/crd/cloudresource.yaml`, symlinked
 from `operator/src/main/resources/ankka/crd/` as the other two are, and `CrdSchemaSuite` holds the
 case classes and the schema to each other in both directions (`spec`, `spec.subject`, `status`).
@@ -111,7 +111,7 @@ a `CloudBucket` emits `EnsureCloudResource` for the `identity`, `bucket` and `st
 requests (the credential request once the identity is `Ready`, since its `identity` parameter is
 that fulfilment's output) instead of `EnsureBucket`/`EnsureStorageCredential`, sets `ANKKA_S3_ENDPOINT`, `_REGION` and
 `_BUCKET` from the outputs, reads `_ACCESS_KEY` and `_SECRET_KEY` from `<service>-storage` exactly as
-today, and puts `ankka.thinkmorestupidless.com/storage-credential-generation: <n>` on the pod
+today, and puts `ankka.cloud/storage-credential-generation: <n>` on the pod
 template so a changed generation rolls the pods (FR-009).
 
 While the requests are `Waiting`, the requests are applied and the Deployment is **not**: the

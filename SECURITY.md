@@ -3,7 +3,7 @@
 ## Reporting a vulnerability
 
 Report a vulnerability in private, never in a public issue, pull request or discussion:
-[report a vulnerability](https://github.com/thinkmorestupidless/ankka/security/advisories/new)
+[report a vulnerability](https://github.com/ankka-cloud/ankka/security/advisories/new)
 (the **Security** tab of this repository, then **Report a vulnerability**). The report is visible
 only to you and the maintainers.
 
@@ -32,7 +32,7 @@ you reported it, whichever comes first.
 
 ankka is before `1.0`. A fix is made on `main` and shipped in the next release; it is not
 backported. The supported version is the most recent release on the
-[releases page](https://github.com/thinkmorestupidless/ankka/releases), across every channel it
+[releases page](https://github.com/ankka-cloud/ankka/releases), across every channel it
 publishes to: the Maven Central artifacts, the language SDKs, the images, the CLI, the GitHub
 Action and the template.
 

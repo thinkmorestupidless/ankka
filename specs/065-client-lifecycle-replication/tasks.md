@@ -17,7 +17,7 @@
 ## Phase 1: Setup (the protocol and its version)
 
 - [X] T001 Add `rpc Lifecycle` and `rpc Replication` with `LifecycleRequest`, `WorkflowStatus`, `WorkflowLifecycle`, `LifecycleReply`, `ReplicationRequest`, `ReplicationStatus` and `ReplicationReply` to `protocol/src/main/protobuf/ankka/protocol/v1/client.proto`, exactly as `contracts/client-reads.md` gives them, with the comment beside the rpcs; add the `lifecycle` and `replication` imports to `protocol/WASM-ABI.md`; set `protocol/README.md` to 1.24 (it says 1.22)
-- [X] T002 Set `ProtocolVersion(1, 24)` in `controlplane-api/src/main/scala/com/thinkmorestupidless/ankka/controlplane/api/Compatibility.scala:89` with a 1.24 sentence in its history comment; update the "now 1.23" text in `modules/testkit/src/test/scala/com/thinkmorestupidless/ankka/testkit/replication/ReplicationSteps.scala` and any other Scala test that pins 1.23 (`git grep -n '"1.23"\|1\.23' -- '*.scala'`)
+- [X] T002 Set `ProtocolVersion(1, 24)` in `controlplane-api/src/main/scala/ankka/controlplane/api/Compatibility.scala:89` with a 1.24 sentence in its history comment; update the "now 1.23" text in `modules/testkit/src/test/scala/ankka/testkit/replication/ReplicationSteps.scala` and any other Scala test that pins 1.23 (`git grep -n '"1.23"\|1\.23' -- '*.scala'`)
 - [X] T003 [P] Python: regenerate `sdks/python/proto` (`cd sdks/python && uv run python scripts/proto.py`), set `PROTOCOL_VERSION = "1.24"` in `sdks/python/src/ankka/service.py:32`, update the pin in `sdks/python/tests/test_attribution.py:84`
 - [X] T004 [P] TypeScript: regenerate `sdks/typescript/proto` (`npm run proto`), set 1.24 in `sdks/typescript/src/spec.ts:28`, update the pins in `sdks/typescript/test/attribution.test.ts:69` and `test/contracts.test.ts:124`
 - [X] T005 [P] Go: regenerate `sdks/go/protocol` (`sdks/go/scripts/proto.sh`) and `sdks/go/internal/pb` (`buf generate`), set 1.24 in `sdks/go/ankka.go:13`, update the pins in `sdks/go/service_test.go:73,87,120`
@@ -29,9 +29,9 @@
 
 ## Phase 2: Foundational (the sidecar answers both reads)
 
-- [X] T007 Write `sidecar/src/test/scala/com/thinkmorestupidless/ankka/sidecar/ClientReadsSuite.scala` (pattern of `ClientAwaitSuite.scala`): through `ClientLogic`, the `Lifecycle` rpc answers a never-started, running (with its pending step), paused, completed and failed workflow (failure and retries), each equal to the Scala client's `lifecycle` of the same id, mapped as the contract's table says; the `Replication` rpc answers a replicated copy's home, sorted set and position equal to the Scala client's `replication`; a copy read of an unreplicated entity and a standing of an entity are refused with the same `ErrorCode` the Scala client is refused with; an unparseable id is `BAD_REQUEST`; a workflow deleted after it ended answers as the Scala client's read does; after both reads the target's journal holds no record it did not hold before and no handler of it ran (FR-005)
-- [X] T008 Implement `lifecycle` and `replication` in `sidecar/src/main/scala/com/thinkmorestupidless/ankka/sidecar/ClientLogic.scala` (beside `awaitEnd`, through `transport.askQuery` with `WorkflowLifecycle.Method` and `ReplicationStatus.Method`, decoding with their serializers, mapping `CommandError` as `invoke` does, and an unexpected status to `INTERNAL` naming it) and serve them from `ClientService.scala`; T007 passes
-- [X] T009 Add `lifecycle` and `replication` to `sidecar/src/main/scala/com/thinkmorestupidless/ankka/sidecar/wasm/HostImports.scala` (`bytes(...)` over the two `ClientLogic` calls, beside `await_end`) and to `ModuleLoader.Imports` with its comment ("arrived with 1.24"); update the set `WasmHostSuite.scala:446` holds
+- [X] T007 Write `sidecar/src/test/scala/ankka/sidecar/ClientReadsSuite.scala` (pattern of `ClientAwaitSuite.scala`): through `ClientLogic`, the `Lifecycle` rpc answers a never-started, running (with its pending step), paused, completed and failed workflow (failure and retries), each equal to the Scala client's `lifecycle` of the same id, mapped as the contract's table says; the `Replication` rpc answers a replicated copy's home, sorted set and position equal to the Scala client's `replication`; a copy read of an unreplicated entity and a standing of an entity are refused with the same `ErrorCode` the Scala client is refused with; an unparseable id is `BAD_REQUEST`; a workflow deleted after it ended answers as the Scala client's read does; after both reads the target's journal holds no record it did not hold before and no handler of it ran (FR-005)
+- [X] T008 Implement `lifecycle` and `replication` in `sidecar/src/main/scala/ankka/sidecar/ClientLogic.scala` (beside `awaitEnd`, through `transport.askQuery` with `WorkflowLifecycle.Method` and `ReplicationStatus.Method`, decoding with their serializers, mapping `CommandError` as `invoke` does, and an unexpected status to `INTERNAL` naming it) and serve them from `ClientService.scala`; T007 passes
+- [X] T009 Add `lifecycle` and `replication` to `sidecar/src/main/scala/ankka/sidecar/wasm/HostImports.scala` (`bytes(...)` over the two `ClientLogic` calls, beside `await_end`) and to `ModuleLoader.Imports` with its comment ("arrived with 1.24"); update the set `WasmHostSuite.scala:446` holds
 
 **Checkpoint**: `sbt "sidecar/testOnly *ClientReadsSuite *WasmHostSuite"` is green.
 
@@ -47,9 +47,9 @@
 - [X] T011 [P] [US1] TypeScript: `Lifecycle` and its `status` union in `sdks/typescript/src/client.ts`, `Calls.lifecycle()` and `TypedCalls.lifecycle()`, `READS_SINCE` with a too-old error like `awaitTooOld`, exported from `src/index.ts`; test each status and the too-old error in `sdks/typescript/test/client-reads.test.ts`
 - [X] T012 [P] [US1] Go: `WorkflowLifecycle`, `WorkflowStatus` and `Lifecycle(ctx, component, id)` in `sdks/go/reads.go` (pattern of `clientkeys.go`), mapping `Unimplemented` through `tooOld("reading a workflow's standing", "1.24", err)`; test each status and `*ProtocolTooOldError` against `fakeSidecar` in `sdks/go/reads_test.go`
 - [X] T013 [P] [US1] Rust: `Import::Lifecycle`, `call_lifecycle` and its own extern block in `sdks/rust/ankka/src/abi/imports.rs` (as `await_end` is, so only a caller imports it), the native host dispatch and `NativeHost` method; `Lifecycle` and `WorkflowStatus` in a new `sdks/rust/ankka/src/reads.rs` exported from `lib.rs` and `prelude.rs`; `ComponentClient::lifecycle` in `sdks/rust/ankka/src/client.rs`; test the decode of each status in `sdks/rust/ankka/tests/reads.rs` with a native host answering bytes
-- [X] T014 [US1] Add conformance cases `wf.lifecycle-running` (a workflow held in its step answers running and the step) and `wf.lifecycle-failed` (a step failing past its retries answers failed, the reason and the retries) to `sidecar/src/test/scala/com/thinkmorestupidless/ankka/sidecar/conformance/ConformanceSuite.scala`, each comparing the route's JSON with the Scala client's read of the same id, and their route in `ConformanceReference.scala`
-- [X] T015 [P] [US1] The two lifecycle routes in `modules/sdk-java/src/test/java/com/thinkmorestupidless/ankka/javasdk/reference/ConformanceEndpoint.java`
-- [X] T016 [P] [US1] The two lifecycle routes in `sdks/kotlin/samples/reference/src/main/kotlin/com/thinkmorestupidless/ankka/kotlin/reference/ConformanceEndpoint.kt`
+- [X] T014 [US1] Add conformance cases `wf.lifecycle-running` (a workflow held in its step answers running and the step) and `wf.lifecycle-failed` (a step failing past its retries answers failed, the reason and the retries) to `sidecar/src/test/scala/ankka/sidecar/conformance/ConformanceSuite.scala`, each comparing the route's JSON with the Scala client's read of the same id, and their route in `ConformanceReference.scala`
+- [X] T015 [P] [US1] The two lifecycle routes in `modules/sdk-java/src/test/java/ankka/javasdk/reference/ConformanceEndpoint.java`
+- [X] T016 [P] [US1] The two lifecycle routes in `sdks/kotlin/samples/reference/src/main/kotlin/ankka/kotlin/reference/ConformanceEndpoint.kt`
 - [X] T017 [P] [US1] The two lifecycle routes in `sdks/python/examples/shopping_cart/conformance.py`
 - [X] T018 [P] [US1] The two lifecycle routes in `sdks/typescript/examples/shopping-cart/conformance.ts`
 - [X] T019 [P] [US1] The two lifecycle routes in `sdks/rust/examples/shopping-cart/src/conformance.rs`
@@ -70,13 +70,13 @@
 - [X] T023 [P] [US2] Go: `ReplicationStatus` and `Replication(ctx, component, id)` in `sdks/go/reads.go`; tests in `sdks/go/reads_test.go`
 - [X] T024 [P] [US2] Rust: `Import::Replication`, its extern block and dispatch in `sdks/rust/ankka/src/abi/imports.rs`; `ReplicationStatus` in `src/reads.rs`; `ComponentClient::replication` in `src/client.rs`; tests in `sdks/rust/ankka/tests/reads.rs`
 - [X] T025 [US2] Add conformance cases `es.replication-status` (the `replicated-vehicle` copy at installation `a` after events: home, set and position equal to the Scala client's read) and `es.replication-refused` (an unreplicated entity's copy read refused with the Scala client's code) to `ConformanceSuite.scala`, with their routes in `ConformanceReference.scala`
-- [X] T026 [P] [US2] The two replication routes in `modules/sdk-java/src/test/java/com/thinkmorestupidless/ankka/javasdk/reference/ConformanceEndpoint.java`
-- [X] T027 [P] [US2] The two replication routes in `sdks/kotlin/samples/reference/src/main/kotlin/com/thinkmorestupidless/ankka/kotlin/reference/ConformanceEndpoint.kt`
+- [X] T026 [P] [US2] The two replication routes in `modules/sdk-java/src/test/java/ankka/javasdk/reference/ConformanceEndpoint.java`
+- [X] T027 [P] [US2] The two replication routes in `sdks/kotlin/samples/reference/src/main/kotlin/ankka/kotlin/reference/ConformanceEndpoint.kt`
 - [X] T028 [P] [US2] The two replication routes in `sdks/python/examples/shopping_cart/conformance.py`
 - [X] T029 [P] [US2] The two replication routes in `sdks/typescript/examples/shopping-cart/conformance.ts`
 - [X] T030 [P] [US2] The two replication routes in `sdks/rust/examples/shopping-cart/src/conformance.rs`
 - [X] T031 [P] [US2] The two replication routes in `sdks/go/examples/shopping-cart/conformance/endpoints.go` (components in `components.go`)
-- [X] T032 [US2] Bind the Scala scenarios of `features/replication/status.feature` (a handover waiting, a conflict, an installation outside the replication set) to the two-installation replication steps in `modules/testkit/src/test/scala/com/thinkmorestupidless/ankka/testkit/replication/` (extend `ReplicationSteps.scala` and its suite), reading through the Scala client's `replication`; bind the per-language rows as `ReplicationSteps` binds `languages.feature`'s
+- [X] T032 [US2] Bind the Scala scenarios of `features/replication/status.feature` (a handover waiting, a conflict, an installation outside the replication set) to the two-installation replication steps in `modules/testkit/src/test/scala/ankka/testkit/replication/` (extend `ReplicationSteps.scala` and its suite), reading through the Scala client's `replication`; bind the per-language rows as `ReplicationSteps` binds `languages.feature`'s
 
 **Checkpoint**: the four conformance cases pass for all seven; the Scala replication suite binds the status feature.
 
@@ -104,7 +104,7 @@
 **Independent Test**: the four "runtime from before the read" scenarios.
 
 - [X] T037 [P] [US4] Python, TypeScript and Go: confirm the too-old tests of T010 to T012 and T021 to T023 cover both reads and name `1.24`; add any missing to the three test files
-- [X] T038 [US4] Rust: in `sidecar/src/test/scala/com/thinkmorestupidless/ankka/sidecar/wasm/WasmHostSuite.scala`, a module that calls `lifecycle` imports it and one that does not, does not (as `await_end` at :554); a loader whose `Imports` lacks `lifecycle` refuses the first with the message naming the import
+- [X] T038 [US4] Rust: in `sidecar/src/test/scala/ankka/sidecar/wasm/WasmHostSuite.scala`, a module that calls `lifecycle` imports it and one that does not, does not (as `await_end` at :554); a loader whose `Imports` lacks `lifecycle` refuses the first with the message naming the import
 
 **Checkpoint**: the four scenarios have their tests.
 

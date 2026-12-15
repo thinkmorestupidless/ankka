@@ -1,8 +1,8 @@
 package shoppingcart.api
 
-import com.thinkmorestupidless.ankka.core.EntityId
-import com.thinkmorestupidless.ankka.grpc.GrpcEndpoint
-import com.thinkmorestupidless.ankka.http.{Acl, Callers, EndpointClients}
+import ankka.core.EntityId
+import ankka.grpc.GrpcEndpoint
+import ankka.http.{Acl, Callers, EndpointClients}
 import shoppingcart.application.WalletEntity
 import shoppingcart.domain.Deposit
 import shoppingcart.v1.wallet.{BalanceReply, DepositReply, WalletServiceGrpc}

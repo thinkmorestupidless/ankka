@@ -1,11 +1,7 @@
 package digest.application
 
-import com.thinkmorestupidless.ankka.agent.blueprint.{
-  Blueprint,
-  BlueprintContext,
-  BlueprintRegistry
-}
-import com.thinkmorestupidless.ankka.agent.judgment.{Question, YesNoQuestion}
+import ankka.agent.blueprint.{Blueprint, BlueprintContext, BlueprintRegistry}
+import ankka.agent.judgment.{Question, YesNoQuestion}
 
 import java.nio.charset.StandardCharsets.UTF_8
 import java.time.Clock

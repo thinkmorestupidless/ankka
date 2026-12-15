@@ -16,9 +16,9 @@ version, with no Scala suffix:
 
 | Artifact | Holds |
 |---|---|
-| `com.thinkmorestupidless:ankka-java` | the components, effects, clients, endpoints and codec |
-| `com.thinkmorestupidless:ankka-java-testkit` | the component test kits and the whole-service kit, for tests |
-| `com.thinkmorestupidless:ankka-java-agent` | agents, for a service that declares them |
+| `cloud.ankka:ankka-java` | the components, effects, clients, endpoints and codec |
+| `cloud.ankka:ankka-java-testkit` | the component test kits and the whole-service kit, for tests |
+| `cloud.ankka:ankka-java-agent` | agents, for a service that declares them |
 
 Pin the version of the platform you deploy to, and say the same in the descriptor's `runtime`. The SDK needs
 JDK 21 or later. Compile with `-parameters`: an endpoint binds a path parameter to the method parameter of
@@ -665,7 +665,7 @@ See [Timers](../build/timers.md).
 ## Agent
 
 Agents, autonomous agents, judgments and blueprints are in `ankka-java-agent`, package
-`com.thinkmorestupidless.ankka.agent.javasdk`. A service that declares any of them gives the service the
+`ankka.agent.javasdk`. A service that declares any of them gives the service the
 agents module, `Agents.module()`; one that registers an agent without it refuses to start, naming the
 module.
 
@@ -1156,7 +1156,7 @@ project's topic is written again under that project's key, as long as the handle
 read rather than making a new one.
 
 `withErasureHandler(handler)` on the builder registers the service's erasure handler, an `ErasureHandler`
-(`com.thinkmorestupidless.ankka.javasdk.erasure`) given an `ErasureContext` and the `DataSubject` and
+(`ankka.javasdk.erasure`) given an `ErasureContext` and the `DataSubject` and
 answering an `ErasureReport`; `bucket.erase(subject)` erases the objects under the subject's prefix and
 answers what `ErasureReport.of` takes. `erasures().ask(subject)` on an endpoint or a consumer, and
 `ctx.erasures()` in the handler, asks for an erasure as the service; `ask(subject, ErasureAsk.inProject(p)

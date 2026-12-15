@@ -21,12 +21,12 @@
 
   <dependencies>
     <dependency>
-      <groupId>com.thinkmorestupidless</groupId>
+      <groupId>cloud.ankka</groupId>
       <artifactId>ankka-java</artifactId>
       <version>${ankka.version}</version>
     </dependency>
     <dependency>
-      <groupId>com.thinkmorestupidless</groupId>
+      <groupId>cloud.ankka</groupId>
       <artifactId>ankka-java-testkit</artifactId>
       <version>${ankka.version}</version>
       <scope>test</scope>
@@ -90,7 +90,7 @@
             <configuration>
               <artifactItems>
                 <artifactItem>
-                  <groupId>com.thinkmorestupidless</groupId>
+                  <groupId>cloud.ankka</groupId>
                   <artifactId>ankka-runtime_3</artifactId>
                   <version>${ankka.version}</version>
                   <includes>ankka/ddl/*.sql</includes>

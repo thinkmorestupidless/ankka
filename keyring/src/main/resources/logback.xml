@@ -9,7 +9,7 @@
     </encoder>
   </appender>
   <logger name="ankka.keyring" level="INFO"/>
-  <logger name="com.thinkmorestupidless.ankka" level="INFO"/>
+  <logger name="ankka" level="INFO"/>
   <logger name="io.r2dbc" level="WARN"/>
   <logger name="reactor" level="WARN"/>
   <logger name="io.netty" level="WARN"/>

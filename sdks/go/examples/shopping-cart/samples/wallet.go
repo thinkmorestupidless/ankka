@@ -4,7 +4,7 @@ import (
 	"context"
 	"slices"
 
-	ankka "github.com/thinkmorestupidless/ankka-go"
+	ankka "github.com/ankka-cloud/ankka-go"
 )
 
 // ── the wallet: an event sourced entity the transfer workflow and the wallet endpoint call ──

@@ -1,10 +1,10 @@
 package shoppingcart.kotlin.samples
 
-import com.thinkmorestupidless.ankka.javasdk.Ankka
-import com.thinkmorestupidless.ankka.javasdk.ServiceBuilder
-import com.thinkmorestupidless.ankka.javasdk.testkit.AnkkaTestKit
-import com.thinkmorestupidless.ankka.kotlin.call
-import com.thinkmorestupidless.ankka.kotlin.suspend.invokeSuspending
+import ankka.javasdk.Ankka
+import ankka.javasdk.ServiceBuilder
+import ankka.javasdk.testkit.AnkkaTestKit
+import ankka.kotlin.call
+import ankka.kotlin.suspend.invokeSuspending
 import java.time.Duration
 import kotlin.test.AfterTest
 import kotlin.test.BeforeTest

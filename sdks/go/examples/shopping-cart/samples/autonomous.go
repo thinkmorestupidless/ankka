@@ -8,8 +8,8 @@ import (
 	"strings"
 	"time"
 
-	ankka "github.com/thinkmorestupidless/ankka-go"
-	"github.com/thinkmorestupidless/ankka-go/examples/shopping-cart/cart"
+	ankka "github.com/ankka-cloud/ankka-go"
+	"github.com/ankka-cloud/ankka-go/examples/shopping-cart/cart"
 )
 
 // ── the cart answerer: a task type and the autonomous agent that works it ──

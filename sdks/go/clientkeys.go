@@ -5,7 +5,7 @@ import (
 	"errors"
 	"time"
 
-	"github.com/thinkmorestupidless/ankka-go/internal/pb"
+	"github.com/ankka-cloud/ankka-go/internal/pb"
 )
 
 // ClientKeyStore issues, lists and revokes the service's client keys for its MCP endpoints (1.20).

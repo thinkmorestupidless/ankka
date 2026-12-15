@@ -38,7 +38,7 @@ given Serializer[LineItem] = Codecs.serializer[LineItem]("line-item")
 ```java
 package shoppingcart.javasdk;
 
-import com.thinkmorestupidless.ankka.javasdk.codec.Manifest;
+import ankka.javasdk.codec.Manifest;
 
 /** A quantity of one product in a cart. */
 @Manifest("line-item")
@@ -182,7 +182,7 @@ combination of them with lists, dicts and scalars. `jsonCodec(shape, manifest)` 
 An entity names a serializer for its state and one for its events. A view names one for its rows. A
 consumer that publishes names one for its output. Handler arguments and replies need one too: in Scala,
 primitives, `Done`, `Unit`, `Option` and `FiniteDuration` are provided by
-`import com.thinkmorestupidless.ankka.core.Serializers.given`, and any other type needs a `given` of its
+`import ankka.core.Serializers.given`, and any other type needs a `given` of its
 own. The Python SDK chooses the codec for a handler's argument and reply from its type annotations; the
 TypeScript SDK takes the shape as an argument to `command` and `query`.
 
@@ -198,7 +198,7 @@ Treat a manifest like a wire name: choose it once, and never change it for a typ
 ## What the JSON looks like
 
 The encoding is defined once, in
-[the protocol's encoding document](https://github.com/thinkmorestupidless/ankka/blob/main/protocol/ENCODING.md),
+[the protocol's encoding document](https://github.com/ankka-cloud/ankka/blob/main/protocol/ENCODING.md),
 and every SDK produces and accepts exactly it.
 
 | Value | Encoding | Example |

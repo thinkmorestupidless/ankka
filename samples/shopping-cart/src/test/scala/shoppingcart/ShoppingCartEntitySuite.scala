@@ -1,8 +1,8 @@
 package shoppingcart
 
-import com.thinkmorestupidless.ankka.testkit.LogCapturing
-import com.thinkmorestupidless.ankka.core.{Done, ErrorCode}
-import com.thinkmorestupidless.ankka.testkit.EventSourcedTestKit
+import ankka.testkit.LogCapturing
+import ankka.core.{Done, ErrorCode}
+import ankka.testkit.EventSourcedTestKit
 import shoppingcart.application.ShoppingCartEntity
 import shoppingcart.domain.*
 import shoppingcart.domain.ShoppingCartEvent.*
@@ -112,7 +112,7 @@ class ShoppingCartEntitySuite extends munit.FunSuite with LogCapturing:
     assertEquals(result.events, Vector(Discarded))
     assertEquals(
       result.retention,
-      Some(com.thinkmorestupidless.ankka.core.effect.Retention.DeleteNow)
+      Some(ankka.core.effect.Retention.DeleteNow)
     )
     assert(kit.isDeleted)
   }

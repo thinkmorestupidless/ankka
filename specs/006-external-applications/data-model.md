@@ -6,7 +6,7 @@
 
 | Artifact | Module | Depends on (published) |
 |---|---|---|
-| `com.thinkmorestupidless:ankka-core_3` | `core` | — |
+| `cloud.ankka:ankka-core_3` | `core` | — |
 | `ankka-sdk_3` | `sdk` | core |
 | `ankka-runtime_3` | `runtime` | core, sdk — carries `ankka/ddl/*.sql` as resources |
 | `ankka-http_3` | `http` | core, sdk, runtime |
@@ -24,7 +24,7 @@ Each artifact ships with `-sources.jar`, `-javadoc.jar` and a POM carrying `lice
 
 - Derived by `sbt-dynver` from the nearest tag: `v0.2.0` → `0.2.0`; `v0.2.0` + 3 commits →
   `0.2.0+3-<sha>-SNAPSHOT`; no tag → `0.0.0+…-SNAPSHOT`.
-- Carried in code as `com.thinkmorestupidless.ankka.core.BuildInfo.version` (sbt-buildinfo on `core`).
+- Carried in code as `ankka.core.BuildInfo.version` (sbt-buildinfo on `core`).
 - Shared by the six artifacts, the operator and control plane images (already tagged with the
   build's version by sbt-native-packager) and the CLI's `ankka version`.
 
@@ -104,7 +104,7 @@ schema := {
 | Command | Behaviour |
 |---|---|
 | `ankka version` | prints `BuildInfo.version` |
-| `ankka init <name> [--template <ref>] [--package <pkg>] [--dir <path>]` | runs `sbt new <ref> --name=<name> [--package=<pkg>]` in `<dir>` (default `.`); `<ref>` defaults to `thinkmorestupidless/ankka.g8`; exit 1 with a message if `sbt` is not on `PATH` |
+| `ankka init <name> [--template <ref>] [--package <pkg>] [--dir <path>]` | runs `sbt new <ref> --name=<name> [--package=<pkg>]` in `<dir>` (default `.`); `<ref>` defaults to `ankka-cloud/ankka.g8`; exit 1 with a message if `sbt` is not on `PATH` |
 
 ## Repository additions
 

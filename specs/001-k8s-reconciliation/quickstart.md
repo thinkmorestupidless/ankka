@@ -26,10 +26,10 @@ Rendering, projection and classification are total functions over data, so every
 staleness, ordering and failure is provable with no cluster and no database.
 
 ```bash
-sbt 'operator/testOnly com.thinkmorestupidless.ankka.operator.RenderingSuite'
-sbt 'operator/testOnly com.thinkmorestupidless.ankka.operator.LifecycleRulesSuite'
-sbt 'controlPlane/testOnly com.thinkmorestupidless.ankka.controlplane.ServiceProjectionSuite'
-sbt 'controlPlane/testOnly com.thinkmorestupidless.ankka.controlplane.StatusIngestSuite'
+sbt 'operator/testOnly ankka.operator.RenderingSuite'
+sbt 'operator/testOnly ankka.operator.LifecycleRulesSuite'
+sbt 'controlPlane/testOnly ankka.controlplane.ServiceProjectionSuite'
+sbt 'controlPlane/testOnly ankka.controlplane.StatusIngestSuite'
 ```
 
 **Expected**: all pass in well under a second each; no container starts.
@@ -46,7 +46,7 @@ sbt 'controlPlane/testOnly com.thinkmorestupidless.ankka.controlplane.StatusInge
 ## Tier 2 — The control plane, with Postgres and a fake cluster (minutes, Docker)
 
 ```bash
-sbt 'controlPlane/testOnly com.thinkmorestupidless.ankka.controlplane.ProjectorSuite'
+sbt 'controlPlane/testOnly ankka.controlplane.ProjectorSuite'
 ```
 
 **Expected**: one Postgres container, the real control plane through `AnkkaTestKit` against
@@ -71,7 +71,7 @@ sbt 'controlPlane/testOnly com.thinkmorestupidless.ankka.controlplane.ProjectorS
 ## Tier 3 — The operator against a real cluster (slower, Docker)
 
 ```bash
-sbt 'operator/testOnly com.thinkmorestupidless.ankka.operator.OperatorClusterSuite'
+sbt 'operator/testOnly ankka.operator.OperatorClusterSuite'
 ```
 
 Starts k3s, installs the CRD **from the shipped manifest** (so FR-039's install path is exercised,
@@ -97,7 +97,7 @@ What only a real API server can prove:
 ## Tier 4 — Both halves, end to end (slowest)
 
 ```bash
-sbt 'controlPlane/testOnly com.thinkmorestupidless.ankka.controlplane.EndToEndClusterSuite'
+sbt 'controlPlane/testOnly ankka.controlplane.EndToEndClusterSuite'
 ```
 
 Postgres **and** k3s, the real control plane and the real operator, driven through the CLI's

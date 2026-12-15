@@ -40,7 +40,7 @@ its handler as a string that has to survive a deployment:
 
 /// tab | Scala
 
-<!-- include: modules/testkit/src/test/scala/com/thinkmorestupidless/ankka/testkit/OrderTimers.scala#action -->
+<!-- include: modules/testkit/src/test/scala/ankka/testkit/OrderTimers.scala#action -->
 ```scala
 final class OrderTimers(context: TimedActionContext) extends TimedAction:
 
@@ -56,7 +56,7 @@ final class OrderTimers(context: TimedActionContext) extends TimedAction:
 
 /// tab | Java
 
-<!-- include: modules/sdk-java/src/test/java/com/thinkmorestupidless/ankka/javasdk/reference/Reminder.java#timed-action -->
+<!-- include: modules/sdk-java/src/test/java/ankka/javasdk/reference/Reminder.java#timed-action -->
 ```java
 /** A timed action that records on the conformance entity it is given. */
 @ComponentId("reminder")
@@ -89,7 +89,7 @@ public class Reminder extends TimedAction {
 
 /// tab | Kotlin
 
-<!-- include: sdks/kotlin/samples/reference/src/main/kotlin/com/thinkmorestupidless/ankka/kotlin/reference/Reminder.kt#action -->
+<!-- include: sdks/kotlin/samples/reference/src/main/kotlin/ankka/kotlin/reference/Reminder.kt#action -->
 ```kotlin
 @ComponentId("reminder")
 class Reminder : TimedAction() {
@@ -208,7 +208,7 @@ confirmed has nothing to cancel, and that is not a failure. Its companion regist
 
 /// tab | Scala
 
-<!-- include: modules/testkit/src/test/scala/com/thinkmorestupidless/ankka/testkit/OrderTimers.scala#companion -->
+<!-- include: modules/testkit/src/test/scala/ankka/testkit/OrderTimers.scala#companion -->
 ```scala
 object OrderTimers extends TimedAction.Companion[OrderTimers](ComponentId("order-timers")):
   def create(context: TimedActionContext) = new OrderTimers(context)
@@ -220,7 +220,7 @@ object OrderTimers extends TimedAction.Companion[OrderTimers](ComponentId("order
 
 /// tab | Java
 
-<!-- include: modules/sdk-java/src/test/java/com/thinkmorestupidless/ankka/javasdk/reference/Reminder.java#timed-action -->
+<!-- include: modules/sdk-java/src/test/java/ankka/javasdk/reference/Reminder.java#timed-action -->
 ```java
 /** A timed action that records on the conformance entity it is given. */
 @ComponentId("reminder")
@@ -389,7 +389,7 @@ Register it with the service like any other component.
 
 /// tab | Scala
 
-<!-- include: modules/testkit/src/test/scala/com/thinkmorestupidless/ankka/testkit/TimerSuite.scala#schedule -->
+<!-- include: modules/testkit/src/test/scala/ankka/testkit/TimerSuite.scala#schedule -->
 ```scala
 scheduler.createSingleTimer("expire-o-1", 300.millis, OrderTimers.expireOrder.deferred("o-1"))
 assert(scheduler.exists("expire-o-1"))
@@ -399,7 +399,7 @@ assert(scheduler.exists("expire-o-1"))
 
 /// tab | Java
 
-<!-- include: modules/sdk-java/src/test/java/com/thinkmorestupidless/ankka/javasdk/reference/ConformanceEndpoint.java#schedule -->
+<!-- include: modules/sdk-java/src/test/java/ankka/javasdk/reference/ConformanceEndpoint.java#schedule -->
 ```java
 @Post("/conformance/remind/{id}")
 public Done remind(String id) {
@@ -412,7 +412,7 @@ public Done remind(String id) {
 
 /// tab | Kotlin
 
-<!-- include: sdks/kotlin/samples/reference/src/main/kotlin/com/thinkmorestupidless/ankka/kotlin/reference/ConformanceEndpoint.kt#schedule -->
+<!-- include: sdks/kotlin/samples/reference/src/main/kotlin/ankka/kotlin/reference/ConformanceEndpoint.kt#schedule -->
 ```kotlin
 @Post("/conformance/remind/{id}")
 fun remind(id: String): Done {
@@ -499,7 +499,7 @@ replaced.
 
 /// tab | Scala
 
-<!-- include: modules/testkit/src/test/scala/com/thinkmorestupidless/ankka/testkit/TimerSuite.scala#recurring -->
+<!-- include: modules/testkit/src/test/scala/ankka/testkit/TimerSuite.scala#recurring -->
 ```scala
 scheduler.createRecurringTimer(
   "expire-o-7",
@@ -513,7 +513,7 @@ scheduler.createRecurringTimer(
 
 /// tab | Java
 
-<!-- include: modules/sdk-java/src/test/java/com/thinkmorestupidless/ankka/javasdk/reference/ConformanceEndpoint.java#recurring -->
+<!-- include: modules/sdk-java/src/test/java/ankka/javasdk/reference/ConformanceEndpoint.java#recurring -->
 ```java
 // A recurring timer: due at once, then every second.
 @Post("/conformance/recur/{id}")
@@ -528,7 +528,7 @@ public Done recur(String id) {
 
 /// tab | Kotlin
 
-<!-- include: sdks/kotlin/samples/reference/src/main/kotlin/com/thinkmorestupidless/ankka/kotlin/reference/ConformanceEndpoint.kt#recurring -->
+<!-- include: sdks/kotlin/samples/reference/src/main/kotlin/ankka/kotlin/reference/ConformanceEndpoint.kt#recurring -->
 ```kotlin
 // A recurring timer: due at once, then every second.
 @Post("/conformance/recur/{id}")
@@ -704,7 +704,7 @@ extension registered — a short poll interval keeps such a test fast:
 <!-- languages: scala, kotlin; `TimerRuntime` and `TimerProbe` are the Scala runtime's; the Java kit records every run itself (`kit.timerRuns()`), a Python or TypeScript handler is proved with `TimedActionTestKit` and the runtime's timers through the sidecar, and the Go kit has no timer probe -->
 /// tab | Scala
 
-<!-- include: modules/testkit/src/test/scala/com/thinkmorestupidless/ankka/testkit/TimerSuite.scala#probe -->
+<!-- include: modules/testkit/src/test/scala/ankka/testkit/TimerSuite.scala#probe -->
 ```scala
 private val probe  = TimerProbe()
 private val timers = TimerRuntime(pollInterval = 200.millis, observer = probe)
@@ -726,7 +726,7 @@ AnkkaTestKit.start(service).use { kit ->
 <!-- languages: scala, kotlin; `TimerRuntime` and `TimerProbe` are the Scala runtime's; the Java kit records every run itself (`kit.timerRuns()`), a Python or TypeScript handler is proved with `TimedActionTestKit` and the runtime's timers through the sidecar, and the Go kit has no timer probe -->
 /// tab | Scala
 
-<!-- include: modules/testkit/src/test/scala/com/thinkmorestupidless/ankka/testkit/TimerSuite.scala#register -->
+<!-- include: modules/testkit/src/test/scala/ankka/testkit/TimerSuite.scala#register -->
 ```scala
 testKit = AnkkaTestKit.start(
   Seq(OrderEntity.descriptor, OrderTimers.descriptor),
@@ -755,7 +755,7 @@ awake, passivated or restarted. The clock moves forward only.
 <!-- languages: scala, java; `MovableClock` is the Scala kit's and the Java kit's, which a Kotlin test uses as it is: in every other kit a timer fires when its due time arrives on the wall clock -->
 /// tab | Scala
 
-<!-- include: modules/testkit/src/test/scala/com/thinkmorestupidless/ankka/testkit/MovableClockTimerSuite.scala#clock -->
+<!-- include: modules/testkit/src/test/scala/ankka/testkit/MovableClockTimerSuite.scala#clock -->
 ```scala
 private val clock  = MovableClock.at(Instant.parse("2026-10-11T18:00:00Z"))
 private val timers = TimerRuntime(pollInterval = 200.millis, clock = clock)
@@ -765,7 +765,7 @@ private val timers = TimerRuntime(pollInterval = 200.millis, clock = clock)
 
 /// tab | Java
 
-<!-- include: modules/testkit-java/src/test/java/com/thinkmorestupidless/ankka/javasdk/testkit/docs/ClockChecks.java#movable-clock -->
+<!-- include: modules/testkit-java/src/test/java/ankka/javasdk/testkit/docs/ClockChecks.java#movable-clock -->
 ```java
 var clock = MovableClock.at(Instant.parse("2026-11-10T09:00:00Z"));
 var settings = Settings.defaults().withClock(clock);
@@ -773,7 +773,7 @@ try (var kit = AnkkaTestKit.start(Ankka.service("timers").register(CartTimers.cl
   kit.timers().schedule("expire-c-9", Duration.ofHours(1), CartTimers::expire, "c-9");
 ```
 
-<!-- include: modules/testkit-java/src/test/java/com/thinkmorestupidless/ankka/javasdk/testkit/docs/ClockChecks.java#move -->
+<!-- include: modules/testkit-java/src/test/java/ankka/javasdk/testkit/docs/ClockChecks.java#move -->
 ```java
 clock.moveBy(Duration.ofHours(1));
 ```
@@ -792,7 +792,7 @@ poll interval after its due time:
 <!-- languages: scala, java, kotlin; `TimerProbe` and `MovableClock` are the JVM kits'; a Python, TypeScript or Go handler is proved with `TimedActionTestKit`, told its due time as metadata, and the runtime's timers through the sidecar; a module has no integration kit -->
 /// tab | Scala
 
-<!-- include: modules/testkit/src/test/scala/com/thinkmorestupidless/ankka/testkit/TimerSuite.scala#due-times -->
+<!-- include: modules/testkit/src/test/scala/ankka/testkit/TimerSuite.scala#due-times -->
 ```scala
 val due = eventually("three runs")(Option(probe.dueTimes("expire-o-7")).filter(_.size >= 3))
 assertEquals(due(1), due(0).plusSeconds(1))
@@ -803,7 +803,7 @@ assertEquals(due(2), due(1).plusSeconds(1))
 
 /// tab | Java
 
-<!-- include: modules/testkit-java/src/test/java/com/thinkmorestupidless/ankka/javasdk/testkit/docs/TimerChecks.java#due-times -->
+<!-- include: modules/testkit-java/src/test/java/ankka/javasdk/testkit/docs/TimerChecks.java#due-times -->
 ```java
 /** The due times of a recurring timer's first three runs, a second apart. */
 public static List<Instant> threeDueTimes(AnkkaTestKit kit) {

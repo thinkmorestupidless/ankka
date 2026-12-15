@@ -281,7 +281,7 @@ for `logs`, which is the service's own log.
 | `wasm` | `<service>-module`: the descriptor's image run once into a volume; `<service>`: the sidecar image with `ANKKA_WASM_MODULE` | as the init container does |
 | `web` | `<service>`: the proxy image in its new local mode; `<service>-app`: the descriptor's image in the proxy's network, `PORT`, `ANKKA_SERVICES_URL=http://127.0.0.1:7630` | below |
 
-The sidecar image is `ghcr.io/thinkmorestupidless/ankka-sidecar:<v>`, `v` the descriptor's
+The sidecar image is `ghcr.io/ankka-cloud/ankka-sidecar:<v>`, `v` the descriptor's
 `runtime` or the CLI's version; the proxy image is the CLI's version (a web descriptor may name no
 runtime). `ANKKA_SIDECAR_IMAGE` and `ANKKA_PROXY_IMAGE` in the developer's environment name others,
 as they do for the templates' compose files and the operator; a development build of the CLI

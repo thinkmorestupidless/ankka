@@ -41,7 +41,7 @@ related: [get-started/coding-agents.md, get-started/install.md, contributing/doc
    install specify-cli`), `specify init --here --ai claude --ai-skills`, add `bdd` (extension and
    preset from the speckit-bdd release), copy `review` and `design-build` from the ankka repository
    with their skills, register them in `.specify/extensions.yml`, install `pr-review`
-   (`/plugin marketplace add thinkmorestupidless/ankka-marketplace`, `/plugin install pr-review@ankka`).
+   (`/plugin marketplace add ankka-cloud/ankka-marketplace`, `/plugin install pr-review@ankka`).
 8. `## Repairing one stage`: the individual commands, named, for when one stage needs redoing;
    `/speckit-design --from <stage>`.
 

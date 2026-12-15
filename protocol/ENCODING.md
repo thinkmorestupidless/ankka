@@ -38,7 +38,7 @@ an absent field with a default as that default, and an absent sequence or map as
 accepts fields in any order, and ignores an unknown field. A reader refuses a missing field that
 has no default and is neither optional nor a collection, and a `type` it does not know. A writer
 in another SDK that writes every field is read the same; a reader in another SDK must accept a
-defaulted field's absence. `CodecFacts` (`modules/core/src/test/scala/com/thinkmorestupidless/ankka/core/shape/CodecFacts.scala`)
+defaulted field's absence. `CodecFacts` (`modules/core/src/test/scala/ankka/core/shape/CodecFacts.scala`)
 pins each of these by round trip.
 
 ## Text payloads — `content_type: text/plain`

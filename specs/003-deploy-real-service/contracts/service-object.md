@@ -22,12 +22,12 @@ metadata:
   labels:                         # merged platform + descriptor labels
     app.kubernetes.io/managed-by: ankka
     app.kubernetes.io/name: cart
-    ankka.thinkmorestupidless.com/project: checkout
-    ankka.thinkmorestupidless.com/service: cart
+    ankka.cloud/project: checkout
+    ankka.cloud/service: cart
   annotations:
-    ankka.thinkmorestupidless.com/generation: "1"
+    ankka.cloud/generation: "1"
   ownerReferences:
-    - apiVersion: ankka.thinkmorestupidless.com/v1
+    - apiVersion: ankka.cloud/v1
       kind: AnkkaService
       name: cart
       uid: <the resource's uid>
@@ -38,8 +38,8 @@ spec:
   selector:                       # Labels.identity — the Deployment's selector, not a second one
     app.kubernetes.io/managed-by: ankka
     app.kubernetes.io/name: cart
-    ankka.thinkmorestupidless.com/project: checkout
-    ankka.thinkmorestupidless.com/service: cart
+    ankka.cloud/project: checkout
+    ankka.cloud/service: cart
   ports:
     - name: http
       port: 9000

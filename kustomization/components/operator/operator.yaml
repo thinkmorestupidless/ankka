@@ -43,18 +43,18 @@ metadata:
   labels:
     app.kubernetes.io/managed-by: ankka
 rules:
-  - apiGroups: ["ankka.thinkmorestupidless.com"]
+  - apiGroups: ["ankka.cloud"]
     resources: ["ankkaservices"]
     verbs: ["get", "list", "watch"]
-  - apiGroups: ["ankka.thinkmorestupidless.com"]
+  - apiGroups: ["ankka.cloud"]
     resources: ["ankkaservices/status"]
     verbs: ["get", "update", "patch"]
   # A project's declared topics (feature 027): as for a service, the declarations are read-only to
   # the operator and only the status is written.
-  - apiGroups: ["ankka.thinkmorestupidless.com"]
+  - apiGroups: ["ankka.cloud"]
     resources: ["ankkaprojects"]
     verbs: ["get", "list", "watch"]
-  - apiGroups: ["ankka.thinkmorestupidless.com"]
+  - apiGroups: ["ankka.cloud"]
     resources: ["ankkaprojects/status"]
     verbs: ["get", "update", "patch"]
   # A request to the installation's cloud provider (feature 044). The operator writes the request
@@ -62,18 +62,18 @@ rules:
   # reads the provider's answer. No "update" or "patch" on the status: the answer is the
   # provider's alone. No "delete": a request goes with its owner, by the garbage collector, and
   # nothing in a cloud goes with it.
-  - apiGroups: ["ankka.thinkmorestupidless.com"]
+  - apiGroups: ["ankka.cloud"]
     resources: ["cloudresources"]
     verbs: ["get", "list", "watch", "create", "patch"]
-  - apiGroups: ["ankka.thinkmorestupidless.com"]
+  - apiGroups: ["ankka.cloud"]
     resources: ["cloudresources/status"]
     verbs: ["get"]
   # A registered machine (feature 040): read, to give it a user on the installation's broker, and
   # only its status written. Never deleted by the operator: the control plane removes it.
-  - apiGroups: ["ankka.thinkmorestupidless.com"]
+  - apiGroups: ["ankka.cloud"]
     resources: ["ankkamachines"]
     verbs: ["get", "list", "watch"]
-  - apiGroups: ["ankka.thinkmorestupidless.com"]
+  - apiGroups: ["ankka.cloud"]
     resources: ["ankkamachines/status"]
     verbs: ["get", "update", "patch"]
   # "patch" alongside "create": ensureNamespace writes via server-side apply, which is always

@@ -12,14 +12,14 @@ val ankkaVersion = project.property("ankkaVersion") as String
 subprojects {
     apply(plugin = "org.jetbrains.kotlin.jvm")
 
-    group = "com.thinkmorestupidless"
+    group = "cloud.ankka"
     version = rootProject.version
     extra["ankkaVersion"] = ankkaVersion
 
     repositories {
         // Only ankka's own artifacts from ~/.m2, where `sbt publishM2` puts this commit's Java SDK;
         // everything else from Central, so a stale local copy of a library is never picked up.
-        mavenLocal { content { includeGroup("com.thinkmorestupidless") } }
+        mavenLocal { content { includeGroup("cloud.ankka") } }
         mavenCentral()
     }
 
@@ -41,7 +41,7 @@ subprojects {
         "testRuntimeOnly"("org.junit.platform:junit-platform-launcher")
     }
 
-    // The three libraries a Kotlin service depends on, as `com.thinkmorestupidless:<project>`.
+    // The three libraries a Kotlin service depends on, as `cloud.ankka:<project>`.
     // `publishToMavenLocal -Pversion=<v>` puts them where a template's build finds them; a release
     // publishes them signed into build/staging (`publishAllPublicationsToStagingRepository`), which
     // the release job zips and uploads to the Central Portal as the sbt modules' bundle is. The POM's
@@ -60,7 +60,7 @@ subprojects {
                     pom {
                         name.set(project.name)
                         description.set("ankka for Kotlin: ${project.name}")
-                        url.set("https://github.com/thinkmorestupidless/ankka")
+                        url.set("https://github.com/ankka-cloud/ankka")
                         licenses {
                             license {
                                 name.set("Apache-2.0")
@@ -69,14 +69,14 @@ subprojects {
                         }
                         developers {
                             developer {
-                                id.set("thinkmorestupidless")
+                                id.set("ankka-cloud")
                                 name.set("Trevor Burton-McCreadie")
-                                url.set("https://github.com/thinkmorestupidless")
+                                url.set("https://github.com/ankka-cloud")
                             }
                         }
                         scm {
-                            url.set("https://github.com/thinkmorestupidless/ankka")
-                            connection.set("scm:git:https://github.com/thinkmorestupidless/ankka.git")
+                            url.set("https://github.com/ankka-cloud/ankka")
+                            connection.set("scm:git:https://github.com/ankka-cloud/ankka.git")
                         }
                     }
                 }

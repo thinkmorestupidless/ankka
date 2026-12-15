@@ -119,7 +119,7 @@ hostings are 034's: the developer's container only.
 
 ### The pod template's credential annotation
 
-`ankka.thinkmorestupidless.com/storage-credential-generation: <generation in place>` — the
+`ankka.cloud/storage-credential-generation: <generation in place>` — the
 status's `credentialGeneration` on either store (the fulfilment's on `gcs`, `reissue`'s on
 `garage`). Absent while it is 0, which every service is until a member issues its credential
 again, so nothing already rendered changes.
@@ -165,7 +165,7 @@ kind: Job
 metadata:
   name: kyc-move-1-copy            # or -verify
   namespace: ankka-casino
-  labels: { the service's identity labels, ankka.thinkmorestupidless.com/role: storage-mover }
+  labels: { the service's identity labels, ankka.cloud/role: storage-mover }
   ownerReferences: [ the AnkkaService ]
 spec:
   backoffLimit: 0

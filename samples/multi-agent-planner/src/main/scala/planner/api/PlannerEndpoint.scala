@@ -1,9 +1,9 @@
 package planner.api
 
 import com.github.plokhotnyuk.jsoniter_scala.core.JsonValueCodec
-import com.thinkmorestupidless.ankka.core.{Codecs, EntityId}
-import com.thinkmorestupidless.ankka.http.*
-import com.thinkmorestupidless.ankka.sdk.ComponentClient
+import ankka.core.{Codecs, EntityId}
+import ankka.http.*
+import ankka.sdk.ComponentClient
 import planner.application.{PlannerWorkflow, PreferencesEntity}
 import planner.domain.{AgentSelection, Contribution, PlanState, Preferences}
 

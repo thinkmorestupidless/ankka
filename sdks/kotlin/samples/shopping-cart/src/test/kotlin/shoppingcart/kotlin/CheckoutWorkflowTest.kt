@@ -1,9 +1,9 @@
 package shoppingcart.kotlin
 
-import com.thinkmorestupidless.ankka.kotlin.call
-import com.thinkmorestupidless.ankka.kotlin.suspend.invokeSuspending
-import com.thinkmorestupidless.ankka.kotlin.testkit.ankkaTestKit
-import com.thinkmorestupidless.ankka.kotlin.testkit.eventually
+import ankka.kotlin.call
+import ankka.kotlin.suspend.invokeSuspending
+import ankka.kotlin.testkit.ankkaTestKit
+import ankka.kotlin.testkit.eventually
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlinx.coroutines.runBlocking

@@ -42,7 +42,7 @@ On macOS, and on Linux with [Homebrew](https://brew.sh/), the CLI comes from ank
 installs a native executable that needs no JVM, so nothing else is needed:
 
 ```bash
-brew install thinkmorestupidless/tap/ankka
+brew install ankka-cloud/tap/ankka
 ankka version
 ```
 
@@ -53,13 +53,13 @@ wrapper, so neither needs a build tool installed.
 
 Anywhere else, releases from version 0.7.0 carry the CLI as a single native executable for each platform, with
 no JVM to install: `linux-x64`, `linux-arm64`, `macos-arm64` and `macos-x64`, each on the
-[GitHub release](https://github.com/thinkmorestupidless/ankka/releases) beside a `.sha256` checksum. The
+[GitHub release](https://github.com/ankka-cloud/ankka/releases) beside a `.sha256` checksum. The
 Linux builds need glibc 2.35 or later, so they do not run on Alpine.
 
 ```bash
-ankka_version=0.17.0                                  # a release from the releases page
+ankka_version=0.20.1                                  # a release from the releases page
 platform=linux-x64                                   # or linux-arm64, macos-arm64, macos-x64
-base="https://github.com/thinkmorestupidless/ankka/releases/download/v$ankka_version"
+base="https://github.com/ankka-cloud/ankka/releases/download/v$ankka_version"
 curl -LO "$base/ankka-cli-$ankka_version-$platform.tar.gz" -LO "$base/ankka-cli-$ankka_version-$platform.tar.gz.sha256"
 shasum -a 256 --check "ankka-cli-$ankka_version-$platform.tar.gz.sha256"
 tar -xzf "ankka-cli-$ankka_version-$platform.tar.gz" # one file, ankka: put it on your PATH
@@ -74,8 +74,8 @@ Every release also carries the CLI as a zip that runs on a JDK 21 on the `PATH` 
 platform with no native build: unpack it and put its `bin` directory on your `PATH`.
 
 ```bash
-ankka_version=0.17.0                                  # a release from the releases page
-curl -LO "https://github.com/thinkmorestupidless/ankka/releases/download/v$ankka_version/ankka-cli-$ankka_version.zip"
+ankka_version=0.20.1                                  # a release from the releases page
+curl -LO "https://github.com/ankka-cloud/ankka/releases/download/v$ankka_version/ankka-cli-$ankka_version.zip"
 unzip "ankka-cli-$ankka_version.zip"
 export PATH="$PWD/ankka-cli-$ankka_version/bin:$PATH"
 ankka version
@@ -87,7 +87,7 @@ The Python, TypeScript and Go SDKs and the local platform are built from the ank
 the last release:
 
 ```bash
-git clone https://github.com/thinkmorestupidless/ankka.git
+git clone https://github.com/ankka-cloud/ankka.git
 cd ankka
 ```
 
@@ -97,7 +97,7 @@ that version into the projects it creates, which is what the `sbt publishLocal` 
 
 ## Make the Scala libraries available
 
-A Scala service depends on six libraries, published under the organization `com.thinkmorestupidless`:
+A Scala service depends on six libraries, published under the organization `cloud.ankka`:
 
 | Artifact | What it holds |
 |---|---|
@@ -121,7 +121,7 @@ Run it again whenever you pull a newer version of the repository and want your p
 
 ## Make the Java and Kotlin SDKs available
 
-The Java SDK is three artifacts under `com.thinkmorestupidless`, built on the Scala libraries above:
+The Java SDK is three artifacts under `cloud.ankka`, built on the Scala libraries above:
 `ankka-java` (the SDK), `ankka-java-testkit` and `ankka-java-agent`. The Kotlin SDK is three more over
 them: `ankka-kotlin`, `ankka-kotlin-testkit` and `ankka-kotlin-agent`. All six are on Maven Central at
 every release, with the platform's version, and a project made by `ankka init --language java` or
@@ -143,10 +143,10 @@ release with the platform's version. Add it to your own project, pinned to the v
 you deploy to:
 
 ```bash
-uv add "ankka==0.17.0"
+uv add "ankka==0.20.1"
 ```
 
-The `testkit` extra (`uv add "ankka[testkit]==0.17.0"`) brings the dependencies of the integration
+The `testkit` extra (`uv add "ankka[testkit]==0.20.1"`) brings the dependencies of the integration
 testkit, which starts Postgres and the sidecar in containers. To use an SDK that is not released yet,
 install it from a checkout of the repository instead: generate its protocol stubs with `uv run python
 scripts/proto.py` in `sdks/python`, then `uv add --editable /path/to/ankka/sdks/python`.
@@ -155,7 +155,7 @@ A Python service also needs the ankka sidecar image, which runs beside your proc
 everything stateful. It is public on GitHub Container Registry, tagged with the platform's version:
 
 ```bash
-docker pull ghcr.io/thinkmorestupidless/ankka-sidecar:0.17.0
+docker pull ghcr.io/ankka-cloud/ankka-sidecar:0.20.1
 ```
 
 SDKs from version 0.7.0 start that image in the integration testkit by default, at their own version, and
@@ -171,7 +171,7 @@ release with the platform's version. Add it to your own project, pinned to the v
 deploy to:
 
 ```bash
-npm install ankka@0.17.0
+npm install ankka@0.20.1
 npm install -D testcontainers @testcontainers/postgresql      # only for the integration testkit
 ```
 
@@ -182,20 +182,20 @@ in `sdks/typescript`, then `npm install /path/to/ankka/sdks/typescript`. A TypeS
 
 ## Install the Go SDK
 
-The Go SDK is the module [`github.com/thinkmorestupidless/ankka-go`](https://pkg.go.dev/github.com/thinkmorestupidless/ankka-go),
+The Go SDK is the module [`github.com/ankka-cloud/ankka-go`](https://pkg.go.dev/github.com/ankka-cloud/ankka-go),
 published at every release with the platform's version and fetched through the Go module proxy. Add it to
 your own module, pinned to the version of the platform you deploy to:
 
 ```bash
-go get github.com/thinkmorestupidless/ankka-go@v0.17.0
+go get github.com/ankka-cloud/ankka-go@v0.20.1
 ```
 
-The test kits are the package `github.com/thinkmorestupidless/ankka-go/testkit` in the same module, so
+The test kits are the package `github.com/ankka-cloud/ankka-go/testkit` in the same module, so
 there is nothing more to add; its integration kit starts Postgres and the sidecar in containers, and its
 tests are skipped unless `ANKKA_SLOW=1` is set. Go 1.26 or later builds a service with the standard
 toolchain and no code generation, to one static executable with `CGO_ENABLED=0`. To use an SDK that is not
 released yet, point your module at a checkout of the repository instead:
-`go mod edit -replace github.com/thinkmorestupidless/ankka-go=/path/to/ankka/sdks/go`. A Go service needs the
+`go mod edit -replace github.com/ankka-cloud/ankka-go=/path/to/ankka/sdks/go`. A Go service needs the
 same `ankka-sidecar` image as a Python one, chosen the same way: `ANKKA_SIDECAR_IMAGE` when it is set, else
 the published image at the module's version, and `ankka-sidecar:latest` for a replaced module, which is
 version `0.0.0`.
@@ -208,8 +208,8 @@ the crate to your own project, pinned to the version of the platform you deploy 
 
 ```bash
 rustup target add wasm32-unknown-unknown
-cargo add ankka@0.17.0 serde --features serde/derive
-cargo add --dev ankka@0.17.0 --features testkit                 # the integration testkit, which needs Docker
+cargo add ankka@0.20.1 serde --features serde/derive
+cargo add --dev ankka@0.20.1 --features testkit                 # the integration testkit, which needs Docker
 ```
 
 The runtime that loads a module is the same `ankka-sidecar` image a Python, TypeScript or Go service runs
@@ -223,7 +223,7 @@ of the repository, `ankka = { path = "/path/to/ankka/sdks/rust/ankka" }`; it is 
 - `ankka` on your `PATH`, for creating services, running the local console and operating a platform.
 - The Scala libraries resolvable by sbt, the Java or Kotlin SDK resolvable by Maven or Gradle, or the
   Python, TypeScript or Go SDK or the Rust crate in your project.
-- For Python, TypeScript, Go or Rust, the `ankka-sidecar` image, pulled from `ghcr.io/thinkmorestupidless/ankka-sidecar`.
+- For Python, TypeScript, Go or Rust, the `ankka-sidecar` image, pulled from `ghcr.io/ankka-cloud/ankka-sidecar`.
 
 Continue with [your first service in Scala](first-service-scala.md),
 [your first service in Java](first-service-java.md),

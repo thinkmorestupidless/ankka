@@ -1,8 +1,8 @@
 package {{package}}.{{service_pkg}}
 
 import {{package}}.{{service_pkg}}.application.{AddItem, ItemEntity}
-import com.thinkmorestupidless.ankka.core.EntityId
-import com.thinkmorestupidless.ankka.testkit.AnkkaTestKit
+import ankka.core.EntityId
+import ankka.testkit.AnkkaTestKit
 import scala.concurrent.duration.DurationInt
 
 /**

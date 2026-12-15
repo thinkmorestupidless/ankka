@@ -7,7 +7,7 @@ from ankka.testkit.integration import sidecar_image
 
 def test_a_released_sdk_uses_the_sidecar_published_with_it(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.delenv("ANKKA_SIDECAR_IMAGE", raising=False)
-    assert sidecar_image("0.7.0") == "ghcr.io/thinkmorestupidless/ankka-sidecar:0.7.0"
+    assert sidecar_image("0.7.0") == "ghcr.io/ankka-cloud/ankka-sidecar:0.7.0"
 
 
 def test_an_unreleased_sdk_uses_the_sidecar_built_from_the_same_checkout(monkeypatch: pytest.MonkeyPatch) -> None:

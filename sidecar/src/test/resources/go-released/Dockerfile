@@ -10,9 +10,9 @@ WORKDIR /src
 COPY . .
 RUN go run ./publish/main.go /src/sdk "v${SDK_VERSION}" /proxy
 WORKDIR /src/example
-ENV GOPROXY=file:///proxy,https://proxy.golang.org GONOSUMDB=github.com/thinkmorestupidless/ankka-go
-RUN go mod edit -dropreplace=github.com/thinkmorestupidless/ankka-go \
-      -require="github.com/thinkmorestupidless/ankka-go@v${SDK_VERSION}" \
+ENV GOPROXY=file:///proxy,https://proxy.golang.org GONOSUMDB=github.com/ankka-cloud/ankka-go
+RUN go mod edit -dropreplace=github.com/ankka-cloud/ankka-go \
+      -require="github.com/ankka-cloud/ankka-go@v${SDK_VERSION}" \
  && go build -mod=mod -trimpath -ldflags='-s -w' -o /cart ./cmd/cart
 
 FROM gcr.io/distroless/static-debian12:nonroot

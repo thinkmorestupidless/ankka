@@ -80,7 +80,7 @@ class Settings:
             kind: external
         site-links:                   # files outside docs/ that link to the site
           files: [README.md]
-          retired-hosts: [thinkmorestupidless.github.io]
+          retired-hosts: [old.example.com]
         samples:                      # every code sample is shown in every value of this facet the page names
           facet: languages
           fences: {typescript: [ts]}  # fence info strings that mean a value, beyond the value itself

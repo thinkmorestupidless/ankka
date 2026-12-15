@@ -139,7 +139,7 @@ specs/020-grpc-endpoint/
 ```text
 modules/grpc/                                   # NEW — published as ankka-grpc
 ├── src/main/resources/reference.conf           # ankka.grpc.* (contract descriptor-and-configuration)
-├── src/main/scala/com/thinkmorestupidless/ankka/grpc/
+├── src/main/scala/ankka/grpc/
 │   ├── GrpcEndpoint.scala                      # declarations, withAcl, the call's context
 │   ├── GrpcServer.scala                        # the extension: validate, bind, TLS, readiness, shutdown
 │   ├── Binding.scala                           # descriptor rebuilt with byte marshallers; ServerCallHandlers

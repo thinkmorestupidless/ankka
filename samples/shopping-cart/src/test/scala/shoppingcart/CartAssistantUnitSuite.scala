@@ -1,8 +1,8 @@
 package shoppingcart
 
-import com.thinkmorestupidless.ankka.agent.{ChatMessage, Json, TestModelProvider}
-import com.thinkmorestupidless.ankka.core.ErrorCode
-import com.thinkmorestupidless.ankka.testkit.{AgentTestKit, TestTransport}
+import ankka.agent.{ChatMessage, Json, TestModelProvider}
+import ankka.core.ErrorCode
+import ankka.testkit.{AgentTestKit, TestTransport}
 import shoppingcart.application.{CartAssistant, ShoppingCartEntity}
 import shoppingcart.domain.ShoppingCart
 

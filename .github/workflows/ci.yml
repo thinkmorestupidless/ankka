@@ -443,7 +443,7 @@ jobs:
           sbt-runner-version: ${{ matrix.sbt-runner }}
       - uses: ./.github/actions/maven-central-mirror
       - run: sbt --script-version
-      - run: sbt -Dankka.cluster.tests=off -Dankka.template.tests=scala 'cli/testOnly com.thinkmorestupidless.ankka.cli.TemplateSuite'
+      - run: sbt -Dankka.cluster.tests=off -Dankka.template.tests=scala 'cli/testOnly ankka.cli.TemplateSuite'
 
   # The Java template, rendered by `ankka init --language java` and built by its own Maven wrapper
   # against this commit's SDK, which the switch has the build publish to ~/.m2 first. Naming `java`

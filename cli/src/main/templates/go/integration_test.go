@@ -9,7 +9,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/thinkmorestupidless/ankka-go/testkit"
+	"github.com/ankka-cloud/ankka-go/testkit"
 )
 
 func TestAnItemSurvivesARestartAndIsListed(t *testing.T) {

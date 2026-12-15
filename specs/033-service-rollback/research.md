@@ -1,7 +1,7 @@
 # Research: Service Rollback
 
 Each decision names the files it was read from. Paths are from the repository root; `…/` stands
-for `src/main/scala/com/thinkmorestupidless/ankka`.
+for `src/main/scala/ankka`.
 
 ## R1. A rollback is a `ServiceApplied` with one new field, not a new event
 

@@ -7,7 +7,7 @@ import (
 	"fmt"
 	"os"
 
-	"github.com/thinkmorestupidless/ankka-go/examples/shopping-cart/cart"
+	"github.com/ankka-cloud/ankka-go/examples/shopping-cart/cart"
 )
 
 // docs:start main

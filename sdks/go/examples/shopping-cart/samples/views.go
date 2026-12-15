@@ -3,8 +3,8 @@ package samples
 import (
 	"context"
 
-	ankka "github.com/thinkmorestupidless/ankka-go"
-	"github.com/thinkmorestupidless/ankka-go/examples/shopping-cart/cart"
+	ankka "github.com/ankka-cloud/ankka-go"
+	"github.com/ankka-cloud/ankka-go/examples/shopping-cart/cart"
 )
 
 // CartSummary is a cart as the summaries view keeps it.

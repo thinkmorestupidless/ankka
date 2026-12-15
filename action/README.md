@@ -1,11 +1,11 @@
 # ankka-action
 
-Installs the [ankka](https://github.com/thinkmorestupidless/ankka) CLI in a GitHub Actions job,
+Installs the [ankka](https://github.com/ankka-cloud/ankka) CLI in a GitHub Actions job,
 points it at a control plane, and authenticates it — so every later step in the job can run any
 `ankka` command with no further setup.
 
 ```yaml
-- uses: thinkmorestupidless/ankka-action@v1
+- uses: ankka-cloud/ankka-action@v1
   with:
     url: ${{ secrets.ANKKA_URL }}
     token: ${{ secrets.ANKKA_TOKEN }}
@@ -40,7 +40,7 @@ The secret is shown once. Store it as a repository secret named `ANKKA_TOKEN`. I
 invite members, delete the organization or manage deploy tokens, including itself. Revoke it with
 `ankka organizations tokens revoke acme <id>`, which takes effect within a second everywhere.
 
-See [Identity and machine accounts](https://github.com/thinkmorestupidless/ankka/blob/main/docs/platform/identity.md).
+See [Identity and machine accounts](https://github.com/ankka-cloud/ankka/blob/main/docs/platform/identity.md).
 
 ## What it does not do
 

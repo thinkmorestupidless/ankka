@@ -1,7 +1,7 @@
 package {{package}}
 
-import com.thinkmorestupidless.ankka.javasdk.Done
-import com.thinkmorestupidless.ankka.kotlin.testkit.eventSourcedTestKit
+import ankka.javasdk.Done
+import ankka.kotlin.testkit.eventSourcedTestKit
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue

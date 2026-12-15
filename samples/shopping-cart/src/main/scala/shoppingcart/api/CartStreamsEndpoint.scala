@@ -1,9 +1,9 @@
 package shoppingcart.api
 
-import com.thinkmorestupidless.ankka.core.EntityId
-import com.thinkmorestupidless.ankka.sdk.WatchEvent
-import com.thinkmorestupidless.ankka.grpc.GrpcEndpoint
-import com.thinkmorestupidless.ankka.http.{Acl, Callers, EndpointClients}
+import ankka.core.EntityId
+import ankka.sdk.WatchEvent
+import ankka.grpc.GrpcEndpoint
+import ankka.http.{Acl, Callers, EndpointClients}
 import shoppingcart.application.{CartRow, CartRows, ShoppingCartEntity}
 import shoppingcart.domain
 import shoppingcart.v1.cart.{Cart, CartStreamsGrpc, ImportSummary, Line, LineItem}

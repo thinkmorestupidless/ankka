@@ -2,8 +2,8 @@ package $package$
 
 import $package$.api.ItemEndpoint
 import $package$.application.{ItemEntity, ItemRows}
-import com.thinkmorestupidless.ankka.http.HttpServer
-import com.thinkmorestupidless.ankka.runtime.{Ankka, ProjectionRuntime}
+import ankka.http.HttpServer
+import ankka.runtime.{Ankka, ProjectionRuntime}
 
 /**
  * The whole service definition.

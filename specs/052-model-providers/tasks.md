@@ -11,7 +11,7 @@ every refusal proven by message. Write each test first and watch it fail; a scen
 that passes before its feature exists is checking nothing.
 
 **Organization**: by user story, in the spec's priority order. Paths are repository-relative.
-Scala packages are under `com/thinkmorestupidless/ankka/`, abbreviated `…/ankka/` below. Message
+Scala packages are under `ankka/`, abbreviated `…/ankka/` below. Message
 wording comes from `contracts/variables.md`; signatures from `contracts/scala-api.md`.
 
 ## Format: `[ID] [P?] [Story] Description`

@@ -1,9 +1,9 @@
 package shoppingcart.kotlin.samples
 
-import com.thinkmorestupidless.ankka.javasdk.Ankka
-import com.thinkmorestupidless.ankka.javasdk.testkit.AnkkaTestKit
-import com.thinkmorestupidless.ankka.javasdk.testkit.EventSourcedTestKit
-import com.thinkmorestupidless.ankka.kotlin.orNull
+import ankka.javasdk.Ankka
+import ankka.javasdk.testkit.AnkkaTestKit
+import ankka.javasdk.testkit.EventSourcedTestKit
+import ankka.kotlin.orNull
 import java.time.Duration
 import java.util.Optional
 import kotlin.test.Test

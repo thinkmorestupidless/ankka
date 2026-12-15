@@ -4,7 +4,7 @@ Claude Code plugins for [ankka](https://docs.ankka.cloud/), a serverless platfor
 actor model, and for what is built on it.
 
 ```text
-/plugin marketplace add thinkmorestupidless/ankka-marketplace
+/plugin marketplace add ankka-cloud/ankka-marketplace
 /plugin install ankka@ankka
 /plugin install pr-review@ankka
 /plugin install satisfactory@ankka
@@ -17,7 +17,7 @@ The `ankka` plugin carries the platform's documentation as a set of Agent Skills
 `ankka-platform`), and registers
 the `ankka mcp` server, which gives an agent the CLI's verbs, the services running on your machine and
 this version's documentation as tools. The `ankka` CLI must be on your `PATH` for the server to start:
-`brew install thinkmorestupidless/tap/ankka`.
+`brew install ankka-cloud/tap/ankka`.
 
 The `pr-review` plugin carries code review as skills, and needs nothing from ankka. `pr-review` reviews a
 pull request, branch, commit range or working tree: it reads the repository's own instructions and
@@ -48,8 +48,8 @@ testing a streamlet in Python (`ankka-flow-python`), deploying and operating pip
 This repository is generated. Each plugin is rendered from its own project's documentation and pushed
 here by that project's release workflow on every tag, so a plugin's version is the release whose
 documentation it holds: `plugins/ankka/` and `plugins/pr-review/` from
-[thinkmorestupidless/ankka](https://github.com/thinkmorestupidless/ankka) (`marketplace/` there, which
+[ankka-cloud/ankka](https://github.com/ankka-cloud/ankka) (`marketplace/` there, which
 also owns this README and the manifest's name), `plugins/satisfactory/` from
-[thinkmorestupidless/satisfactory](https://github.com/thinkmorestupidless/satisfactory),
-`plugins/ankka-flow/` from [thinkmorestupidless/ankka-flow](https://github.com/thinkmorestupidless/ankka-flow).
+[ankka-cloud/satisfactory](https://github.com/ankka-cloud/satisfactory),
+`plugins/ankka-flow/` from [ankka-cloud/ankka-flow](https://github.com/ankka-cloud/ankka-flow).
 Changes go to those repositories, not here.

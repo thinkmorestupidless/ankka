@@ -81,20 +81,20 @@ specs/064-sealed-session-compaction/
 ### Source Code (repository root)
 
 ```text
-modules/agent/src/main/scala/com/thinkmorestupidless/ankka/agent/
+modules/agent/src/main/scala/ankka/agent/
 ├── SessionMemoryEntity.scala      # SessionMemoryEvent.opened; applyEvent's Sealed case reads through it
 └── compaction.scala               # onMessage opens the event; the catch logs the warning
 
-modules/agent/src/test/scala/com/thinkmorestupidless/ankka/agent/
+modules/agent/src/test/scala/ankka/agent/
 ├── SealingSuite.scala             # opened: plain, sealed, erased
 └── CompactionSuite.scala          # what the compactor acts on, by event; the warning's text
 
-modules/testkit/src/test/scala/com/thinkmorestupidless/ankka/testkit/
+modules/testkit/src/test/scala/ankka/testkit/
 ├── agents/CompactionFeatures.scala        # GherkinSuite over features/agents/compaction.feature
 ├── agents/CompactionSteps.scala
 └── CompactionIntegrationSuite.scala       # not edited: its seven cases are SC-004's proof
 
-controlplane/src/test/scala/com/thinkmorestupidless/ankka/controlplane/
+controlplane/src/test/scala/ankka/controlplane/
 └── ErasureAgentsFeatures.scala    # compaction on, a summariser's provider, steps for two scenarios
 
 features/agents/compaction.feature         # written in the design

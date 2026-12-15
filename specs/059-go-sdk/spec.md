@@ -78,7 +78,7 @@ approvals, grants and replication), is the definition the SDK is held to, whole.
 
 - Q: How is a Go service hosted: as a process over the sidecar protocol, as a WebAssembly guest, or both? → A: As a process over the sidecar protocol, as Python and TypeScript are. A module build stays a later feature.
 - Q: How does a developer declare the shape of a value that crosses the protocol? → A: With ordinary struct types and the SDK's tags, read by reflection once at registration; a sum type's cases are registered under their discriminators; a type the codec cannot render is refused at registration and in the component test kit. No schema values written beside the types, no generated code.
-- Q: Where is the SDK published, which decides its import path and how a release reaches it? → A: In a repository of its own, `thinkmorestupidless/ankka-go`, produced from `sdks/go` by the release as the template, the action and the formula are, and tagged at the release's version; the Go package registry serves it from there under that repository's path. Not a nested module of this repository, and no vanity path.
+- Q: Where is the SDK published, which decides its import path and how a release reaches it? → A: In a repository of its own, `ankka-cloud/ankka-go`, produced from `sdks/go` by the release as the template, the action and the formula are, and tagged at the release's version; the Go package registry serves it from there under that repository's path. Not a nested module of this repository, and no vanity path.
 
 ## User Scenarios & Testing *(mandatory)*
 
@@ -530,7 +530,7 @@ Go differs.
 **Packaging, template and release**
 
 - **FR-032**: A release of this repository MUST produce the SDK into a repository of its own,
-  `thinkmorestupidless/ankka-go`, from `sdks/go` alone and never edited there, tagged at the
+  `ankka-cloud/ankka-go`, from `sdks/go` alone and never edited there, tagged at the
   release's version after the platform's own artifacts, as the template, the action and the formula
   are produced today; the public Go package registry then serves it at that version under that
   repository's path. No tracked file MAY be rewritten by the build, and the only credential is the
@@ -648,7 +648,7 @@ Go differs.
 - **The SDK lives in this repository**, under `sdks/go`, for the reason the others do: the protocol,
   the conformance suite and the SDK move together, and a tag proves them consistent.
 - **The SDK is served by the public Go package registry from a repository of its own**,
-  `thinkmorestupidless/ankka-go`, which the release produces from `sdks/go` and tags at the
+  `ankka-cloud/ankka-go`, which the release produces from `sdks/go` and tags at the
   release's version, the way `ankka.g8`, `ankka-action` and `homebrew-tap` are produced; nothing is
   edited there directly. The registry serves a library straight from its repository's tags, so there
   is nothing to upload; the only credential is the push the family's releases already hold. A

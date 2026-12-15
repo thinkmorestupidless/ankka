@@ -1,4 +1,4 @@
-module github.com/thinkmorestupidless/ankka-go
+module github.com/ankka-cloud/ankka-go
 
 go 1.26
 

@@ -96,7 +96,7 @@ into the block.
 | Object | Name | Namespace | Owner | When |
 |---|---|---|---|---|
 | `ListenerSet` | `<service>-hostnames` | the project's | the resource | `customHostnames` non-empty; else `RemoveListenerSet` |
-| `Certificate` | `<hostname>` | the project's | the resource | one per hostname; `secretName: <hostname>`; label `ankka.thinkmorestupidless.com/hostname-certificate: "true"` (a marker: a label value is at most 63 characters, a hostname 253); `PruneHostnameCertificates` removes marked, owned ones the spec no longer names, and cert-manager's `--enable-certificate-owner-ref` takes each Secret with its Certificate |
+| `Certificate` | `<hostname>` | the project's | the resource | one per hostname; `secretName: <hostname>`; label `ankka.cloud/hostname-certificate: "true"` (a marker: a label value is at most 63 characters, a hostname 253); `PruneHostnameCertificates` removes marked, owned ones the spec no longer names, and cert-manager's `--enable-certificate-owner-ref` takes each Secret with its Certificate |
 | `HTTPRoute` | `<service>` (unchanged) | the project's | the resource | `hostnames: derived :: custom`; `parentRefs`: the Gateway, and the set when non-empty |
 
 The `ListenerSet`:

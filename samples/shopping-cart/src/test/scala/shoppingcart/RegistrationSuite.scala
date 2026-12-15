@@ -1,8 +1,8 @@
 package shoppingcart
 
-import com.thinkmorestupidless.ankka.core.EntityId
-import com.thinkmorestupidless.ankka.runtime.{Ankka, ProjectionRuntime}
-import com.thinkmorestupidless.ankka.testkit.{AnkkaTestKit, LogCapturing}
+import ankka.core.EntityId
+import ankka.runtime.{Ankka, ProjectionRuntime}
+import ankka.testkit.{AnkkaTestKit, LogCapturing}
 import shoppingcart.application.{CartRows, CheckoutLog, CheckoutNotifier, ShoppingCartEntity}
 
 import scala.concurrent.duration.DurationInt
@@ -15,7 +15,7 @@ class RegistrationSuite extends munit.FunSuite with LogCapturing:
 
   override val munitTimeout = 3.minutes
 
-  private def valid(service: com.thinkmorestupidless.ankka.runtime.ServiceBuilder): Unit =
+  private def valid(service: ankka.runtime.ServiceBuilder): Unit =
     assert(service.validate.isRight, service.validate.left.toString)
 
   test("an entity is registered by its companion's descriptor") {

@@ -6,8 +6,8 @@ import (
 	"testing"
 	"time"
 
-	ankka "github.com/thinkmorestupidless/ankka-go"
-	"github.com/thinkmorestupidless/ankka-go/testkit"
+	ankka "github.com/ankka-cloud/ankka-go"
+	"github.com/ankka-cloud/ankka-go/testkit"
 )
 
 // Waiting for a workflow's end is the sidecar's to answer, so the waits are proved through it.

@@ -2,10 +2,10 @@ package shoppingcart
 
 // A wildcard because `forAgent` is an extension method on `ComponentClient` and `Json` is the agent
 // module's own, not the core's.
-import com.thinkmorestupidless.ankka.testkit.LogCapturing
-import com.thinkmorestupidless.ankka.agent.*
-import com.thinkmorestupidless.ankka.core.{CommandError, EntityId, ErrorCode, SessionId}
-import com.thinkmorestupidless.ankka.testkit.AnkkaTestKit
+import ankka.testkit.LogCapturing
+import ankka.agent.*
+import ankka.core.{CommandError, EntityId, ErrorCode, SessionId}
+import ankka.testkit.AnkkaTestKit
 import shoppingcart.application.{CartAssistant, ShoppingCartEntity}
 import shoppingcart.domain.LineItem
 

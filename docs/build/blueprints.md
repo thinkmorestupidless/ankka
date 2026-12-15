@@ -34,7 +34,7 @@ has one of each of the five that run once:
 
 /// tab | Scala
 
-<!-- include: modules/testkit/src/test/scala/com/thinkmorestupidless/ankka/testkit/blueprint/GuideSamples.scala#blueprint -->
+<!-- include: modules/testkit/src/test/scala/ankka/testkit/blueprint/GuideSamples.scala#blueprint -->
 ```scala
 val text: Shape = Shape.obj("text" -> Shape.string)
 
@@ -81,7 +81,7 @@ val brief: Blueprint = Blueprint("brief")
 
 /// tab | Java
 
-<!-- include: modules/testkit-java/src/test/java/com/thinkmorestupidless/ankka/javasdk/testkit/docs/GuideBlueprints.java#blueprint -->
+<!-- include: modules/testkit-java/src/test/java/ankka/javasdk/testkit/docs/GuideBlueprints.java#blueprint -->
 ```java
 public static final Shape TEXT = Shape.obj(Map.of("text", Shape.string()));
 
@@ -128,7 +128,7 @@ public static final Blueprint BRIEF =
 
 /// tab | Kotlin
 
-<!-- include: sdks/kotlin/ankka-kotlin-agent/src/test/kotlin/com/thinkmorestupidless/ankka/kotlin/agent/samples/blueprint/GuideSamples.kt#blueprint -->
+<!-- include: sdks/kotlin/ankka-kotlin-agent/src/test/kotlin/ankka/kotlin/agent/samples/blueprint/GuideSamples.kt#blueprint -->
 ```kotlin
 val text: Shape = Shape.obj(mapOf("text" to Shape.string()))
 
@@ -194,7 +194,7 @@ whose drafter is a worker with tools, is a combination, not a new pattern:
 
 /// tab | Scala
 
-<!-- include: modules/testkit/src/test/scala/com/thinkmorestupidless/ankka/testkit/blueprint/GuideSamples.scala#combinations -->
+<!-- include: modules/testkit/src/test/scala/ankka/testkit/blueprint/GuideSamples.scala#combinations -->
 ```scala
 val dig: Step =
   Step("dig").work("researcher").each("papers.papers", limit = 4).result(Shape.arr(text))
@@ -209,7 +209,7 @@ val views: Step = Step("views")
 
 /// tab | Java
 
-<!-- include: modules/testkit-java/src/test/java/com/thinkmorestupidless/ankka/javasdk/testkit/docs/GuideBlueprints.java#combinations -->
+<!-- include: modules/testkit-java/src/test/java/ankka/javasdk/testkit/docs/GuideBlueprints.java#combinations -->
 ```java
 public static final Step DIG =
     Step.named("dig").work("researcher").each("papers.papers", 4, false).result(Shape.arr(TEXT));
@@ -226,7 +226,7 @@ public static final Step VIEWS =
 
 /// tab | Kotlin
 
-<!-- include: sdks/kotlin/ankka-kotlin-agent/src/test/kotlin/com/thinkmorestupidless/ankka/kotlin/agent/samples/blueprint/GuideSamples.kt#combinations -->
+<!-- include: sdks/kotlin/ankka-kotlin-agent/src/test/kotlin/ankka/kotlin/agent/samples/blueprint/GuideSamples.kt#combinations -->
 ```kotlin
 val dig: Step = Step.named("dig").work("researcher").each("papers.papers", 4, false).result(Shape.arr(text))
 val views: Step =
@@ -266,7 +266,7 @@ component client and the view client, so a tool can call an entity or read a vie
 
 /// tab | Scala
 
-<!-- include: modules/testkit/src/test/scala/com/thinkmorestupidless/ankka/testkit/blueprint/GuideSamples.scala#tools -->
+<!-- include: modules/testkit/src/test/scala/ankka/testkit/blueprint/GuideSamples.scala#tools -->
 ```scala
 /** A tool a worker may name; it calls an entity in a real service. */
 val note: FunctionTool = FunctionTool
@@ -291,7 +291,7 @@ val onTopic: YesNoQuestion = Question.yesNo("on-topic", "Is the draft about the 
 
 /// tab | Java
 
-<!-- include: modules/testkit-java/src/test/java/com/thinkmorestupidless/ankka/javasdk/testkit/docs/GuideBlueprints.java#tools -->
+<!-- include: modules/testkit-java/src/test/java/ankka/javasdk/testkit/docs/GuideBlueprints.java#tools -->
 ```java
 /** What the note tool takes: a record's components are the tool's parameters. */
 public record Note(@Describe("What to note.") String text) {}
@@ -338,7 +338,7 @@ public static final class CartTools {
 
 /// tab | Kotlin
 
-<!-- include: sdks/kotlin/ankka-kotlin-agent/src/test/kotlin/com/thinkmorestupidless/ankka/kotlin/agent/samples/blueprint/GuideSamples.kt#tools -->
+<!-- include: sdks/kotlin/ankka-kotlin-agent/src/test/kotlin/ankka/kotlin/agent/samples/blueprint/GuideSamples.kt#tools -->
 ```kotlin
 data class Note(@Describe("What to note.") val text: String)
 
@@ -363,7 +363,7 @@ The registry is what the service's blueprints may name; one it carries is regist
 
 /// tab | Scala
 
-<!-- include: modules/testkit/src/test/scala/com/thinkmorestupidless/ankka/testkit/blueprint/GuideSamples.scala#registry -->
+<!-- include: modules/testkit/src/test/scala/ankka/testkit/blueprint/GuideSamples.scala#registry -->
 ```scala
 /**
  * What the service's blueprints may name. A tool that needs the service is built from its
@@ -381,7 +381,7 @@ val registry: BlueprintRegistry =
 
 /// tab | Java
 
-<!-- include: modules/testkit-java/src/test/java/com/thinkmorestupidless/ankka/javasdk/testkit/docs/GuideBlueprints.java#registry -->
+<!-- include: modules/testkit-java/src/test/java/ankka/javasdk/testkit/docs/GuideBlueprints.java#registry -->
 ```java
 /**
  * What the service's blueprints may name. A tool that needs the service is built from its
@@ -401,7 +401,7 @@ public static BlueprintRegistry registry(BlueprintContext context) {
 
 /// tab | Kotlin
 
-<!-- include: sdks/kotlin/ankka-kotlin-agent/src/test/kotlin/com/thinkmorestupidless/ankka/kotlin/agent/samples/blueprint/GuideSamples.kt#registry -->
+<!-- include: sdks/kotlin/ankka-kotlin-agent/src/test/kotlin/ankka/kotlin/agent/samples/blueprint/GuideSamples.kt#registry -->
 ```kotlin
 /** What the service's blueprints may name. */
 val registry: BlueprintRegistry =
@@ -418,7 +418,7 @@ The runtime takes the registry beside its default model and its judgment provide
 
 /// tab | Scala
 
-<!-- include: modules/testkit/src/test/scala/com/thinkmorestupidless/ankka/testkit/blueprint/GuideSamplesSuite.scala#runtime -->
+<!-- include: modules/testkit/src/test/scala/ankka/testkit/blueprint/GuideSamplesSuite.scala#runtime -->
 ```scala
 private val agents = AgentRuntime
   .withDefaultModel(model)
@@ -430,7 +430,7 @@ private val agents = AgentRuntime
 
 /// tab | Java
 
-<!-- include: modules/testkit-java/src/test/java/com/thinkmorestupidless/ankka/javasdk/testkit/docs/BlueprintService.java#runtime -->
+<!-- include: modules/testkit-java/src/test/java/ankka/javasdk/testkit/docs/BlueprintService.java#runtime -->
 ```java
 public static ServiceBuilder service(ModelProvider model, JudgmentProvider judge) {
   return Ankka.service("guide")
@@ -447,7 +447,7 @@ public static ServiceBuilder service(ModelProvider model, JudgmentProvider judge
 
 /// tab | Kotlin
 
-<!-- include: sdks/kotlin/ankka-kotlin-agent/src/test/kotlin/com/thinkmorestupidless/ankka/kotlin/agent/samples/blueprint/GuideSamplesTest.kt#runtime -->
+<!-- include: sdks/kotlin/ankka-kotlin-agent/src/test/kotlin/ankka/kotlin/agent/samples/blueprint/GuideSamplesTest.kt#runtime -->
 ```kotlin
 private val agents = Agents.module().withModelProvider(model).withBlueprints { GuideSamples.registry }
 ```
@@ -466,7 +466,7 @@ started — inject `agents.blueprints` into an endpoint or a workflow, as a `Tim
 
 /// tab | Scala
 
-<!-- include: modules/testkit/src/test/scala/com/thinkmorestupidless/ankka/testkit/blueprint/GuideSamplesSuite.scala#registering -->
+<!-- include: modules/testkit/src/test/scala/ankka/testkit/blueprint/GuideSamplesSuite.scala#registering -->
 ```scala
 val registered = agents.blueprints.register(brief)   // Registered(name, version, isNew, notes)
 val fromJson   =
@@ -479,7 +479,7 @@ val second = agents.blueprints.version("brief", 2) // one, as it was registered
 
 /// tab | Java
 
-<!-- include: modules/testkit-java/src/test/java/com/thinkmorestupidless/ankka/javasdk/testkit/docs/BlueprintCalls.java#registering -->
+<!-- include: modules/testkit-java/src/test/java/ankka/javasdk/testkit/docs/BlueprintCalls.java#registering -->
 ```java
 public static BlueprintsRef.Registered register(ComponentClient client, String jsonText) {
   var blueprints = AgentClients.blueprints(client);
@@ -501,7 +501,7 @@ Blueprint first = blueprints.version("brief", 1);
 
 /// tab | Kotlin
 
-<!-- include: sdks/kotlin/ankka-kotlin-agent/src/test/kotlin/com/thinkmorestupidless/ankka/kotlin/agent/samples/blueprint/GuideSamplesTest.kt#register -->
+<!-- include: sdks/kotlin/ankka-kotlin-agent/src/test/kotlin/ankka/kotlin/agent/samples/blueprint/GuideSamplesTest.kt#register -->
 ```kotlin
 val blueprints = AgentClients.blueprints(kit.componentClient())
 val registered = blueprints.register(GuideSamples.brief) // Registered(name, version, isNew, notes)
@@ -690,7 +690,7 @@ def registry(
 
 /// tab | Java
 
-<!-- include: modules/testkit-java/src/test/java/com/thinkmorestupidless/ankka/javasdk/testkit/docs/GuideBlueprints.java#registry -->
+<!-- include: modules/testkit-java/src/test/java/ankka/javasdk/testkit/docs/GuideBlueprints.java#registry -->
 ```java
 /**
  * What the service's blueprints may name. A tool that needs the service is built from its
@@ -710,7 +710,7 @@ public static BlueprintRegistry registry(BlueprintContext context) {
 
 /// tab | Kotlin
 
-<!-- include: sdks/kotlin/ankka-kotlin-agent/src/test/kotlin/com/thinkmorestupidless/ankka/kotlin/agent/samples/blueprint/GuideSamples.kt#context-registry -->
+<!-- include: sdks/kotlin/ankka-kotlin-agent/src/test/kotlin/ankka/kotlin/agent/samples/blueprint/GuideSamples.kt#context-registry -->
 ```kotlin
 data class Traveller(@Describe("The traveller.") val userId: String)
 
@@ -738,7 +738,7 @@ sessions each step used, its usage and its status.
 <!-- languages: scala, java; the Java SDK cannot script a judgment -->
 /// tab | Scala
 
-<!-- include: modules/testkit/src/test/scala/com/thinkmorestupidless/ankka/testkit/blueprint/GuideSamplesSuite.scala#run -->
+<!-- include: modules/testkit/src/test/scala/ankka/testkit/blueprint/GuideSamplesSuite.scala#run -->
 ```scala
 val started =
   agents.runs.start("brief", Json.obj("topic" -> Json.str("ducks")), runId = "brief-7")
@@ -754,7 +754,7 @@ assertEquals(
 
 /// tab | Java
 
-<!-- include: modules/testkit-java/src/test/java/com/thinkmorestupidless/ankka/javasdk/testkit/docs/BlueprintCalls.java#run -->
+<!-- include: modules/testkit-java/src/test/java/ankka/javasdk/testkit/docs/BlueprintCalls.java#run -->
 ```java
 public static RunsRef.RunSnapshot brief(ComponentClient client, String topic) {
   var runs = AgentClients.runs(client);
@@ -887,7 +887,7 @@ longer or shorter.
 
 /// tab | Scala
 
-<!-- include: modules/testkit/src/test/scala/com/thinkmorestupidless/ankka/testkit/blueprint/GuideSamples.scala#schedule -->
+<!-- include: modules/testkit/src/test/scala/ankka/testkit/blueprint/GuideSamples.scala#schedule -->
 ```scala
 val digest: Blueprint = Blueprint("digest")
   .input(Period.shape)
@@ -902,7 +902,7 @@ val digest: Blueprint = Blueprint("digest")
 
 /// tab | Java
 
-<!-- include: modules/testkit-java/src/test/java/com/thinkmorestupidless/ankka/javasdk/testkit/docs/DigestBlueprint.java#schedule -->
+<!-- include: modules/testkit-java/src/test/java/ankka/javasdk/testkit/docs/DigestBlueprint.java#schedule -->
 ```java
 /** The input a scheduled run is given: the period it covers and the due times it stands for. */
 public static final Shape PERIOD =
@@ -926,7 +926,7 @@ public static final Blueprint DIGEST =
 
 /// tab | Kotlin
 
-<!-- include: sdks/kotlin/ankka-kotlin-agent/src/test/kotlin/com/thinkmorestupidless/ankka/kotlin/agent/samples/blueprint/GuideSamples.kt#schedule -->
+<!-- include: sdks/kotlin/ankka-kotlin-agent/src/test/kotlin/ankka/kotlin/agent/samples/blueprint/GuideSamples.kt#schedule -->
 ```kotlin
 /** A scheduled run's input: the period from the previous due time to this one. */
 val period: Shape = Shape.obj(mapOf("from" to Shape.string(), "to" to Shape.string(), "dueTimes" to Shape.arr(Shape.string())))
@@ -957,7 +957,7 @@ A tool called during a run can read which run it serves, so what it writes can s
 <!-- languages: scala; a Java or Kotlin tool cannot read which run called it: the Java SDK has no `RunContext` -->
 /// tab | Scala
 
-<!-- include: modules/testkit/src/test/scala/com/thinkmorestupidless/ankka/testkit/blueprint/FollowingFeatures.scala#run-context -->
+<!-- include: modules/testkit/src/test/scala/ankka/testkit/blueprint/FollowingFeatures.scala#run-context -->
 ```scala
 /** A tool that records which run it was told it serves: `None` outside any run. */
 object Told:
@@ -982,7 +982,7 @@ system, keeps its own record of every run.
 <!-- languages: scala; a Java or Kotlin consumer or view cannot subscribe to the platform's runs or blueprint versions: the Java SDK has no type for them, and `ChangeSource.of` takes the service's own components -->
 /// tab | Scala
 
-<!-- include: modules/testkit/src/test/scala/com/thinkmorestupidless/ankka/testkit/blueprint/FollowingFeatures.scala#follow -->
+<!-- include: modules/testkit/src/test/scala/ankka/testkit/blueprint/FollowingFeatures.scala#follow -->
 ```scala
 /** A service's consumer of the platform's runs: every event of every run, by run id. */
 final class RunFollower extends Consumer[RunEvent, Nothing]:

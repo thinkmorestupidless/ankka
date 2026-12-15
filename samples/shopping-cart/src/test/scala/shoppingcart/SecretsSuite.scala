@@ -1,8 +1,8 @@
 package shoppingcart
 
-import com.thinkmorestupidless.ankka.core.secrets.ReadRecord
-import com.thinkmorestupidless.ankka.http.{Caller, HttpServer}
-import com.thinkmorestupidless.ankka.testkit.{AnkkaTestKit, LogCapturing}
+import ankka.core.secrets.ReadRecord
+import ankka.http.{Caller, HttpServer}
+import ankka.testkit.{AnkkaTestKit, LogCapturing}
 import shoppingcart.api.SecretsEndpoint
 import shoppingcart.application.ShoppingCartEntity
 

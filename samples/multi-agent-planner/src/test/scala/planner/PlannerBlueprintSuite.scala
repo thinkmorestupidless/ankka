@@ -1,10 +1,10 @@
 package planner
 
-import com.thinkmorestupidless.ankka.agent.*
-import com.thinkmorestupidless.ankka.agent.blueprint.*
-import com.thinkmorestupidless.ankka.core.EntityId
-import com.thinkmorestupidless.ankka.testkit.blueprint.Scripted
-import com.thinkmorestupidless.ankka.testkit.{AnkkaTestKit, LogCapturing}
+import ankka.agent.*
+import ankka.agent.blueprint.*
+import ankka.core.EntityId
+import ankka.testkit.blueprint.Scripted
+import ankka.testkit.{AnkkaTestKit, LogCapturing}
 import planner.application.*
 import planner.domain.Preferences
 

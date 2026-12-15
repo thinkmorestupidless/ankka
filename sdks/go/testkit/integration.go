@@ -11,10 +11,10 @@ import (
 	"testing"
 	"time"
 
+	ankka "github.com/ankka-cloud/ankka-go"
+	"github.com/ankka-cloud/ankka-go/internal/kit"
 	"github.com/testcontainers/testcontainers-go"
 	"github.com/testcontainers/testcontainers-go/modules/postgres"
-	ankka "github.com/thinkmorestupidless/ankka-go"
-	"github.com/thinkmorestupidless/ankka-go/internal/kit"
 )
 
 // StartOption is an option of the integration kit.

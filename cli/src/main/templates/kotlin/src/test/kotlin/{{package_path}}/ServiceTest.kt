@@ -1,8 +1,8 @@
 package {{package}}
 
-import com.thinkmorestupidless.ankka.javasdk.testkit.AnkkaTestKit
-import com.thinkmorestupidless.ankka.kotlin.testkit.ankkaTestKit
-import com.thinkmorestupidless.ankka.kotlin.testkit.eventually
+import ankka.javasdk.testkit.AnkkaTestKit
+import ankka.kotlin.testkit.ankkaTestKit
+import ankka.kotlin.testkit.eventually
 import java.net.http.HttpRequest
 import java.net.http.HttpResponse
 import kotlin.test.Test

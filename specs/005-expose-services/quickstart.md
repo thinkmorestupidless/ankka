@@ -7,17 +7,17 @@ the documentation did not say.
 ## Tier 1 — Pure (seconds)
 
 ```bash
-sbt 'crd/testOnly com.thinkmorestupidless.ankka.crd.HostnamesSuite'                 # derivation, the 63-char refusal, api never derivable
-sbt 'controlPlane/testOnly com.thinkmorestupidless.ankka.controlplane.ServiceEntitySuite'   # expose/unexpose events, idempotence, generation untouched
-sbt 'controlPlaneApi/testOnly com.thinkmorestupidless.ankka.controlplane.api.*'     # ServiceStatus.hostname wire round-trip
-sbt 'operator/testOnly com.thinkmorestupidless.ankka.operator.RenderingSuite'       # HTTPRoute shape; absent when unexposed or http:false
+sbt 'crd/testOnly ankka.crd.HostnamesSuite'                 # derivation, the 63-char refusal, api never derivable
+sbt 'controlPlane/testOnly ankka.controlplane.ServiceEntitySuite'   # expose/unexpose events, idempotence, generation untouched
+sbt 'controlPlaneApi/testOnly ankka.controlplane.api.*'     # ServiceStatus.hostname wire round-trip
+sbt 'operator/testOnly ankka.operator.RenderingSuite'       # HTTPRoute shape; absent when unexposed or http:false
 sbt 'cli/test'                                              # config set ca; expose/unexpose commands
 ```
 
 ## Tier 2 — Control plane in-process (a minute)
 
 ```bash
-sbt 'controlPlane/testOnly com.thinkmorestupidless.ankka.controlplane.ControlPlaneSuite'
+sbt 'controlPlane/testOnly ankka.controlplane.ControlPlaneSuite'
 ```
 
 Through the real CLI against a real control plane on a throwaway Postgres: expose prints the
@@ -27,7 +27,7 @@ refusals return their exact messages; `http: false` cannot be exposed.
 ## Tier 3 — Operator on k3s (minutes)
 
 ```bash
-sbt 'operator/testOnly com.thinkmorestupidless.ankka.operator.OperatorClusterSuite'
+sbt 'operator/testOnly ankka.operator.OperatorClusterSuite'
 ```
 
 Adds: an HTTPRoute is created for an exposed resource and deleted on unexpose; none for `http:
@@ -37,7 +37,7 @@ service's token cannot list `httproutes`.
 ## Tier 4 — End to end on k3s, from the host (5–8 minutes)
 
 ```bash
-sbt 'controlPlane/testOnly com.thinkmorestupidless.ankka.controlplane.ExposureClusterSuite'
+sbt 'controlPlane/testOnly ankka.controlplane.ExposureClusterSuite'
 ```
 
 Installs cert-manager and Envoy Gateway into the k3s container, applies the gateway component with

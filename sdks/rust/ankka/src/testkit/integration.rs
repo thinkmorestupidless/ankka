@@ -9,7 +9,7 @@
 //! than caching.
 //!
 //! Needs Docker. The runtime image is `$ANKKA_SIDECAR_IMAGE` when that is set; otherwise a released
-//! crate uses the image published with it, `ghcr.io/thinkmorestupidless/ankka-sidecar:<the crate's
+//! crate uses the image published with it, `ghcr.io/ankka-cloud/ankka-sidecar:<the crate's
 //! version>`, and an unreleased one (version `0.0.0`, a checkout of the ankka repository) uses
 //! `ankka-sidecar:latest`, the image `sbt sidecar/Docker/publishLocal` builds.
 //!
@@ -44,7 +44,7 @@ pub const MODULE_PATH: &str = "/module/service.wasm";
 /// which [`AnkkaTestKit::storage`] reads and seeds.
 pub const STORAGE_PATH: &str = "/storage";
 
-const PUBLISHED_RUNTIME: &str = "ghcr.io/thinkmorestupidless/ankka-sidecar";
+const PUBLISHED_RUNTIME: &str = "ghcr.io/ankka-cloud/ankka-sidecar";
 const READY_TIMEOUT: Duration = Duration::from_secs(60);
 
 /// Why the kit could not do what it was asked, with whatever explains it attached.

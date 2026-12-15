@@ -54,7 +54,7 @@ An endpoint through which an operator enters a provider's credential:
 
 /// tab | Scala
 
-<!-- include: modules/testkit/src/test/scala/com/thinkmorestupidless/ankka/testkit/SecretComponents.scala#endpoint -->
+<!-- include: modules/testkit/src/test/scala/ankka/testkit/SecretComponents.scala#endpoint -->
 ```scala
 /**
  * Where a person gives the service a credential it must keep. The value goes to the secret store
@@ -86,7 +86,7 @@ final class ProviderCredentialsEndpoint(secrets: SecretStore) extends HttpEndpoi
 
 /// tab | Java
 
-<!-- include: modules/testkit-java/src/test/java/com/thinkmorestupidless/ankka/javasdk/testkit/docs/CredentialsRoutes.java#endpoint -->
+<!-- include: modules/testkit-java/src/test/java/ankka/javasdk/testkit/docs/CredentialsRoutes.java#endpoint -->
 ```java
 /**
  * Where a person gives the service a credential it must keep. The value goes to the secret store
@@ -310,7 +310,7 @@ A workflow step that reads it when it needs it, and records only that it charged
 
 /// tab | Scala
 
-<!-- include: modules/testkit/src/test/scala/com/thinkmorestupidless/ankka/testkit/SecretComponents.scala#workflow -->
+<!-- include: modules/testkit/src/test/scala/ankka/testkit/SecretComponents.scala#workflow -->
 ```scala
 /**
  * Charges a customer through a payment provider. The step reads the provider's credential from the
@@ -341,7 +341,7 @@ final class ChargeWorkflow(context: WorkflowContext) extends Workflow[ChargeStat
 
 /// tab | Java
 
-<!-- include: modules/testkit-java/src/test/java/com/thinkmorestupidless/ankka/javasdk/testkit/docs/ChargeWorkflow.java#workflow -->
+<!-- include: modules/testkit-java/src/test/java/ankka/javasdk/testkit/docs/ChargeWorkflow.java#workflow -->
 ```java
 /**
  * Charges a customer through a payment provider. The step reads the provider's credential from
@@ -671,7 +671,7 @@ Cloud's access would refuse. Two kits on one fake are two services, each refused
 <!-- languages: scala, kotlin; the Secret Manager fake and `SecretBackendChoice` are the Scala kit's; the Java kit starts on its in-memory store only, a process's integration kit puts a generated key on the runtime it starts, and a module has no integration kit -->
 /// tab | Scala
 
-<!-- include: modules/testkit/src/test/scala/com/thinkmorestupidless/ankka/testkit/secrets/BackendFeatures.scala#secret-manager-kit -->
+<!-- include: modules/testkit/src/test/scala/ankka/testkit/secrets/BackendFeatures.scala#secret-manager-kit -->
 ```scala
 val kit = AnkkaTestKit.start(
   Seq.empty,
@@ -708,7 +708,7 @@ a value a running service would refuse is refused there too. `ConsumerTestKit` g
 <!-- languages: scala, python, typescript, rust; the Java and Kotlin unit kits (`ConsumerTestKit`, `WorkflowTestKit`) hold no secret store, so a component that keeps or reads a secret is tested in `AnkkaTestKit`, whose `secrets()` reads it; the Go unit kits have no secret store either -->
 /// tab | Scala
 
-<!-- include: modules/testkit/src/test/scala/com/thinkmorestupidless/ankka/testkit/ConsumerTestKitSuite.scala#unit-test -->
+<!-- include: modules/testkit/src/test/scala/ankka/testkit/ConsumerTestKitSuite.scala#unit-test -->
 ```scala
 val kit = ConsumerTestKit.of(WarehouseCredentialKeeper)
 kit.onMessage(StockEvent("sku-1", 1, "w9"), "sku-1"): Unit

@@ -49,7 +49,7 @@ DNS labels (lowercase letters, digits, hyphens; never `_`); a service secret's n
 - `<tail>` is the name with `.` → `_p` and `/` → `_s` (injective: a name holds no `_`)
 - when the id would exceed 255: `s_<project>_<service>__<sha256 hex>` (the `__` marker cannot
   arise from the escape, since escapes are `_p` and `_s`); the name is kept on the secret as the
-  annotation `ankka.thinkmorestupidless.com/name`, which a platform administrator can read
+  annotation `ankka.cloud/name`, which a platform administrator can read
 
 A prefix ends in `_` and a label never contains `_`, so `s_shop_cart_` is not a prefix of
 `s_shop_cart2_x`: no service's prefix is a prefix of another's, and no `s_` prefix is a prefix of a

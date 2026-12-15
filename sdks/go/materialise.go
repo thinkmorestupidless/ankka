@@ -5,7 +5,7 @@ import (
 	"fmt"
 	"sort"
 
-	"github.com/thinkmorestupidless/ankka-go/internal/pb"
+	"github.com/ankka-cloud/ankka-go/internal/pb"
 )
 
 // One reduction per kind, shared by the server and the test kits, so a test and a deployment cannot

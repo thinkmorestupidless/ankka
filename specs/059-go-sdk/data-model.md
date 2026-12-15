@@ -6,7 +6,7 @@ The protocol, the encoding and the sidecar are unchanged (FR-041); their models 
 `specs/009-polyglot-runtimes/data-model.md` and later features' and are referenced, not repeated.
 This document is the SDK's own values: what a developer declares, what the SDK holds while it runs,
 and what the test kits expose. Names are the ones the contract uses
-([contracts/go-sdk.md](./contracts/go-sdk.md)). The module is `github.com/thinkmorestupidless/ankka-go`,
+([contracts/go-sdk.md](./contracts/go-sdk.md)). The module is `github.com/ankka-cloud/ankka-go`,
 imported as `ankka`; the test kits are its `testkit` package.
 
 ## Type plans (`codec.go`, `plan.go`)
@@ -217,8 +217,8 @@ the MCP endpoint `/mcp` with `get_cart`, `add_item`, `checkout`. The suite's 174
 
 | artifact | identity |
 |---|---|
-| the module | `github.com/thinkmorestupidless/ankka-go` at tag `v<version>` of the mirror repository, the Go proxy serving it; packages `ankka` (root) and `ankka/testkit`; generated code under `internal/pb` |
-| the mirror | `thinkmorestupidless/ankka-go`, `main` replaced by `git subtree split --prefix sdks/go` at each release, never edited there; tags never moved |
+| the module | `github.com/ankka-cloud/ankka-go` at tag `v<version>` of the mirror repository, the Go proxy serving it; packages `ankka` (root) and `ankka/testkit`; generated code under `internal/pb` |
+| the mirror | `ankka-cloud/ankka-go`, `main` replaced by `git subtree split --prefix sdks/go` at each release, never edited there; tags never moved |
 | the example image | `sample-shopping-cart-go:latest` locally; two-stage Dockerfile, distroless static base |
 | the template | `cli/src/main/templates/go/`, rendered by `ankka init <name> --language go`, pinning `v{{ankka_version}}` |
 | the version reported | `ankka.Version()`: the dependency's version from the build's record without its `v`; `0.0.0` for a `replace` or the main module |

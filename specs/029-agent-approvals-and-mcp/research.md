@@ -2,7 +2,7 @@
 
 Decisions for [plan.md](plan.md), each with what in the repository it rests on. File references
 are to this branch's base (`64102d79`); `agent/` is
-`modules/agent/src/main/scala/com/thinkmorestupidless/ankka/agent/`. "Verify first" marks a claim
+`modules/agent/src/main/scala/ankka/agent/`. "Verify first" marks a claim
 read from code or from a dependency's documentation and not yet run; the task that touches it
 starts with a test that would show it false. The words are the glossary's: an **approval request**
 is what an agent records when the model makes a **tool call** that **requires approval**; it is

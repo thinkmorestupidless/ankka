@@ -1,17 +1,12 @@
 package digest
 
-import com.thinkmorestupidless.ankka.agent.*
-import com.thinkmorestupidless.ankka.agent.blueprint.*
-import com.thinkmorestupidless.ankka.agent.judgment.{Answers, TestJudgmentProvider}
-import com.thinkmorestupidless.ankka.core.{CommandError, EntityId, ErrorCode}
-import com.thinkmorestupidless.ankka.runtime.{ProjectionRuntime, TimerRuntime}
-import com.thinkmorestupidless.ankka.testkit.blueprint.Scripted
-import com.thinkmorestupidless.ankka.testkit.{
-  AnkkaTestKit,
-  GherkinSuite,
-  LogCapturing,
-  MovableClock
-}
+import ankka.agent.*
+import ankka.agent.blueprint.*
+import ankka.agent.judgment.{Answers, TestJudgmentProvider}
+import ankka.core.{CommandError, EntityId, ErrorCode}
+import ankka.runtime.{ProjectionRuntime, TimerRuntime}
+import ankka.testkit.blueprint.Scripted
+import ankka.testkit.{AnkkaTestKit, GherkinSuite, LogCapturing, MovableClock}
 import digest.application.*
 import digest.domain.{Entry, Paper}
 

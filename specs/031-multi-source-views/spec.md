@@ -21,7 +21,7 @@ and an entity source in one view, and any change to how a single-source view is 
 ## Context
 
 A view in ankka is a queryable projection of one source's changes. `ViewDescriptor` in
-`modules/sdk/src/main/scala/com/thinkmorestupidless/ankka/sdk/View.scala` holds a single
+`modules/sdk/src/main/scala/ankka/sdk/View.scala` holds a single
 `source: ChangeSource[Src]`, which is an entity's events, a key value entity's state or a broker
 topic. The runtime reads the source in order and hands each change to the view's handler with the
 current row for that source id, and the handler returns `updateRow`, `deleteRow` or `ignore`.

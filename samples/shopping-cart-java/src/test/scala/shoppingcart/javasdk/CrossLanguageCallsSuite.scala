@@ -1,9 +1,9 @@
 package shoppingcart.javasdk
 
-import com.thinkmorestupidless.ankka.http.HttpServer
-import com.thinkmorestupidless.ankka.javasdk.testkit.{AnkkaTestKit, Settings}
-import com.thinkmorestupidless.ankka.testkit as stk
-import com.thinkmorestupidless.ankka.testkit.LogCapturing
+import ankka.http.HttpServer
+import ankka.javasdk.testkit.{AnkkaTestKit, Settings}
+import ankka.testkit as stk
+import ankka.testkit.LogCapturing
 import shoppingcart.api.{CallersEndpoint, ShoppingCartEndpoint}
 import shoppingcart.application.ShoppingCartEntity
 

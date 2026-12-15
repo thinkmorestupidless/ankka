@@ -19,7 +19,7 @@ SDK's test runner), named for the scenario it holds.
   server's tools, with its credential and result guardrails)
 
 Paths are repository-relative. Abbreviations, each followed by
-`…/com/thinkmorestupidless/ankka/<module>` where it is a Scala tree: `CORE`/`CORET` =
+`…/ankka/<module>` where it is a Scala tree: `CORE`/`CORET` =
 `modules/core/src/{main,test}/scala/…/core`; `RT`/`RTT` =
 `modules/runtime/src/{main,test}/scala/…/runtime`; `HTTP` = `modules/http/src/main/scala/…/http`;
 `AGENT`/`AGENTT` = `modules/agent/src/{main,test}/scala/…/agent`; `AUTO` = `AGENT/autonomous`;

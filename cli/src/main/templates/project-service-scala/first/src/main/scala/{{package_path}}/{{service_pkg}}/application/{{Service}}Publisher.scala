@@ -2,8 +2,8 @@ package {{package}}.{{service_pkg}}.application
 
 import {{package}}.contracts.{{Service}}V1
 import {{package}}.{{service_pkg}}.domain.ItemEvent
-import com.thinkmorestupidless.ankka.core.{ComponentId, EntityId, Serializer}
-import com.thinkmorestupidless.ankka.sdk.*
+import ankka.core.{ComponentId, EntityId, Serializer}
+import ankka.sdk.*
 
 /**
  * A crossing of the project's context map: each change to an item is published to the declared topic

@@ -4,7 +4,7 @@ import (
 	"context"
 	"errors"
 
-	"github.com/thinkmorestupidless/ankka-go/internal/pb"
+	"github.com/ankka-cloud/ankka-go/internal/pb"
 )
 
 // Asking for an erasure request from code (feature 042, protocol 1.23): ankka.Erasures(ctx).Ask(...)

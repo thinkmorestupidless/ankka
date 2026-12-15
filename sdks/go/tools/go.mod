@@ -1,6 +1,6 @@
 // The code generators the SDK's own script runs, pinned here so `scripts/proto.sh` needs nothing
 // installed. A nested module, so nothing below ever appears in a service's module graph.
-module github.com/thinkmorestupidless/ankka-go/tools
+module github.com/ankka-cloud/ankka-go/tools
 
 go 1.26.7
 

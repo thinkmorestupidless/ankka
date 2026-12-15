@@ -60,7 +60,7 @@ text result.
 
 /// tab | Java
 
-<!-- include: modules/testkit-java/src/test/java/com/thinkmorestupidless/ankka/javasdk/testkit/kinds/CartTasks.java#task-type -->
+<!-- include: modules/testkit-java/src/test/java/ankka/javasdk/testkit/kinds/CartTasks.java#task-type -->
 ```java
 /** The kinds of work the cart answerer accepts. */
 public final class CartTasks {
@@ -93,7 +93,7 @@ The result is a record; its components are the schema the model is shown.
 
 /// tab | Kotlin
 
-<!-- include: sdks/kotlin/ankka-kotlin-agent/src/test/kotlin/com/thinkmorestupidless/ankka/kotlin/agent/Guide.kt#task-type -->
+<!-- include: sdks/kotlin/ankka-kotlin-agent/src/test/kotlin/ankka/kotlin/agent/Guide.kt#task-type -->
 ```kotlin
 /** An answer, and the pages the agent read to reach it. */
 data class Answer(val answer: String, val sources: List<String>)
@@ -290,7 +290,7 @@ Ankka.service
 
 /// tab | Java
 
-<!-- include: modules/testkit-java/src/test/java/com/thinkmorestupidless/ankka/javasdk/testkit/kinds/CartAnswerer.java#agent -->
+<!-- include: modules/testkit-java/src/test/java/ankka/javasdk/testkit/kinds/CartAnswerer.java#agent -->
 ```java
 /**
  * Answers questions about carts, on its own: it is handed a task and works it, iteration by
@@ -351,7 +351,7 @@ Register it beside the agents module, `Agents.module()`, which brings the compon
 
 /// tab | Kotlin
 
-<!-- include: sdks/kotlin/ankka-kotlin-agent/src/test/kotlin/com/thinkmorestupidless/ankka/kotlin/agent/Guide.kt#agent -->
+<!-- include: sdks/kotlin/ankka-kotlin-agent/src/test/kotlin/ankka/kotlin/agent/Guide.kt#agent -->
 ```kotlin
 /** The guide's pages, read by a suspending tool. */
 class GuideTools {
@@ -571,7 +571,7 @@ while it waits; a decision brings it back.
 <!-- languages: scala, java, kotlin, python, typescript, go; a module's agents take no part in approvals or MCP servers -->
 /// tab | Scala
 
-<!-- include: modules/testkit/src/test/scala/com/thinkmorestupidless/ankka/testkit/autonomous/Operator.scala#autonomous-requires-approval -->
+<!-- include: modules/testkit/src/test/scala/ankka/testkit/autonomous/Operator.scala#autonomous-requires-approval -->
 ```scala
 override def tools: Seq[FunctionTool] = Seq(
   FunctionTool
@@ -607,7 +607,7 @@ override def tools: Seq[FunctionTool] = Seq(
 
 /// tab | Java
 
-<!-- include: modules/testkit-java/src/test/java/com/thinkmorestupidless/ankka/javasdk/testkit/docs/Operator.java#autonomous-requires-approval -->
+<!-- include: modules/testkit-java/src/test/java/ankka/javasdk/testkit/docs/Operator.java#autonomous-requires-approval -->
 ```java
 public static final class Tools {
 
@@ -647,7 +647,7 @@ protected List<Object> tools() {
 
 /// tab | Kotlin
 
-<!-- include: sdks/kotlin/ankka-kotlin-agent/src/test/kotlin/com/thinkmorestupidless/ankka/kotlin/agent/samples/Operator.kt#autonomous-requires-approval -->
+<!-- include: sdks/kotlin/ankka-kotlin-agent/src/test/kotlin/ankka/kotlin/agent/samples/Operator.kt#autonomous-requires-approval -->
 ```kotlin
 override fun tools(): List<Any> =
     listOf(
@@ -754,7 +754,7 @@ The instance's state lists what it awaits (`awaiting`), and its subscribers are 
 <!-- languages: scala, java, kotlin, python, typescript, go; a module's agents take no part in approvals or MCP servers -->
 /// tab | Scala
 
-<!-- include: modules/testkit/src/test/scala/com/thinkmorestupidless/ankka/testkit/autonomous/AutonomousApprovalSuite.scala#decide -->
+<!-- include: modules/testkit/src/test/scala/ankka/testkit/autonomous/AutonomousApprovalSuite.scala#decide -->
 ```scala
 client
   .forAutonomousAgent(Operator)("ops-1")
@@ -765,7 +765,7 @@ client
 
 /// tab | Java
 
-<!-- include: modules/testkit-java/src/test/java/com/thinkmorestupidless/ankka/javasdk/testkit/docs/OperatorCalls.java#autonomous-decide -->
+<!-- include: modules/testkit-java/src/test/java/ankka/javasdk/testkit/docs/OperatorCalls.java#autonomous-decide -->
 ```java
 public static void approve(ComponentClient client, String approvalId) {
   AgentClients.forAutonomousAgent(client, Operator.class, "ops-1")
@@ -777,7 +777,7 @@ public static void approve(ComponentClient client, String approvalId) {
 
 /// tab | Kotlin
 
-<!-- include: sdks/kotlin/ankka-kotlin-agent/src/test/kotlin/com/thinkmorestupidless/ankka/kotlin/agent/samples/OperatorTest.kt#decide -->
+<!-- include: sdks/kotlin/ankka-kotlin-agent/src/test/kotlin/ankka/kotlin/agent/samples/OperatorTest.kt#decide -->
 ```kotlin
 AgentClients.forAutonomousAgent(client, Operator::class.java, "ops-1").decide(Decision.approved(approvalId, "dana"))
 ```
@@ -861,7 +861,7 @@ fails with `Timeout` naming where it had got to otherwise.
 
 /// tab | Java
 
-<!-- include: modules/testkit-java/src/test/java/com/thinkmorestupidless/ankka/javasdk/testkit/kinds/AgentSamples.java#run-task -->
+<!-- include: modules/testkit-java/src/test/java/ankka/javasdk/testkit/kinds/AgentSamples.java#run-task -->
 ```java
 /** Starts the work and answers at once, with the task's id. */
 public static String startAnswer(ComponentClient client, String question) {
@@ -878,7 +878,7 @@ public static TaskSnapshot<CartTasks.Answer> answer(ComponentClient client, Stri
 
 /// tab | Kotlin
 
-<!-- include: sdks/kotlin/ankka-kotlin-agent/src/test/kotlin/com/thinkmorestupidless/ankka/kotlin/agent/GuideTest.kt#run-task -->
+<!-- include: sdks/kotlin/ankka-kotlin-agent/src/test/kotlin/ankka/kotlin/agent/GuideTest.kt#run-task -->
 ```kotlin
 val taskId = AgentClients.runSingleTask(client, Guide::class.java, ANSWER, "How should I write?")
 val done = AgentClients.forTask(client, taskId).await(ANSWER, Duration.ofMinutes(1))
@@ -996,7 +996,7 @@ client.forAutonomousAgent(CartAnswerer)("reviewer-1").assign(first, second)
 
 /// tab | Java
 
-<!-- include: modules/testkit-java/src/test/java/com/thinkmorestupidless/ankka/javasdk/testkit/docs/OperatorCalls.java#assign-tasks -->
+<!-- include: modules/testkit-java/src/test/java/ankka/javasdk/testkit/docs/OperatorCalls.java#assign-tasks -->
 ```java
 public static AssignResult review(ComponentClient client) {
   var tasks = AgentClients.tasks(client);
@@ -1011,7 +1011,7 @@ public static AssignResult review(ComponentClient client) {
 
 /// tab | Kotlin
 
-<!-- include: sdks/kotlin/ankka-kotlin-agent/src/test/kotlin/com/thinkmorestupidless/ankka/kotlin/agent/samples/GuideTasksTest.kt#assign-tasks -->
+<!-- include: sdks/kotlin/ankka-kotlin-agent/src/test/kotlin/ankka/kotlin/agent/samples/GuideTasksTest.kt#assign-tasks -->
 ```kotlin
 val first = AgentClients.tasks(client).create(ANSWER, "What is in cart c-1?").create()
 val second = AgentClients.tasks(client).create(ANSWER, "And in c-2?").dependsOn(first).create()
@@ -1131,7 +1131,7 @@ sse("/answerer/{instanceId}/notifications") { (instanceId: String) =>
 
 /// tab | Java
 
-<!-- include: modules/testkit-java/src/test/java/com/thinkmorestupidless/ankka/javasdk/testkit/docs/AnswererRoutes.java#notifications -->
+<!-- include: modules/testkit-java/src/test/java/ankka/javasdk/testkit/docs/AnswererRoutes.java#notifications -->
 ```java
 /**
  * What an answerer instance does, as it happens, as server-sent events. Each event's data is the
@@ -1173,7 +1173,7 @@ public Flow.Publisher<SseEvent> notifications(String instanceId) {
 
 /// tab | Kotlin
 
-<!-- include: sdks/kotlin/samples/reference/src/main/kotlin/com/thinkmorestupidless/ankka/kotlin/reference/AgentEndpoints.kt#notifications -->
+<!-- include: sdks/kotlin/samples/reference/src/main/kotlin/ankka/kotlin/reference/AgentEndpoints.kt#notifications -->
 ```kotlin
 /**
  * What an instance does, as it happens, as server-sent events. Each event's data is the
@@ -1292,7 +1292,7 @@ proves an agent survives a crash.
 
 /// tab | Java
 
-<!-- include: modules/testkit-java/src/test/java/com/thinkmorestupidless/ankka/javasdk/testkit/kinds/AgentSamples.java#service-test -->
+<!-- include: modules/testkit-java/src/test/java/ankka/javasdk/testkit/kinds/AgentSamples.java#service-test -->
 ```java
 var model =
     new TestModelProvider()
@@ -1314,7 +1314,7 @@ In the whole-service kit the scripted `TestModelProvider` is the agents module's
 
 /// tab | Kotlin
 
-<!-- include: sdks/kotlin/ankka-kotlin-agent/src/test/kotlin/com/thinkmorestupidless/ankka/kotlin/agent/GuideTest.kt#test -->
+<!-- include: sdks/kotlin/ankka-kotlin-agent/src/test/kotlin/ankka/kotlin/agent/GuideTest.kt#test -->
 ```kotlin
 val model =
     TestModelProvider()

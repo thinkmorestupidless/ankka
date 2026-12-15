@@ -8,7 +8,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/thinkmorestupidless/ankka-go/internal/pb"
+	"github.com/ankka-cloud/ankka-go/internal/pb"
 )
 
 // Source is what a view or a consumer reads: a component's changes (Changes) or a topic (Topic).

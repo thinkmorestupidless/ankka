@@ -1,11 +1,11 @@
 package shoppingcart.javasdk;
 
-import com.thinkmorestupidless.ankka.javasdk.annotations.ComponentId;
-import com.thinkmorestupidless.ankka.javasdk.codec.Manifest;
-import com.thinkmorestupidless.ankka.javasdk.component.ChangeSource;
-import com.thinkmorestupidless.ankka.javasdk.component.Consumer;
-import com.thinkmorestupidless.ankka.javasdk.component.Publication;
-import com.thinkmorestupidless.ankka.javasdk.effect.ConsumerEffect;
+import ankka.javasdk.annotations.ComponentId;
+import ankka.javasdk.codec.Manifest;
+import ankka.javasdk.component.ChangeSource;
+import ankka.javasdk.component.Consumer;
+import ankka.javasdk.component.Publication;
+import ankka.javasdk.effect.ConsumerEffect;
 import java.util.Optional;
 
 /**

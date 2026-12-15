@@ -1,6 +1,6 @@
 package shoppingcart.api
 
-import com.thinkmorestupidless.ankka.http.Caller
+import ankka.http.Caller
 
 /** A caller as one word, as a grant names it: what the wallet's and affiliates' routes answer. */
 object Who:

@@ -74,7 +74,7 @@ fill in rather than a workflow to edit.
 ## Use the action
 
 ```yaml
-- uses: thinkmorestupidless/ankka-action@v1
+- uses: ankka-cloud/ankka-action@v1
   with:
     url: ${{ secrets.ANKKA_URL }}
     token: ${{ secrets.ANKKA_TOKEN }}
@@ -187,14 +187,14 @@ Prefer `ANKKA_TOKEN` to `--token`: a flag's value appears in process listings an
 log. Installing the CLI by hand is a download and an unzip:
 
 ```bash
-curl -sSLO "https://github.com/thinkmorestupidless/ankka/releases/download/v$ANKKA_VERSION/ankka-cli-$ANKKA_VERSION.zip"
-curl -sSLO "https://github.com/thinkmorestupidless/ankka/releases/download/v$ANKKA_VERSION/ankka-cli-$ANKKA_VERSION.zip.sha256"
+curl -sSLO "https://github.com/ankka-cloud/ankka/releases/download/v$ANKKA_VERSION/ankka-cli-$ANKKA_VERSION.zip"
+curl -sSLO "https://github.com/ankka-cloud/ankka/releases/download/v$ANKKA_VERSION/ankka-cli-$ANKKA_VERSION.zip.sha256"
 sha256sum --check "ankka-cli-$ANKKA_VERSION.zip.sha256"
 unzip -q "ankka-cli-$ANKKA_VERSION.zip"
 export PATH="$PWD/ankka-cli-$ANKKA_VERSION/bin:$PATH"
 ```
 
-On macOS, `brew install thinkmorestupidless/tap/ankka` instead.
+On macOS, `brew install ankka-cloud/tap/ankka` instead.
 
 ## Exit codes
 

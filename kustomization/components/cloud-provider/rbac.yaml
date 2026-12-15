@@ -20,12 +20,12 @@ metadata:
 rules:
   # Every request, in every namespace, to find the ones naming this provider. Read only: the
   # request is the operator's, and no "create", "patch" or "delete" here could change what it asks.
-  - apiGroups: ["ankka.thinkmorestupidless.com"]
+  - apiGroups: ["ankka.cloud"]
     resources: ["cloudresources"]
     verbs: ["get", "list", "watch"]
   # The answer, written through the status subresource, which never raises the request's
   # generation: an observedGeneration means what it says.
-  - apiGroups: ["ankka.thinkmorestupidless.com"]
+  - apiGroups: ["ankka.cloud"]
     resources: ["cloudresources/status"]
     verbs: ["get", "update", "patch"]
   # A credential, written where a pod reads it: "create" once, learning from a conflict that one is

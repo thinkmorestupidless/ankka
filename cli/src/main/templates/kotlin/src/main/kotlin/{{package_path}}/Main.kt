@@ -1,7 +1,7 @@
 package {{package}}
 
-import com.thinkmorestupidless.ankka.javasdk.Ankka
-import com.thinkmorestupidless.ankka.javasdk.ServiceBuilder
+import ankka.javasdk.Ankka
+import ankka.javasdk.ServiceBuilder
 
 // docs:start service
 /** The service: every component and endpoint registered by name, nothing found by scanning. */

@@ -7,7 +7,7 @@ Several agents work on one task by being called from a workflow, each step consu
 them, with every agent addressed by the same session id so they share one conversation. This page shows
 three ways to coordinate them — sequential, parallel and dynamic — using the multi-agent planner sample,
 which uses all three in one workflow. The whole sample is in
-[samples/multi-agent-planner](https://github.com/thinkmorestupidless/ankka/tree/main/samples/multi-agent-planner).
+[samples/multi-agent-planner](https://github.com/ankka-cloud/ankka/tree/main/samples/multi-agent-planner).
 
 ## A workflow, or an autonomous agent
 

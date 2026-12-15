@@ -5,7 +5,7 @@
     </encoder>
   </appender>
   <logger name="ankka.proxy" level="INFO"/>
-  <logger name="com.thinkmorestupidless.ankka" level="INFO"/>
+  <logger name="ankka" level="INFO"/>
   <root level="INFO">
     <appender-ref ref="STDOUT"/>
   </root>

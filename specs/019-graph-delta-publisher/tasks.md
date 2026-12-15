@@ -19,7 +19,7 @@ code into a test before the code that relies on it. Where a task says "case", it
   broker), US6 (publishing a graph is documented)
 
 Paths are repository-relative. Abbreviations, each followed by
-`…/com/thinkmorestupidless/ankka/<module>` where it is a Scala tree: `CORE`/`CORET` =
+`…/ankka/<module>` where it is a Scala tree: `CORE`/`CORET` =
 `modules/core/src/{main,test}/scala/…/core`; `SDK`/`SDKT` = `modules/sdk/src/{main,test}/scala/…/sdk`;
 `RT` = `modules/runtime/src/main/scala/…/runtime`; `TK`/`TKT` =
 `modules/testkit/src/{main,test}/scala/…/testkit`; `SC`/`SCT` =
@@ -40,7 +40,7 @@ not this feature's; work in the worktree.
 **Purpose**: the rows that prove ankka writes what ankka-flow reads have to exist in ankka-flow
 first, read by its own sink, before they are copied here (R12).
 
-- [X] T001 In the **ankka-flow** repository, on a branch of its own: add `protocol/fixtures/graph-deltas/deltas.json` — rows of `{"delta", "key"}` covering a string, an integer, a negative integer, both 64-bit extremes, a float, a boolean and a list of each as property values; absent and empty `labels` and `properties`; a node tombstone and an edge tombstone. Make `sidecar/src/test/scala/com/thinkmorestupidless/ankka/flow/sidecar/DeltasSuite.scala` and `sdks/python/tests/test_graph.py` read every row (key and parse), copy the file into `sdks/python/proto/fixtures/graph-deltas/` with `uv run python scripts/proto.py`, run both suites, and open the pull request there. No behaviour changes.
+- [X] T001 In the **ankka-flow** repository, on a branch of its own: add `protocol/fixtures/graph-deltas/deltas.json` — rows of `{"delta", "key"}` covering a string, an integer, a negative integer, both 64-bit extremes, a float, a boolean and a list of each as property values; absent and empty `labels` and `properties`; a node tombstone and an edge tombstone. Make `sidecar/src/test/scala/ankka/flow/sidecar/DeltasSuite.scala` and `sdks/python/tests/test_graph.py` read every row (key and parse), copy the file into `sdks/python/proto/fixtures/graph-deltas/` with `uv run python scripts/proto.py`, run both suites, and open the pull request there. No behaviour changes.
 - [X] T002 Create `FX/keys.json` and `FX/deltas.json` as byte-for-byte copies of ankka-flow's; write `FX/refused.json` (one row per `why` of `contracts/graph-builder.md`, shaped per `data-model.md` "Fixture rows", including the 2⁶³ integer, a version of 0, a mixed list, an empty list, a nested object, a `null`, each reserved property name, and a `duplicate` row with two elements); write `FX/SOURCE.md` naming which files are copies and the ankka-flow commit they came from. Run `cd sdks/python && uv run python scripts/proto.py`, `cd sdks/typescript && npm run proto`, `cd sdks/rust && ./scripts/proto.sh` so the three copies carry the directory.
 - [X] T003 Confirm V6: `sbt 'core/testOnly *EncodingFixturesSuite'` passes with the subdirectory present; `cd sdks/typescript && npm test` passes (its top-level fixture reader in `test/encoding-fixtures.test.ts` ignores the subdirectory); the three `diff -r protocol/fixtures …` lines of `.github/workflows/ci.yml` report nothing; `python3 .github/ci-coverage.py` claims the new files.
 

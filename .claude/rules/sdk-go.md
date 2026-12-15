@@ -12,7 +12,7 @@ language.
 
 ## The module
 
-One module, `github.com/thinkmorestupidless/ankka-go`, rooted at `sdks/go`; its path is the mirror
+One module, `github.com/ankka-cloud/ankka-go`, rooted at `sdks/go`; its path is the mirror
 repository's. The package `ankka` is the SDK, `testkit` the component and integration kits,
 `internal/pb` the generated stubs, `internal/server` the conversations, `internal/kit` the seam the
 kits use. `examples/shopping-cart` (the reference service, with `conformance/` and `cmd/conformance`)
@@ -46,7 +46,7 @@ repository holds and runs no generator. `protocol/` under the module is a copy o
 `Version()` reads the SDK's version from the build's record of its dependencies
 (`runtime/debug.ReadBuildInfo`); there is no placeholder in the tree. A build through `replace`
 records `(devel)` or nothing, reported as `0.0.0`, which the integration kit maps to
-`ankka-sidecar:latest`; a released version names `ghcr.io/thinkmorestupidless/ankka-sidecar:<v>`.
+`ankka-sidecar:latest`; a released version names `ghcr.io/ankka-cloud/ankka-sidecar:<v>`.
 
 ## Publishing
 
@@ -54,7 +54,7 @@ The release workflow's `sdk-go` job subtree-splits `sdks/go`, force-pushes the s
 `main`, and pushes `v<version>` without force; it asks the proxy for the version and runs a program
 that prints it. **A Go tag is never moved and never deleted**: the checksum database keeps what the
 proxy first served, so a moved tag breaks every later download. A broken version gets a `retract`
-in a later `go.mod`. The mirror, `thinkmorestupidless/ankka-go`, must exist with `TEMPLATE_REPO_TOKEN`
+in a later `go.mod`. The mirror, `ankka-cloud/ankka-go`, must exist with `TEMPLATE_REPO_TOKEN`
 able to push to it before the first tag that carries the SDK.
 
 ## Traps
@@ -198,7 +198,7 @@ Missing, below.
 | polyglot/entities.feature | a service written in one language recovers what a service written in another recorded | written Scala, recovered Go | `go test sdks/go/examples/shopping-cart -run TestTheJournalIsTheScalaSamples` (slow; "Go reads both carts"); conformance es.journal-portable |
 | polyglot/entities.feature | a service written in one language recovers what a service written in another recorded | written Go, recovered Scala | `go test sdks/go/examples/shopping-cart -run TestTheJournalIsTheScalaSamples` (slow; "Scala reads a Go cart that has no snapshot" and the Go cart read by a Scala instance) |
 | polyglot/entities.feature | a query that would record an event is refused before the service is built | Go | `go test sdks/go -run TestWhatMustNotCompileDoesNot` (`query_persists.go` does not compile, naming `ankka.ReadOnlyEffect`) |
-| polyglot/releasing.feature | a release publishes an SDK at its version after the platform's own | Go | `.github/workflows/release.yml` `sdk-go` (after `publish`; a tag on `thinkmorestupidless/ankka-go`, no stored registry credential) |
+| polyglot/releasing.feature | a release publishes an SDK at its version after the platform's own | Go | `.github/workflows/release.yml` `sdk-go` (after `publish`; a tag on `ankka-cloud/ankka-go`, no stored registry credential) |
 | polyglot/releasing.feature | a change to the protocol that an SDK's copy does not have fails the build | Go | CI `sdk-go`: `diff -r` of the protocol and the fixtures against the module's copy, and `scripts/proto.sh --check` |
 | polyglot/releasing.feature | an SDK produced into a repository of its own is served by the package registry at the release's version | scenario | `release.yml` `sdk-go` (subtree push, tag never moved, the proxy asked for the version); `go test sdks/go -run TestTheVersionIsTheDependencysOrNone` |
 | polyglot/starting.feature | a service is not ready until its process has declared its components | Go | `go test sdks/go/testkit -run TestAServiceIsNotReadyUntilItsProcessHasDeclaredItsComponents` (slow) |

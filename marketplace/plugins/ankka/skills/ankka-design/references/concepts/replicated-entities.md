@@ -308,7 +308,7 @@ That result is complete for three installations and six records, and says nothin
 leaves out an installation that joins late and asks where the entity lives, a conflict between two
 histories, and held writes. It describes the protocol and not the code: scenarios and suites of the
 runtime's own tests hold the running code to each of the four. The model is
-[`models/replication/handover.qnt`](https://github.com/thinkmorestupidless/ankka/blob/main/models/replication/handover.qnt).
+[`models/replication/handover.qnt`](https://github.com/ankka-cloud/ankka/blob/main/models/replication/handover.qnt).
 
 ## How a copy stands
 

@@ -1,12 +1,12 @@
 package shoppingcart
 
-import com.thinkmorestupidless.ankka.testkit.LogCapturing
-import com.thinkmorestupidless.ankka.agent.{AgentRuntime, Json, TestModelProvider}
-import com.thinkmorestupidless.ankka.agent.autonomous.*
-import com.thinkmorestupidless.ankka.core.EntityId
-import com.thinkmorestupidless.ankka.http.HttpServer
-import com.thinkmorestupidless.ankka.runtime.ProjectionRuntime
-import com.thinkmorestupidless.ankka.testkit.AnkkaTestKit
+import ankka.testkit.LogCapturing
+import ankka.agent.{AgentRuntime, Json, TestModelProvider}
+import ankka.agent.autonomous.*
+import ankka.core.EntityId
+import ankka.http.HttpServer
+import ankka.runtime.ProjectionRuntime
+import ankka.testkit.AnkkaTestKit
 import shoppingcart.api.QuestionsEndpoint
 import shoppingcart.application.*
 import shoppingcart.domain.LineItem

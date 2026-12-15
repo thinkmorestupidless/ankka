@@ -80,7 +80,7 @@ pull secret when the project has one, no init containers, no `fsGroup`.
 The `HTTPRoute` of an exposed web-hosted service is the one every exposed service has: one rule,
 one backend, no filter, whatever its mounts. Mounts are the proxy's, never the gateway's.
 
-Pod template labels: the identity labels and `ankka.thinkmorestupidless.com/transport=tls`.
+Pod template labels: the identity labels and `ankka.cloud/transport=tls`.
 Not `…/formation=bootstrap`.
 
 Deployment: the selector, the strategy (`RollingUpdate`, surge 1, unavailable 0), the `restarts`

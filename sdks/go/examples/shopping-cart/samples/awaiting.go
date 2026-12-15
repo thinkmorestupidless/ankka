@@ -6,7 +6,7 @@ import (
 	"strings"
 	"time"
 
-	ankka "github.com/thinkmorestupidless/ankka-go"
+	ankka "github.com/ankka-cloud/ankka-go"
 )
 
 // Quote is a quote being worked out.

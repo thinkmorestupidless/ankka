@@ -2,9 +2,9 @@ package {{package}}.{{service_pkg}}
 
 import {{package}}.{{service_pkg}}.api.{{Service}}Endpoint
 import {{package}}.{{service_pkg}}.application.{ItemEntity, ItemRows, {{Service}}Publisher}
-import com.thinkmorestupidless.ankka.core.ComponentDescriptor
-import com.thinkmorestupidless.ankka.http.{EndpointClients, HttpServer}
-import com.thinkmorestupidless.ankka.runtime.{Ankka, ProjectionRuntime, RuntimeExtension}
+import ankka.core.ComponentDescriptor
+import ankka.http.{EndpointClients, HttpServer}
+import ankka.runtime.{Ankka, ProjectionRuntime, RuntimeExtension}
 
 /**
  * Everything {{service}} hosts, said once: `start` runs it, and the project's tests module starts the

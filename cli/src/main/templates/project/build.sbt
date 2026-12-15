@@ -14,7 +14,7 @@ lazy val shared = project
   .in(file("shared"))
   .settings(
     scalacOptions ++= Seq("-deprecation", "-feature", "-Wunused:all"),
-    libraryDependencies += "com.thinkmorestupidless" %% "ankka-core" % Services.ankkaVersion,
+    libraryDependencies += "cloud.ankka" %% "ankka-core" % Services.ankkaVersion,
     Compile / resourceGenerators += Def.task {
       val out = (Compile / resourceManaged).value / "contracts"
       ((ThisBuild / baseDirectory).value / "contracts" * "*.json").get.map { contract =>
@@ -34,7 +34,7 @@ lazy val tests = project
   .settings(
     scalacOptions ++= Seq("-deprecation", "-feature", "-Wunused:all"),
     libraryDependencies ++= Seq(
-      "com.thinkmorestupidless" %% "ankka-testkit" % Services.ankkaVersion % Test,
+      "cloud.ankka" %% "ankka-testkit" % Services.ankkaVersion % Test,
       "org.scalameta"           %% "munit"         % "1.3.6"               % Test
     ),
     Test / fork := true,

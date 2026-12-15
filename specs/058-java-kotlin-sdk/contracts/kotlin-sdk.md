@@ -1,10 +1,10 @@
 # Contract: the Kotlin SDK
 
-**Feature**: [spec.md](../spec.md) | **Research**: R5, R3, R8, R11 | **Artifacts**: `com.thinkmorestupidless:ankka-kotlin`, `ankka-kotlin-agent`, `ankka-kotlin-testkit` | **Build**: `sdks/kotlin` (Gradle, Kotlin DSL)
+**Feature**: [spec.md](../spec.md) | **Research**: R5, R3, R8, R11 | **Artifacts**: `cloud.ankka:ankka-kotlin`, `ankka-kotlin-agent`, `ankka-kotlin-testkit` | **Build**: `sdks/kotlin` (Gradle, Kotlin DSL)
 
 The Kotlin SDK is a library over the Java SDK (`contracts/java-sdk.md`): every Java type is usable
 from Kotlin as it is, and the Kotlin SDK adds what Kotlin's own form needs. Package
-`com.thinkmorestupidless.ankka.kotlin`. Nothing Kotlin crosses to the wire.
+`ankka.kotlin`. Nothing Kotlin crosses to the wire.
 
 ## Declaring components
 
@@ -110,7 +110,7 @@ settings.gradle.kts      rootProject.name = "ankka-kotlin"; include("ankka-kotli
 gradle.properties        version=0.0.0 (the one placeholder, rewritten by the release job); ankkaVersion=<same>; kotlin.code.style=official
 build.gradle.kts         plugins { kotlin("jvm") version "<pinned>"; `maven-publish`; signing }; repositories { mavenLocal(); mavenCentral() }
                          kotlin { jvmToolchain(21) }; tasks.test { useJUnitPlatform(); maxParallelForks = 1 }
-ankka-kotlin/build.gradle.kts    api("com.thinkmorestupidless:ankka-java:$ankkaVersion"); implementation(kotlin("reflect")); api("org.jetbrains.kotlinx:kotlinx-coroutines-core:<pinned>"); implementation("...:kotlinx-coroutines-jdk8:<pinned>")
+ankka-kotlin/build.gradle.kts    api("cloud.ankka:ankka-java:$ankkaVersion"); implementation(kotlin("reflect")); api("org.jetbrains.kotlinx:kotlinx-coroutines-core:<pinned>"); implementation("...:kotlinx-coroutines-jdk8:<pinned>")
 ankka-kotlin-agent/              api(project(":ankka-kotlin")); api("...:ankka-java-agent:$ankkaVersion")
 ankka-kotlin-testkit/            api(project(":ankka-kotlin")); api("...:ankka-java-testkit:$ankkaVersion")
 samples/shopping-cart/           the cart in Kotlin; its tests run the sample's features from ../../../../samples/shopping-cart/features

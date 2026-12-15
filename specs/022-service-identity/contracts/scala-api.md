@@ -1,12 +1,12 @@
 # Contract: the Scala API
 
-Package `com.thinkmorestupidless.ankka.auth.oidc`, artifact `com.thinkmorestupidless:ankka-auth-oidc_3`.
+Package `ankka.auth.oidc`, artifact `cloud.ankka:ankka-auth-oidc_3`.
 
 ## Declaring an authenticated endpoint
 
 ```scala
-import com.thinkmorestupidless.ankka.auth.oidc.Oidc
-import com.thinkmorestupidless.ankka.http.*
+import ankka.auth.oidc.Oidc
+import ankka.http.*
 
 final class AccountEndpoint extends HttpEndpoint("/account"):
   val acl: Acl = Oidc.authenticate()          // OidcConfig.fromEnv(sys.env), or throws naming the variable

@@ -1,12 +1,12 @@
 package {{package}}
 
-import com.thinkmorestupidless.ankka.javasdk.annotations.ComponentId
-import com.thinkmorestupidless.ankka.javasdk.codec.Manifest
-import com.thinkmorestupidless.ankka.javasdk.component.ChangeSource
-import com.thinkmorestupidless.ankka.javasdk.component.View
-import com.thinkmorestupidless.ankka.javasdk.effect.ViewEffect
-import com.thinkmorestupidless.ankka.kotlin.dsl.effects
-import com.thinkmorestupidless.ankka.kotlin.orNull
+import ankka.javasdk.annotations.ComponentId
+import ankka.javasdk.codec.Manifest
+import ankka.javasdk.component.ChangeSource
+import ankka.javasdk.component.View
+import ankka.javasdk.effect.ViewEffect
+import ankka.kotlin.dsl.effects
+import ankka.kotlin.orNull
 
 // docs:start view
 /** Every cart as a row, kept from the cart's events: how many of each product, and whether it is checked out. */

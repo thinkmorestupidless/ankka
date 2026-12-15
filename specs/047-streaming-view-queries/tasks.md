@@ -20,7 +20,7 @@ definition that makes a named scenario run, named for the scenario or the rule i
   (a process streams and a module is told it cannot), US6 (the documentation says what a stream and a
   watch are)
 
-Paths are repository-relative. Abbreviations, each followed by `…/com/thinkmorestupidless/ankka/<pkg>`
+Paths are repository-relative. Abbreviations, each followed by `…/ankka/<pkg>`
 where it is a Scala tree: `SDK` = `modules/sdk/src/main/scala/…/sdk`; `CORE`/`CORET` =
 `modules/core/src/{main,test}/scala/…/core`; `RT`/`RTT` = `modules/runtime/src/{main,test}/scala/…/runtime`;
 `HTTP` = `modules/http/src/main/scala/…/http`; `TKT` = `modules/testkit/src/test/scala/…/testkit`;

@@ -572,7 +572,7 @@ func compensateStep(ctx context.Context, s TransferState, _ ankka.Unit) (transfe
 The class is `final class TransferWorkflow(context: WorkflowContext) extends Workflow[TransferState]`,
 with `def emptyState` giving the state before the workflow starts and `context.componentClient` giving
 the client its steps call through. The whole file is
-[TransferWorkflow.scala](https://github.com/thinkmorestupidless/ankka/blob/main/modules/testkit/src/test/scala/com/thinkmorestupidless/ankka/testkit/TransferWorkflow.scala).
+[TransferWorkflow.scala](https://github.com/ankka-cloud/ankka/blob/main/modules/testkit/src/test/scala/ankka/testkit/TransferWorkflow.scala).
 
 Register it on the service like any other component:
 

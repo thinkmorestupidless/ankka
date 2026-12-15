@@ -90,7 +90,7 @@ The template's compose file bind-mounts the built module and sets the same varia
 ```yaml
 services:
   runtime:
-    image: ghcr.io/thinkmorestupidless/ankka-sidecar:<version>
+    image: ghcr.io/ankka-cloud/ankka-sidecar:<version>
     environment: { ANKKA_WASM_MODULE: /module/service.wasm, ANKKA_HTTP_PORT: "9000", ANKKA_DB_HOST: postgres, … }
     volumes: ["./target/wasm32-unknown-unknown/release/<crate>.wasm:/module/service.wasm:ro"]
     ports: ["127.0.0.1:9000:9000"]

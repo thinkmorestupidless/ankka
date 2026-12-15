@@ -7,8 +7,8 @@ import (
 	"testing"
 	"time"
 
-	ankka "github.com/thinkmorestupidless/ankka-go"
-	"github.com/thinkmorestupidless/ankka-go/testkit"
+	ankka "github.com/ankka-cloud/ankka-go"
+	"github.com/ankka-cloud/ankka-go/testkit"
 )
 
 // orderSeen is what kOrderRecorder was given for the cart "ord", in the order it was given it.

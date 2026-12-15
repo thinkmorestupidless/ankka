@@ -1,8 +1,8 @@
 package shoppingcart
 
-import com.thinkmorestupidless.ankka.core.{ComponentId, ComponentKind}
-import com.thinkmorestupidless.ankka.http.HttpServer
-import com.thinkmorestupidless.ankka.runtime.{Ankka, ProjectionRuntime}
+import ankka.core.{ComponentId, ComponentKind}
+import ankka.http.HttpServer
+import ankka.runtime.{Ankka, ProjectionRuntime}
 import shoppingcart.api.ShoppingCartEndpoint
 import shoppingcart.application.{CartRows, ShoppingCartEntity}
 

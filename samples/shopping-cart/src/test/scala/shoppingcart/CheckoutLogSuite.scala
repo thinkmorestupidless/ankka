@@ -1,8 +1,8 @@
 package shoppingcart
 
-import com.thinkmorestupidless.ankka.testkit.LogCapturing
-import com.thinkmorestupidless.ankka.core.Done
-import com.thinkmorestupidless.ankka.testkit.KeyValueEntityTestKit
+import ankka.testkit.LogCapturing
+import ankka.core.Done
+import ankka.testkit.KeyValueEntityTestKit
 import shoppingcart.application.CheckoutLog
 
 /**

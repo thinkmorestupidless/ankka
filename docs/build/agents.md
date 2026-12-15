@@ -94,7 +94,7 @@ object CartAssistant extends Agent.Companion[CartAssistant](ComponentId("assista
 
 /// tab | Java
 
-<!-- include: modules/testkit-java/src/test/java/com/thinkmorestupidless/ankka/javasdk/testkit/kinds/CartHelper.java#agent -->
+<!-- include: modules/testkit-java/src/test/java/ankka/javasdk/testkit/kinds/CartHelper.java#agent -->
 ```java
 /** An agent whose tool reads a cart, one that refunds only once approved, and a guarded handler. */
 @ComponentId("cart-helper")
@@ -159,7 +159,7 @@ A handler is a method annotated `@Command` with its wire name, answering `AgentE
 method annotated `@Tool` on an object the handler offers, and a lone record parameter's components are
 the tool's arguments. Register the agent beside the agents module, which gives it its default model:
 
-<!-- include: modules/testkit-java/src/test/java/com/thinkmorestupidless/ankka/javasdk/testkit/kinds/AgentSamples.java#registration -->
+<!-- include: modules/testkit-java/src/test/java/ankka/javasdk/testkit/kinds/AgentSamples.java#registration -->
 ```java
 /** The cart, the agent that helps with it and the one that answers questions about it. */
 public static ServiceBuilder service(ModelProvider model) {
@@ -175,7 +175,7 @@ public static ServiceBuilder service(ModelProvider model) {
 
 /// tab | Kotlin
 
-<!-- include: sdks/kotlin/ankka-kotlin-agent/src/test/kotlin/com/thinkmorestupidless/ankka/kotlin/agent/Forecaster.kt#agent -->
+<!-- include: sdks/kotlin/ankka-kotlin-agent/src/test/kotlin/ankka/kotlin/agent/Forecaster.kt#agent -->
 ```kotlin
 data class Place(@Describe("the city to forecast") val city: String, val days: Int = 1)
 
@@ -496,7 +496,7 @@ final class ActivityAgent extends Agent:
 
 /// tab | Java
 
-<!-- include: modules/testkit-java/src/test/java/com/thinkmorestupidless/ankka/javasdk/testkit/docs/ActivityAgent.java#activity -->
+<!-- include: modules/testkit-java/src/test/java/ankka/javasdk/testkit/docs/ActivityAgent.java#activity -->
 ```java
 /** Suggests activities for a destination, reading the traveller's preferences itself. */
 @ComponentId("activity-agent")
@@ -529,7 +529,7 @@ public class ActivityAgent extends Agent {
 
 /// tab | Kotlin
 
-<!-- include: sdks/kotlin/ankka-kotlin-agent/src/test/kotlin/com/thinkmorestupidless/ankka/kotlin/agent/samples/planner/Specialists.kt#activity -->
+<!-- include: sdks/kotlin/ankka-kotlin-agent/src/test/kotlin/ankka/kotlin/agent/samples/planner/Specialists.kt#activity -->
 ```kotlin
 @ComponentId("activity-agent")
 class ActivityAgent : Agent() {
@@ -699,7 +699,7 @@ fails the call with an error naming the type.
 
 /// tab | Scala
 
-<!-- include: modules/testkit/src/test/scala/com/thinkmorestupidless/ankka/testkit/WeatherAgent.scala#structured -->
+<!-- include: modules/testkit/src/test/scala/ankka/testkit/WeatherAgent.scala#structured -->
 ```scala
 /** Same interaction, but the reply is parsed into a `Forecast`. */
 def askStructured(question: String): Effect[Forecast] =
@@ -713,7 +713,7 @@ def askStructured(question: String): Effect[Forecast] =
 
 /// tab | Java
 
-<!-- include: modules/testkit-java/src/test/java/com/thinkmorestupidless/ankka/javasdk/testkit/docs/WeatherAgent.java#structured -->
+<!-- include: modules/testkit-java/src/test/java/ankka/javasdk/testkit/docs/WeatherAgent.java#structured -->
 ```java
 /** Same interaction, but the reply is parsed into a {@code Forecast}. */
 @Command("ask-structured")
@@ -729,7 +729,7 @@ public AgentEffect<Forecast> askStructured(String question) {
 
 /// tab | Kotlin
 
-<!-- include: sdks/kotlin/ankka-kotlin-agent/src/test/kotlin/com/thinkmorestupidless/ankka/kotlin/agent/samples/WeatherAgent.kt#structured -->
+<!-- include: sdks/kotlin/ankka-kotlin-agent/src/test/kotlin/ankka/kotlin/agent/samples/WeatherAgent.kt#structured -->
 ```kotlin
 /** Same interaction, but the reply is parsed into a [Forecast]. */
 @Command("ask-structured")
@@ -801,7 +801,7 @@ Declare the codec at the top level of the file, beside the case class, not in th
 
 /// tab | Scala
 
-<!-- include: modules/testkit/src/test/scala/com/thinkmorestupidless/ankka/testkit/WeatherAgent.scala#forecast -->
+<!-- include: modules/testkit/src/test/scala/ankka/testkit/WeatherAgent.scala#forecast -->
 ```scala
 final case class Forecast(location: String, summary: String, degreesCelsius: Int)
 
@@ -815,7 +815,7 @@ given Serializer[Forecast]     = Codecs.serializer[Forecast]("forecast")
 
 /// tab | Java
 
-<!-- include: modules/testkit-java/src/test/java/com/thinkmorestupidless/ankka/javasdk/testkit/docs/WeatherAgent.java#forecast -->
+<!-- include: modules/testkit-java/src/test/java/ankka/javasdk/testkit/docs/WeatherAgent.java#forecast -->
 ```java
 /** The model's reply, read as JSON into this record; the record is all that is declared. */
 public record Forecast(String location, String summary, int degreesCelsius) {}
@@ -825,7 +825,7 @@ public record Forecast(String location, String summary, int degreesCelsius) {}
 
 /// tab | Kotlin
 
-<!-- include: sdks/kotlin/ankka-kotlin-agent/src/test/kotlin/com/thinkmorestupidless/ankka/kotlin/agent/samples/WeatherAgent.kt#structured-type -->
+<!-- include: sdks/kotlin/ankka-kotlin-agent/src/test/kotlin/ankka/kotlin/agent/samples/WeatherAgent.kt#structured-type -->
 ```kotlin
 /** A structured answer. A data class needs no codec: its properties are what the model's JSON is read as. */
 data class Forecast(val location: String, val summary: String, val degreesCelsius: Int)
@@ -897,7 +897,7 @@ each with a description, and the function to run.
 
 /// tab | Scala
 
-<!-- include: modules/testkit/src/test/scala/com/thinkmorestupidless/ankka/testkit/WeatherAgent.scala#tools -->
+<!-- include: modules/testkit/src/test/scala/ankka/testkit/WeatherAgent.scala#tools -->
 ```scala
 val getWeather = FunctionTool
   .named("get_weather")
@@ -923,7 +923,7 @@ val currentDate = FunctionTool
 
 /// tab | Java
 
-<!-- include: modules/testkit-java/src/test/java/com/thinkmorestupidless/ankka/javasdk/testkit/docs/WeatherAgent.java#tools -->
+<!-- include: modules/testkit-java/src/test/java/ankka/javasdk/testkit/docs/WeatherAgent.java#tools -->
 ```java
 /** The tools the model may call; each method's name and description are what it decides by. */
 public static final class Tools {
@@ -949,7 +949,7 @@ public static final class Tools {
 
 /// tab | Kotlin
 
-<!-- include: sdks/kotlin/ankka-kotlin-agent/src/test/kotlin/com/thinkmorestupidless/ankka/kotlin/agent/samples/WeatherAgent.kt#tools -->
+<!-- include: sdks/kotlin/ankka-kotlin-agent/src/test/kotlin/ankka/kotlin/agent/samples/WeatherAgent.kt#tools -->
 ```kotlin
 /** What the model hands the weather tool: a location, and a date when it names one. */
 data class WeatherQuery(
@@ -1133,7 +1133,7 @@ refused it and their note, then goes on.
 <!-- languages: scala, java, kotlin, python, typescript, go; a module's agents take no part in approvals or MCP servers -->
 /// tab | Scala
 
-<!-- include: modules/testkit/src/test/scala/com/thinkmorestupidless/ankka/testkit/ApprovalAgent.scala#requires-approval -->
+<!-- include: modules/testkit/src/test/scala/ankka/testkit/ApprovalAgent.scala#requires-approval -->
 ```scala
 val issueRefund: FunctionTool = FunctionTool
   .named("issue_refund")
@@ -1151,7 +1151,7 @@ val issueRefund: FunctionTool = FunctionTool
 
 /// tab | Java
 
-<!-- include: modules/testkit-java/src/test/java/com/thinkmorestupidless/ankka/javasdk/testkit/docs/ApprovalAgent.java#requires-approval -->
+<!-- include: modules/testkit-java/src/test/java/ankka/javasdk/testkit/docs/ApprovalAgent.java#requires-approval -->
 ```java
 @Tool(
     value = "issue_refund",
@@ -1169,7 +1169,7 @@ public String issueRefund(
 
 /// tab | Kotlin
 
-<!-- include: sdks/kotlin/ankka-kotlin-agent/src/test/kotlin/com/thinkmorestupidless/ankka/kotlin/agent/samples/ApprovalAgent.kt#requires-approval -->
+<!-- include: sdks/kotlin/ankka-kotlin-agent/src/test/kotlin/ankka/kotlin/agent/samples/ApprovalAgent.kt#requires-approval -->
 ```kotlin
 data class Refund(@Describe("The order to refund.") val order: String, @Describe("The amount to refund.") val amount: Int)
 
@@ -1248,7 +1248,7 @@ refused, as `ankka` with a note saying it expired. A service with a time limit o
 <!-- languages: scala, java, kotlin, python, typescript, go; a module's agents take no part in approvals or MCP servers -->
 /// tab | Scala
 
-<!-- include: modules/testkit/src/test/scala/com/thinkmorestupidless/ankka/testkit/ApprovalAgent.scala#requires-approval-within -->
+<!-- include: modules/testkit/src/test/scala/ankka/testkit/ApprovalAgent.scala#requires-approval-within -->
 ```scala
 val closeAccount: FunctionTool = FunctionTool
   .named("close_account")
@@ -1265,7 +1265,7 @@ val closeAccount: FunctionTool = FunctionTool
 
 /// tab | Java
 
-<!-- include: modules/testkit-java/src/test/java/com/thinkmorestupidless/ankka/javasdk/testkit/docs/ApprovalAgent.java#requires-approval-within -->
+<!-- include: modules/testkit-java/src/test/java/ankka/javasdk/testkit/docs/ApprovalAgent.java#requires-approval-within -->
 ```java
 @Tool(
     value = "close_account",
@@ -1282,7 +1282,7 @@ public String closeAccount(@Describe("The customer whose account to close.") Str
 
 /// tab | Kotlin
 
-<!-- include: sdks/kotlin/ankka-kotlin-agent/src/test/kotlin/com/thinkmorestupidless/ankka/kotlin/agent/samples/ApprovalAgent.kt#requires-approval-within -->
+<!-- include: sdks/kotlin/ankka-kotlin-agent/src/test/kotlin/ankka/kotlin/agent/samples/ApprovalAgent.kt#requires-approval-within -->
 ```kotlin
 @Tool("close_account", description = "Closes a customer's account.", requiresApproval = true, approvalWithin = "PT2S")
 fun closeAccount(@Describe("The customer whose account to close.") customer: String): String {
@@ -1353,7 +1353,7 @@ turn's last awaited decision, the turn goes on and `decide` answers as `ask` wou
 <!-- languages: scala, java, kotlin, python, typescript, go; a module's agents take no part in approvals or MCP servers -->
 /// tab | Scala
 
-<!-- include: modules/testkit/src/test/scala/com/thinkmorestupidless/ankka/testkit/ApprovalSuite.scala#ask-and-decide -->
+<!-- include: modules/testkit/src/test/scala/ankka/testkit/ApprovalSuite.scala#ask-and-decide -->
 ```scala
 val session = componentClient.forAgent(SessionId("s-42"))
 val answer  = session.ask(ApprovalAgent.ask).invoke("refund order o-7") match
@@ -1371,7 +1371,7 @@ val answer  = session.ask(ApprovalAgent.ask).invoke("refund order o-7") match
 
 /// tab | Java
 
-<!-- include: modules/testkit-java/src/test/java/com/thinkmorestupidless/ankka/javasdk/testkit/docs/ApprovalCalls.java#ask-and-decide -->
+<!-- include: modules/testkit-java/src/test/java/ankka/javasdk/testkit/docs/ApprovalCalls.java#ask-and-decide -->
 ```java
 public static String refund(ComponentClient client) {
   var session = AgentClients.forAgent(client, "s-42");
@@ -1395,7 +1395,7 @@ public static String refund(ComponentClient client) {
 
 /// tab | Kotlin
 
-<!-- include: sdks/kotlin/ankka-kotlin-agent/src/test/kotlin/com/thinkmorestupidless/ankka/kotlin/agent/samples/ApprovalTest.kt#ask-and-decide -->
+<!-- include: sdks/kotlin/ankka-kotlin-agent/src/test/kotlin/ankka/kotlin/agent/samples/ApprovalTest.kt#ask-and-decide -->
 ```kotlin
 val session = componentClient.forAgent("s-42")
 when (val outcome = session.ask(ApprovalAgent::ask).invokeSuspending("refund order o-7")) {
@@ -1502,7 +1502,7 @@ waiting rather than finished:
 <!-- languages: scala, python, typescript, go; the Java SDK's `AgentRef.stream` answers a stream's text only, so a Java or Kotlin turn that waits for a decision fails rather than ending with an approval part; a module's agents take no part in approvals -->
 /// tab | Scala
 
-<!-- include: modules/testkit/src/test/scala/com/thinkmorestupidless/ankka/testkit/ChatEndpoint.scala#sse-approval -->
+<!-- include: modules/testkit/src/test/scala/ankka/testkit/ChatEndpoint.scala#sse-approval -->
 ```scala
 sseEvents("/support/{session}") { (session: String) =>
   client
@@ -1583,7 +1583,7 @@ service's ACL admits it by name, and the call is recorded inside the tool call's
 
 /// tab | Scala
 
-<!-- include: modules/testkit/src/test/scala/com/thinkmorestupidless/ankka/testkit/AgentServiceCallSuite.scala#service-call-tool -->
+<!-- include: modules/testkit/src/test/scala/ankka/testkit/AgentServiceCallSuite.scala#service-call-tool -->
 ```scala
 /** A support agent whose tool reads a balance from the wallet service, as its own service. */
 final class WalletAgent(context: AgentContext) extends Agent:
@@ -1599,7 +1599,7 @@ final class WalletAgent(context: AgentContext) extends Agent:
 
 /// tab | Java
 
-<!-- include: modules/testkit-java/src/test/java/com/thinkmorestupidless/ankka/javasdk/testkit/docs/WalletAgent.java#service-call-tool -->
+<!-- include: modules/testkit-java/src/test/java/ankka/javasdk/testkit/docs/WalletAgent.java#service-call-tool -->
 ```java
 /** A support agent whose tool reads a balance from the wallet service, as its own service. */
 @ComponentId("wallet-agent")
@@ -1629,7 +1629,7 @@ public class WalletAgent extends Agent {
 
 /// tab | Kotlin
 
-<!-- include: sdks/kotlin/ankka-kotlin-agent/src/test/kotlin/com/thinkmorestupidless/ankka/kotlin/agent/samples/WalletAgent.kt#service-call-tool -->
+<!-- include: sdks/kotlin/ankka-kotlin-agent/src/test/kotlin/ankka/kotlin/agent/samples/WalletAgent.kt#service-call-tool -->
 ```kotlin
 /** A support agent whose tool reads a balance from the wallet service, as its own service. */
 @ComponentId("wallet-agent")
@@ -1797,7 +1797,7 @@ the guardrail.
 
 /// tab | Scala
 
-<!-- include: modules/testkit/src/test/scala/com/thinkmorestupidless/ankka/testkit/WeatherAgent.scala#guarded -->
+<!-- include: modules/testkit/src/test/scala/ankka/testkit/WeatherAgent.scala#guarded -->
 ```scala
 /** Guarded, to exercise rejection before a model is called. */
 def guarded(question: String): Effect[String] =
@@ -1812,7 +1812,7 @@ def guarded(question: String): Effect[String] =
 
 /// tab | Java
 
-<!-- include: modules/testkit-java/src/test/java/com/thinkmorestupidless/ankka/javasdk/testkit/docs/WeatherAgent.java#guarded -->
+<!-- include: modules/testkit-java/src/test/java/ankka/javasdk/testkit/docs/WeatherAgent.java#guarded -->
 ```java
 /** Guarded, to exercise rejection before a model is called. */
 @Command("guarded")
@@ -1829,7 +1829,7 @@ public AgentEffect<String> guarded(String question) {
 
 /// tab | Kotlin
 
-<!-- include: sdks/kotlin/ankka-kotlin-agent/src/test/kotlin/com/thinkmorestupidless/ankka/kotlin/agent/samples/WeatherAgent.kt#guarded -->
+<!-- include: sdks/kotlin/ankka-kotlin-agent/src/test/kotlin/ankka/kotlin/agent/samples/WeatherAgent.kt#guarded -->
 ```kotlin
 /** Guarded, to exercise rejection before a model is called. */
 @Command("guarded")
@@ -1932,7 +1932,7 @@ val noSecrets: Guardrail = new Guardrail:
 
 /// tab | Java
 
-<!-- include: modules/testkit-java/src/test/java/com/thinkmorestupidless/ankka/javasdk/testkit/docs/NoKeys.java#custom-guardrail -->
+<!-- include: modules/testkit-java/src/test/java/ankka/javasdk/testkit/docs/NoKeys.java#custom-guardrail -->
 ```java
 /** Refuses a reply that carries what looks like a key. */
 public final class NoKeys implements Guardrail {
@@ -1955,7 +1955,7 @@ public final class NoKeys implements Guardrail {
 
 /// tab | Kotlin
 
-<!-- include: sdks/kotlin/ankka-kotlin-agent/src/test/kotlin/com/thinkmorestupidless/ankka/kotlin/agent/samples/WeatherAgent.kt#custom-guardrail -->
+<!-- include: sdks/kotlin/ankka-kotlin-agent/src/test/kotlin/ankka/kotlin/agent/samples/WeatherAgent.kt#custom-guardrail -->
 ```kotlin
 val noKeys: Guardrail =
     object : Guardrail {
@@ -2053,7 +2053,7 @@ interaction reads and writes:
 <!-- languages: scala, java, kotlin; a Python, TypeScript, Rust or Go agent's memory is the whole session or none; the window, read-only, write-only, filtered and rewriting providers are the JVM SDKs' -->
 /// tab | Scala
 
-<!-- include: modules/testkit/src/test/scala/com/thinkmorestupidless/ankka/testkit/WeatherAgent.scala#short-memory -->
+<!-- include: modules/testkit/src/test/scala/ankka/testkit/WeatherAgent.scala#short-memory -->
 ```scala
 /** Reads only the last two messages, to exercise the memory window. */
 def askWithShortMemory(question: String): Effect[String] =
@@ -2068,7 +2068,7 @@ def askWithShortMemory(question: String): Effect[String] =
 
 /// tab | Java
 
-<!-- include: modules/testkit-java/src/test/java/com/thinkmorestupidless/ankka/javasdk/testkit/docs/WeatherAgent.java#short-memory -->
+<!-- include: modules/testkit-java/src/test/java/ankka/javasdk/testkit/docs/WeatherAgent.java#short-memory -->
 ```java
 /** Reads only the last two messages, to exercise the memory window. */
 @Command("ask-with-short-memory")
@@ -2085,7 +2085,7 @@ public AgentEffect<String> askWithShortMemory(String question) {
 
 /// tab | Kotlin
 
-<!-- include: sdks/kotlin/ankka-kotlin-agent/src/test/kotlin/com/thinkmorestupidless/ankka/kotlin/agent/samples/WeatherAgent.kt#short-memory -->
+<!-- include: sdks/kotlin/ankka-kotlin-agent/src/test/kotlin/ankka/kotlin/agent/samples/WeatherAgent.kt#short-memory -->
 ```kotlin
 /** Reads only the last two messages, to exercise the memory window. */
 @Command("ask-short-memory")
@@ -2133,7 +2133,7 @@ val service = Ankka.service
 
 /// tab | Java
 
-<!-- include: modules/testkit-java/src/test/java/com/thinkmorestupidless/ankka/javasdk/testkit/docs/AgentService.java#registration -->
+<!-- include: modules/testkit-java/src/test/java/ankka/javasdk/testkit/docs/AgentService.java#registration -->
 ```java
 /** The agents and the entity they read, hosted by the agents module with its default model. */
 public static ServiceBuilder service(ModelProvider model) {
@@ -2153,7 +2153,7 @@ public static ServiceBuilder service(ModelProvider model) {
 
 /// tab | Kotlin
 
-<!-- include: sdks/kotlin/ankka-kotlin-agent/src/test/kotlin/com/thinkmorestupidless/ankka/kotlin/agent/samples/planner/Planner.kt#registration -->
+<!-- include: sdks/kotlin/ankka-kotlin-agent/src/test/kotlin/ankka/kotlin/agent/samples/planner/Planner.kt#registration -->
 ```kotlin
 /** The planner's service: its entity, its workflow, its agents and the agents module that hosts them. */
 fun plannerService(model: ModelProvider): ServiceBuilder =
@@ -2210,39 +2210,39 @@ A service may have any number of providers. Each has a name, which logs, failure
 usage carry: `anthropic` and `openai` for the two vendors' own APIs, and whatever the service chooses for
 the rest. `ModelProviders.named` builds a provider for any server speaking either protocol, from a
 protocol, an address, a model and a key, or from a preset that names a tested endpoint. `AnthropicProvider`
-is in `com.thinkmorestupidless.ankka.agent`, `OpenAiProvider` in its `openai` package and `ModelProviders`
+is in `ankka.agent`, `OpenAiProvider` in its `openai` package and `ModelProviders`
 in its `providers` package:
 
 <!-- languages: scala, java, kotlin; a process names a configured provider, not a model: a Python, TypeScript, Rust or Go service's providers are the sidecar's configuration (`ANKKA_MODEL_*`) -->
 /// tab | Scala
 
-<!-- include: modules/testkit/src/test/scala/com/thinkmorestupidless/ankka/testkit/ModelProviderSamples.scala#provider-imports -->
+<!-- include: modules/testkit/src/test/scala/ankka/testkit/ModelProviderSamples.scala#provider-imports -->
 ```scala
-import com.thinkmorestupidless.ankka.agent.* // AnthropicProvider, AgentRuntime
-import com.thinkmorestupidless.ankka.agent.openai.OpenAiProvider
-import com.thinkmorestupidless.ankka.agent.providers.ModelProviders
+import ankka.agent.* // AnthropicProvider, AgentRuntime
+import ankka.agent.openai.OpenAiProvider
+import ankka.agent.providers.ModelProviders
 ```
 
 ///
 
 /// tab | Java
 
-<!-- include: modules/testkit-java/src/test/java/com/thinkmorestupidless/ankka/javasdk/testkit/docs/Providers.java#provider-imports -->
+<!-- include: modules/testkit-java/src/test/java/ankka/javasdk/testkit/docs/Providers.java#provider-imports -->
 ```java
-import com.thinkmorestupidless.ankka.agent.javasdk.AgentModule;
-import com.thinkmorestupidless.ankka.agent.javasdk.Agents; // the module every agent is hosted by
-import com.thinkmorestupidless.ankka.agent.javasdk.ModelProvider;
-import com.thinkmorestupidless.ankka.agent.javasdk.ModelProviders;
+import ankka.agent.javasdk.AgentModule;
+import ankka.agent.javasdk.Agents; // the module every agent is hosted by
+import ankka.agent.javasdk.ModelProvider;
+import ankka.agent.javasdk.ModelProviders;
 ```
 
 ///
 
 /// tab | Kotlin
 
-<!-- include: sdks/kotlin/ankka-kotlin-agent/src/test/kotlin/com/thinkmorestupidless/ankka/kotlin/agent/samples/ModelProviderSamples.kt#provider-imports -->
+<!-- include: sdks/kotlin/ankka-kotlin-agent/src/test/kotlin/ankka/kotlin/agent/samples/ModelProviderSamples.kt#provider-imports -->
 ```kotlin
-import com.thinkmorestupidless.ankka.agent.javasdk.Agents // the agents module
-import com.thinkmorestupidless.ankka.agent.javasdk.ModelProviders // every provider
+import ankka.agent.javasdk.Agents // the agents module
+import ankka.agent.javasdk.ModelProviders // every provider
 ```
 
 ///
@@ -2250,7 +2250,7 @@ import com.thinkmorestupidless.ankka.agent.javasdk.ModelProviders // every provi
 <!-- languages: scala, java, kotlin; a process names a configured provider, not a model: a Python, TypeScript, Rust or Go service's providers are the sidecar's configuration (`ANKKA_MODEL_*`) -->
 /// tab | Scala
 
-<!-- include: modules/testkit/src/test/scala/com/thinkmorestupidless/ankka/testkit/ModelProviderSamples.scala#two-providers -->
+<!-- include: modules/testkit/src/test/scala/ankka/testkit/ModelProviderSamples.scala#two-providers -->
 ```scala
 // Both read their key from the environment. Without it a provider still exists and every call to
 // it fails naming the variable, so the service starts with either key missing.
@@ -2268,7 +2268,7 @@ val runtime = AgentRuntime.withDefaultModel(claude)
 
 /// tab | Java
 
-<!-- include: modules/testkit-java/src/test/java/com/thinkmorestupidless/ankka/javasdk/testkit/docs/Providers.java#two-providers -->
+<!-- include: modules/testkit-java/src/test/java/ankka/javasdk/testkit/docs/Providers.java#two-providers -->
 ```java
 // Both read their key from the environment. Without it a provider still exists and every call to
 // it fails naming the variable, so the service starts with either key missing.
@@ -2288,7 +2288,7 @@ public static AgentModule module() {
 
 /// tab | Kotlin
 
-<!-- include: sdks/kotlin/ankka-kotlin-agent/src/test/kotlin/com/thinkmorestupidless/ankka/kotlin/agent/samples/ModelProviderSamples.kt#two-providers -->
+<!-- include: sdks/kotlin/ankka-kotlin-agent/src/test/kotlin/ankka/kotlin/agent/samples/ModelProviderSamples.kt#two-providers -->
 ```kotlin
 // Both read their key from the environment. Without it a provider still exists and every call to
 // it fails naming the variable, so the service starts with either key missing.
@@ -2310,7 +2310,7 @@ autonomous agent's definition with `.model(provider)`, and a blueprint's worker 
 
 /// tab | Scala
 
-<!-- include: modules/testkit/src/test/scala/com/thinkmorestupidless/ankka/testkit/ModelProviderSamples.scala#naming-a-provider -->
+<!-- include: modules/testkit/src/test/scala/ankka/testkit/ModelProviderSamples.scala#naming-a-provider -->
 ```scala
 final class Triage extends Agent:
   def route(question: String): Effect[String] =
@@ -2329,7 +2329,7 @@ object Triage extends Agent.Companion[Triage](ComponentId("triage")):
 
 /// tab | Java
 
-<!-- include: modules/testkit-java/src/test/java/com/thinkmorestupidless/ankka/javasdk/testkit/docs/Triage.java#naming-a-provider -->
+<!-- include: modules/testkit-java/src/test/java/ankka/javasdk/testkit/docs/Triage.java#naming-a-provider -->
 ```java
 /** Routes a question to a team, on a provider other than the service's default. */
 @ComponentId("triage")
@@ -2350,7 +2350,7 @@ public class Triage extends Agent {
 
 /// tab | Kotlin
 
-<!-- include: sdks/kotlin/ankka-kotlin-agent/src/test/kotlin/com/thinkmorestupidless/ankka/kotlin/agent/samples/ModelProviderSamples.kt#naming-a-provider -->
+<!-- include: sdks/kotlin/ankka-kotlin-agent/src/test/kotlin/ankka/kotlin/agent/samples/ModelProviderSamples.kt#naming-a-provider -->
 ```kotlin
 @ComponentId("triage")
 class Triage : Agent() {
@@ -2449,7 +2449,7 @@ Each provider's defaults can be changed:
 <!-- languages: scala; the Java SDK's `ModelProviders` runs each provider with its defaults, with no setting for `maxTokens`, `thinking`, `effort` or `temperature`; a process's providers are the sidecar's configuration -->
 /// tab | Scala
 
-<!-- include: modules/agent/src/test/scala/com/thinkmorestupidless/ankka/agent/samples/ProviderDefaultsSampleSuite.scala#defaults -->
+<!-- include: modules/agent/src/test/scala/ankka/agent/samples/ProviderDefaultsSampleSuite.scala#defaults -->
 ```scala
 val model = AnthropicProvider.fromEnv(
   modelName = "claude-opus-5",
@@ -2492,7 +2492,7 @@ are replaced by a summary once the session's text passes a size:
 <!-- languages: scala, java, kotlin; a process names a configured provider, not a model: a Python, TypeScript, Rust or Go service's providers are the sidecar's configuration (`ANKKA_MODEL_*`) -->
 /// tab | Scala
 
-<!-- include: modules/testkit/src/test/scala/com/thinkmorestupidless/ankka/testkit/CompactionIntegrationSuite.scala#compaction -->
+<!-- include: modules/testkit/src/test/scala/ankka/testkit/CompactionIntegrationSuite.scala#compaction -->
 ```scala
 val agents = AgentRuntime
   .withDefaultModel(model)
@@ -2507,7 +2507,7 @@ testKit = AnkkaTestKit.start(
 
 /// tab | Java
 
-<!-- include: modules/testkit-java/src/test/java/com/thinkmorestupidless/ankka/javasdk/testkit/docs/AgentService.java#compaction -->
+<!-- include: modules/testkit-java/src/test/java/ankka/javasdk/testkit/docs/AgentService.java#compaction -->
 ```java
 /** The same module with compaction on: the oldest messages become a summary past 100k chars. */
 public static ServiceBuilder compacting(ModelProvider model) {
@@ -2520,7 +2520,7 @@ public static ServiceBuilder compacting(ModelProvider model) {
 
 /// tab | Kotlin
 
-<!-- include: sdks/kotlin/ankka-kotlin-agent/src/test/kotlin/com/thinkmorestupidless/ankka/kotlin/agent/samples/ModelProviderSamples.kt#compaction -->
+<!-- include: sdks/kotlin/ankka-kotlin-agent/src/test/kotlin/ankka/kotlin/agent/samples/ModelProviderSamples.kt#compaction -->
 ```kotlin
 /** The oldest messages of a session are summarised once its text passes 100,000 characters. */
 fun compactingService(model: ModelProvider): ServiceBuilder {
@@ -2563,7 +2563,7 @@ Agents are called through the component client, addressed by session:
 
 /// tab | Scala
 
-<!-- include: modules/testkit/src/test/scala/com/thinkmorestupidless/ankka/testkit/AgentCallingSamplesSuite.scala#call-agent -->
+<!-- include: modules/testkit/src/test/scala/ankka/testkit/AgentCallingSamplesSuite.scala#call-agent -->
 ```scala
 val answer: String =
   componentClient.forAgent(SessionId("session-42")).call(WeatherAgent.ask).invoke("Lisbon")
@@ -2573,7 +2573,7 @@ val answer: String =
 
 /// tab | Java
 
-<!-- include: modules/testkit-java/src/test/java/com/thinkmorestupidless/ankka/javasdk/testkit/kinds/AgentSamples.java#call-agent -->
+<!-- include: modules/testkit-java/src/test/java/ankka/javasdk/testkit/kinds/AgentSamples.java#call-agent -->
 ```java
 /** One turn of the session {@code session}: the model's answer, its tools run on the way. */
 public static String ask(ComponentClient client, String session, String question) {
@@ -2585,7 +2585,7 @@ public static String ask(ComponentClient client, String session, String question
 
 /// tab | Kotlin
 
-<!-- include: sdks/kotlin/ankka-kotlin-agent/src/test/kotlin/com/thinkmorestupidless/ankka/kotlin/agent/GuideTest.kt#call-agent -->
+<!-- include: sdks/kotlin/ankka-kotlin-agent/src/test/kotlin/ankka/kotlin/agent/GuideTest.kt#call-agent -->
 ```kotlin
 val reply = runBlocking {
     kit.componentClient().forAgent("s-1").call(Forecaster::ask).invokeSuspending("How warm is Oslo?")
@@ -2685,7 +2685,7 @@ call and tool result) is kept encrypted under the data subject's key:
 <!-- languages: scala, python, typescript, rust, go; Java and Kotlin services start no session or autonomous agent's instance with a data subject -->
 /// tab | Scala
 
-<!-- include: modules/testkit/src/test/scala/com/thinkmorestupidless/ankka/testkit/AgentCallingSamplesSuite.scala#agent-subject -->
+<!-- include: modules/testkit/src/test/scala/ankka/testkit/AgentCallingSamplesSuite.scala#agent-subject -->
 ```scala
 val reply = componentClient
   .forAgent(SessionId("support-91"), subject = Some(DataSubject("player/8c1f")))
@@ -2772,7 +2772,7 @@ through the same invocation:
 <!-- languages: scala, java, kotlin, python, typescript, go; a module's agents take no part in approvals or MCP servers -->
 /// tab | Scala
 
-<!-- include: sidecar/src/test/scala/com/thinkmorestupidless/ankka/sidecar/conformance/ConformanceReference.scala#approver-routes -->
+<!-- include: sidecar/src/test/scala/ankka/sidecar/conformance/ConformanceReference.scala#approver-routes -->
 ```scala
 // A turn that may wait: the model's answer, or the approval requests it waits on.
 postBody("/approver/{session}") { (session: String, question: String) =>
@@ -2788,7 +2788,7 @@ postBody("/approver/{session}/decide/{id}") { (session: String, id: String, body
 
 /// tab | Java
 
-<!-- include: modules/testkit-java/src/test/java/com/thinkmorestupidless/ankka/javasdk/testkit/docs/ApprovalRoutes.java#approver-routes -->
+<!-- include: modules/testkit-java/src/test/java/ankka/javasdk/testkit/docs/ApprovalRoutes.java#approver-routes -->
 ```java
 /** A turn that may wait: the model's answer, or the approval requests it waits on. */
 @Post("/approver/{session}")
@@ -2811,7 +2811,7 @@ public Outcome decide(String session, String id, @Body DecisionBody body) {
 
 /// tab | Kotlin
 
-<!-- include: sdks/kotlin/ankka-kotlin-agent/src/test/kotlin/com/thinkmorestupidless/ankka/kotlin/agent/samples/ApprovalAgent.kt#approver-routes -->
+<!-- include: sdks/kotlin/ankka-kotlin-agent/src/test/kotlin/ankka/kotlin/agent/samples/ApprovalAgent.kt#approver-routes -->
 ```kotlin
 // A turn that may wait: the model's answer, or the approval requests it waits on.
 post<String>("/approver/{session}") { question ->

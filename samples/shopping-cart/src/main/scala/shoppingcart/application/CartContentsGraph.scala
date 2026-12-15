@@ -1,8 +1,8 @@
 package shoppingcart.application
 
-import com.thinkmorestupidless.ankka.core.{ComponentId, EntityId}
-import com.thinkmorestupidless.ankka.sdk.*
-import com.thinkmorestupidless.ankka.sdk.graph.GraphConsumer
+import ankka.core.{ComponentId, EntityId}
+import ankka.sdk.*
+import ankka.sdk.graph.GraphConsumer
 import shoppingcart.domain.ShoppingCartEvent
 import shoppingcart.domain.ShoppingCartEvent.*
 

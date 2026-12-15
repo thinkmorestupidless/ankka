@@ -55,14 +55,14 @@ By hand, with a platform-admin login: `ankka organizations create acme --name Ac
 
 ```bash
 sbt publishLocal
-ls ~/.ivy2/local/com.thinkmorestupidless/ | grep ankka-
+ls ~/.ivy2/local/cloud.ankka/ | grep ankka-
 ```
 
 Expected: seven directories, `ankka-controlplane-api_3` among them. From a scratch sbt project
-depending only on `"com.thinkmorestupidless" %% "ankka-controlplane-api" % <version>`:
+depending only on `"cloud.ankka" %% "ankka-controlplane-api" % <version>`:
 
 ```scala
-import com.thinkmorestupidless.ankka.controlplane.api.*
+import ankka.controlplane.api.*
 ServiceSpec.problems(...)   // compiles and runs; the classpath holds ankka-core and jsoniter, no Pekko
 ```
 

@@ -20,10 +20,10 @@ Declare a topic as the source, with the serializer that decodes its messages:
 
 /// tab | Scala
 
-<!-- include: modules/testkit/src/test/scala/com/thinkmorestupidless/ankka/testkit/TopicComponents.scala#topic-view -->
+<!-- include: modules/testkit/src/test/scala/ankka/testkit/TopicComponents.scala#topic-view -->
 ```scala
-import com.thinkmorestupidless.ankka.core.*
-import com.thinkmorestupidless.ankka.sdk.*
+import ankka.core.*
+import ankka.sdk.*
 
 /** What arrives on the topic. */
 final case class StockEvent(sku: String, delta: Int, warehouse: String)
@@ -52,14 +52,14 @@ object StockLevels
 
 /// tab | Java
 
-<!-- include: modules/sdk-java/src/test/java/com/thinkmorestupidless/ankka/javasdk/reference/TopicRows.java -->
+<!-- include: modules/sdk-java/src/test/java/ankka/javasdk/reference/TopicRows.java -->
 ```java
-package com.thinkmorestupidless.ankka.javasdk.reference;
+package ankka.javasdk.reference;
 
-import com.thinkmorestupidless.ankka.javasdk.annotations.ComponentId;
-import com.thinkmorestupidless.ankka.javasdk.component.ChangeSource;
-import com.thinkmorestupidless.ankka.javasdk.component.View;
-import com.thinkmorestupidless.ankka.javasdk.effect.ViewEffect;
+import ankka.javasdk.annotations.ComponentId;
+import ankka.javasdk.component.ChangeSource;
+import ankka.javasdk.component.View;
+import ankka.javasdk.effect.ViewEffect;
 import java.util.OptionalInt;
 
 /** The latest message about each subject. Declares no start, so it reads from the earliest. */
@@ -295,7 +295,7 @@ latest message and republishes what it reads:
 
 /// tab | Scala
 
-<!-- include: sidecar/src/test/scala/com/thinkmorestupidless/ankka/sidecar/conformance/ConformanceReference.scala#topic-sources -->
+<!-- include: sidecar/src/test/scala/ankka/sidecar/conformance/ConformanceReference.scala#topic-sources -->
 ```scala
 /** The latest message about each subject. Declares no start, so it reads from the earliest. */
 final class TopicRowsView extends View[Fanned, Fanned]:
@@ -336,14 +336,14 @@ The start position is the third argument of `ChangeSource.fromTopic`: `StartFrom
 
 /// tab | Java
 
-<!-- include: modules/sdk-java/src/test/java/com/thinkmorestupidless/ankka/javasdk/reference/TopicRows.java -->
+<!-- include: modules/sdk-java/src/test/java/ankka/javasdk/reference/TopicRows.java -->
 ```java
-package com.thinkmorestupidless.ankka.javasdk.reference;
+package ankka.javasdk.reference;
 
-import com.thinkmorestupidless.ankka.javasdk.annotations.ComponentId;
-import com.thinkmorestupidless.ankka.javasdk.component.ChangeSource;
-import com.thinkmorestupidless.ankka.javasdk.component.View;
-import com.thinkmorestupidless.ankka.javasdk.effect.ViewEffect;
+import ankka.javasdk.annotations.ComponentId;
+import ankka.javasdk.component.ChangeSource;
+import ankka.javasdk.component.View;
+import ankka.javasdk.effect.ViewEffect;
 import java.util.OptionalInt;
 
 /** The latest message about each subject. Declares no start, so it reads from the earliest. */
@@ -375,7 +375,7 @@ public class TopicRows extends View<Fanned, Fanned> {
 
 /// tab | Kotlin
 
-<!-- include: sdks/kotlin/samples/reference/src/main/kotlin/com/thinkmorestupidless/ankka/kotlin/reference/Topics.kt#topic-sources -->
+<!-- include: sdks/kotlin/samples/reference/src/main/kotlin/ankka/kotlin/reference/Topics.kt#topic-sources -->
 ```kotlin
 /** The latest message about each subject. Declares no start, so it reads from the earliest. */
 @ComponentId("topic-rows")
@@ -677,7 +677,7 @@ A Scala service names the broker with the projection runtime:
 <!-- languages: scala, typescript; a Java, Kotlin, Python, Rust or Go service names no broker in code: the runtime beside it, or its own, reads `ANKKA_KAFKA_BOOTSTRAP_SERVERS` -->
 /// tab | Scala
 
-<!-- include: modules/testkit/src/test/scala/com/thinkmorestupidless/ankka/testkit/TopicGuideSamplesSuite.scala#with-kafka -->
+<!-- include: modules/testkit/src/test/scala/ankka/testkit/TopicGuideSamplesSuite.scala#with-kafka -->
 ```scala
 Ankka.service
   .register(StockLevels.descriptor)
@@ -707,7 +707,7 @@ named by `ANKKA_KAFKA_BOOTSTRAP_SERVERS` and runs entity sources only when the v
 <!-- languages: scala, typescript, rust; a Java, Kotlin, Python or Go service names no broker in code: it reads `ANKKA_KAFKA_BOOTSTRAP_SERVERS` from its environment, and its test kit holds a broker in memory -->
 /// tab | Scala
 
-<!-- include: modules/testkit/src/test/scala/com/thinkmorestupidless/ankka/testkit/TopicGuideSamplesSuite.scala#from-env -->
+<!-- include: modules/testkit/src/test/scala/ankka/testkit/TopicGuideSamplesSuite.scala#from-env -->
 ```scala
 Ankka.service
   .register(StockLevels.descriptor)
@@ -996,7 +996,7 @@ name:
 
 /// tab | Scala
 
-<!-- include: modules/testkit/src/test/scala/com/thinkmorestupidless/ankka/testkit/TopicContractsSuite.scala#contract -->
+<!-- include: modules/testkit/src/test/scala/ankka/testkit/TopicContractsSuite.scala#contract -->
 ```scala
 /** Reads "events" and publishes to "transactions", stating the contract the topic carries. */
 object WalletRelay
@@ -1024,16 +1024,16 @@ object WalletRelay
 
 /// tab | Java
 
-<!-- include: modules/sdk-java/src/test/java/com/thinkmorestupidless/ankka/javasdk/reference/ContractRelay.java -->
+<!-- include: modules/sdk-java/src/test/java/ankka/javasdk/reference/ContractRelay.java -->
 ```java
-package com.thinkmorestupidless.ankka.javasdk.reference;
+package ankka.javasdk.reference;
 
-import com.thinkmorestupidless.ankka.javasdk.annotations.ComponentId;
-import com.thinkmorestupidless.ankka.javasdk.component.ChangeSource;
-import com.thinkmorestupidless.ankka.javasdk.component.Consumer;
-import com.thinkmorestupidless.ankka.javasdk.component.Contract;
-import com.thinkmorestupidless.ankka.javasdk.component.Publication;
-import com.thinkmorestupidless.ankka.javasdk.effect.ConsumerEffect;
+import ankka.javasdk.annotations.ComponentId;
+import ankka.javasdk.component.ChangeSource;
+import ankka.javasdk.component.Consumer;
+import ankka.javasdk.component.Contract;
+import ankka.javasdk.component.Publication;
+import ankka.javasdk.effect.ConsumerEffect;
 import java.nio.charset.StandardCharsets;
 import java.util.Optional;
 
@@ -1082,7 +1082,7 @@ public class ContractRelay extends Consumer<Fanned, Fanned> {
 
 /// tab | Kotlin
 
-<!-- include: sdks/kotlin/samples/reference/src/main/kotlin/com/thinkmorestupidless/ankka/kotlin/reference/Topics.kt#contract -->
+<!-- include: sdks/kotlin/samples/reference/src/main/kotlin/ankka/kotlin/reference/Topics.kt#contract -->
 ```kotlin
 /**
  * Reads `conformance-contracts` as `order.v1` on broker `legacy`, partitions in parallel, and
@@ -1234,7 +1234,7 @@ handler and its codecs are as on [Consumers](consumers.md).
 
 /// tab | Scala
 
-<!-- include: modules/testkit/src/test/scala/com/thinkmorestupidless/ankka/testkit/TopicContractsSuite.scala#contract -->
+<!-- include: modules/testkit/src/test/scala/ankka/testkit/TopicContractsSuite.scala#contract -->
 ```scala
 /** Reads "events" and publishes to "transactions", stating the contract the topic carries. */
 object WalletRelay
@@ -1262,16 +1262,16 @@ object WalletRelay
 
 /// tab | Java
 
-<!-- include: modules/sdk-java/src/test/java/com/thinkmorestupidless/ankka/javasdk/reference/ContractRelay.java -->
+<!-- include: modules/sdk-java/src/test/java/ankka/javasdk/reference/ContractRelay.java -->
 ```java
-package com.thinkmorestupidless.ankka.javasdk.reference;
+package ankka.javasdk.reference;
 
-import com.thinkmorestupidless.ankka.javasdk.annotations.ComponentId;
-import com.thinkmorestupidless.ankka.javasdk.component.ChangeSource;
-import com.thinkmorestupidless.ankka.javasdk.component.Consumer;
-import com.thinkmorestupidless.ankka.javasdk.component.Contract;
-import com.thinkmorestupidless.ankka.javasdk.component.Publication;
-import com.thinkmorestupidless.ankka.javasdk.effect.ConsumerEffect;
+import ankka.javasdk.annotations.ComponentId;
+import ankka.javasdk.component.ChangeSource;
+import ankka.javasdk.component.Consumer;
+import ankka.javasdk.component.Contract;
+import ankka.javasdk.component.Publication;
+import ankka.javasdk.effect.ConsumerEffect;
 import java.nio.charset.StandardCharsets;
 import java.util.Optional;
 
@@ -1320,7 +1320,7 @@ public class ContractRelay extends Consumer<Fanned, Fanned> {
 
 /// tab | Kotlin
 
-<!-- include: sdks/kotlin/samples/reference/src/main/kotlin/com/thinkmorestupidless/ankka/kotlin/reference/Topics.kt#contract -->
+<!-- include: sdks/kotlin/samples/reference/src/main/kotlin/ankka/kotlin/reference/Topics.kt#contract -->
 ```kotlin
 /**
  * Reads `conformance-contracts` as `order.v1` on broker `legacy`, partitions in parallel, and
@@ -1520,7 +1520,7 @@ A component names the broker for a topic it reads or publishes to:
 
 /// tab | Scala
 
-<!-- include: sidecar/src/test/scala/com/thinkmorestupidless/ankka/sidecar/conformance/ConformanceReference.scala#contract-relay -->
+<!-- include: sidecar/src/test/scala/ankka/sidecar/conformance/ConformanceReference.scala#contract-relay -->
 ```scala
 /**
  * Reads `conformance-contracts` as `order.v1` on broker `legacy`, partitions in parallel, and
@@ -1556,16 +1556,16 @@ object ContractRelay
 
 /// tab | Java
 
-<!-- include: modules/sdk-java/src/test/java/com/thinkmorestupidless/ankka/javasdk/reference/ContractRelay.java -->
+<!-- include: modules/sdk-java/src/test/java/ankka/javasdk/reference/ContractRelay.java -->
 ```java
-package com.thinkmorestupidless.ankka.javasdk.reference;
+package ankka.javasdk.reference;
 
-import com.thinkmorestupidless.ankka.javasdk.annotations.ComponentId;
-import com.thinkmorestupidless.ankka.javasdk.component.ChangeSource;
-import com.thinkmorestupidless.ankka.javasdk.component.Consumer;
-import com.thinkmorestupidless.ankka.javasdk.component.Contract;
-import com.thinkmorestupidless.ankka.javasdk.component.Publication;
-import com.thinkmorestupidless.ankka.javasdk.effect.ConsumerEffect;
+import ankka.javasdk.annotations.ComponentId;
+import ankka.javasdk.component.ChangeSource;
+import ankka.javasdk.component.Consumer;
+import ankka.javasdk.component.Contract;
+import ankka.javasdk.component.Publication;
+import ankka.javasdk.effect.ConsumerEffect;
 import java.nio.charset.StandardCharsets;
 import java.util.Optional;
 
@@ -1614,7 +1614,7 @@ public class ContractRelay extends Consumer<Fanned, Fanned> {
 
 /// tab | Kotlin
 
-<!-- include: sdks/kotlin/samples/reference/src/main/kotlin/com/thinkmorestupidless/ankka/kotlin/reference/Topics.kt#contract -->
+<!-- include: sdks/kotlin/samples/reference/src/main/kotlin/ankka/kotlin/reference/Topics.kt#contract -->
 ```kotlin
 /**
  * Reads `conformance-contracts` as `order.v1` on broker `legacy`, partitions in parallel, and
@@ -1799,15 +1799,15 @@ override def produces = produceTo("spinvibe", "payments.deposits")
 
 /// tab | Java
 
-<!-- include: modules/sdk-java/src/test/java/com/thinkmorestupidless/ankka/javasdk/reference/PartnerRelay.java -->
+<!-- include: modules/sdk-java/src/test/java/ankka/javasdk/reference/PartnerRelay.java -->
 ```java
-package com.thinkmorestupidless.ankka.javasdk.reference;
+package ankka.javasdk.reference;
 
-import com.thinkmorestupidless.ankka.javasdk.annotations.ComponentId;
-import com.thinkmorestupidless.ankka.javasdk.component.ChangeSource;
-import com.thinkmorestupidless.ankka.javasdk.component.Consumer;
-import com.thinkmorestupidless.ankka.javasdk.component.Publication;
-import com.thinkmorestupidless.ankka.javasdk.effect.ConsumerEffect;
+import ankka.javasdk.annotations.ComponentId;
+import ankka.javasdk.component.ChangeSource;
+import ankka.javasdk.component.Consumer;
+import ankka.javasdk.component.Publication;
+import ankka.javasdk.effect.ConsumerEffect;
 import java.util.Optional;
 
 /** Reads project {@code partner}'s {@code conformance-shared} and republishes to its other. */
@@ -1837,7 +1837,7 @@ public class PartnerRelay extends Consumer<Fanned, Fanned> {
 
 /// tab | Kotlin
 
-<!-- include: sdks/kotlin/samples/reference/src/main/kotlin/com/thinkmorestupidless/ankka/kotlin/reference/Topics.kt#cross-project -->
+<!-- include: sdks/kotlin/samples/reference/src/main/kotlin/ankka/kotlin/reference/Topics.kt#cross-project -->
 ```kotlin
 /** Reads project `partner`'s `conformance-shared` and republishes to its other. */
 @ComponentId("partner-relay")
@@ -1987,7 +1987,7 @@ handler relies on.
 
 /// tab | Scala
 
-<!-- include: sidecar/src/test/scala/com/thinkmorestupidless/ankka/sidecar/conformance/ConformanceReference.scala#contract-relay -->
+<!-- include: sidecar/src/test/scala/ankka/sidecar/conformance/ConformanceReference.scala#contract-relay -->
 ```scala
 /**
  * Reads `conformance-contracts` as `order.v1` on broker `legacy`, partitions in parallel, and
@@ -2023,16 +2023,16 @@ object ContractRelay
 
 /// tab | Java
 
-<!-- include: modules/sdk-java/src/test/java/com/thinkmorestupidless/ankka/javasdk/reference/ContractRelay.java -->
+<!-- include: modules/sdk-java/src/test/java/ankka/javasdk/reference/ContractRelay.java -->
 ```java
-package com.thinkmorestupidless.ankka.javasdk.reference;
+package ankka.javasdk.reference;
 
-import com.thinkmorestupidless.ankka.javasdk.annotations.ComponentId;
-import com.thinkmorestupidless.ankka.javasdk.component.ChangeSource;
-import com.thinkmorestupidless.ankka.javasdk.component.Consumer;
-import com.thinkmorestupidless.ankka.javasdk.component.Contract;
-import com.thinkmorestupidless.ankka.javasdk.component.Publication;
-import com.thinkmorestupidless.ankka.javasdk.effect.ConsumerEffect;
+import ankka.javasdk.annotations.ComponentId;
+import ankka.javasdk.component.ChangeSource;
+import ankka.javasdk.component.Consumer;
+import ankka.javasdk.component.Contract;
+import ankka.javasdk.component.Publication;
+import ankka.javasdk.effect.ConsumerEffect;
 import java.nio.charset.StandardCharsets;
 import java.util.Optional;
 
@@ -2081,7 +2081,7 @@ public class ContractRelay extends Consumer<Fanned, Fanned> {
 
 /// tab | Kotlin
 
-<!-- include: sdks/kotlin/samples/reference/src/main/kotlin/com/thinkmorestupidless/ankka/kotlin/reference/Topics.kt#contract -->
+<!-- include: sdks/kotlin/samples/reference/src/main/kotlin/ankka/kotlin/reference/Topics.kt#contract -->
 ```kotlin
 /**
  * Reads `conformance-contracts` as `order.v1` on broker `legacy`, partitions in parallel, and
@@ -2306,7 +2306,7 @@ headers, subject keying, decoding, view writes and consumer dispatch — and sub
 <!-- languages: scala, java, kotlin, rust; `InMemoryBroker` is the Scala runtime's; a Python, TypeScript or Go consumer that publishes is tested with its `ConsumerTestKit`, and what reaches a broker through the integration kit against a real one -->
 /// tab | Scala
 
-<!-- include: modules/testkit/src/test/scala/com/thinkmorestupidless/ankka/testkit/TopicGuideSamplesSuite.scala#in-memory-broker -->
+<!-- include: modules/testkit/src/test/scala/ankka/testkit/TopicGuideSamplesSuite.scala#in-memory-broker -->
 ```scala
 val broker  = InMemoryBroker()
 val testKit = AnkkaTestKit.start(
@@ -2392,7 +2392,7 @@ publication to a topic fail, to test what a consumer does when the broker refuse
 `recordKey`.
 
 Other brokers plug in through the same two interfaces, `MessagePublisher` and `MessageSubscriber`, in
-`com.thinkmorestupidless.ankka.runtime`; pass implementations to `ProjectionRuntime.withBroker`. A
+`ankka.runtime`; pass implementations to `ProjectionRuntime.withBroker`. A
 subscriber implements `subscribe(subscription, handle)`, where the subscription names the topic, the group
 and the start position, and `earliestRetained(topic)`, which says when the oldest message on each partition
 was published. A

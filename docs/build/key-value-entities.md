@@ -72,7 +72,7 @@ object CheckoutLog
 
 /// tab | Java
 
-<!-- include: modules/testkit-java/src/test/java/com/thinkmorestupidless/ankka/javasdk/testkit/docs/CheckoutLog.java#key-value -->
+<!-- include: modules/testkit-java/src/test/java/ankka/javasdk/testkit/docs/CheckoutLog.java#key-value -->
 ```java
 /** When a cart was checked out: the value is the record, and nothing cares how it got there. */
 @ComponentId("checkout-log")
@@ -332,7 +332,7 @@ val record =
 
 /// tab | Java
 
-<!-- include: modules/testkit-java/src/test/java/com/thinkmorestupidless/ankka/javasdk/testkit/docs/CartCalls.java#key-value-call -->
+<!-- include: modules/testkit-java/src/test/java/ankka/javasdk/testkit/docs/CartCalls.java#key-value-call -->
 ```java
 /** Registered like any other component, and called through the component client. */
 public static ServiceBuilder checkoutLogService() {
@@ -450,7 +450,7 @@ test("recording a checkout replaces the value and acknowledges") {
 
 /// tab | Java
 
-<!-- include: modules/testkit-java/src/test/java/com/thinkmorestupidless/ankka/javasdk/testkit/docs/KitSamples.java#key-value-test -->
+<!-- include: modules/testkit-java/src/test/java/ankka/javasdk/testkit/docs/KitSamples.java#key-value-test -->
 ```java
 public static Result<Done> recordCheckout() {
   var kit = KeyValueEntityTestKit.of(CheckoutLog.class, "c1");

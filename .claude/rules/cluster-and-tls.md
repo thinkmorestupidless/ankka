@@ -64,7 +64,7 @@ the resource), and `ReservedProjectIdsSuite` holds the two lists to each other a
 `ankka://<project>/<service>` the manifests under `kustomization/` ask for, so a platform workload
 given an identity in an unreserved project fails the build. Readiness has its own plain port, 7627 `probe`. The observe port, 7628, admits exactly the control
 plane's identity (`RotatingTls.Peers.Exactly`) and is not part of readiness. The one non-rolling
-deployment — a template without `ankka.thinkmorestupidless.com/transport=tls` — is `Transition`:
+deployment — a template without `ankka.cloud/transport=tls` — is `Transition`:
 delete, wait for no pods, apply.
 
 ## Traps
@@ -119,7 +119,7 @@ delete, wait for no pods, apply.
   answer on a management port that did not exist, and Pekko's join decider refused to form a
   cluster while any contact point was silent — `Exceeded stable margins but missing seed node
   information from some contact points`, forever. The discovery selector therefore includes
-  `ankka.thinkmorestupidless.com/formation=bootstrap`, a label only pod templates rendered since
+  `ankka.cloud/formation=bootstrap`, a label only pod templates rendered since
   feature 004 carry (`Labels.FormationKey`); it is *not* in the Deployment's immutable
   `spec.selector` nor the Service's. Empty-cluster suites cannot see this class of bug — the
   same lesson as the `Recreate` migration, from the other direction.

@@ -1,8 +1,8 @@
 package shoppingcart.api
 
-import com.thinkmorestupidless.ankka.core.EntityId
-import com.thinkmorestupidless.ankka.http.{Acl, Callers, HttpEndpoint, HttpProblem, Socket}
-import com.thinkmorestupidless.ankka.sdk.ComponentClient
+import ankka.core.EntityId
+import ankka.http.{Acl, Callers, HttpEndpoint, HttpProblem, Socket}
+import ankka.sdk.ComponentClient
 import org.apache.pekko.stream.scaladsl.Source
 import shoppingcart.application.WalletEntity
 import shoppingcart.domain.{Deposit, DepositMade, DepositRequest, Wallet}

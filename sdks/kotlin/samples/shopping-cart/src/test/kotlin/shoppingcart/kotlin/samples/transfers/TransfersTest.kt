@@ -1,11 +1,11 @@
 package shoppingcart.kotlin.samples.transfers
 
-import com.thinkmorestupidless.ankka.javasdk.Ankka
-import com.thinkmorestupidless.ankka.javasdk.Done
-import com.thinkmorestupidless.ankka.javasdk.ServiceBuilder
-import com.thinkmorestupidless.ankka.javasdk.testkit.AnkkaTestKit
-import com.thinkmorestupidless.ankka.javasdk.testkit.TestClient
-import com.thinkmorestupidless.ankka.javasdk.testkit.WorkflowTestKit
+import ankka.javasdk.Ankka
+import ankka.javasdk.Done
+import ankka.javasdk.ServiceBuilder
+import ankka.javasdk.testkit.AnkkaTestKit
+import ankka.javasdk.testkit.TestClient
+import ankka.javasdk.testkit.WorkflowTestKit
 import java.time.Duration
 import kotlin.test.Test
 import kotlin.test.assertContains

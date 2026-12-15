@@ -5,7 +5,7 @@
 ## `sdks/go/go.mod` (what the module promises)
 
 ```
-module github.com/thinkmorestupidless/ankka-go
+module github.com/ankka-cloud/ankka-go
 
 go 1.26
 
@@ -21,7 +21,7 @@ require (
   (`ankka.Version()`), `0.0.0` for a development build.
 - `sdks/go/tools/go.mod` is a nested module holding the `tool` directives for `buf`,
   `protoc-gen-go` and `protoc-gen-go-grpc`; `sdks/go/examples/shopping-cart/go.mod` is a nested
-  module with `replace github.com/thinkmorestupidless/ankka-go => ../..`; `sdks/go/go.work` lists
+  module with `replace github.com/ankka-cloud/ankka-go => ../..`; `sdks/go/go.work` lists
   the three for development. Neither nested module is part of the published one.
 - `internal/pb/` is committed generated code; `protocol/` is the committed copy of the protocol
   artifact (protos, fixtures, `ENCODING.md`, `README.md`); `LICENSE` and `README.md` are the mirror's.
@@ -60,7 +60,7 @@ Job `sdk-go`, `needs: changes`, `if: needs.changes.outputs.sdk-go == 'true'`, `u
    client, every component test kit, the client against a fake sidecar, registration refusals.
 8. **Pack smoke** (FR-035): copy `sdks/go` to `$RUNNER_TEMP/mirror` (what the release would push),
    `go build ./... && go vet ./...` there with `GOFLAGS=-mod=mod`; then in an empty `$RUNNER_TEMP/smoke`
-   module with `replace github.com/thinkmorestupidless/ankka-go => $RUNNER_TEMP/mirror`, build a
+   module with `replace github.com/ankka-cloud/ankka-go => $RUNNER_TEMP/mirror`, build a
    `main` importing `ankka` and a `_test.go` importing `ankka/testkit`, and assert `go list -deps` of
    the `main` names no testcontainers package (V4).
 9. (1.27) `sbt -Dankka.cluster.tests=off -Dankka.template.tests=off sidecar/docker:publishLocal shoppingCart/docker:publishLocal`
@@ -75,7 +75,7 @@ Job `sdk-go`, `needs: changes`, `if: needs.changes.outputs.sdk-go == 'true'`, `u
 ## The template (`cli/src/main/templates/go/`)
 
 ```
-go.mod                 module {{module}}; go 1.26; require github.com/thinkmorestupidless/ankka-go v{{ankka_version}}
+go.mod                 module {{module}}; go 1.26; require github.com/ankka-cloud/ankka-go v{{ankka_version}}
 main.go                NewService(...).Start
 domain.go, item_entity.go, item_rows.go, api.go
 item_test.go           the component test kits
@@ -102,20 +102,20 @@ and ends in `ok`. `InitSuite`'s negative case changes its word.
    `persist-credentials: false` (the trap in `build-and-release.md`: a persisted credential pushes as
    `github-actions[bot]` and is refused).
 2. `version="${GITHUB_REF_NAME#v}"`; `actions/setup-go` 1.27; `go build ./...` in `sdks/go`.
-3. **Guard**: `git ls-remote --tags https://x-access-token:${{ secrets.TEMPLATE_REPO_TOKEN }}@github.com/thinkmorestupidless/ankka-go.git "refs/tags/${GITHUB_REF_NAME}"`
+3. **Guard**: `git ls-remote --tags https://x-access-token:${{ secrets.TEMPLATE_REPO_TOKEN }}@github.com/ankka-cloud/ankka-go.git "refs/tags/${GITHUB_REF_NAME}"`
    — if the tag exists, log "already released" and stop here with success. A Go tag never moves.
 4. `git config user.name "ankka release"`, `user.email "release@ankka.invalid"`.
 5. `git subtree split --prefix sdks/go -b ankka-go`.
-6. `git push --force "https://x-access-token:…@github.com/thinkmorestupidless/ankka-go.git" ankka-go:main`
+6. `git push --force "https://x-access-token:…@github.com/ankka-cloud/ankka-go.git" ankka-go:main`
    — `main` is replaced, as the template's is; nothing is ever edited in the mirror.
 7. `git tag "${GITHUB_REF_NAME}" ankka-go` (no `-f`) and `git push "…ankka-go.git" "refs/tags/${GITHUB_REF_NAME}"` (no `--force`).
 8. **Smoke** (FR-035, SC-007): in an empty module under `$RUNNER_TEMP`, with `GOPROXY=https://proxy.golang.org,direct`
-   and `GOFLAGS=-mod=mod`, `go get github.com/thinkmorestupidless/ankka-go@${GITHUB_REF_NAME}` with
+   and `GOFLAGS=-mod=mod`, `go get github.com/ankka-cloud/ankka-go@${GITHUB_REF_NAME}` with
    up to six attempts a minute apart (the proxy fetches lazily); then build and run a program
    printing `ankka.Version()` and assert it prints `$version`.
 
 Order: after `publish`, like every SDK job, so a release that never reached Maven Central does not
-exist on the proxy either. **Before the first release**: create `thinkmorestupidless/ankka-go`
+exist on the proxy either. **Before the first release**: create `ankka-cloud/ankka-go`
 (public, empty, default branch `main`) and grant `TEMPLATE_REPO_TOKEN` push access to it, as for
 `ankka.g8`, `ankka-action` and `homebrew-tap`. A broken version is withdrawn by a `retract` directive
 in a later release's `go.mod`, never by deleting the tag.

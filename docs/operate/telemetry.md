@@ -86,7 +86,7 @@ module exports through the runtime beside it, which carries it too:
 
 <!-- languages: scala; the line is an sbt setting, and no other language adds the exporter itself -->
 ```scala
-libraryDependencies += "com.thinkmorestupidless" %% "ankka-telemetry-otlp" % ankkaVersion
+libraryDependencies += "cloud.ankka" %% "ankka-telemetry-otlp" % ankkaVersion
 ```
 
 With no address the module starts nothing: no thread, no connection.

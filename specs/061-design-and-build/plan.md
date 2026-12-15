@@ -105,7 +105,7 @@ mkdocs.yml                           # nav: Get started: Design, then build firs
 tools/docs/skill/ankka/SKILL.md      # pages: + get-started/design-and-build.md
 marketplace/plugins/ankka/skills/ankka/   # rendered by `just docs-sync`
 ankka.g8/src/main/g8/.claude/skills/ankka/   # rendered by `just docs-sync`, `$` escaped
-modules/testkit/src/test/scala/com/thinkmorestupidless/ankka/testkit/
+modules/testkit/src/test/scala/ankka/testkit/
 ├── DesignAndBuildExtensionSuite.scala       # installing.feature and models.feature, structurally
 └── DesignAndBuildDocumentationSuite.scala   # documentation/design-and-build.feature
 ../ankka-brain/conventions.md        # the workflow section: two rows

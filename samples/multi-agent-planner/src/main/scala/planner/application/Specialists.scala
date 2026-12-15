@@ -1,9 +1,9 @@
 package planner.application
 
 import com.github.plokhotnyuk.jsoniter_scala.core.JsonValueCodec
-import com.thinkmorestupidless.ankka.agent.*
-import com.thinkmorestupidless.ankka.core.*
-import com.thinkmorestupidless.ankka.core.Serializers.given
+import ankka.agent.*
+import ankka.core.*
+import ankka.core.Serializers.given
 import planner.domain.AgentSelection
 
 /** Named once so the selector, the workflow and the agents cannot disagree. */

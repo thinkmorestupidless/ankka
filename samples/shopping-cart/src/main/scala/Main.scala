@@ -1,9 +1,9 @@
-import com.thinkmorestupidless.ankka.agent.{AgentRuntime, AnthropicProvider}
-import com.thinkmorestupidless.ankka.agent.providers.ModelProviders
-import com.thinkmorestupidless.ankka.grpc.{GrpcClients, GrpcServer}
-import com.thinkmorestupidless.ankka.http.{Acl, Callers, EndpointClients, HttpEndpoint, HttpServer}
-import com.thinkmorestupidless.ankka.runtime.{Ankka, ProjectionRuntime}
-import com.thinkmorestupidless.ankka.mcp.McpRuntime
+import ankka.agent.{AgentRuntime, AnthropicProvider}
+import ankka.agent.providers.ModelProviders
+import ankka.grpc.{GrpcClients, GrpcServer}
+import ankka.http.{Acl, Callers, EndpointClients, HttpEndpoint, HttpServer}
+import ankka.runtime.{Ankka, ProjectionRuntime}
+import ankka.mcp.McpRuntime
 import shoppingcart.api.{
   CallersEndpoint,
   CartGrpcEndpoint,
@@ -156,7 +156,7 @@ import scala.concurrent.duration.DurationInt
       )
       .flatten
       .filter(_ => !sys.env.contains("ANTHROPIC_API_KEY"))
-  def withHelper(builder: com.thinkmorestupidless.ankka.runtime.ServiceBuilder) =
+  def withHelper(builder: ankka.runtime.ServiceBuilder) =
     installationModel.fold(builder) { model =>
       val timeout = sys.env.get("CART_MODEL_TIMEOUT").map(_.toInt.seconds).getOrElse(10.minutes)
       builder
@@ -173,7 +173,7 @@ import scala.concurrent.duration.DurationInt
    * route authenticates when the descriptor lists issuers (`ANKKA_AUTH_ISSUERS`).
    */
   val report = Option.when(sys.env.get("ANKKA_AUTH_ISSUERS").exists(_.trim.nonEmpty))(
-    com.thinkmorestupidless.ankka.auth.oidc.Oidc.authenticate()
+    ankka.auth.oidc.Oidc.authenticate()
   )
   val withWallet = if wallet then withGrpc.register(WalletEntity.descriptor) else withGrpc
 

@@ -1219,8 +1219,8 @@ const file_ankka_protocol_v1_wasm_proto_rawDesc = "" +
 	"\x05value\x18\x01 \x01(\fH\x00R\x05value\x12\x18\n" +
 	"\x06erased\x18\x02 \x01(\bH\x00R\x06erased\x120\n" +
 	"\x05error\x18\x03 \x01(\v2\x18.ankka.protocol.v1.ErrorH\x00R\x05errorB\a\n" +
-	"\x05replyB\xbd\x01\n" +
-	"\x15com.ankka.protocol.v1B\tWasmProtoP\x01Z3github.com/thinkmorestupidless/ankka-go/internal/pb\xa2\x02\x03APX\xaa\x02\x11Ankka.Protocol.V1\xca\x02\x11Ankka\\Protocol\\V1\xe2\x02\x1dAnkka\\Protocol\\V1\\GPBMetadata\xea\x02\x13Ankka::Protocol::V1b\x06proto3"
+	"\x05replyB\xb5\x01\n" +
+	"\x15com.ankka.protocol.v1B\tWasmProtoP\x01Z+github.com/ankka-cloud/ankka-go/internal/pb\xa2\x02\x03APX\xaa\x02\x11Ankka.Protocol.V1\xca\x02\x11Ankka\\Protocol\\V1\xe2\x02\x1dAnkka\\Protocol\\V1\\GPBMetadata\xea\x02\x13Ankka::Protocol::V1b\x06proto3"
 
 var (
 	file_ankka_protocol_v1_wasm_proto_rawDescOnce sync.Once

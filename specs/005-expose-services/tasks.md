@@ -168,7 +168,7 @@ control plane route to run the CLI, so it comes after.
     readiness waits use `kubectl -o jsonpath` on the node, because the fabric8 generic-status parse
     threw inside a wait loop that swallowed it — two runs lost to a certificate that was Ready in 20s.
 - [X] T040 [US3] Edit `build.sbt`: for `controlPlane`, `Test / javaOptions += "-Djdk.net.hosts.file=<target/test-hosts>"` with the file written by a small task before tests (`api.test.local`, `cart-checkout.test.local`, `cart-returns.test.local` → `127.0.0.1`) — if T039's approach holds; otherwise the alternative T039 found, recorded here.
-  - **No `build.sbt` change.** `-Djdk.net.hosts.file` does steer `java.net.http` (probed against the kind gateway: `api.test.local` → 127.0.0.1, handshake reached Envoy) — but it replaces resolution for the whole JVM, so every other name in the forked test JVM would stop resolving. The suite therefore runs the real CLI as a *subprocess* (`java -Djdk.net.hosts.file=… -cp <this JVM's classpath> com.thinkmorestupidless.ankka.cli.Main`) — the actual binary path, with `Main.main`'s `sys.exit` where it belongs.
+  - **No `build.sbt` change.** `-Djdk.net.hosts.file` does steer `java.net.http` (probed against the kind gateway: `api.test.local` → 127.0.0.1, handshake reached Envoy) — but it replaces resolution for the whole JVM, so every other name in the forked test JVM would stop resolving. The suite therefore runs the real CLI as a *subprocess* (`java -Djdk.net.hosts.file=… -cp <this JVM's classpath> ankka.cli.Main`) — the actual binary path, with `Main.main`'s `sys.exit` where it belongs.
 
 ---
 

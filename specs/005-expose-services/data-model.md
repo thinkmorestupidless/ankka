@@ -29,7 +29,7 @@ Hostnames.label(serviceName, projectId)          = s"$serviceName-$projectId"   
 Hostnames.controlPlane(baseDomain)               = s"api.$baseDomain"
 ```
 
-Lives in `crd` (`com.thinkmorestupidless.ankka.crd.Hostnames`) — pure, no dependencies — so `controlplane` (display,
+Lives in `crd` (`ankka.crd.Hostnames`) — pure, no dependencies — so `controlplane` (display,
 collision check) and `operator` (rendering) share one copy. `Hostnames.problems(serviceName,
 projectId): Vector[String]` returns the length refusal text.
 

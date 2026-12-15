@@ -1,7 +1,7 @@
 package digest
 
-import com.thinkmorestupidless.ankka.agent.TestModelProvider
-import com.thinkmorestupidless.ankka.testkit.{GherkinSuite, LogCapturing}
+import ankka.agent.TestModelProvider
+import ankka.testkit.{GherkinSuite, LogCapturing}
 
 import scala.concurrent.Await
 import scala.concurrent.duration.*

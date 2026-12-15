@@ -7,7 +7,7 @@ sidecar's HTTP port, where the declared routes are served; ``restart`` replaces 
 container against the same database, which is how a test proves durability rather than caching.
 
 Needs Docker. The image is ``$ANKKA_SIDECAR_IMAGE`` when that is set. Otherwise a released SDK uses the
-sidecar published with it, ``ghcr.io/thinkmorestupidless/ankka-sidecar:<this SDK's version>`` — public,
+sidecar published with it, ``ghcr.io/ankka-cloud/ankka-sidecar:<this SDK's version>`` — public,
 so Docker pulls it on first use — and an unreleased one (version ``0.0.0``, a checkout of the ankka
 repository) uses ``ankka-sidecar:latest``, the image ``sbt sidecar/Docker/publishLocal`` builds.
 """
@@ -125,7 +125,7 @@ class KitKeyring:
         await self._post("/_ankka/keyring/outage", {"seconds": 0})
 
 
-PUBLISHED_SIDECAR = "ghcr.io/thinkmorestupidless/ankka-sidecar"
+PUBLISHED_SIDECAR = "ghcr.io/ankka-cloud/ankka-sidecar"
 
 
 def encode_caller(caller: Caller) -> str:

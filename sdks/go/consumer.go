@@ -7,8 +7,8 @@ import (
 	"reflect"
 	"strings"
 
-	"github.com/thinkmorestupidless/ankka-go/internal/kit"
-	"github.com/thinkmorestupidless/ankka-go/internal/pb"
+	"github.com/ankka-cloud/ankka-go/internal/kit"
+	"github.com/ankka-cloud/ankka-go/internal/pb"
 )
 
 // ConsumerComponent is a consumer's declaration: it reacts to each of a source's changes, at least

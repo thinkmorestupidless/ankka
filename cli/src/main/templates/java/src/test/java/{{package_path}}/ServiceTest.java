@@ -3,7 +3,7 @@ package {{package}};
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-import com.thinkmorestupidless.ankka.javasdk.testkit.AnkkaTestKit;
+import ankka.javasdk.testkit.AnkkaTestKit;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
 import org.junit.jupiter.api.AfterAll;

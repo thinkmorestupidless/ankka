@@ -2,12 +2,12 @@
 
 Every decision below was taken against this worktree at `00cdbfbd` (main after specs 038–044;
 feature 037, "Pipelines are services", is an ancestor). Line numbers are that commit's. `R` is
-`modules/runtime/src/main/scala/com/thinkmorestupidless/ankka/runtime`, `O` is
-`operator/src/main/scala/com/thinkmorestupidless/ankka/operator`, `CP` is
-`controlplane/src/main/scala/com/thinkmorestupidless/ankka/controlplane`, `API` is
-`controlplane-api/src/main/scala/com/thinkmorestupidless/ankka/controlplane/api`, `CRD` is
-`crd/src/main/scala/com/thinkmorestupidless/ankka/crd`, `T` is
-`modules/testkit/src/test/scala/com/thinkmorestupidless/ankka/testkit`.
+`modules/runtime/src/main/scala/ankka/runtime`, `O` is
+`operator/src/main/scala/ankka/operator`, `CP` is
+`controlplane/src/main/scala/ankka/controlplane`, `API` is
+`controlplane-api/src/main/scala/ankka/controlplane/api`, `CRD` is
+`crd/src/main/scala/ankka/crd`, `T` is
+`modules/testkit/src/test/scala/ankka/testkit`.
 
 ## What the spec did not know
 

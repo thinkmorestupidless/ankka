@@ -5,8 +5,8 @@
   <appender name="STDOUT" class="ch.qos.logback.core.ConsoleAppender">
     <encoder><pattern>%d{HH:mm:ss.SSS} %-5level %logger{20} - %msg%n</pattern></encoder>
   </appender>
-  <logger name="com.thinkmorestupidless.ankka.runtime.remote" level="DEBUG"/>
-  <logger name="com.thinkmorestupidless.ankka.sidecar" level="DEBUG"/>
+  <logger name="ankka.runtime.remote" level="DEBUG"/>
+  <logger name="ankka.sidecar" level="DEBUG"/>
   <logger name="com.github.dockerjava" level="WARN"/>
   <root level="INFO"><appender-ref ref="STDOUT"/></root>
 </configuration>

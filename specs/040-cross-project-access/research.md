@@ -2,13 +2,13 @@
 
 Every decision below was taken against ankka at `main` (`00cdbfbd`), the clarified spec of
 2026-10-08, Strimzi 1.2.0, Envoy Gateway v1.9.1 (Gateway API v1.6.1 bundled) and Kafka 4.3.1. Line
-numbers are that commit's. `CP` is `controlplane/src/main/scala/com/thinkmorestupidless/ankka/controlplane`,
-`API` is `controlplane-api/src/main/scala/com/thinkmorestupidless/ankka/controlplane/api`, `H` is
-`modules/http/src/main/scala/com/thinkmorestupidless/ankka/http`, `R` is
-`modules/runtime/src/main/scala/com/thinkmorestupidless/ankka/runtime`, `G` is
-`modules/grpc/src/main/scala/com/thinkmorestupidless/ankka/grpc`, `O` is
-`operator/src/main/scala/com/thinkmorestupidless/ankka/operator`, `SC` is
-`sidecar/src/main/scala/com/thinkmorestupidless/ankka/sidecar`.
+numbers are that commit's. `CP` is `controlplane/src/main/scala/ankka/controlplane`,
+`API` is `controlplane-api/src/main/scala/ankka/controlplane/api`, `H` is
+`modules/http/src/main/scala/ankka/http`, `R` is
+`modules/runtime/src/main/scala/ankka/runtime`, `G` is
+`modules/grpc/src/main/scala/ankka/grpc`, `O` is
+`operator/src/main/scala/ankka/operator`, `SC` is
+`sidecar/src/main/scala/ankka/sidecar`.
 
 ## The two assumptions the spec deferred to planning
 

@@ -1,8 +1,8 @@
 package digest.application
 
-import com.thinkmorestupidless.ankka.core.*
-import com.thinkmorestupidless.ankka.runtime.{SqlFragment, SqlSyntax, ViewClient}
-import com.thinkmorestupidless.ankka.sdk.*
+import ankka.core.*
+import ankka.runtime.{SqlFragment, SqlSyntax, ViewClient}
+import ankka.sdk.*
 import digest.domain.Entry
 
 import java.time.Instant

@@ -20,8 +20,8 @@ makes it green: run it once and read the failure.
 - **[Story]**: US1 (a product's command runs as if it were built in), US2 (the plugin is given what
   the CLI had already resolved), US3 (a person can see what would run)
 
-Paths are repository-relative. `CLI` = `cli/src/main/scala/com/thinkmorestupidless/ankka/cli`;
-`CLIT` = `cli/src/test/scala/com/thinkmorestupidless/ankka/cli`. "R*n*" is a section of
+Paths are repository-relative. `CLI` = `cli/src/main/scala/ankka/cli`;
+`CLIT` = `cli/src/test/scala/ankka/cli`. "R*n*" is a section of
 `research.md`; "contract §*n*" a section of `contracts/cli-plugins.md`.
 
 Work on branch `056-cli-plugins` in the worktree `.claude/worktrees/056-cli-plugins`, or in an
@@ -149,7 +149,7 @@ US1 cases.
   reaches decline unchanged: `ankka -o json vendor` stays decline's usage error, exit 2.
 - [X] T010 [US1] In `CLIT/PluginSuite.scala`, one subprocess case `the CLI waits for an interrupted
   plugin and reports its code` (the ctrl-c edge case; R9): start the real CLI with `java -cp
-  sys.props("java.class.path") com.thinkmorestupidless.ankka.cli.Main sleepy` as a `ProcessBuilder`
+  sys.props("java.class.path") ankka.cli.Main sleepy` as a `ProcessBuilder`
   child with `-Dankka.config` and `-Dankka.path` on its command line and its output piped, where stub
   `ankka-sleepy` does `trap 'echo interrupted; exit 7' INT; echo started; sleep 20`; once the piped
   output shows `started`, send SIGINT to the **CLI process's pid only** (`kill -INT <pid>`; the test

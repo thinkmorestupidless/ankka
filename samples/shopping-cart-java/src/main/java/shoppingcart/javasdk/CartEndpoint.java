@@ -1,22 +1,22 @@
 package shoppingcart.javasdk;
 
-import com.thinkmorestupidless.ankka.javasdk.Done;
-import com.thinkmorestupidless.ankka.javasdk.annotations.Answers;
-import com.thinkmorestupidless.ankka.javasdk.annotations.Body;
-import com.thinkmorestupidless.ankka.javasdk.annotations.BodyShape;
-import com.thinkmorestupidless.ankka.javasdk.annotations.Delete;
-import com.thinkmorestupidless.ankka.javasdk.annotations.Get;
-import com.thinkmorestupidless.ankka.javasdk.annotations.Post;
-import com.thinkmorestupidless.ankka.javasdk.annotations.ReadsQuery;
-import com.thinkmorestupidless.ankka.javasdk.annotations.Refuses;
-import com.thinkmorestupidless.ankka.javasdk.annotations.Summary;
-import com.thinkmorestupidless.ankka.javasdk.annotations.Tag;
-import com.thinkmorestupidless.ankka.javasdk.client.EntityRef;
-import com.thinkmorestupidless.ankka.javasdk.http.Acl;
-import com.thinkmorestupidless.ankka.javasdk.http.HttpEndpoint;
-import com.thinkmorestupidless.ankka.javasdk.http.Problem;
-import com.thinkmorestupidless.ankka.javasdk.http.ProblemException;
-import com.thinkmorestupidless.ankka.javasdk.http.Response;
+import ankka.javasdk.Done;
+import ankka.javasdk.annotations.Answers;
+import ankka.javasdk.annotations.Body;
+import ankka.javasdk.annotations.BodyShape;
+import ankka.javasdk.annotations.Delete;
+import ankka.javasdk.annotations.Get;
+import ankka.javasdk.annotations.Post;
+import ankka.javasdk.annotations.ReadsQuery;
+import ankka.javasdk.annotations.Refuses;
+import ankka.javasdk.annotations.Summary;
+import ankka.javasdk.annotations.Tag;
+import ankka.javasdk.client.EntityRef;
+import ankka.javasdk.http.Acl;
+import ankka.javasdk.http.HttpEndpoint;
+import ankka.javasdk.http.Problem;
+import ankka.javasdk.http.ProblemException;
+import ankka.javasdk.http.Response;
 
 // docs:start endpoint
 /**

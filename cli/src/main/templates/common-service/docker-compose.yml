@@ -12,7 +12,7 @@
 services:
   # Copies the schema out of the sidecar image into a volume Postgres initialises from, then exits.
   schema:
-    image: ${ANKKA_SIDECAR_IMAGE:-ghcr.io/thinkmorestupidless/ankka-sidecar:{{ankka_version}}}
+    image: ${ANKKA_SIDECAR_IMAGE:-ghcr.io/ankka-cloud/ankka-sidecar:{{ankka_version}}}
     user: root
     entrypoint: ["sh", "-c", "cp -R /opt/docker/ddl/. /ddl/ && chmod -R a+rX /ddl"]
     volumes:
@@ -39,7 +39,7 @@ services:
       retries: 20
 
   sidecar:
-    image: ${ANKKA_SIDECAR_IMAGE:-ghcr.io/thinkmorestupidless/ankka-sidecar:{{ankka_version}}}
+    image: ${ANKKA_SIDECAR_IMAGE:-ghcr.io/ankka-cloud/ankka-sidecar:{{ankka_version}}}
     depends_on:
       postgres:
         condition: service_healthy
@@ -76,7 +76,7 @@ services:
   # Postgres with it and not the sidecar above; `cargo module` builds what it loads.
   runtime:
     profiles: ["wasm"]
-    image: ${ANKKA_SIDECAR_IMAGE:-ghcr.io/thinkmorestupidless/ankka-sidecar:{{ankka_version}}}
+    image: ${ANKKA_SIDECAR_IMAGE:-ghcr.io/ankka-cloud/ankka-sidecar:{{ankka_version}}}
     depends_on:
       postgres:
         condition: service_healthy

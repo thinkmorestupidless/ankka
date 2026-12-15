@@ -18,9 +18,9 @@ messages across its own linear memory, through the exports and imports this page
 
 This page is for people writing or debugging a guest library. A service's own code never sees the ABI;
 the library does. The Rust crate is one. The message definitions are in
-[`protocol/src/main/protobuf/ankka/protocol/v1`](https://github.com/thinkmorestupidless/ankka/blob/main/protocol/src/main/protobuf/ankka/protocol/v1),
+[`protocol/src/main/protobuf/ankka/protocol/v1`](https://github.com/ankka-cloud/ankka/blob/main/protocol/src/main/protobuf/ankka/protocol/v1),
 with this mode's envelopes in `wasm.proto`; the encoding of the bytes inside a payload is in
-[`protocol/ENCODING.md`](https://github.com/thinkmorestupidless/ankka/blob/main/protocol/ENCODING.md), and
+[`protocol/ENCODING.md`](https://github.com/ankka-cloud/ankka/blob/main/protocol/ENCODING.md), and
 is the same in both modes.
 
 ## Shape

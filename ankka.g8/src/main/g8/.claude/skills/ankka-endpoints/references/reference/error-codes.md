@@ -156,7 +156,7 @@ Without a code, an error is `BadRequest`.
 
 The component client raises the refusal in the caller, with its code intact:
 
-- In Scala, `invoke` throws `com.thinkmorestupidless.ankka.core.CommandError`, which has `message` and
+- In Scala, `invoke` throws `ankka.core.CommandError`, which has `message` and
   `code`. `invokeAsync` fails its `Future` with the same exception.
 - In Python, `invoke` raises `ankka.client.CommandError`, whose `error` has `message` and `code`.
 

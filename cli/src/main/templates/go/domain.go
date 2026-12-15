@@ -5,7 +5,7 @@
 // A struct's JSON tags are the stored format, so keep them once data exists.
 package main
 
-import ankka "github.com/thinkmorestupidless/ankka-go"
+import ankka "github.com/ankka-cloud/ankka-go"
 
 // Item is an item's state.
 type Item struct {

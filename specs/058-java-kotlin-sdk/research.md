@@ -22,7 +22,7 @@ The descriptor case classes are public (`EventSourcedEntityDescriptor`, `EventSo
 `HandlerBinding` and `StepHandleLike` are sealed and their concrete classes (`CommandHandle:48`,
 `NoArgHandle:73`, `StepHandle`, `NoInputStepHandle`, `RawStepHandle`, `Workflow.scala:128-158`) have
 `private[ankka]` constructors. Scala's qualified private compiles to a public JVM member, so code in
-package `com.thinkmorestupidless.ankka.*` compiled in this build can call all of it; the `Companion`
+package `ankka.*` compiled in this build can call all of it; the `Companion`
 classes' handler buffers are truly `private`, so a facade cannot feed an existing companion and must
 build the descriptor case classes itself. Agent internals are `private[agent]` (`AgentEffect`,
 `AgentEffects`, `StreamHandle`, `FunctionTool`'s constructors), except `StreamHandle.raw`
@@ -35,7 +35,7 @@ build the descriptor case classes itself. Agent internals are `private[agent]` (
 **Decision**: one sbt module `modules/sdk-java` (artifact `ankka-java`, `crossPaths := false`) holding
 two layers that sbt compiles together in mixed order:
 
-- **The Java API**, in Java, package `com.thinkmorestupidless.ankka.javasdk` and below: the annotations,
+- **The Java API**, in Java, package `ankka.javasdk` and below: the annotations,
   the base classes a developer extends (`EventSourcedEntity<S, E>`, `KeyValueEntity<S>`, `View<Src,
   Row>`, `KeyedView<Row>`, `Consumer<Src, Out>`, `GraphConsumer<Src>`, `Workflow<S>`, `TimedAction`,
   `HttpEndpoint`, `GrpcEndpoint`, `McpEndpoint`), the effect types (`Effect<R>`, `ReadOnlyEffect<R>`,
@@ -43,8 +43,8 @@ two layers that sbt compiles together in mixed order:
   references no Scala type, which is checkable: the Java layer is compiled first, by javac, against
   the Java standard library and ankka's **Java-visible** dependencies only, and SC-006's check is a
   `javap`-based test over the public signatures of the published jar (R12).
-- **The Scala bridge**, in Scala, package `com.thinkmorestupidless.ankka.javasdk.bridge` (and
-  `com.thinkmorestupidless.ankka.agent.javasdk` for what is `private[agent]`), which reads a Java
+- **The Scala bridge**, in Scala, package `ankka.javasdk.bridge` (and
+  `ankka.agent.javasdk` for what is `private[agent]`), which reads a Java
   component class once at start (R2), builds the Scala descriptor case class for it with
   `CommandHandle`/`StepHandle` values whose `run` functions call the Java methods through
   `MethodHandle`s, wraps the Scala `*Effects` builders behind the Java effect types, and adapts the
@@ -255,7 +255,7 @@ plain case-class builders (`blueprint/Blueprint.scala:219`). `forAgent(SessionId
 extension (`AgentRuntime.scala:1194`). `TestModelProvider` is in the agent module.
 
 **Decision**: `modules/agent-java` holds the Java agent API and its bridge in package
-`com.thinkmorestupidless.ankka.agent.javasdk` so the `private[agent]` constructors are reachable.
+`ankka.agent.javasdk` so the `private[agent]` constructors are reachable.
 `@Command` and `@Stream` handlers return `AgentEffect<R>`; tools are `@Tool("name")` methods on a
 `Tools` class (the schema from the record codec's plan over the parameter record, the decoder from
 the same plan: "one schema and one decoder" as the Scala `FunctionTool` builder gives) or built
@@ -466,10 +466,10 @@ is in hand.
 ## R12 — Proving "nothing Scala on the surface"
 
 **Decision**: a test in `modules/sdk-java` lists, through `java.lang.reflect` over every public class
-of the packaged jar's `com.thinkmorestupidless.ankka.javasdk` packages (excluding `.bridge`), each
+of the packaged jar's `ankka.javasdk` packages (excluding `.bridge`), each
 public method's parameter and return types, each public field's type, each supertype and each
 annotation's element types, and fails on any whose package starts with `scala.`,
-`org.apache.pekko.`, `com.github.plokhotnyuk.` or `com.thinkmorestupidless.ankka.` outside the
+`org.apache.pekko.`, `com.github.plokhotnyuk.` or `ankka.` outside the
 `java` packages. It is the executable form of SC-006 and the scenario "every type a Java developer
 writes, reads or is given is a Java type". The same test runs over `ankka-java-agent` and
 `ankka-java-testkit`, and the Kotlin build runs the same list over its public API with
@@ -559,11 +559,11 @@ quiet machine: `sbt -Dankka.cost.assert=true -Dankka.cost.kotlin=<listing> 'shop
 ## Answers at implementation
 
 - **The package is `javasdk`, not `java`** (found before any Java was written). A package
-  `com.thinkmorestupidless.ankka.java` shadows the root `java` package for every Scala file in an
-  ankka package compiled beside it: `java.util.List` inside `com.thinkmorestupidless.ankka.sdk`
-  would resolve to `com.thinkmorestupidless.ankka.java.util`. Akka's Java SDK is `akka.javasdk` for
-  the same reason. The surface is `com.thinkmorestupidless.ankka.javasdk`, the agents'
-  `com.thinkmorestupidless.ankka.agent.javasdk`; Kotlin keeps `com.thinkmorestupidless.ankka.kotlin`.
+  `ankka.java` shadows the root `java` package for every Scala file in an
+  ankka package compiled beside it: `java.util.List` inside `ankka.sdk`
+  would resolve to `ankka.java.util`. Akka's Java SDK is `akka.javasdk` for
+  the same reason. The surface is `ankka.javasdk`, the agents'
+  `ankka.agent.javasdk`; Kotlin keeps `ankka.kotlin`.
 - **The MCP facade is in `agent-java`**, not `ankka-java`: `mcp` depends on `agent`.
 - **1 (R3).** Every payload fixture at the top of `protocol/fixtures` decodes and re-encodes byte for
   byte through the Java codec (`RecordCodecFixturesSuite`, 24 cases), with `Double.toString` as the
@@ -613,11 +613,11 @@ quiet machine: `sbt -Dankka.cost.assert=true -Dankka.cost.kotlin=<listing> 'shop
   started through the Java `Ankka.service`, which the contract allows, unable to read its own data
   classes. Classpath discovery is what the family does not do. `RecordShapes.Kotlin` checks whether
   a class carries `@kotlin.Metadata`, read by annotation name so no Kotlin class is loaded, and only
-  then loads `com.thinkmorestupidless.ankka.kotlin.codec.DataClassShapes` by that name, once. Without
+  then loads `ankka.kotlin.codec.DataClassShapes` by that name, once. Without
   `ankka-kotlin` the planner is told to add it. The Java SDK knows the reader's name and nothing
   else of Kotlin.
 - **8 (R11).** `sdkJava/publishM2` with `crossPaths := false` publishes
-  `com.thinkmorestupidless:ankka-java:<v>` whose pom names `ankka-core_3`, `ankka-sdk_3`,
+  `cloud.ankka:ankka-java:<v>` whose pom names `ankka-core_3`, `ankka-sdk_3`,
   `ankka-runtime_3`, `ankka-http_3`, `ankka-grpc_3`, `ankka-telemetry-otlp_3`, `scala3-library_3` and
   `jspecify` at compile scope and the test-only modules (`ankka-testkit_3`, the unpublished
   `ankka-grpc-fixtures_3`) at test scope, which Maven does not resolve for a consumer. No

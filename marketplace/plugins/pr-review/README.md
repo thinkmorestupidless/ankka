@@ -5,7 +5,7 @@ the working tree against a general checklist and against the repository's own ru
 language carries that language's checklist. It needs nothing from ankka.
 
 ```text
-/plugin marketplace add thinkmorestupidless/ankka-marketplace
+/plugin marketplace add ankka-cloud/ankka-marketplace
 /plugin install pr-review@ankka
 ```
 
@@ -92,7 +92,7 @@ not install this plugin; the language skills can still be loaded from it by name
 A review is cheapest before the push: the author still has the context, nothing waits on CI or on a
 bot, and a pull request raised afterwards already carries a review. Repositories built with
 [spec-kit](https://github.com/github/spec-kit) can run this plugin as a hook at the end of
-`/speckit-implement`. The [ankka repository](https://github.com/thinkmorestupidless/ankka) carries
+`/speckit-implement`. The [ankka repository](https://github.com/ankka-cloud/ankka) carries
 the hook as a spec-kit extension, in three pieces to copy:
 
 - `.specify/extensions/review/`: the extension manifest and the `speckit.review` command;

@@ -18,16 +18,16 @@ Kotlin, Python, TypeScript, Go or Rust.
 
 ## Versions
 
-[![ci](https://github.com/thinkmorestupidless/ankka/actions/workflows/ci.yml/badge.svg?event=pull_request)](https://github.com/thinkmorestupidless/ankka/actions/workflows/ci.yml) [![license](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE.md)
+[![ci](https://github.com/ankka-cloud/ankka/actions/workflows/ci.yml/badge.svg?event=pull_request)](https://github.com/ankka-cloud/ankka/actions/workflows/ci.yml) [![license](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE.md)
 
 | Language | Runtime | Package |
 |---|---|---|
-| Scala | [![java 21+](https://img.shields.io/badge/java-21%2B-007396?logo=openjdk&logoColor=white)](docs/get-started/install.md) | [![maven central](https://img.shields.io/maven-central/v/com.thinkmorestupidless/ankka-core_3?label=maven%20central&logo=apachemaven&logoColor=white)](https://central.sonatype.com/artifact/com.thinkmorestupidless/ankka-core_3) |
-| Java | [![java 21+](https://img.shields.io/badge/java-21%2B-007396?logo=openjdk&logoColor=white)](docs/get-started/install.md) | [![maven central](https://img.shields.io/maven-central/v/com.thinkmorestupidless/ankka-java?label=maven%20central&logo=apachemaven&logoColor=white)](https://central.sonatype.com/artifact/com.thinkmorestupidless/ankka-java) |
-| Kotlin | [![kotlin 2.4+](https://img.shields.io/badge/kotlin-2.4%2B-7F52FF?logo=kotlin&logoColor=white)](docs/get-started/install.md) | [![maven central](https://img.shields.io/maven-central/v/com.thinkmorestupidless/ankka-kotlin?label=maven%20central&logo=apachemaven&logoColor=white)](https://central.sonatype.com/artifact/com.thinkmorestupidless/ankka-kotlin) |
+| Scala | [![java 21+](https://img.shields.io/badge/java-21%2B-007396?logo=openjdk&logoColor=white)](docs/get-started/install.md) | [![maven central](https://img.shields.io/maven-central/v/cloud.ankka/ankka-core_3?label=maven%20central&logo=apachemaven&logoColor=white)](https://central.sonatype.com/artifact/cloud.ankka/ankka-core_3) |
+| Java | [![java 21+](https://img.shields.io/badge/java-21%2B-007396?logo=openjdk&logoColor=white)](docs/get-started/install.md) | [![maven central](https://img.shields.io/maven-central/v/cloud.ankka/ankka-java?label=maven%20central&logo=apachemaven&logoColor=white)](https://central.sonatype.com/artifact/cloud.ankka/ankka-java) |
+| Kotlin | [![kotlin 2.4+](https://img.shields.io/badge/kotlin-2.4%2B-7F52FF?logo=kotlin&logoColor=white)](docs/get-started/install.md) | [![maven central](https://img.shields.io/maven-central/v/cloud.ankka/ankka-kotlin?label=maven%20central&logo=apachemaven&logoColor=white)](https://central.sonatype.com/artifact/cloud.ankka/ankka-kotlin) |
 | Python | [![python 3.12+](https://img.shields.io/badge/python-3.12%2B-3776AB?logo=python&logoColor=white)](docs/get-started/install.md) | [![pypi](https://img.shields.io/pypi/v/ankka?label=pypi&logo=pypi&logoColor=white)](https://pypi.org/project/ankka/) |
 | TypeScript | [![node 22.22+](https://img.shields.io/badge/node-22.22%2B-5FA04E?logo=nodedotjs&logoColor=white)](docs/get-started/install.md) | [![npm](https://img.shields.io/npm/v/ankka?label=npm&logo=npm&logoColor=white)](https://www.npmjs.com/package/ankka) |
-| Go | [![go 1.26+](https://img.shields.io/badge/go-1.26%2B-00ADD8?logo=go&logoColor=white)](docs/get-started/install.md) | [![pkg.go.dev](https://img.shields.io/github/v/tag/thinkmorestupidless/ankka-go?label=pkg.go.dev&logo=go&logoColor=white)](https://pkg.go.dev/github.com/thinkmorestupidless/ankka-go) |
+| Go | [![go 1.26+](https://img.shields.io/badge/go-1.26%2B-00ADD8?logo=go&logoColor=white)](docs/get-started/install.md) | [![pkg.go.dev](https://img.shields.io/github/v/tag/ankka-cloud/ankka-go?label=pkg.go.dev&logo=go&logoColor=white)](https://pkg.go.dev/github.com/ankka-cloud/ankka-go) |
 | Rust | [![rust 1.88+](https://img.shields.io/badge/rust-1.88%2B-000000?logo=rust&logoColor=white)](docs/get-started/install.md) | [![crates.io](https://img.shields.io/crates/v/ankka?label=crates.io&logo=rust&logoColor=white)](https://crates.io/crates/ankka) |
 
 ## A service, deployed
@@ -77,7 +77,7 @@ A service is a container image and a short descriptor. `ankka services apply` do
   counted as it runs and merged across its instances, beside its metrics and logs; on your machine, every
   request is traced through every component it touched.
 - **Organizations, projects and access control**, with sign-in through the installation's own identity
-  provider, deploy tokens for CI, and a [GitHub Action](https://github.com/thinkmorestupidless/ankka-action).
+  provider, deploy tokens for CI, and a [GitHub Action](https://github.com/ankka-cloud/ankka-action).
 
 It is serverless you can run yourself: the whole platform installs into a Kubernetes cluster, or onto
 your laptop with kind and one script.
@@ -99,7 +99,7 @@ out. The pieces compose in one way, and in Scala the type system refuses the wro
 handler cannot persist anything, by its signature. That is less code to generate, fewer tokens spent getting there, and
 a unit test for every handler that runs in milliseconds with no infrastructure.
 
-**A specification that cannot be read two ways.** [speckit-bdd](https://github.com/thinkmorestupidless/speckit-bdd)
+**A specification that cannot be read two ways.** [speckit-bdd](https://github.com/ankka-cloud/speckit-bdd)
 extends [Spec Kit](https://github.com/github/spec-kit) to keep a feature's acceptance scenarios as Gherkin,
 in a project-wide [glossary](GLOSSARY.md)'s words. Its checker turns every undefined word, synonym,
 contradiction and untraced requirement into a clarification question before anything is planned. A
@@ -145,7 +145,7 @@ do yet is listed plainly in [Limitations](docs/reference/limitations.md).
 ## Get started
 
 ```bash
-brew install thinkmorestupidless/tap/ankka
+brew install ankka-cloud/tap/ankka
 ankka init cart                         # or --language java, kotlin, python, typescript, go, rust
 ```
 

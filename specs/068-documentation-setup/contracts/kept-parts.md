@@ -14,7 +14,7 @@ version = "0.0.0"
 description = "Builds <name>'s documentation with ankka's documentation tool."
 requires-python = ">=3.12"
 dependencies = [
-    "ankka-docs @ git+https://github.com/thinkmorestupidless/ankka@v<release>#subdirectory=tools/docs",
+    "ankka-docs @ git+https://github.com/ankka-cloud/ankka@v<release>#subdirectory=tools/docs",
 ]
 ```
 
@@ -31,7 +31,7 @@ on:
   workflow_dispatch:
 jobs:
   docs:
-    uses: thinkmorestupidless/ankka/.github/workflows/documentation.yml@v<release>
+    uses: ankka-cloud/ankka/.github/workflows/documentation.yml@v<release>
     permissions:
       contents: read
       pages: write

@@ -1,7 +1,7 @@
 # Research: Pipelines Are Services
 
 Every decision below was taken against ankka at `origin/main` (`7b81d38e`) and ankka-flow at
-`28d6f1a`. Line numbers are those commits'. `R` is `modules/runtime/src/main/scala/com/thinkmorestupidless/ankka/runtime`,
+`28d6f1a`. Line numbers are those commits'. `R` is `modules/runtime/src/main/scala/ankka/runtime`,
 `S` is `modules/sdk/.../sdk`, `O` is `operator/src/main/scala/.../operator`, `SC` is
 `sidecar/src/main/scala/.../sidecar`, `CP` is `controlplane/src/main/scala/.../controlplane`.
 

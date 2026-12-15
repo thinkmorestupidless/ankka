@@ -5,7 +5,7 @@ model: fable
 argument-hint: "<feature description>, or --from <stage>"
 compatibility: "Requires spec-kit project structure with .specify/ directory, the bdd and review extensions"
 metadata:
-  author: thinkmorestupidless
+  author: ankka
   source: "design-build:commands/speckit.design.md"
 ---
 

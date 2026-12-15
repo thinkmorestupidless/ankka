@@ -1,8 +1,8 @@
 package shoppingcart.kotlin.samples
 
-import com.thinkmorestupidless.ankka.javasdk.Ankka
-import com.thinkmorestupidless.ankka.kotlin.getOrNull
-import com.thinkmorestupidless.ankka.kotlin.testkit.ankkaTestKit
+import ankka.javasdk.Ankka
+import ankka.kotlin.getOrNull
+import ankka.kotlin.testkit.ankkaTestKit
 import java.time.Duration
 import kotlin.test.Test
 import kotlin.test.assertEquals

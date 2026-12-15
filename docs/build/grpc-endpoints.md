@@ -92,7 +92,7 @@ lazy val api = project
 
 lazy val service = project
   .dependsOn(api)
-  .settings(libraryDependencies += "com.thinkmorestupidless" %% "ankka-grpc" % ankkaVersion)
+  .settings(libraryDependencies += "cloud.ankka" %% "ankka-grpc" % ankkaVersion)
 ```
 
 ///
@@ -149,7 +149,7 @@ final class CartGrpcEndpoint(clients: EndpointClients)
 
 /// tab | Java
 
-<!-- include: modules/testkit-java/src/test/java/com/thinkmorestupidless/ankka/javasdk/testkit/docs/CartGrpc.java#grpc-endpoint -->
+<!-- include: modules/testkit-java/src/test/java/ankka/javasdk/testkit/docs/CartGrpc.java#grpc-endpoint -->
 ```java
 /**
  * The cart's gRPC API: the service definition in {@link CartApi}, implemented over the same entity
@@ -291,7 +291,7 @@ serverStream(CartStreamsGrpc.METHOD_WATCH_CART) { request =>
 
 /// tab | Java
 
-<!-- include: modules/testkit-java/src/test/java/com/thinkmorestupidless/ankka/javasdk/testkit/docs/CartGrpc.java#server-stream -->
+<!-- include: modules/testkit-java/src/test/java/ankka/javasdk/testkit/docs/CartGrpc.java#server-stream -->
 ```java
 // The cart's lines, one part each. The publisher is fed once the caller has subscribed, and
 // closing it ends the call; a publisher that fails ends the call with the failure's status.
@@ -342,7 +342,7 @@ clientStream(CartStreamsGrpc.METHOD_IMPORT_ITEMS) { items =>
 
 /// tab | Java
 
-<!-- include: modules/testkit-java/src/test/java/com/thinkmorestupidless/ankka/javasdk/testkit/docs/CartGrpc.java#client-stream -->
+<!-- include: modules/testkit-java/src/test/java/ankka/javasdk/testkit/docs/CartGrpc.java#client-stream -->
 ```java
 // Each item is added as it arrives, and the caller is answered once the stream ends. A
 // refusal, a checked-out cart, ends the call at once, with the items before it added.
@@ -378,7 +378,7 @@ bidiStream(CartStreamsGrpc.METHOD_CONVERSE) { lines =>
 
 /// tab | Java
 
-<!-- include: modules/testkit-java/src/test/java/com/thinkmorestupidless/ankka/javasdk/testkit/docs/CartGrpc.java#bidi-stream -->
+<!-- include: modules/testkit-java/src/test/java/ankka/javasdk/testkit/docs/CartGrpc.java#bidi-stream -->
 ```java
 // A conversation: each line is answered as it arrives, and the answers end when the lines do.
 bidiStream(
@@ -483,7 +483,7 @@ val server = GrpcServer.of(
 
 /// tab | Java
 
-<!-- include: modules/testkit-java/src/test/java/com/thinkmorestupidless/ankka/javasdk/testkit/docs/GrpcChecks.java#grpc-registration -->
+<!-- include: modules/testkit-java/src/test/java/ankka/javasdk/testkit/docs/GrpcChecks.java#grpc-registration -->
 ```java
 /** The cart service serves gRPC: its endpoint is registered beside its components. */
 public static ServiceBuilder cartService() {
@@ -544,7 +544,7 @@ val grpcClients = GrpcClients()
 
 /// tab | Java
 
-<!-- include: modules/testkit-java/src/test/java/com/thinkmorestupidless/ankka/javasdk/testkit/docs/GrpcChecks.java#grpc-clients -->
+<!-- include: modules/testkit-java/src/test/java/ankka/javasdk/testkit/docs/GrpcChecks.java#grpc-clients -->
 ```java
 /** A service that calls other services' gRPC asks for the clients when it is built. */
 public static ServiceBuilder ordersService() {
@@ -574,7 +574,7 @@ get("/{service}") { (service: String) =>
 
 /// tab | Java
 
-<!-- include: modules/testkit-java/src/test/java/com/thinkmorestupidless/ankka/javasdk/testkit/docs/GrpcChecks.java#call-another-service-grpc -->
+<!-- include: modules/testkit-java/src/test/java/ankka/javasdk/testkit/docs/GrpcChecks.java#call-another-service-grpc -->
 ```java
 /**
  * Asks the cart service of this project for a cart: {@code channel("cart")} is a channel to it,
@@ -642,7 +642,7 @@ test("an item added is in the cart read back") {
 
 /// tab | Java
 
-<!-- include: modules/testkit-java/src/test/java/com/thinkmorestupidless/ankka/javasdk/testkit/docs/GrpcChecks.java#grpc-test -->
+<!-- include: modules/testkit-java/src/test/java/ankka/javasdk/testkit/docs/GrpcChecks.java#grpc-test -->
 ```java
 /** Starts the whole service, with gRPC on a port the system picks, and calls it as a client. */
 public static CartState addThenRead() {

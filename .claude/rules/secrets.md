@@ -74,7 +74,7 @@ shopping cart sample's `/secrets` route, which admits only the sample itself and
 
 ## Traps
 
-- **A Secret Manager annotation key allows no `/`.** Kubernetes' `ankka.thinkmorestupidless.com/name` form is
+- **A Secret Manager annotation key allows no `/`.** Kubernetes' `ankka.cloud/name` form is
   refused with `INVALID_ARGUMENT`; the platform's keys are `ankka-name`, `ankka-project` and so on, and the
   fake refuses what Google would.
 - **An IAM condition on a name cannot limit a create.** The secret does not exist when the create is

@@ -84,7 +84,7 @@ object CartGraph
 
 /// tab | Java
 
-<!-- include: modules/sdk-java/src/test/java/com/thinkmorestupidless/ankka/javasdk/reference/CartGraph.java#graph-consumer -->
+<!-- include: modules/sdk-java/src/test/java/ankka/javasdk/reference/CartGraph.java#graph-consumer -->
 ```java
 @ComponentId("cart-graph")
 public class CartGraph extends GraphConsumer<CartEvent> {
@@ -133,7 +133,7 @@ public class CartGraph extends GraphConsumer<CartEvent> {
 
 /// tab | Kotlin
 
-<!-- include: sdks/kotlin/samples/reference/src/main/kotlin/com/thinkmorestupidless/ankka/kotlin/reference/Graphs.kt#graph-consumer -->
+<!-- include: sdks/kotlin/samples/reference/src/main/kotlin/ankka/kotlin/reference/Graphs.kt#graph-consumer -->
 ```kotlin
 @ComponentId("cart-graph")
 class CartGraph : GraphConsumer<CartEvent>() {
@@ -489,7 +489,7 @@ object CartContentsGraph
 
 /// tab | Java
 
-<!-- include: modules/testkit-java/src/test/java/com/thinkmorestupidless/ankka/javasdk/testkit/docs/CartContentsGraph.java#graph-from-state -->
+<!-- include: modules/testkit-java/src/test/java/ankka/javasdk/testkit/docs/CartContentsGraph.java#graph-from-state -->
 ```java
 /**
  * Publishes what each cart holds, as a node of its own beside the cart's.
@@ -874,7 +874,7 @@ test("a discarded cart's deletion publishes its tombstone") {
 
 /// tab | Java
 
-<!-- include: modules/testkit-java/src/test/java/com/thinkmorestupidless/ankka/javasdk/testkit/docs/KitSamples.java#graph-test -->
+<!-- include: modules/testkit-java/src/test/java/ankka/javasdk/testkit/docs/KitSamples.java#graph-test -->
 ```java
 public static List<GraphDelta> checkoutDeltas() {
   var kit = ConsumerTestKit.graph(CartGraph.class);

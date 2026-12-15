@@ -1,7 +1,7 @@
 package shoppingcart.kotlin.samples
 
-import com.thinkmorestupidless.ankka.javasdk.testkit.KeyedViewTestKit
-import com.thinkmorestupidless.ankka.kotlin.orNull
+import ankka.javasdk.testkit.KeyedViewTestKit
+import ankka.kotlin.orNull
 import kotlin.test.Test
 import kotlin.test.assertEquals
 

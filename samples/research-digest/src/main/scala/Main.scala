@@ -1,7 +1,7 @@
-import com.thinkmorestupidless.ankka.agent.judgment.JevProvider
-import com.thinkmorestupidless.ankka.agent.{AgentRuntime, AnthropicProvider}
-import com.thinkmorestupidless.ankka.http.HttpServer
-import com.thinkmorestupidless.ankka.runtime.{Ankka, ProjectionRuntime, TimerRuntime}
+import ankka.agent.judgment.JevProvider
+import ankka.agent.{AgentRuntime, AnthropicProvider}
+import ankka.http.HttpServer
+import ankka.runtime.{Ankka, ProjectionRuntime, TimerRuntime}
 import digest.api.DigestEndpoint
 import digest.application.{Blueprints, EntriesView, PapersEntity, Source}
 

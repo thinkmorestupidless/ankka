@@ -16,13 +16,13 @@ repositories {
 val schema: Configuration by configurations.creating { isTransitive = false }
 
 dependencies {
-    implementation("com.thinkmorestupidless:ankka-kotlin:$ankkaVersion")
-    testImplementation("com.thinkmorestupidless:ankka-kotlin-testkit:$ankkaVersion")
+    implementation("cloud.ankka:ankka-kotlin:$ankkaVersion")
+    testImplementation("cloud.ankka:ankka-kotlin-testkit:$ankkaVersion")
     testImplementation(kotlin("test-junit5"))
     testImplementation(platform("org.junit:junit-bom:6.1.3"))
     testImplementation("org.junit.jupiter:junit-jupiter")
     testRuntimeOnly("org.junit.platform:junit-platform-launcher")
-    schema("com.thinkmorestupidless:ankka-runtime_3:$ankkaVersion")
+    schema("cloud.ankka:ankka-runtime_3:$ankkaVersion")
 }
 
 kotlin {

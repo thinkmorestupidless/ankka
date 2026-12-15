@@ -32,24 +32,24 @@ metadata:
   labels:
     app.kubernetes.io/managed-by: ankka
 rules:
-  - apiGroups: ["ankka.thinkmorestupidless.com"]
+  - apiGroups: ["ankka.cloud"]
     resources: ["ankkaservices"]
     verbs: ["get", "list", "watch", "create", "update", "patch", "delete"]
   # Read-only on status: the operator writes it, the control plane consumes it.
-  - apiGroups: ["ankka.thinkmorestupidless.com"]
+  - apiGroups: ["ankka.cloud"]
     resources: ["ankkaservices/status"]
     verbs: ["get", "list", "watch"]
   # A project's declared topics (feature 027): the control plane writes the declarations and reads
   # how far the operator has got. Nothing is ever deleted: the namespace takes the resource with it.
-  - apiGroups: ["ankka.thinkmorestupidless.com"]
+  - apiGroups: ["ankka.cloud"]
     resources: ["ankkaprojects"]
     verbs: ["get", "create", "patch"]
-  - apiGroups: ["ankka.thinkmorestupidless.com"]
+  - apiGroups: ["ankka.cloud"]
     resources: ["ankkaprojects/status"]
     verbs: ["get"]
   # A machine registered on an organization (feature 040): written when it is registered or its
   # byte rates change, and deleted with it. Cluster-scoped, so this rule is the ClusterRole's.
-  - apiGroups: ["ankka.thinkmorestupidless.com"]
+  - apiGroups: ["ankka.cloud"]
     resources: ["ankkamachines"]
     verbs: ["get", "create", "patch", "delete"]
   # A declared contract's schema (feature 037): written to the project's `ankka-project-schemas`

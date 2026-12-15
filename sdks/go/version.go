@@ -6,7 +6,7 @@ import (
 )
 
 // modulePath is this module's path, as a service's build records its dependency on it.
-const modulePath = "github.com/thinkmorestupidless/ankka-go"
+const modulePath = "github.com/ankka-cloud/ankka-go"
 
 // Version is the SDK's version as the service's build recorded it, without the "v": the version of
 // the ankka-go module the service depends on, or "0.0.0" when the dependency is replaced by a local

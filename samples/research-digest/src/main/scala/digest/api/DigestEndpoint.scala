@@ -1,11 +1,11 @@
 package digest.api
 
 import com.github.plokhotnyuk.jsoniter_scala.core.JsonValueCodec
-import com.thinkmorestupidless.ankka.agent.AgentRuntime
-import com.thinkmorestupidless.ankka.agent.blueprint.Period
-import com.thinkmorestupidless.ankka.core.{Codecs, EntityId}
-import com.thinkmorestupidless.ankka.http.*
-import com.thinkmorestupidless.ankka.sdk.ComponentClient
+import ankka.agent.AgentRuntime
+import ankka.agent.blueprint.Period
+import ankka.core.{Codecs, EntityId}
+import ankka.http.*
+import ankka.sdk.ComponentClient
 import digest.application.PapersEntity
 import digest.domain.Entry
 

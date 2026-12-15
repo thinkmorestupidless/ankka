@@ -30,11 +30,11 @@ spec:
         # Only pods carrying this are contact points for Cluster Bootstrap (see the selector
         # below). A pod from an older template — no management port — must not be asked, or the
         # new pods wait on it forever and the roll never completes. Found upgrading a real cluster.
-        ankka.thinkmorestupidless.com/formation: bootstrap
+        ankka.cloud/formation: bootstrap
         # Mutual TLS between the control plane's own instances (feature 014). In the contact-point
         # selector too, so a TLS node never probes a plain one; an installation moving across it
         # stops the old instances first — deploy-local.sh does, and upgrading.md says how.
-        ankka.thinkmorestupidless.com/transport: tls
+        ankka.cloud/transport: tls
     spec:
       # Its own identity, distinct from the operator's — see controlplane-rbac.yaml for why
       # the two must never share a ServiceAccount: this one cannot touch a workload at all.
@@ -207,7 +207,7 @@ spec:
             - name: ANKKA_CLUSTER_SERVICE
               value: ankka-controlplane
             - name: ANKKA_CLUSTER_POD_SELECTOR
-              value: "app.kubernetes.io/name=ankka-controlplane,ankka.thinkmorestupidless.com/formation=bootstrap,ankka.thinkmorestupidless.com/transport=tls"
+              value: "app.kubernetes.io/name=ankka-controlplane,ankka.cloud/formation=bootstrap,ankka.cloud/transport=tls"
             - name: ANKKA_CLUSTER_CONTACT_POINTS
               value: "2"
             # CNPG's bootstrap.initdb generates this secret itself (contracts/credentials.md)

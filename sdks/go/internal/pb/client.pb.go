@@ -4962,8 +4962,8 @@ const file_ankka_protocol_v1_client_proto_rawDesc = "" +
 	"\n" +
 	"AskErasure\x12$.ankka.protocol.v1.AskErasureRequest\x1a\".ankka.protocol.v1.AskErasureReply\x12S\n" +
 	"\tLifecycle\x12#.ankka.protocol.v1.LifecycleRequest\x1a!.ankka.protocol.v1.LifecycleReply\x12Y\n" +
-	"\vReplication\x12%.ankka.protocol.v1.ReplicationRequest\x1a#.ankka.protocol.v1.ReplicationReplyB\xbf\x01\n" +
-	"\x15com.ankka.protocol.v1B\vClientProtoP\x01Z3github.com/thinkmorestupidless/ankka-go/internal/pb\xa2\x02\x03APX\xaa\x02\x11Ankka.Protocol.V1\xca\x02\x11Ankka\\Protocol\\V1\xe2\x02\x1dAnkka\\Protocol\\V1\\GPBMetadata\xea\x02\x13Ankka::Protocol::V1b\x06proto3"
+	"\vReplication\x12%.ankka.protocol.v1.ReplicationRequest\x1a#.ankka.protocol.v1.ReplicationReplyB\xb7\x01\n" +
+	"\x15com.ankka.protocol.v1B\vClientProtoP\x01Z+github.com/ankka-cloud/ankka-go/internal/pb\xa2\x02\x03APX\xaa\x02\x11Ankka.Protocol.V1\xca\x02\x11Ankka\\Protocol\\V1\xe2\x02\x1dAnkka\\Protocol\\V1\\GPBMetadata\xea\x02\x13Ankka::Protocol::V1b\x06proto3"
 
 var (
 	file_ankka_protocol_v1_client_proto_rawDescOnce sync.Once

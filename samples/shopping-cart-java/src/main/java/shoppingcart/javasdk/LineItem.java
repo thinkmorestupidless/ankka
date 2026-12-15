@@ -1,6 +1,6 @@
 package shoppingcart.javasdk;
 
-import com.thinkmorestupidless.ankka.javasdk.codec.Manifest;
+import ankka.javasdk.codec.Manifest;
 
 /** A quantity of one product in a cart. */
 @Manifest("line-item")

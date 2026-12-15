@@ -20,7 +20,7 @@ says "steps", it means the Gherkin step definitions a `GherkinSuite` runs the fe
   attribution topic), US6 (a grant to another organization takes effect only when accepted)
 
 Paths are repository-relative. Abbreviations, each followed by
-`…/com/thinkmorestupidless/ankka/<module>` where it is a Scala tree: `CORE`/`CORET` =
+`…/ankka/<module>` where it is a Scala tree: `CORE`/`CORET` =
 `modules/core/src/{main,test}/scala/…/core`; `SDK` = `modules/sdk/src/main/scala/…/sdk`; `RT`/`RTT`
 = `modules/runtime/src/{main,test}/scala/…/runtime`; `H`/`HT` = `modules/http/src/{main,test}/scala/…/http`;
 `G`/`GT` = `modules/grpc/src/{main,test}/scala/…/grpc`; `AO`/`AOT` =

@@ -10,8 +10,8 @@ extension:
   name: "Design, then build"
   version: "0.1.0"
   description: "Two commands that run the feature workflow: /speckit-design takes a description to an analysed task list on the design model, asking only what the person must decide; /speckit-build takes the task list to a reviewed branch and a pull request marked ready on the build model. Each skill's model: line is the only record of its model; they differ because the deeper-thinking model decides and a cheaper one codes once everything is decided."
-  author: thinkmorestupidless
-  repository: https://github.com/thinkmorestupidless/ankka
+  author: ankka
+  repository: https://github.com/ankka-cloud/ankka
   license: Apache-2.0
 
 requires:

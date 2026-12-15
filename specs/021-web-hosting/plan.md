@@ -139,7 +139,7 @@ specs/021-web-hosting/
 
 ```text
 proxy-core/                                   # NEW sbt project `proxyCore`: no ankka, no Pekko
-└── src/main/scala/com/thinkmorestupidless/ankka/proxy/core/
+└── src/main/scala/ankka/proxy/core/
     ├── ProxySettings.scala                   # identity, ports, mounts, callers, public authority; parse from the environment
     ├── Admission.scala                       # Sender; who is admitted: the internet, itself, a named service, any in the project, local
     ├── Mounts.scala                          # the table; whole-segment match; the path with the mount removed
@@ -152,7 +152,7 @@ proxy-core/                                   # NEW sbt project `proxyCore`: no 
 proxy-core/src/test/scala/…                   # the rules as pure functions; the engine in plain HTTP against stand-ins
 
 proxy/                                        # NEW sbt project `proxy`: the image `ankka-proxy`
-├── src/main/scala/com/thinkmorestupidless/ankka/proxy/
+├── src/main/scala/ankka/proxy/
 │   ├── Main.scala                            # one line over run(): settings, TLS, engine, block until stopped
 │   ├── TlsTransport.scala                    # RotatingTls behind an SSLContext for HttpsServer; the caller from the peer certificate
 │   └── ClusterLocator.scala                  # HttpServiceClients.kubernetes; contextRequiring the callee's identity

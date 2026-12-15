@@ -11,7 +11,7 @@
     </encoder>
   </appender>
   <logger name="ankka.operator" level="INFO"/>
-  <logger name="com.thinkmorestupidless.ankka" level="INFO"/>
+  <logger name="ankka" level="INFO"/>
   <logger name="io.fabric8" level="WARN"/>
   <logger name="io.netty" level="WARN"/>
   <logger name="io.vertx" level="WARN"/>

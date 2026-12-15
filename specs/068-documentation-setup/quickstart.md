@@ -33,7 +33,7 @@ Change one character of `/tmp/widget/.github/workflows/docs.yml`; `docs check` f
 
 ## 4. On GitHub, after the release that carries this
 
-In ankka-surface: `uvx --from "git+https://github.com/thinkmorestupidless/ankka@v<release>#subdirectory=tools/docs" docs init --force`
+In ankka-surface: `uvx --from "git+https://github.com/ankka-cloud/ankka@v<release>#subdirectory=tools/docs" docs init --force`
 (its `docs.yml` predates the tool), commit, open a pull request. Expected: the `docs` check runs
 through ankka's `documentation.yml` and publishes nothing; the first `v*` tag publishes the site.
 

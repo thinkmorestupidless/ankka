@@ -1,7 +1,7 @@
 package {{package}}
 
-import com.thinkmorestupidless.ankka.kotlin.orNull
-import com.thinkmorestupidless.ankka.kotlin.testkit.viewTestKit
+import ankka.kotlin.orNull
+import ankka.kotlin.testkit.viewTestKit
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNull

@@ -1,8 +1,8 @@
 package shoppingcart
 
-import com.thinkmorestupidless.ankka.testkit.LogCapturing
-import com.thinkmorestupidless.ankka.http.HttpServer
-import com.thinkmorestupidless.ankka.testkit.{AnkkaTestKit, HeldToDocument}
+import ankka.testkit.LogCapturing
+import ankka.http.HttpServer
+import ankka.testkit.{AnkkaTestKit, HeldToDocument}
 import shoppingcart.api.ShoppingCartEndpoint
 import shoppingcart.application.ShoppingCartEntity
 

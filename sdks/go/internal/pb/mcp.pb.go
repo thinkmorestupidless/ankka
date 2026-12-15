@@ -286,8 +286,8 @@ const file_ankka_protocol_v1_mcp_proto_rawDesc = "" +
 	"\x10_structured_json2W\n" +
 	"\x03Mcp\x12P\n" +
 	"\n" +
-	"InvokeTool\x12!.ankka.protocol.v1.McpToolRequest\x1a\x1f.ankka.protocol.v1.McpToolReplyB\xbc\x01\n" +
-	"\x15com.ankka.protocol.v1B\bMcpProtoP\x01Z3github.com/thinkmorestupidless/ankka-go/internal/pb\xa2\x02\x03APX\xaa\x02\x11Ankka.Protocol.V1\xca\x02\x11Ankka\\Protocol\\V1\xe2\x02\x1dAnkka\\Protocol\\V1\\GPBMetadata\xea\x02\x13Ankka::Protocol::V1b\x06proto3"
+	"InvokeTool\x12!.ankka.protocol.v1.McpToolRequest\x1a\x1f.ankka.protocol.v1.McpToolReplyB\xb4\x01\n" +
+	"\x15com.ankka.protocol.v1B\bMcpProtoP\x01Z+github.com/ankka-cloud/ankka-go/internal/pb\xa2\x02\x03APX\xaa\x02\x11Ankka.Protocol.V1\xca\x02\x11Ankka\\Protocol\\V1\xe2\x02\x1dAnkka\\Protocol\\V1\\GPBMetadata\xea\x02\x13Ankka::Protocol::V1b\x06proto3"
 
 var (
 	file_ankka_protocol_v1_mcp_proto_rawDescOnce sync.Once

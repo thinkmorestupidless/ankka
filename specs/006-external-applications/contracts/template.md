@@ -5,7 +5,7 @@
 ## Expanding
 
 ```bash
-sbt new thinkmorestupidless/ankka.g8 --name=orders
+sbt new ankka-cloud/ankka.g8 --name=orders
 # or, with the CLI on PATH:
 ankka init orders
 # or, from a checkout:

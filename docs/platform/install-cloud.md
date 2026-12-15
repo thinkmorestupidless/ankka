@@ -156,7 +156,7 @@ leaves the component out; see [Install and configure the console](console.md#lea
 Every platform manifest names an unqualified image, such as `ankka-controlplane:latest`, with
 `imagePullPolicy: IfNotPresent`. That suits a node the image was loaded onto and is useless for a
 cluster that pulls. Every release publishes the images publicly on GitHub Container Registry, tagged with
-the release's version: `ghcr.io/thinkmorestupidless/ankka-operator`, `ankka-controlplane`,
+the release's version: `ghcr.io/ankka-cloud/ankka-operator`, `ankka-controlplane`,
 `ankka-sidecar`, `ankka-console` and `sample-shopping-cart`. A cluster can pull those directly, through a pull-through
 cache of `ghcr.io` in its own cloud, or from a registry of your own that you build them into by setting
 `DOCKER_REPOSITORY`:
@@ -173,10 +173,10 @@ fetched when `ghcr.io` is unavailable. Whichever you choose, rename the images i
 images:
   - name: ankka-controlplane
     newName: registry.example.com/ankka/ankka-controlplane
-    newTag: "0.17.0"
+    newTag: "0.20.1"
   - name: ankka-operator
     newName: registry.example.com/ankka/ankka-operator
-    newTag: "0.17.0"
+    newTag: "0.20.1"
 ```
 
 The sidecar needs one more step. It appears in no manifest, because the operator injects it beside every

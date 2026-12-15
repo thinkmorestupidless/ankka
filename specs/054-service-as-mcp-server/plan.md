@@ -158,7 +158,7 @@ of `GLOSSARY.md`.
 
 ```text
 modules/mcp/                                                   # new module, artifact ankka-mcp
-  src/main/scala/com/thinkmorestupidless/ankka/mcp/
+  src/main/scala/ankka/mcp/
     McpEndpoint.scala                 # the endpoint: three routes, root routes, problems(mounting), tools
     McpTool.scala, ToolBuilder.scala, ToolInput.scala          # the builder, references, derived input
     Protocol.scala                    # the kernel: JSON-RPC, versions, tools/list, tools/call, errors
@@ -170,7 +170,7 @@ modules/mcp/                                                   # new module, art
     signin/SignInRecordEntity.scala, SignInKeysEntity.scala, SignInExpiry.scala, BrokerTokens.scala, IssuerClient.scala
     McpRuntime.scala                  # the extension: index, key cache, sweep, rotation, descriptors
   src/main/resources/reference.conf   # ankka.mcp.*
-  src/test/scala/com/thinkmorestupidless/ankka/mcp/
+  src/test/scala/ankka/mcp/
     ProtocolSuite, ToolBuilderSuite, ToolInputSuite, McpEndpointProblemsSuite, ClientKeyEntitySuite, SignInRecordSuite, BrokerTokenSuite
     features/McpEndpointSteps.scala + ToolsFeatures, ClientKeysFeatures, AccessFeatures, BrokeredSignInFeatures, ObservingFeatures
     SiblingAgentSuite, McpLatencySuite (spikes), ClientKeyIndexSpike, OutsideClientSpike

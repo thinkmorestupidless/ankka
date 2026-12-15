@@ -48,6 +48,6 @@ derived from the spoke's own base domain. Already the behaviour; now asserted en
 
 ## Wire library
 
-`com.thinkmorestupidless:ankka-controlplane-api_3` is published at the platform's version. It
+`cloud.ankka:ankka-controlplane-api_3` is published at the platform's version. It
 holds every request and response type on this page, `Role`, `ServiceLifecycle`, the descriptor
 types and `ServiceSpec.problems`. It depends on `ankka-core` only.

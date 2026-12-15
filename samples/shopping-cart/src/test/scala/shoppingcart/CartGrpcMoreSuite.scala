@@ -1,9 +1,9 @@
 package shoppingcart
 
-import com.thinkmorestupidless.ankka.grpc.{GrpcChannels, GrpcClients, GrpcServer}
-import com.thinkmorestupidless.ankka.http.{Acl, Callers, HttpServer}
-import com.thinkmorestupidless.ankka.runtime.ProjectionRuntime
-import com.thinkmorestupidless.ankka.testkit.{AnkkaTestKit, LogCapturing}
+import ankka.grpc.{GrpcChannels, GrpcClients, GrpcServer}
+import ankka.http.{Acl, Callers, HttpServer}
+import ankka.runtime.ProjectionRuntime
+import ankka.testkit.{AnkkaTestKit, LogCapturing}
 import io.grpc.ManagedChannel
 import io.grpc.reflection.v1.{
   ServerReflectionGrpc,

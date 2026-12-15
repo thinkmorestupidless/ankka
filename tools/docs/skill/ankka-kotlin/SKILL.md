@@ -13,7 +13,7 @@ pages:
 
 # ankka in Kotlin
 
-A Kotlin service runs in one JVM with the ankka runtime. `com.thinkmorestupidless:ankka-kotlin` is a
+A Kotlin service runs in one JVM with the ankka runtime. `cloud.ankka:ankka-kotlin` is a
 library over the Java SDK (`ankka-java`): every Java type is used from Kotlin as it is, and the Kotlin
 library adds what Kotlin's own form needs — data classes in the codec, suspending handlers and calls,
 `OrNull` forms of `Optional`, and DSL blocks for effects, routes and tools. There is no sidecar. The
@@ -36,7 +36,7 @@ skills applies.
    .invokeSuspending(item)`. A reference to an ordinary function passes to the Java SDK as a functional
    interface; Kotlin compiles it to an adapter method of the calling class, and the SDK reads through the
    adapter to the handler it calls. A reference to a `suspend fun` handler or step uses the Kotlin
-   overloads (`import com.thinkmorestupidless.ankka.kotlin.call`, `stepRef(Checkout::charge)`, or the
+   overloads (`import ankka.kotlin.call`, `stepRef(Checkout::charge)`, or the
    DSL's `transitionTo`/`thenTransitionTo`), which hand the SDK the same class, method and descriptor.
 4. **Handlers, steps and routes may suspend.** A `suspend fun` handler runs inside `runBlocking` on the
    handler's own virtual thread; while it waits, the thread parks and holds no carrier.

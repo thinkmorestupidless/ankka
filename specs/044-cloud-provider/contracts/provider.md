@@ -78,7 +78,7 @@ needs more has misread this page.
 
 ## The scripted cloud provider
 
-`com.thinkmorestupidless.ankka.operator.cloud.ScriptedCloudProvider` (test sources), started by
+`ankka.operator.cloud.ScriptedCloudProvider` (test sources), started by
 the k3s suites with a client minted from the shipped ServiceAccount:
 
 - fulfils all six kinds with made-up outputs (`bucket = <account>-<project>-<service>`,

@@ -16,11 +16,11 @@ suites.
   US5 (audit trail)
 
 Paths are repository-relative. `CP` below abbreviates
-`controlplane/src/main/scala/com/thinkmorestupidless/ankka/controlplane`, `CPT` its test twin
-`controlplane/src/test/scala/com/thinkmorestupidless/ankka/controlplane`, `CLI`
-`cli/src/main/scala/com/thinkmorestupidless/ankka/cli`, `CLIT` its test twin, `HTTP`
-`modules/http/src/main/scala/com/thinkmorestupidless/ankka/http`, and `API`
-`controlplane-api/src/main/scala/com/thinkmorestupidless/ankka/controlplane/api`.
+`controlplane/src/main/scala/ankka/controlplane`, `CPT` its test twin
+`controlplane/src/test/scala/ankka/controlplane`, `CLI`
+`cli/src/main/scala/ankka/cli`, `CLIT` its test twin, `HTTP`
+`modules/http/src/main/scala/ankka/http`, and `API`
+`controlplane-api/src/main/scala/ankka/controlplane/api`.
 
 ---
 
@@ -50,7 +50,7 @@ Phase 6. If T004 needs `additionalOptions`, T041 uses it.
 
 - [X] T008 Add `Principal` and `AuthDecision` to `HTTP/HttpEndpoint.scala` and the `Acl.Authenticate(RequestContext => AuthDecision)` case; add `protected def principal: Principal` to `HttpEndpoint`, throwing `IllegalStateException` when absent.
 - [X] T009 Add `principal: Option[Principal]` to `RequestContext` in `HTTP/RequestContext.scala` (default `None` on `SimpleRequestContext`), and in `HTTP/HttpServer.scala` fold `Authenticate`: `Allow` puts the principal on the shared context before dispatch; `Unauthenticated` → 401 with `WWW-Authenticate: Bearer <challenge>`; `Forbidden` → 403; `Unavailable` → 503 with `Retry-After: 5`. The three existing cases are untouched.
-- [X] T010 [P] Write `modules/http/src/test/scala/com/thinkmorestupidless/ankka/http/AclSuite.scala`: each decision's status and headers; `request.principal` visible inside the handler; absent under `AllowAll`; `principal` throws under `AllowIf`; the health route still exempt.
+- [X] T010 [P] Write `modules/http/src/test/scala/ankka/http/AclSuite.scala`: each decision's status and headers; `request.principal` visible inside the handler; absent under `AllowAll`; `principal` throws under `AllowIf`; the health route still exempt.
 
 ### The verifier (research R4, R5)
 
@@ -110,7 +110,7 @@ in under two minutes; the deploy script's smoke test authenticates for real.
 - [X] T037 [US1] Extend `kustomization/deploy-local.sh`: install the Keycloak operator in the controllers step; after the overlay, wait for `cluster/ankka-keycloak-db` and `keycloak/ankka-keycloak` `Ready`; render the `KeycloakRealmImport` from `realm.json` (JSON indented under `spec.realm:` with `sed`, the ConfigMap technique) and apply it, waiting for `Done`; create user `dev` and client `ankka-local-smoke` idempotently through the admin API via the gateway with `--cacert`; replace the smoke test with a client-credentials token and `GET /organizations` requiring 200, with the 401 hint from the contract; print the `ankka login` line.
 - [X] T038 [US1] Extend `docker-compose.yml` with `keycloak` (`start-dev --import-realm`, `realm.json` mounted, admin env, port 8081, healthcheck on `/realms/ankka`) and `keycloak-init` (`kcadm.sh` creating `dev` with `platform-admin`, depends on healthy `keycloak`).
 - [X] T039 [P] [US1] Extend `CPT/RemoteOverlaySuite.scala`: both overlays render the keycloak component and route `auth.<base>`; the remote render contains no `Secret` named `ankka-keycloak-admin` and no `ANKKA_CONTROLPLANE_TOKEN` anywhere; the issuer replacement lands in the control plane's env; the operator reference, the compose image and `BuildInfo`'s Keycloak version agree.
-- [X] T040 [US1] Create `operator/src/test/scala/com/thinkmorestupidless/ankka/operator/KeycloakStack.scala` beside `GatewayStack`: installs the operator from the pinned reference with the node's `kubectl`, applies the component's manifests with the base domain filled, renders and applies the realm import, waits for `Ready`/`Done`, and creates a test client via the admin API — shared with the control plane suites through `test->test`.
+- [X] T040 [US1] Create `operator/src/test/scala/ankka/operator/KeycloakStack.scala` beside `GatewayStack`: installs the operator from the pinned reference with the node's `kubectl`, applies the component's manifests with the base domain filled, renders and applies the realm import, waits for `Ready`/`Done`, and creates a test client via the admin API — shared with the control plane suites through `test->test`.
 - [X] T041 [US1] Extend `CPT/EndToEndClusterSuite.scala`: install `KeycloakStack`; configure the in-JVM control plane with the real issuer and the in-cluster JWKS URL reached through the node; through the gateway from the host with `curl --cacert --resolve`: every route 401 without a token (SC-001), 200 with a token from the suite's client; run the real CLI `login` against the scripted flow is **not** attempted here — instead `--token` with the minted token drives `organizations list` end to end.
 - [X] T042 [US1] Update `README.md` ("Control plane and CLI", the local and cluster walkthroughs, "The CLI is a thin client", the authentication paragraph, the "Not implemented" list) and `CLAUDE.md` (commands, the token trap becomes "the token is gone", the new env vars, the realm-import one-shot trap, the two-issuer trap) for the login flow and the component; `git grep dev-local-token` must return nothing.
 
@@ -137,7 +137,7 @@ tier 4 with a second Keycloak user.
 
 ### Scoped listings (research R8)
 
-- [X] T048 [US2] Extend `OrganizationRow` in `CP/application/OrganizationRows.scala` with `disabled`, `members: Vector[String]`, `invitations: Vector[String]`, folding every new event; add `SqlSyntax.jsonContains(field, value)` in `modules/runtime/src/main/scala/com/thinkmorestupidless/ankka/runtime/sql.scala` rendering `(payload::jsonb) @> <json>`, with a unit case in the runtime's SQL suite.
+- [X] T048 [US2] Extend `OrganizationRow` in `CP/application/OrganizationRows.scala` with `disabled`, `members: Vector[String]`, `invitations: Vector[String]`, folding every new event; add `SqlSyntax.jsonContains(field, value)` in `modules/runtime/src/main/scala/ankka/runtime/sql.scala` rendering `(payload::jsonb) @> <json>`, with a unit case in the runtime's SQL suite.
 - [X] T049 [US2] Add `disabled: Boolean = false` and `role: Option[Role] = None` to `OrganizationSummary`, `OrganizationMembership` for `Whoami`, and `Role` with a string codec in its companion, in `API/descriptors.scala`; `OrganizationSummary.of` never exposes the subject list.
 
 ### Every route authorized (contracts/http-api.md)

@@ -10,11 +10,11 @@
 apiVersion: apiextensions.k8s.io/v1
 kind: CustomResourceDefinition
 metadata:
-  name: ankkaservices.ankka.thinkmorestupidless.com
+  name: ankkaservices.ankka.cloud
   labels:
     app.kubernetes.io/managed-by: ankka
 spec:
-  group: ankka.thinkmorestupidless.com
+  group: ankka.cloud
   # Namespaced, and that is load-bearing: owner references only work within a namespace, and
   # the resource living beside the objects it owns is what makes cascade deletion structural
   # rather than something the operator has to implement.

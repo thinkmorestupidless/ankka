@@ -9,7 +9,7 @@ write.
 |---|---|---|---|
 | Extension | `.specify/extensions/design-build/extension.yml` | `id: design-build`, `version`, `description`, `requires.speckit_version >=0.14.0`, `requires.extensions: [bdd, review]`, `provides.commands: [speckit.design, speckit.build]`, no `hooks`, no `config` | the description says why the halves run on different models and that each skill's `model:` line is the only record; `requires.extensions` is informative (spec-kit does not enforce it), so each command checks `extensions.yml` itself |
 | Command file | `commands/speckit.design.md`, `commands/speckit.build.md` | frontmatter `description`, `argument-hint` (design only); body | the body is identical to the skill's body; `DesignAndBuildExtensionSuite` compares them |
-| Skill | `.claude/skills/speckit-design/SKILL.md`, `.claude/skills/speckit-build/SKILL.md` | frontmatter `name`, `description`, `model`, `argument-hint` (design), `compatibility`, `metadata.author: thinkmorestupidless`, `metadata.source: design-build:commands/speckit.<x>.md`; body | `model` names a Claude Code alias; the two differ; nothing else under the extension or the two skill directories contains a `model:` key |
+| Skill | `.claude/skills/speckit-design/SKILL.md`, `.claude/skills/speckit-build/SKILL.md` | frontmatter `name`, `description`, `model`, `argument-hint` (design), `compatibility`, `metadata.author: ankka`, `metadata.source: design-build:commands/speckit.<x>.md`; body | `model` names a Claude Code alias; the two differ; nothing else under the extension or the two skill directories contains a `model:` key |
 | Registration | `.specify/extensions.yml` | `installed: [..., design-build]` | no hook entries: the commands are invoked by the person, never by a hook |
 
 ## The stages

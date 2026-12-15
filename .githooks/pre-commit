@@ -12,7 +12,9 @@
 # is on disk. That errs towards refusing, never towards letting a bad commit through.
 set -eu
 
-files=$(git diff --cached --name-only --diff-filter=ACMR -- '*.scala' '*.sbt')
+# The CLI's project templates are left out, as sbt leaves them out: they are resources, and one with a
+# `{{placeholder}}` in it is not Scala until it is rendered.
+files=$(git diff --cached --name-only --diff-filter=ACMR -- '*.scala' '*.sbt' ':!cli/src/main/templates')
 [ -z "$files" ] && exit 0
 
 PATH="$PATH:$HOME/Library/Application Support/Coursier/bin:$HOME/.local/share/coursier/bin"

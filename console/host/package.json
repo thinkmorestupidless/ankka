@@ -19,11 +19,11 @@
     "react-router": "^8.4.0"
   },
   "devDependencies": {
-    "@react-router/dev": "^8.5.3",
-    "@types/node": "^26.6.11",
-    "@types/react": "^19.3.3",
+    "@react-router/dev": "^8.5.4",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
     "typescript": "^7.0.2",
-    "vite": "^8.4.2"
+    "vite": "^8.4.3"
   }
 }

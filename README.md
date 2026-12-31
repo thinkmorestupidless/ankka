@@ -1,3 +1,8 @@
+> [!IMPORTANT]
+> **ankka has moved to [ankka-cloud/ankka](https://github.com/ankka-cloud/ankka).** This repository is
+> archived and no longer updated: read the code, open issues and send pull requests there. What stays
+> here is the commit history before 15 December 2026 and the releases made from it.
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/ankka-lockup-dark.png">
   <img src="assets/ankka-lockup.png" alt="ankka" width="320">
